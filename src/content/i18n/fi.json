@@ -237,7 +237,7 @@
   "sidebar.rescue_panel": "Pelasta jumiutunut paneeli",
   "sidebar.slow_dashboard": "Hidas koontinäyttö",
   "sidebar.update_webview": "Päivitä WebView",
-  "sidebar.send_support_report": "Lähetä tukiraportti",
+  "sidebar.send_support_report": "Kysy kehittäjältä",
   "sidebar.remove_panel_assistant": "Poista Panel Assistant",
   "sidebar.firmware_root": "Laiteohjelmisto ja pääkäyttäjän oikeudet",
   "sidebar.firmware_versions": "Laiteohjelmistoversiot",

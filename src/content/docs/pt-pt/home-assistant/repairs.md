@@ -1,491 +1,425 @@
 ---
-title: Reparações
-description: Saiba o que significa cada Reparação do Panel Assistant, por que motivo aparece e como a resolver.
+title: 'Reparações'
+description: 'Como resolver cada problema indicado nas reparações do Panel Assistant no Home Assistant.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-No Home Assistant, abra **Configuração → Sistema → Correções** e selecione a mensagem do Panel Assistant. A primeira ligação abre a definição relevante ou os passos de recuperação. Selecione **Saiba mais** para consultar a explicação abaixo.
+Abra **Definições → Sistema → Reparações** no Home Assistant e escolha a mensagem do Panel Assistant. **Saiba mais** abre a secção correspondente abaixo. Se não houver nenhuma, siga as instruções da reparação.
 
-No Panel Assistant 1.1, se selecionar **Enviar** numa correção e a página continuar aberta com um erro, pode escolher **Tentar novamente**, **Enviar ao programador** ou **Relatório de suporte** nessa mesma página.
-
-Conserve o relatório de suporte guardado enquanto investiga uma falha de instalação ou atualização. A opção **Limpar erro** (no Panel Assistant 1.0.7, <span lang="en">**Clear error**</span>) elimina o relatório sem alterar o painel.
-
-Só depois de verificar o relatório e o painel use a opção **Tentar novamente** (na versão 1.0.7, <span lang="en">**Try again**</span>) da Reparação existente, que verifica se é seguro prosseguir. Evite iniciar uma nova instalação automática, desinstalar a aplicação ou repor o painel enquanto não souber em que estado ficou a instalação. Consulte [recuperar de uma falha de instalação](/pt-pt/manage/troubleshooting/#a-network-install-stopped-partway) e [relatórios de suporte](/pt-pt/home-assistant/support-report/).
-
-<a id="find-your-repair"></a>
-
-## Encontre a sua Reparação
-
-- [Remover o Panel Assistant de &lt;painel&gt;](#remove-panel-assistant-from-panel)
-- [Aplicação do painel demasiado antiga](#panel-app-too-old)
-- [O painel ainda usa a aplicação antiga](#old-app-needs-090)
-- [Permissões do painel](#panel-permissions)
-- [Concluir a configuração](#finish-setting-up)
-- [Configurar a proximidade do painel](#panel-proximity-setup)
-- [Painel de controlo sem filtragem de entidades](#dashboard-unfiltered)
-- [Microfone do assistente de voz em silêncio](#voice-microphone-silent)
-- [Microfone do assistente de voz sem áudio](#voice-microphone-no-audio)
-- [Microfone do assistente de voz sem áudio, com detalhes](#voice-microphone-no-audio-detail)
-- [Palavra de ativação mantida](#wake-word-kept)
-- [Palavra de ativação recusada](#wake-word-refused)
-- [Entidade numérica de volume removida](#volume-number-removed)
-- [É necessário reiniciar](#restart-required)
-- [Utilizador do painel não corresponde](#panel-user-mismatch)
-- [Sem método de atualização](#no-update-route)
-- [Identidade de painéis agregada](#merged-panel-identity)
-- [Falha do instalador](#installer-failure)
-- [Falha do instalador: autorização recusada](#installer-failure-authorization-failed)
-- [Falha do instalador: verificação prévia recusada](#installer-failure-preflight-rejected)
-- [Falha do instalador: ficheiro da versão recusado](#installer-failure-artifact-rejected)
-- [Falha do instalador: falha de transporte](#installer-failure-transport-failed)
-- [Falha do instalador: instalação recusada](#installer-failure-install-failed)
-- [Falha do instalador: falha no arranque](#installer-failure-launch-failed)
-- [Falha do instalador: falha na verificação de estado](#installer-failure-health-check-failed)
-- [Falha do instalador: alterações por confirmar](#installer-failure-ambiguous-mutation)
-- [Falha do instalador: verificação necessária](#installer-failure-verification-required)
-- [Falha do instalador: atualização](#installer-failure-update)
-- [Falha do instalador: nova tentativa suspensa](#installer-failure-retry-hold)
-- [Endereço do painel inacessível](#panel-address-unreachable)
-- [Endereço do painel por verificar](#panel-address-unverified)
-- [Identidade do painel não corresponde](#panel-identity-mismatch)
-- [Ligação de dispositivo partilhada](#panel-link-shared)
-- [Confirmar a identidade do painel](#panel-identity-confirmation)
-- [Falha do instalador: autorização ADB](#installer-failure-adb-authorization)
-- [Autorizar atualizações por ADB](#adb-update-authorization)
-- [Certificado do Home Assistant](#home-assistant-certificate)
-- [Outra instância do Home Assistant](#another-home-assistant)
+Se nenhuma reparação explicar o problema, consulte [Resolução de problemas](/pt-pt/manage/troubleshooting/).
 
 <a id="remove-panel-assistant-from-panel"></a>
 
-## Remover o Panel Assistant de &lt;painel&gt;
+## Remover o Panel Assistant de &lt;panel&gt;
 
-**O que significa:** Alguém carregou em **Remover deste painel** (na versão 1.0.7, <span lang="en">**Remove from this panel**</span>) na página deste dispositivo. O botão cria um pedido pendente e deixa o painel como está.
+Nada muda no painel até confirmar.
 
-**Porque acontece:** O Panel Assistant pede confirmação antes de começar a devolver o controlo do ecrã inicial e tentar desinstalar o ha-paneld. Quando a remoção é concluída, o painel também é eliminado do Home Assistant.
+- **Para manter a aplicação:** escolha **Manter o Panel Assistant**.
+- **Para a remover:** escolha **Remover o Panel Assistant**, leia [o que acontece ao remover a aplicação e como reinstalá-la](/pt-pt/manage/removal-risks/) e selecione **Enviar**.
 
-**Como resolver:** Para cancelar o pedido, escolha **Manter o Panel Assistant** (na versão 1.0.7, <span lang="en">**Keep Panel Assistant**</span>) no menu da Reparação. Para avançar, escolha **Remover o Panel Assistant** (na versão 1.0.7, <span lang="en">**Remove Panel Assistant**</span>), leia [o que acontece durante a remoção e como reinstalar](/pt-pt/manage/removal-risks/) e selecione **Enviar**. Se a Reparação pedir que autorize o Home Assistant no painel, siga as instruções e volte a confirmar a remoção quando o formulário de confirmação reaparecer.
+Se a remoção for bem-sucedida, o painel também é eliminado do Home Assistant. Se a reparação lhe pedir que autorize o Home Assistant no painel, faça-o e volte a confirmar a remoção.
 
 <a id="panel-app-too-old"></a>
 
 ## Aplicação do painel demasiado antiga
 
-**O que significa:** O Home Assistant não consegue detetar nem controlar o painel através do protocolo de ligação atual.
-
-**Porque acontece:** A aplicação do painel não indica nenhum protocolo de ligação compatível ou o intervalo de versões do protocolo que aceita não coincide com o que esta versão do Panel Assistant disponibiliza.
-
-**Como resolver:** Abra **Atualizações** no Home Assistant e instale uma atualização compatível da aplicação deste painel, se estiver disponível. Aguarde que volte a ligar-se. Se não houver uma atualização disponível, consulte o guia de recuperação de atualizações. Evite voltar a uma versão anterior sem verificar a compatibilidade.
+Abra **Definições → Sistema → Atualizações** no Home Assistant, instale a atualização da aplicação para este painel e aguarde que o painel volte a ligar-se. Se não houver nenhuma atualização disponível, siga o [guia para painéis que não podem ser atualizados](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Não instale uma versão anterior por tentativa e erro.
 
 <a id="old-app-needs-090"></a>
 
 <a id="panel-still-runs-the-old-app"></a>
 
-## O painel ainda usa a aplicação antiga
+## O painel ainda utiliza a aplicação antiga
 
-**O que significa:** Este painel ainda usa a aplicação antiga ha-paneld. O Panel Assistant atual já não o migra automaticamente.
+O Panel Assistant 1.0 e versões posteriores não conseguem migrar automaticamente a aplicação antiga ha-paneld. Ao substituí-la, o painel passa a ser um novo dispositivo no Home Assistant, com um novo histórico.
 
-**Porque acontece:** A migração automática a partir da aplicação antiga ha-paneld foi retirada na versão 1.0.
+1. Na interface Web da aplicação antiga, abra **Instalar** e utilize **Exportar definições**. Nas versões anteriores à 0.9.5, utilize **Exportar pacote** em **Configurar**.
 
-**Como resolver:** Use a versão atual do Panel Assistant para substituir a aplicação antiga. Isto cria um novo dispositivo no Home Assistant, com um novo histórico. Verifique as automatizações que usam as entidades antigas.
+   Guarde o ficheiro antes de remover a aplicação. Por predefinição, o ficheiro não inclui palavras-passe nem tokens, por isso anote os de que voltará a precisar.
 
-1. Na interface web da aplicação antiga, abra <span lang="en">**Install**</span> e selecione <span lang="en">**Export settings**</span>. Guarde o ficheiro antes de remover a aplicação. Por predefinição, a exportação exclui palavras-passe e tokens. Guarde as credenciais que tiver de introduzir novamente.
-2. Se usou a aplicação antiga para silenciar aplicações do fabricante, selecione <span lang="en">**Restore the home screen**</span> na respetiva página <span lang="en">**Install**</span> antes de a remover. Mantenha o ADB pela rede ativo na porta **5555** para que o Panel Assistant possa instalar a nova aplicação.
-3. Ligue-se ao painel com o ADB e remova apenas a aplicação antiga:
+2. Leia [como a remoção pode afetar o painel](/pt-pt/manage/removal-risks/) antes de alterar o ecrã principal. Mantenha o ADB por rede ativado na porta **5555** para que o Panel Assistant possa instalar a nova aplicação.
 
-   ```sh
-   adb connect PANEL_IP:5555
-   adb uninstall io.github.maxlyth.hapaneld
-   ```
+   Não reinicie o painel entre a remoção da aplicação antiga e a instalação da nova. Alguns ecrãs principais não permitem abrir as Definições do Android. É o caso dos Shelly Wall Displays e dos painéis Sonoff NSPanel Pro com firmware anterior à versão 4.0.0.
 
-   Substitua `PANEL_IP` pelo endereço do seu painel. Não reponha o painel.
+   Precisa das Definições do Android se o painel não estiver no Panel Assistant ou se a aplicação antiga for de uma versão anterior à 0.9.8. Verifique agora se consegue [abrir as Definições do Android a partir da aplicação antiga](/pt-pt/manage/removal-risks/#opening-android-settings-from-ha-paneld). Se não conseguir, pare aqui e continue a utilizar a aplicação antiga.
 
-4. Remova a entrada deste painel no Panel Assistant do Home Assistant, se existir. Com a versão atual do Panel Assistant instalada, [adicione o painel](/pt-pt/install/installing-ha-paneld/) para instalar a aplicação atual. Termine a configuração na página indicada, incluindo o nome do painel, o endereço do Home Assistant, o início de sessão e o painel de controlo. Depois volte ao Home Assistant e selecione **Enviar**.
-5. Na interface web da nova aplicação, abra **Instalar**, escolha **Importar definições…** e selecione o ficheiro exportado. Reveja a lista de alterações antes de as aplicar. As definições de MQTT ficam de fora. Os valores predefinidos guardados pela aplicação antiga podem substituir os valores predefinidos da nova. Depois da importação, verifique o assistente de voz e o filtro de entidades em **Configurar**.
-6. Depois de importar, abra **Configurar → Ligação ao Home Assistant** e selecione **Voltar a ligar** junto de **Iniciar sessão no navegador** para voltar a iniciar sessão. A importação pode apagar parte dos dados de início de sessão e provocar o aviso **Renderizador integrado: início de sessão no Home Assistant rejeitado** da próxima vez que o token for renovado. Confirme que o painel de controlo carrega e que o painel se liga no Home Assistant. Em seguida, reveja as definições e as automatizações.
+   Se utilizou a aplicação antiga para desativar as aplicações do fabricante, abra a página **Instalar** dessa aplicação e utilize **Restaurar o ecrã principal**. Nas versões anteriores à 0.9.8, selecione **Reativar** junto a cada aplicação em **Pacotes do fabricante** (em **Configurar** nas versões anteriores à 0.9.5).
+
+3. Remova a aplicação antiga. Se o painel estiver no Panel Assistant com a versão 0.9.8 ou posterior da aplicação antiga, abra o menu **Configurar** do painel no Home Assistant.
+
+   Escolha **Remover deste painel** e selecione **Enviar**. Esta ação desinstala a aplicação antiga e elimina o painel do Home Assistant.
+
+   Caso contrário, ou se a remoção for interrompida por um erro que não consiga resolver, abra as Definições do Android a partir da aplicação antiga. Em Aplicações, comece por escolher outra aplicação de ecrã principal como predefinida. Depois, abra ha-paneld e escolha **Desinstalar**.
+
+   Se não conseguir abrir as Definições do Android ou não houver outra aplicação de ecrã principal à escolha, não desinstale a aplicação. Continue a utilizar a aplicação antiga. Não reponha as definições de fábrica do painel.
+
+4. Remova qualquer entrada que ainda exista para este painel no Panel Assistant. Depois, [adicione o painel](/pt-pt/install/installing-ha-paneld/) com a versão atual do Panel Assistant para instalar a versão atual da aplicação.
+
+   Conclua a configuração do painel na página indicada pela ligação, volte ao Home Assistant e selecione **Enviar**.
+
+5. Na interface Web da nova aplicação, abra **Instalar**, escolha **Importar definições…** e selecione o ficheiro exportado. Reveja as alterações antes de as aplicar.
+
+   As definições de MQTT não são importadas. As predefinições da aplicação antiga podem substituir as da nova, por isso verifique o assistente de voz e o filtro de entidades em **Configurar**.
+
+6. Abra **Configurar → Ligação ao Home Assistant** e utilize **Voltar a ligar** junto a **Início de sessão no navegador**. A importação pode apagar parte dos dados de início de sessão.
+
+   Verifique se o painel de controlo é carregado e se o painel aparece como ligado no Home Assistant. Depois, atualize as automatizações que utilizam as entidades antigas.
 
 <a id="panel-permissions"></a>
 
 ## Permissões do painel
 
-**O que significa:** Algumas funções do painel não estão disponíveis porque o Android não concedeu as permissões necessárias. O painel de controlo continua disponível.
+Algumas funcionalidades do painel só ficam disponíveis quando o Android as autorizar. O painel de controlo continua a funcionar.
 
-**Porque acontece:** Numa instalação antiga ou após uma alteração às permissões do Android, pode faltar uma permissão necessária. A permissão da câmara é necessária enquanto a câmara estiver ativa, e a do microfone enquanto a câmara ou a voz estiver ativa. Se o estado destas funções for desconhecido, o aviso mantém-se até poder ser verificado.
+1. No painel, abra Definições do Android → Aplicações → Panel Assistant. Conceda as permissões de câmara, microfone e notificações que estiverem disponíveis.
+2. Em Acesso especial a aplicações, permita Alterar definições do sistema e Mostrar sobre outras aplicações.
+3. Ative o Panel Assistant em Acessibilidade.
+4. Volte à reparação e selecione **Enviar**.
 
-**Como resolver:** No painel físico, abra **Definições do Android → Aplicações → Panel Assistant**. Autorize a câmara, o microfone e as notificações onde estiverem disponíveis. Em **Acesso especial de aplicações**, permita **Modificar definições do sistema** e **Apresentar sobre outras aplicações**. Em seguida, ative o Panel Assistant em **Acessibilidade**. Se a navegação estiver definida como **Mostrar ao deslizar** ou **Sempre visível** e faltar a permissão de sobreposição, deslize para cima a partir da parte inferior do painel de controlo. Na página **Apresentar sobre outras aplicações**, conceda a permissão, volte atrás e deslize novamente. Volte à Reparação e selecione **Enviar**. O Home Assistant tem de voltar a verificar todas as permissões relevantes. Uma leitura falhada ou uma atualização da aplicação, por si só, não encerra a Reparação.
+A permissão de acesso à câmara é necessária enquanto a câmara estiver ativa. A permissão de acesso ao microfone é necessária enquanto a câmara ou a função de voz estiver ativa.
 
 <a id="finish-setting-up"></a>
 
 ## Concluir a configuração
 
-**O que significa:** Uma instalação ou atualização deixou por concluir o último passo da configuração. Este passo aplica as definições para o modelo do painel e define o Panel Assistant como ecrã inicial se tal tiver sido solicitado. Pode também conceder à aplicação do painel acesso de administrador do dispositivo para bloquear o ecrã.
+1. Certifique-se de que o painel está ligado e tem ligação à rede. Se necessário, conclua o assistente de configuração do painel.
+2. Aguarde que termine qualquer instalação ou atualização em curso nesse painel.
+3. Abra a reparação, escolha **Concluir a configuração agora** se a opção estiver disponível e selecione **Enviar**.
+4. Se o painel pedir autorização para o Home Assistant, conceda-a. Se o Android pedir acesso de administrador do dispositivo, confirme para que a aplicação possa bloquear o ecrã.
 
-**Porque acontece:** O Panel Assistant precisa de uma resposta atual do painel certo, com a configuração do próprio painel concluída e uma ligação que permita terminar o processo. O Panel Assistant encerra a Reparação quando as verificações de configuração forem bem-sucedidas e o painel confirmar que já não há um pedido pendente para o ecrã inicial. Se a configuração solicitar acesso de administrador do dispositivo, o Android tem de o confirmar. Se, após o envio, a Reparação apresentar **Resultado da verificação**, essa secção indica a verificação que impediu esta tentativa de avançar.
+Se a configuração continuar a falhar, corrija o problema indicado em **Resultado da verificação** na reparação e tente novamente.
 
-**Como resolver:** Confirme que o painel está ligado e tem ligação. Se for preciso, termine o assistente de configuração do painel e aguarde que qualquer instalação ou atualização nesse painel termine. Abra a Reparação, escolha **Concluir a configuração agora** se a opção estiver disponível e selecione **Enviar**. Se o painel pedir, autorize o Home Assistant. Se a verificação voltar a falhar, resolva o motivo indicado antes de tentar novamente.
-
-Se a Reparação oferecer **Não voltar a perguntar**, escolha essa opção para a encerrar e deixar o painel como está. A próxima instalação ou atualização que iniciar para esse painel volta a executar esse passo. O Panel Assistant 1.0.4 apresenta logo **Enviar** e mostra um erro genérico se o painel ainda não estiver pronto.
+Para deixar o painel como está, escolha **Não voltar a perguntar** se a opção estiver disponível. A próxima instalação ou atualização que iniciar para esse painel volta a executar a etapa de configuração.
 
 <a id="panel-proximity-setup"></a>
 
-## Configurar a proximidade do painel
+## Configuração do sensor de proximidade do painel
 
-**O que significa:** O painel só pode ser ativado com um aceno depois de o sensor de proximidade ser configurado. A proximidade é opcional. Tocar no ecrã ativa sempre o painel, e só a opção **Ativar por aceno** precisa do sensor.
+O painel só pode ser ativado com um aceno depois de o sensor de proximidade estar configurado. O toque continua a ativar os painéis que suportam esta função.
 
-**Porque acontece:** A ativação por aceno está ativa e o painel indica que não tem uma calibração guardada para o sensor de proximidade. A calibração mede as condições da instalação e precisa de alguém em frente ao painel.
+1. Abra a página **Configurar** deste painel, aceda a **Presença e ativação** e escolha **Configurar a proximidade no painel**.
+2. Coloque-se em frente ao painel e siga as instruções apresentadas.
 
-**Como resolver:** Para usar **Ativar por aceno**, abra a página **Configurar** do painel, em **Presença e ativação do ecrã**, e escolha **Configurar a proximidade no painel**. Siga as instruções no painel, o que demora cerca de um minuto. No próprio painel, também pode iniciar a partir da opção **Abrir configuração da proximidade** do painel de controlo. A Reparação encerra-se quando o painel comunica que guardou a calibração. Se não quiser ativar o painel com um aceno ou se a configuração não puder ser concluída, desligue **Ativar por aceno** ou selecione **Ignorar** na Reparação.
+Se não quiser utilizar esta função ou não for possível concluir a configuração, desative **Ativar com um aceno** ou selecione **Ignorar** na reparação.
+
+A suspensão automática pode exigir a mesma configuração quando **Presença** está definida como **Automática**, **Manual** ou **Híbrida**. A suspensão automática fica em pausa até o sensor estar calibrado. Em alguns painéis, os modos **Automática** e **Híbrida** podem aprender com os seus toques.
 
 <a id="dashboard-unfiltered"></a>
 
-## Painel de controlo sem filtragem de entidades
+## Painel de controlo sem filtro
 
-**O que significa:** O painel de controlo está a receber todas as entidades do Home Assistant em vez de só receber as que utiliza.
+O painel está a carregar todas as entidades do Home Assistant em vez de carregar apenas as que o painel de controlo utiliza.
 
-**Porque acontece:** Enquanto o painel identifica as entidades que o painel de controlo usa, aparece um ecrã a indicar o que está em falta. Se a espera ultrapassar 90 segundos, o painel abre o painel de controlo sem filtragem para que continue disponível. Um breve período sem filtragem só gera um aviso no registo do Home Assistant. A Reparação aparece se o painel de controlo continuar sem filtragem passados 30 minutos. Entre as causas habituais estão uma análise à qual o Home Assistant não respondeu, um início de sessão recusado pelo Home Assistant, regras do painel de controlo que precisam de uma decisão sua e um motor do navegador demasiado antigo para filtrar. O painel continua a tentar em segundo plano.
+1. Abra este painel na barra lateral do Panel Assistant e depois abra **Entidades** para ver o que está pendente.
+2. Tome aí as decisões pendentes sobre as regras sinalizadas.
+3. Se o Home Assistant tiver recusado o início de sessão, volte a iniciar sessão em **Configurar**.
+4. Se o Panel Assistant disponibilizar um motor de navegador mais recente para o painel, instale-o.
 
-**Como resolver:** Abra este painel na barra lateral do Panel Assistant e depois abra **Entidades** para ver o que está em falta. Nessa página, responda a pedidos de decisão sobre as regras assinaladas. Se o Home Assistant tiver recusado o início de sessão, volte a iniciar sessão em **Configurar**. Se houver um motor de navegador mais recente disponível no Panel Assistant para este painel, instale-o. O painel volta por si só a apresentar o painel de controlo com filtragem e a Reparação encerra-se.
+O painel volta então a apresentar o painel de controlo filtrado e a reparação desaparece automaticamente.
 
 <a id="voice-microphone-silent"></a>
 
 ## Microfone do assistente de voz em silêncio
 
-**O que significa:** O painel não está à escuta de uma palavra de ativação porque o teste de captação do microfone só gravou silêncio.
+O painel não está à escuta da palavra de ativação porque a verificação do microfone só registou silêncio ou ruído de fundo constante.
 
-**Porque acontece:** O teste encontrou apenas silêncio ou um nível de ruído de fundo constante.
+1. Abra este painel na barra lateral do Panel Assistant e depois aceda a **Configurar → Assistente de voz**.
+2. Desative o assistente de voz e volte a ativá-lo para executar uma nova verificação.
+3. Se a verificação continuar a falhar, altere **Fonte de áudio**, uma definição avançada no mesmo cartão.
 
-**Como resolver:** Abra este painel na barra lateral do Panel Assistant e depois **Configurar → Assistente de voz**. Desative e volte a ativar o assistente para repetir o teste. Se o teste continuar a falhar, altere **Fonte de áudio** no cartão do assistente de voz. A ligação direta abre a definição avançada. Quando o teste é bem-sucedido, a Reparação encerra-se. Desativar o assistente de voz também encerra a Reparação, porque o painel deixa de precisar de ficar à escuta.
+Se a verificação for bem-sucedida, a reparação desaparece. Desativar a função de voz também faz desaparecer a reparação.
 
 <a id="voice-microphone-no-audio"></a>
 
 ## Microfone do assistente de voz sem áudio
 
-**O que significa:** O painel não está à escuta de uma palavra de ativação porque o teste de captação do microfone não recebeu áudio.
-
-**Porque acontece:** A captação do Android não forneceu áudio e não indicou um erro mais específico.
-
-**Como resolver:** Abra este painel na barra lateral do Panel Assistant e depois **Configurar → Assistente de voz**. Desative e volte a ativar o assistente para repetir o teste. Se o teste continuar a falhar, altere **Fonte de áudio** no cartão do assistente de voz. A ligação direta abre a definição avançada. Quando o teste é bem-sucedido, a Reparação encerra-se. Desativar o assistente de voz também encerra a Reparação, porque o painel deixa de precisar de ficar à escuta.
+O painel não está à escuta da palavra de ativação porque a verificação do microfone não recebeu áudio. Siga os passos em [Microfone do assistente de voz em silêncio](#voice-microphone-silent).
 
 <a id="voice-microphone-no-audio-detail"></a>
 
-## Microfone do assistente de voz sem áudio, com detalhes
+## Detalhes da ausência de áudio no microfone do assistente de voz
 
-**O que significa:** O painel não está à escuta de uma palavra de ativação porque o teste de captação do microfone não recebeu áudio.
-
-**Porque acontece:** A captação do Android não devolveu áudio. Os detalhes comunicados pelo painel explicam o erro de captação.
-
-**Como resolver:** Abra este painel na barra lateral do Panel Assistant e depois **Configurar → Assistente de voz**. Desative e volte a ativar o assistente para repetir o teste. Se o teste continuar a falhar, altere **Fonte de áudio** no cartão do assistente de voz. A ligação direta abre a definição avançada. Quando o teste é bem-sucedido, a Reparação encerra-se. Desativar o assistente de voz também encerra a Reparação, porque o painel deixa de precisar de ficar à escuta.
+A verificação do microfone não recebeu áudio e a reparação apresenta o erro comunicado pelo painel. Siga os passos em [Microfone do assistente de voz em silêncio](#voice-microphone-silent).
 
 <a id="wake-word-kept"></a>
 
 ## Palavra de ativação mantida
 
-**O que significa:** Este painel manteve o seu próprio modelo com o identificador da palavra de ativação partilhada e continua a usar esse modelo local.
+Este painel tem um modelo próprio com o mesmo ID de palavra de ativação, por isso não utiliza o modelo partilhado. Se era essa a sua intenção, não altere nada.
 
-**Porque acontece:** O resumo SHA-256 do modelo instalado difere do resumo do modelo partilhado e o modelo instalado não é uma cópia partilhada anterior. O Panel Assistant preserva os modelos importados de forma independente.
+Para usar o modelo partilhado, abra o painel no Panel Assistant e selecione **Configurar** e depois **Palavras de ativação**. Importe aí o manifesto .json e o ficheiro .tflite correspondentes ao modelo partilhado. Esta operação substitui a cópia partilhada e pode atualizar outros painéis.
 
-**Como resolver:** Abra este painel no Panel Assistant e aceda a **Configurar → Palavras de ativação**. Se quiser usar o modelo partilhado neste painel, importe o respetivo manifesto .json e o modelo .tflite. Se quiser manter o modelo atual, deixe-o como está. A partilha automática nunca o substitui. A importação pela barra lateral também torna o modelo importado na cópia partilhada. A partilha não ativa as palavras de ativação.
-
-Importar pela barra lateral substitui a cópia partilhada e pode atualizar outros painéis. Consulte [Palavras de ativação personalizadas](/pt-pt/manage/custom-wake-words/).
+Se, em vez disso, o painel apresentar **Alterar em Todos os painéis**, siga as instruções para [substituir uma palavra de ativação partilhada](/pt-pt/manage/custom-wake-words/#replacing-a-shared-wake-word). Precisa de ambos os ficheiros e de um novo nome para eles. Se não tiver os ficheiros, deixe tudo como está.
 
 <a id="wake-word-refused"></a>
 
 ## Palavra de ativação recusada
 
-**O que significa:** A palavra de ativação partilhada não foi instalada neste painel. As outras palavras de ativação já instaladas continuam disponíveis.
+Este painel recusou a palavra de ativação partilhada. As outras palavras de ativação do painel continuam a funcionar.
 
-**Porque acontece:** O painel recusou o modelo importado e indicou o motivo. O modelo pode ter um manifesto inválido, exceder os limites, falhar a verificação do motor de deteção da palavra de ativação ou não ter sido gravado. Um modelo que funciona num painel pode ser recusado noutro.
+1. Com base no motivo indicado na Reparação, corrija ou volte a treinar o modelo microWakeWord.
+2. Abra este painel no Panel Assistant e selecione **Configurar** e depois **Palavras de ativação**.
+3. Importe o manifesto .json e o ficheiro .tflite correspondentes. Esta operação substitui a cópia partilhada e pode atualizar outros painéis.
+4. Selecione a palavra de ativação se quiser que o painel fique à escuta dessa palavra.
 
-**Como resolver:** Abra este painel no Panel Assistant e aceda a **Configurar → Palavras de ativação**. Use o motivo indicado para corrigir ou voltar a treinar o modelo microWakeWord. Depois importe o manifesto .json e o ficheiro .tflite correspondentes. A importação apresenta a resposta do painel e, em caso de recusa, mantém o último modelo válido. A partilha não ativa a palavra de ativação. Se quiser que o painel fique à sua escuta, selecione-a. Comandos antigos da aplicação que não sejam compatíveis e tempos de espera de ligação excedidos geram avisos em vez desta Reparação.
-
-Importar pela barra lateral substitui a cópia partilhada e pode atualizar outros painéis. Consulte [Palavras de ativação personalizadas](/pt-pt/manage/custom-wake-words/).
+Se, em vez disso, o painel apresentar **Alterar em Todos os painéis**, siga as instruções para [substituir uma palavra de ativação partilhada](/pt-pt/manage/custom-wake-words/#replacing-a-shared-wake-word) com os ficheiros corrigidos. Mantenha a palavra de ativação antiga até a nova funcionar, pois removê-la elimina-a de todos os painéis.
 
 <a id="volume-number-removed"></a>
 
-## Entidade numérica de volume removida
+## Entidade numérica do volume removida
 
-**O que significa:** Algumas automatizações ou scripts ainda fazem referência à entidade numérica de volume removida de um painel que agora tem um leitor multimédia. Essas ações precisam de ser atualizadas.
+O leitor multimédia do painel controla agora o respetivo volume e a entidade numérica que controlava o volume em separado foi removida.
 
-**Porque acontece:** O volume passou a ser controlado pelo leitor multimédia do painel. Depois de o Home Assistant arrancar, o Panel Assistant remove apenas a antiga entidade numérica de volume desse painel e indica as automatizações e os scripts que ainda lhe fazem referência.
-
-**Como resolver:** Abra **Automatizações** ou **Scripts** e localize os itens indicados na Reparação. Substitua as ações number.set_value que apontavam para a entidade removida por ações media_player.volume_set que apontem para o leitor multimédia do painel. Defina volume_level entre 0 e 1, por exemplo 0.5 para 50%. Atualize as restantes referências consoante a sua finalidade. Guarde as alterações, confirme que a automatização ou o script funciona e ignore a Reparação. O Panel Assistant não faz estas alterações automaticamente.
+1. Abra Automações ou Scripts e procure os itens indicados na Reparação.
+2. Substitua as ações number.set_value da entidade numérica removida por ações media_player.volume_set para o leitor multimédia do painel.
+3. Defina volume_level para um valor entre 0 e 1, por exemplo, 0.5 para 50%.
+4. Atualize todas as outras referências à entidade numérica antiga, guarde as alterações e verifique se cada referência funciona. Depois, ignore a Reparação.
 
 <a id="restart-required"></a>
 
 ## É necessário reiniciar
 
-**O que significa:** O Home Assistant ainda está a executar a versão anterior do Panel Assistant.
-
-**Porque acontece:** A versão ou compilação da integração instalada é diferente do código já carregado no Home Assistant.
-
-**Como resolver:** Abra a Reparação e verifique a versão instalada e a versão em execução. Quando estiver pronto para reiniciar o Home Assistant e carregar a versão instalada, selecione **Enviar**.
+O Home Assistant ainda está a executar a versão anterior do Panel Assistant. Abra a Reparação e selecione **Enviar** quando estiver pronto para reiniciar o Home Assistant.
 
 <a id="panel-user-mismatch"></a>
 
-## Utilizador do painel não corresponde
+## O utilizador do painel não corresponde ao esperado
 
-**O que significa:** Um pedido de associação de conta ao painel aguarda a sua confirmação.
+Um utilizador com sessão iniciada no Home Assistant pediu para se ligar como este painel. Selecione **Enviar** apenas se tiver configurado o utilizador indicado na Reparação para este painel. Se não esperava este pedido, feche a caixa de diálogo e ignore a Reparação.
 
-**Porque acontece:** Um utilizador com sessão iniciada no Home Assistant pediu para se ligar como este painel. Tanto a primeira associação como a mudança da conta guardada precisam da sua aprovação.
-
-**Como resolver:** Abra a Reparação e compare o painel e o utilizador indicados com a conta que escolheu configurar. Se reconhecer o pedido, selecione **Enviar**. Se o painel já tiver outra conta, a confirmação da alteração faz com que o painel deixe de aceitar a conta anterior. Se não estava à espera do pedido, feche a janela e ignore a Reparação. Qualquer utilizador com sessão iniciada pode pedir uma ligação como painel.
+Se o painel já tiver outra conta, essa conta deixará de ser aceite se confirmar o pedido.
 
 <a id="no-update-route"></a>
 
-## Sem método de atualização
+## Nenhum método de atualização disponível
 
-**O que significa:** O Panel Assistant não consegue instalar atualizações da aplicação. O painel mantém a versão atual da aplicação e as restantes funções continuam disponíveis.
+Siga o [guia para painéis que não podem ser atualizados](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Restabeleça o acesso à depuração ou volte a ligar por USB apenas quando o guia o indicar.
 
-**Porque acontece:** O painel deixou de disponibilizar uma via de atualização utilizável, o que pode acontecer após alterações do firmware ou uma reposição.
-
-**Como resolver:** Siga o [guia para um painel que não pode ser atualizado](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). A recuperação depende do modelo e do firmware. Recupere a depuração ou volte a ligar por USB apenas quando indicado no guia. A Reparação encerra-se quando o Home Assistant volta a ter um método de atualização funcional.
+O painel continua a funcionar com a versão atual da aplicação.
 
 <a id="merged-panel-identity"></a>
 
-## Identidade de painéis agregada
+## Vários painéis com a mesma identidade
 
-**O que significa:** Várias entradas reclamam a mesma identidade, pelo que não é seguro atribuí-la nativamente a uma delas.
+Vários painéis comunicam a mesma identidade, pelo que o Home Assistant não consegue distingui-los.
 
-**Porque acontece:** Identificadores clonados ou partilhados por versões antigas tornam a sessão ambígua. A integração recusa-se a escolher um painel.
-
-**Como resolver:** Atualize a aplicação em todos os painéis físicos afetados para que cada um comunique a sua própria identidade. Depois, elimine o dispositivo agregado no Home Assistant e deixe os painéis registarem-se novamente. Reveja as entidades que uma versão anterior possa ter desativado. Essas entidades não são reativadas automaticamente.
+1. Atualize a aplicação em todos os painéis afetados para que cada um comunique a sua própria identidade.
+2. Elimine o dispositivo unificado no Home Assistant. Esta operação também elimina os respetivos controlos, sensores, histórico de armazenamento e gravações de ativação, mas não elimina a aplicação do painel nem as respetivas definições.
+3. Volte a adicionar cada painel separadamente.
+4. Reveja todas as entidades desativadas por uma versão anterior. Estas não são restauradas automaticamente.
 
 <a id="installer-failure"></a>
 
 ## Falha do instalador
 
-**O que significa:** A instalação ou atualização não foi concluída.
+Abra o [relatório de suporte](/pt-pt/home-assistant/support-report/) da Reparação, corrija a causa indicada e selecione **Tentar novamente**.
 
-**Porque acontece:** A falha não corresponde a um motivo de Reparação mais específico.
+Até saber o que está instalado, não inicie uma nova instalação automática, uma desinstalação ou uma reposição. Consulte as instruções de [recuperação da instalação](/pt-pt/manage/troubleshooting/#a-network-install-stopped-partway).
 
-**Como resolver:** Abra o **Relatório de suporte** para perceber o que aconteceu. Resolva a causa indicada e selecione **Tentar novamente**.
+**Limpar erro** elimina o relatório e não altera o painel.
 
 <a id="installer-failure-authorization-failed"></a>
 
-## Falha do instalador: autorização recusada
+## Falha do instalador: falha na autorização
 
-**O que significa:** O instalador não conseguiu ligar-se ao Android no painel.
-
-**Porque acontece:** O painel não aceitou a ligação ADB do Home Assistant.
-
-**Como resolver:** Verifique a depuração e o pedido de autorização no painel de acordo com o guia **Preparar um painel**. Depois selecione **Tentar novamente** na Reparação.
+A instalação foi interrompida antes de se efetuar qualquer alteração no painel. Volte a adicionar o painel com o mesmo endereço e autorize o Home Assistant no painel se lhe for pedido. Se não resultar, envie um [relatório de suporte](/pt-pt/home-assistant/support-report/).
 
 <a id="installer-failure-preflight-rejected"></a>
 
-## Falha do instalador: verificação prévia recusada
+## Falha do instalador: painel reprovado na verificação preliminar
 
-**O que significa:** A aplicação pedida não foi instalada.
-
-**Porque acontece:** As verificações do instalador rejeitaram o painel antes da instalação.
-
-**Como resolver:** Abra o **Relatório de suporte** e corrija o problema indicado pela verificação. Se o painel e a versão selecionada ainda corresponderem aos pretendidos, selecione **Tentar novamente**.
+A aplicação não foi instalada porque o painel não passou numa verificação. Corrija o problema indicado no relatório de suporte. Confirme que o painel e a versão ainda são os pretendidos e selecione **Tentar novamente**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
-## Falha do instalador: ficheiro da versão recusado
+## Falha do instalador: artefacto rejeitado
 
-**O que significa:** A aplicação pedida não foi instalada.
-
-**Porque acontece:** Não foi possível autenticar a versão ou falharam as verificações do armazenamento temporário local, por exemplo porque o caminho de preparação não era seguro ou estava ocupado.
-
-**Como resolver:** Abra o **Relatório de suporte** para identificar a versão recusada ou a verificação de preparação que falhou. Depois de resolver a causa, volte a tentar a partir da Reparação.
+A aplicação não foi instalada porque não foi possível verificar ou preparar a versão. Corrija o problema indicado no relatório de suporte e volte a tentar através da Reparação.
 
 <a id="installer-failure-transport-failed"></a>
 
-## Falha do instalador: falha de transporte
+## Falha do instalador: falha no transporte
 
-**O que significa:** O Home Assistant não conseguiu concluir a transferência ou a instalação da aplicação.
-
-**Porque acontece:** Houve uma falha numa operação de transporte. Pode ter falhado a ligação ou ter sido recusada uma operação de transferência ou instalação.
-
-**Como resolver:** Restabeleça a ligação do painel. Em seguida, selecione **Tentar novamente** na Reparação para que o Panel Assistant verifique o estado atual do painel antes de prosseguir.
+O Home Assistant não conseguiu concluir a transferência ou a instalação da aplicação. Restabeleça a ligação do painel e selecione **Tentar novamente**. O Panel Assistant verifica o painel antes de continuar.
 
 <a id="installer-failure-install-failed"></a>
 
-## Falha do instalador: instalação recusada
+## Falha do instalador: falha na instalação
 
-**O que significa:** O Android recusou a instalação pedida.
-
-**Porque acontece:** Falhou a instalação do pacote no painel. O resultado consta do **Relatório de suporte**.
-
-**Como resolver:** Leia o **Relatório de suporte** e resolva o erro do Android apresentado. Depois selecione **Tentar novamente** na Reparação.
+O Android rejeitou a instalação. Corrija o erro do Android indicado no relatório de suporte e selecione **Tentar novamente**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Falha do instalador: falha no arranque
 
-**O que significa:** A aplicação ficou instalada, mas não arrancou.
-
-**Porque acontece:** O instalador não conseguiu abrir o Panel Assistant após a instalação.
-
-**Como resolver:** Abra o Panel Assistant na lista de aplicações do painel. Depois selecione **Tentar novamente** na Reparação para verificar e concluir a tentativa. Se a aplicação não abrir, consulte o **Relatório de suporte** para pedir ajuda.
+A aplicação está instalada, mas não arrancou. Abra o Panel Assistant na lista de aplicações do painel e selecione **Tentar novamente**. Se a aplicação não abrir, leia o relatório de suporte.
 
 <a id="installer-failure-health-check-failed"></a>
 
-## Falha do instalador: falha na verificação de estado
+## Falha do instalador: falha na verificação do estado
 
-**O que significa:** A aplicação arrancou, mas o seu funcionamento ainda não foi confirmado.
+O Home Assistant não recebeu resposta da aplicação na porta TCP 8888.
 
-**Porque acontece:** O instalador não recebeu a resposta necessária para confirmar o funcionamento da aplicação.
-
-**Como resolver:** Verifique a aplicação no painel e selecione **Tentar novamente** na Reparação para verificar o estado. Se continuar sem funcionar corretamente, consulte o **Relatório de suporte** para pedir ajuda.
+1. Verifique se o painel está ligado e tem ligação à rede habitual e, em seguida, abra o Panel Assistant no painel.
+2. Verifique no router se o endereço do painel é o que introduziu no Home Assistant.
+3. Se for esse o endereço, configure a firewall ou as regras de rede para permitir que o Home Assistant aceda ao painel pela porta TCP 8888.
+4. Volte a adicionar o painel com o endereço atual.
+5. Se a Reparação continuar a aparecer depois disso, selecione **Limpar erro**.
 
 <a id="installer-failure-ambiguous-mutation"></a>
 
-## Falha do instalador: alterações por confirmar
+## Falha do instalador: alteração incerta
 
-**O que significa:** O Panel Assistant não consegue determinar se a tentativa falhada alterou o painel.
+O Panel Assistant não consegue determinar se a tentativa falhada alterou o painel. Não desinstale a aplicação, não limpe os dados da aplicação nem reponha o painel para eliminar a mensagem.
 
-**Porque acontece:** O resultado da instalação não confirmou o estado final do pacote no painel.
+Leia o relatório de suporte da Reparação.
 
-**Como resolver:** Verifique o que está no painel físico e abra o **Relatório de suporte** da Reparação. Use a opção protegida **Tentar novamente** só depois de verificar o estado indicado. Não desinstale a aplicação, não apague os seus dados nem reponha o painel para fazer desaparecer a mensagem.
+Se o Panel Assistant estiver instalado no painel e abrir, selecione **Tentar novamente**. Caso contrário, [peça ajuda](/pt-pt/manage/troubleshooting/#the-install-may-have-changed-the-panel) antes de voltar a tentar.
 
 <a id="installer-failure-verification-required"></a>
 
 ## Falha do instalador: verificação necessária
 
-**O que significa:** Uma nova instalação fica suspensa até ser possível verificar o painel.
+O Panel Assistant tem de verificar o painel antes de instalar qualquer outra coisa.
 
-**Porque acontece:** É necessário verificar a tentativa anterior antes de avançar com outra instalação.
+Não desinstale a aplicação, não limpe os dados da aplicação nem reponha o painel para eliminar a mensagem. Leia o relatório de suporte.
 
-**Como resolver:** Verifique o painel e o respetivo **Relatório de suporte**. Selecione então **Tentar novamente** na Reparação para voltar a verificar o estado atual. Não desinstale a aplicação, não apague os seus dados nem reponha o painel para fazer desaparecer a mensagem.
+Se o Panel Assistant estiver instalado no painel e abrir, selecione **Tentar novamente**. Caso contrário, [peça ajuda](/pt-pt/manage/troubleshooting/#the-install-may-have-changed-the-panel) antes de voltar a tentar.
 
 <a id="installer-failure-update"></a>
 
 ## Falha do instalador: atualização
 
-**O que significa:** O Home Assistant não conseguiu confirmar que a atualização foi concluída. A aplicação do painel pode já estar instalada, mesmo que a atualização do motor do navegador ainda não tenha terminado.
+O Home Assistant não conseguiu confirmar se a atualização foi concluída. A aplicação poderá já estar atualizada, mas o motor do navegador (WebView) poderá ainda não estar. Enquanto tiver dúvidas, não desinstale a aplicação nem reponha o painel.
 
-**Porque acontece:** A atualização da aplicação ou do motor do navegador falhou ou não pôde ser verificada. A Reparação guarda o relatório da tentativa completa.
+1. Se a Reparação apresentar a opção **Permitir atualizações**, use-a para autorizar o Home Assistant no painel.
+2. Leia o relatório de suporte e corrija o problema de ligação ou de instalação indicado.
+3. Selecione **Tentar novamente**. Se apenas faltar atualizar o motor do navegador e a versão da aplicação estiver confirmada, a aplicação não será reinstalada.
 
-**Como resolver:** Leia o **Relatório de suporte**, restabeleça a ligação ou cumpra o requisito de instalação indicado e selecione **Tentar novamente**. Se só faltar atualizar o motor do navegador e o Panel Assistant confirmar que a aplicação está na versão pretendida, retoma essa etapa sem reinstalar a aplicação. Se a opção **Permitir atualizações** (na versão 1.0.7, <span lang="en">**Allow updates**</span>) estiver disponível, use-a para autorizar primeiro o Home Assistant no painel. Consulte o [guia do WebView](/pt-pt/hardware/guides/update-the-webview/) se não conseguir atualizar o motor do navegador.
+Se não for possível atualizar o motor do navegador, consulte o [guia do WebView](/pt-pt/hardware/guides/update-the-webview/).
 
 <a id="installer-failure-retry-hold"></a>
 
 ## Falha do instalador: nova tentativa suspensa
 
-**O que significa:** A nova tentativa está em pausa e ainda não recebeu autorização para continuar.
+Uma verificação de segurança ou um erro inesperado suspendeu a nova tentativa. Enquanto tiver dúvidas sobre o que está instalado, não reinstale nem desinstale a aplicação e não reponha o painel.
 
-**Porque acontece:** Uma verificação de segurança ou um erro inesperado ao tentar novamente interrompeu a tentativa. O relatório guardado regista o que foi observado. A suspensão não dá autorização para reinstalar.
-
-**Como resolver:** Leia o erro da nova tentativa e o **Relatório de suporte**. Confirme que o painel e a versão pretendida continuam a corresponder aos selecionados e escolha **Tentar novamente** depois de resolver a causa. Limpar o erro elimina apenas a Reparação e o relatório guardado.
+Corrija a causa indicada no relatório de suporte. Confirme que o painel e a versão ainda são os pretendidos e selecione **Tentar novamente**.
 
 <a id="panel-address-unreachable"></a>
 
 ## Endereço do painel inacessível
 
-**O que significa:** Os controlos continuam disponíveis através da ligação ativa, mas as operações HTTP não têm um endereço acessível e verificado.
-
-**Porque acontece:** O endereço guardado deixou de responder. A recuperação automática não encontrou um endereço alternativo utilizável ou não o conseguiu verificar.
-
-**Como resolver:** Restabeleça o acesso ao painel pela rede ou por HTTP, ou adicione o mesmo painel no seu endereço atual. Não contorne a verificação de identidade.
+O Home Assistant ainda consegue controlar o painel, mas o endereço guardado para o painel deixou de responder. Volte a ligar o painel à sua rede ou [adicione novamente o mesmo painel](/pt-pt/install/installing-ha-paneld/) com o endereço atual. Não aprove um painel diferente nesse endereço.
 
 <a id="panel-address-unverified"></a>
 
-## Endereço do painel por verificar
+## Endereço do painel não verificado
 
-**O que significa:** Os controlos continuam disponíveis através da ligação ativa, mas as operações HTTP não têm um endereço acessível e verificado.
-
-**Porque acontece:** O endereço guardado deixou de responder. A recuperação automática não encontrou um endereço alternativo utilizável ou não o conseguiu verificar.
-
-**Como resolver:** Restabeleça o acesso ao painel pela rede ou por HTTP, ou adicione o mesmo painel no seu endereço atual. Não contorne a verificação de identidade.
+O Home Assistant ainda consegue controlar o painel, mas não conseguiu verificar o endereço do painel. Volte a ligar o painel à sua rede ou [adicione novamente o mesmo painel](/pt-pt/install/installing-ha-paneld/) com o endereço atual. Não aprove um painel diferente nesse endereço.
 
 <a id="panel-identity-mismatch"></a>
 
-## Identidade do painel não corresponde
+## A identidade do painel não corresponde
 
-**O que significa:** Um endereço com uma identidade diferente não é aceite para consultar o estado do painel ou usar os controlos.
+É possível que outro painel ou outra instalação esteja a responder no endereço deste painel, pelo que o estado e os controlos são recusados.
 
-**Porque acontece:** Um endereço passou a responder como outra instalação ou não foi possível conciliar com segurança os dados de identidade guardados.
-
-**Como resolver:** Verifique o painel físico e o endereço. Se o painel conhecido tiver mudado de endereço, volte a adicioná-lo. Nunca confirme uma identidade diferente só por usar o endereço antigo.
+Verifique o painel e o respetivo endereço. Se o painel mudou de endereço, adicione-o novamente com o endereço atual. Nunca aprove uma identidade diferente só porque utiliza o endereço antigo.
 
 <a id="panel-link-shared"></a>
 
-## Ligação de dispositivo partilhada
+## Ligação partilhada do painel
 
-**O que significa:** Não é possível associar com segurança um painel reinstalado a uma configuração existente.
-
-**Porque acontece:** Várias entradas guardaram a mesma ligação de dispositivo de uma versão anterior. O problema não é o acesso ao endereço.
-
-**Como resolver:** Mantenha os outros painéis que estão em uso. Remova apenas as entradas que já não usa ou adicione o painel reinstalado em separado.
+O Panel Assistant não consegue determinar a que entrada existente pertence um painel reinstalado. Mantenha as entradas dos painéis que ainda utiliza. Remova apenas as entradas que já não utiliza ou adicione o painel reinstalado em separado.
 
 <a id="panel-identity-confirmation"></a>
 
-## Confirmar a identidade do painel
+## Confirmação da identidade do painel
 
-**O que significa:** As configurações existentes aguardam a sua confirmação depois de os painéis comunicarem novas identidades de dispositivo.
-
-**Porque acontece:** O Panel Assistant não conseguiu confirmar automaticamente que cada nova identidade corresponde à sua configuração anterior.
-
-**Como resolver:** Verifique cada nome e endereço na lista. Selecione **Enviar** só se todos os painéis indicados corresponderem às respetivas configurações existentes. Abrir a janela não altera nada.
+O Panel Assistant não conseguiu associar os painéis com novas identidades às respetivas configurações existentes. Verifique o nome e o endereço de cada painel na lista. Selecione **Enviar** apenas se todos os painéis da lista pertencerem às respetivas configurações existentes.
 
 <a id="installer-failure-adb-authorization"></a>
 
 ## Falha do instalador: autorização ADB
 
-**O que significa:** A atualização que falhou não pode continuar sem o painel autorizar o Home Assistant.
-
-**Porque acontece:** Ainda é necessária autorização de confiança por ADB. O relatório da atualização que falhou permanece disponível.
-
-**Como resolver:** Escolha **Permitir atualizações** na Reparação, selecione **Enviar** e, no painel indicado, marque **Permitir sempre a partir deste computador** e toque em **Permitir**. Volte à Reparação e use **Tentar novamente** para a atualização que falhou.
+1. Escolha **Permitir atualizações** na Reparação e selecione **Enviar**.
+2. No painel indicado, assinale **Permitir sempre a partir deste computador** e toque em **Permitir**.
+3. Volte à Reparação e escolha **Tentar novamente**.
 
 <a id="adb-update-authorization"></a>
 
-## Autorizar atualizações por ADB
+## Autorização de atualizações por ADB
 
-**O que significa:** O Home Assistant não pode usar ADB para atualizar este painel até obter autorização do painel.
-
-**Porque acontece:** O método de atualização exige que autorize explicitamente a ligação no painel.
-
-**Como resolver:** Abra a Reparação e selecione **Enviar**. No painel indicado, marque **Permitir sempre a partir deste computador** e toque em **Permitir**. O Android pode chamar «computador» ao Home Assistant. O processo continua após a autorização.
+O Home Assistant não pode atualizar este painel enquanto o painel não o permitir. Abra a Reparação e selecione **Enviar**. No painel indicado, assinale **Permitir sempre a partir deste computador** e toque em **Permitir**.
 
 <a id="home-assistant-certificate"></a>
 
 ## Certificado do Home Assistant
 
-> A recuperação do certificado e o HTTPS local estão disponíveis a partir do Panel Assistant 1.1. As instruções abaixo exigem uma aplicação do painel e uma integração do Home Assistant que suportem ambas as funções.
+O painel tem sessão iniciada, mas não consegue verificar o certificado no endereço do Home Assistant que utiliza. A recuperação do certificado requer o Panel Assistant 1.1 e uma aplicação do painel que suporte esta funcionalidade.
 
-**O que significa:** O painel tem sessão iniciada, mas não consegue verificar o certificado do seu endereço do Home Assistant. O painel de controlo e os controlos do Home Assistant podem ficar indisponíveis até o painel voltar a ligar-se.
+1. Se a Reparação indicar que a recuperação está em curso, dê tempo ao painel para voltar a estabelecer ligação.
+2. Caso contrário, verifique se o endereço no painel aponta para o seu Home Assistant.
+3. Verifique se o certificado está dentro do prazo de validade e abrange esse endereço.
+4. Se um proxy inverso apresentar o certificado, configure-o com um certificado em que o painel já confie. Também pode utilizar um endereço do Home Assistant com um certificado de confiança.
 
-**Como funciona a recuperação:** Quando o próprio Home Assistant serve HTTPS, o Panel Assistant pode enviar o certificado do servidor através de uma ligação Android Debug Bridge (ADB) já autorizada. Um painel que suporte ADB pela rede gerido pode voltar a abrir essa ligação após cinco minutos sem ligação ao Panel Assistant, se o erro do certificado persistir. Fecha novamente o ADB pela rede gerido quando volta a ligar-se.
-
-**Como resolver:** Se a Reparação indicar que a recuperação está em curso, dê tempo ao painel para voltar a ligar-se. Caso contrário, abra a página **Registos** do painel para verificar a falha de ligação. Confirme que o URL no painel aponta para o seu Home Assistant e que o certificado é válido e abrange esse endereço. Se o certificado for apresentado por um proxy inverso, configure-o com um certificado em que o painel já confie, ou use um endereço do Home Assistant com um certificado de confiança. A Reparação encerra-se quando o painel volta a ligar-se.
+Após cinco minutos sem ligação, alguns painéis podem reabrir o acesso gerido ao ADB através da rede para recuperar o certificado. Voltam a fechá-lo quando restabelecem a ligação.
 
 <a id="local-https-for-new-panels"></a>
 
-### HTTPS local para painéis novos
+### HTTPS local para novos painéis
 
-Se o Home Assistant servir HTTP sem encriptação, pode optar por um endereço HTTPS separado para os painéis. Adicione as linhas abaixo ao ficheiro `configuration.yaml` do Home Assistant. Se já existir um bloco `panel_assistant`, acrescente-lhe a definição. Depois, reinicie o Home Assistant.
+Se o Home Assistant utilizar HTTP sem encriptação, pode adicionar um endereço HTTPS separado para os painéis. Esta funcionalidade requer o Panel Assistant 1.1 e uma aplicação do painel que a suporte. Adicione o seguinte a `configuration.yaml`, integrando-o no bloco `panel_assistant` caso já exista, e reinicie o Home Assistant.
 
 ```yaml
 panel_assistant:
   local_https: true
 ```
 
-O Panel Assistant usa a porta TCP 8124 no endereço privado do Home Assistant que detetou. O Home Assistant mantém a porta HTTP atual. Os clientes e os painéis já configurados mantêm os respetivos URL. Um painel novo compatível pode receber o endereço HTTPS e o certificado durante a configuração. Termine o início de sessão no painel para que possa usar o certificado recebido.
+O endereço utiliza a porta TCP 8124 no endereço privado detetado para o Home Assistant. A porta HTTP atual, os clientes existentes e os painéis configurados mantêm-se inalterados.
+
+Conclua o início de sessão num novo painel para que este possa utilizar o endereço e o certificado.
 
 <a id="another-home-assistant"></a>
 
 ## Outra instância do Home Assistant
 
-**O que significa:** Adicionar o painel neste Home Assistant não muda o servidor nem a conta guardados no painel.
+Este painel está configurado para outra instância do Home Assistant. Adicioná-lo aqui não altera o servidor nem a conta guardados no painel.
 
-**Porque acontece:** O endereço do Home Assistant guardado no painel identifica outro servidor.
+Se o painel deve permanecer no outro servidor, mantenha as definições e ignore esta Reparação. Para o ligar a este servidor:
 
-**Como resolver:** Se quiser ligar este painel a este servidor, siga a ligação da Reparação para **Configurar**, introduza o endereço deste Home Assistant e guarde. Volte a ligar e inicie sessão com a conta que pretende usar no painel. Se o painel pertencer ao outro servidor, mantenha as definições e ignore a Reparação. Se a barra lateral não conseguir contactar o painel, abra **Configurar** diretamente na rede do painel.
+1. Siga a ligação da Reparação para **Configurar**. Se não conseguir aceder a essa opção pela barra lateral, abra **Configurar** diretamente na rede do painel.
+2. Introduza o endereço desta instância do Home Assistant e guarde.
+3. Volte a estabelecer ligação e inicie sessão com a conta que pretende que o painel utilize.
 
 <a id="entity-filter-not-converged"></a>
 
-## Filtro de entidades não aplicado
+## O filtro de entidades não convergiu
 
-> A filtragem de entidades gerida pelo servidor está disponível a partir do Panel Assistant 1.1.
+Há pelo menos 30 minutos que o painel não aceita a mesma atualização do filtro de entidades. O respetivo painel de controlo continua a utilizar o conjunto de entidades anterior. Esta Reparação está disponível a partir do Panel Assistant 1.1.
 
-Há pelo menos 30 minutos que o painel recusa ou não consegue aplicar a mesma atualização do filtro de entidades. O painel de controlo continua a usar o conjunto de entidades anterior.
-
-Abra **Entidades** a partir da Reparação para rever o filtro e o estado da ligação do painel. Siga as instruções apresentadas. O aviso desaparece quando o painel aceita a atualização ou comunica que o conjunto correspondente já está aplicado ou aguarda aplicação.
+Abra **Entidades** a partir da Reparação. Procure uma entidade que esperava ver adicionada ou removida com a alteração para verificar se o painel a recebe agora. A Reparação desaparece quando o painel aceita a atualização.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
-## Análise do painel de controlo indisponível
+## Análise do filtro de entidades indisponível
 
-> A filtragem de entidades gerida pelo servidor está disponível a partir do Panel Assistant 1.1.
+O Panel Assistant não conseguiu ler ou analisar um painel de controlo. Verifique se o painel de controlo abre no Home Assistant. Se o estado persistir, procure erros do Panel Assistant em **Definições → Sistema → Registos**.
 
-Este é um estado da análise do painel de controlo. O Panel Assistant pode mostrá-lo quando não consegue ler ou analisar um painel de controlo. Confirme que o painel de controlo abre no Home Assistant. Se o estado persistir, procure erros do Panel Assistant em **Configuração → Sistema → Logs**.
+Este estado está disponível a partir do Panel Assistant 1.1.
+
+<a id="panel-storage-writes"></a>
+
+## Escrita de dados no armazenamento do painel
+
+O painel continua a funcionar. Ultimamente, tem escrito tantos dados no armazenamento que este poderá desgastar-se prematuramente. A Reparação mostra a quantidade de dados escritos por dia e o limite para este painel.
+
+1. Instale todas as atualizações da aplicação que o Home Assistant disponibilizar para este painel. As versões mais recentes da aplicação escrevem menos dados.
+2. Nas definições do Android do painel, remova as aplicações que não utiliza. Mantenha o Panel Assistant e os respetivos dados no painel.
+3. Se a Reparação ainda aparecer ao fim de uma semana, abra-a, escolha **Perguntar ao programador**, mantenha **Automático** selecionado e selecione **Enviar**.
+
+Um único dia de atividade intensa, por exemplo devido a uma atualização da aplicação, não faz surgir esta Reparação. É necessária uma média elevada ao longo de três a sete dias. A Reparação desaparece automaticamente quando a média diminui, o que pode demorar vários dias.
+
+Para verificar mais cedo se uma alteração ajudou, consulte **Escrito no armazenamento por dia** na página do dispositivo do painel. Este valor refere-se às últimas 24 horas.
+
+Esta Reparação está disponível a partir do Panel Assistant 1.1.

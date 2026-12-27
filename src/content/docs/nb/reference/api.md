@@ -1,7 +1,7 @@
 ---
 title: Referanse for betjening og Home Assistant
 description: Home Assistant-entitetene og tjenestene som automatiserer panelet, panelets egne sider og utfasing av REST-API-et.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Automatiser og overvåk panelet med entitetene og tjenestene i Home Assistant. [REST-API-et fases ut](#the-rest-api-is-deprecated).
@@ -106,6 +106,7 @@ Disse entitetene krever også panelapp 1.1.
 | **Batterinivå**, **Batteristatus**, **Batteritemperatur**, **Batteritilstand** | Sensorer som bare finnes på paneler med et ekte batteri.                                                                                                                                                                                                                                                                           |
 | **Ekstern strøm tilkoblet**                                                    | En binær sensor som bare finnes på paneler med et ekte batteri.                                                                                                                                                                                                                                                                    |
 | **Ledig lagringsplass på panelet**                                             | En diagnostikksensor for ledig plass på panelets datalager. Attributtene viser hva som opptar plassen.                                                                                                                                                                                                                             |
+| **Skrevet til lagringen per dag**                                              | En diagnosesensor som viser hvor mye panelet har skrevet til lagringsmediet det siste døgnet, i MiB. Vises etter ett døgn, bare på paneler som kan rapportere dette. Se [Skriving til panelets lagringsmedium](/nb/home-assistant/repairs/#panel-storage-writes).                                                                  |
 | **Identifiser**                                                                | En knapp som kort viser panelets navn i fullskjerm og får LED-en til å blinke. Berør panelet for å stoppe visningen.                                                                                                                                                                                                               |
 | **Gest**                                                                       | En hendelsesentitet for gester som utløser handlinger i Home Assistant. Se [den innebygde visningen](/nb/manage/built-in-renderer/).                                                                                                                                                                                               |
 | **Bluetooth-proxy**                                                            | En bryter som opprettes deaktivert og er av som standard. Den finnes også på siden Konfigurer. Videresender Bluetooth-annonsene panelet mottar, til Bluetooth-integrasjonen i Home Assistant. Home Assistant kan ikke koble til en enhet via denne funksjonen. Skanneren fjernes hvis du slår av funksjonen eller fjerner panelet. |

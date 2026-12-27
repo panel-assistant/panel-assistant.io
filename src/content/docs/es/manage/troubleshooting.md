@@ -1,7 +1,7 @@
 ---
 title: Solución de problemas
 description: Los problemas habituales de un panel de pared y dónde mirar primero.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Si ninguna de las secciones siguientes describe tu problema, abre el informe del propio panel:
@@ -83,7 +83,7 @@ Puede que Home Assistant indique que el panel ya tiene instalada otra compilaci�
 
 El mensaje indica que la instalación puede haber modificado el panel, que no finalizó o que no se pudo confirmar o verificar. También puede indicar que el instalador «se detuvo con un resultado no reconocido» o que Home Assistant no puede demostrar que sea seguro continuar.
 
-No reintentes todavía la instalación automática. En una reparación, elige **Volver a intentarlo** solo después de comprobar el panel y el **Informe de soporte**. Mira el panel:
+No vuelvas a intentar la instalación automática todavía. En una reparación, selecciona **Volver a intentarlo** solo después de comprobar el panel y el [informe de soporte](/es/home-assistant/support-report/). Fíjate en el panel:
 
 - **Panel Assistant está en pantalla o se abre desde la lista de aplicaciones:** sigue los pasos de [la sección anterior](#installed-but-not-started-or-checked) para conectarlo.
 - **Panel Assistant no está en el panel:** pregunta en las [incidencias de la integración](https://github.com/panel-assistant/ha-integration/issues). Incluye el modelo del panel, la versión que elegiste, el mensaje completo y las líneas del registro de Home Assistant que contienen `panel_assistant`.

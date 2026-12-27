@@ -1,7 +1,7 @@
 ---
 title: Problemen oplossen
 description: Wat er meestal misgaat met een wandpaneel en waar je het eerst moet kijken.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Staat je probleem hieronder niet vermeld, open dan het eigen rapport van het paneel:
@@ -83,7 +83,7 @@ Home Assistant kan melden dat er al een andere build op het paneel staat. Open d
 
 De melding zegt dat de installatie het paneel mogelijk heeft gewijzigd, niet is voltooid of niet kon worden bevestigd of geverifieerd. Of er staat dat het installatieprogramma "is gestopt met een onbekend resultaat" of dat Home Assistant niet kan aantonen dat het veilig is om door te gaan.
 
-Probeer de automatische installatie nog niet opnieuw. Kies bij een reparatie pas **Opnieuw proberen** nadat je het paneel en het **Ondersteuningsrapport** hebt gecontroleerd. Kijk op het paneel:
+Probeer de automatische installatie nog niet opnieuw. Kies bij een reparatie pas **Opnieuw proberen** nadat je het paneel en het [ondersteuningsrapport](/nl/home-assistant/support-report/) hebt gecontroleerd. Kijk op het paneel:
 
 - **Panel Assistant is zichtbaar of opent vanuit de applijst:** volg [het bovenstaande gedeelte](#installed-but-not-started-or-checked) om de app te verbinden.
 - **Panel Assistant staat niet op het paneel:** vraag om hulp in de [integratie-issues](https://github.com/panel-assistant/ha-integration/issues). Vermeld het paneelmodel, de gekozen versie, de volledige melding en de Home Assistant-logregels met `panel_assistant`.

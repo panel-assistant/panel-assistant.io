@@ -1,485 +1,427 @@
 ---
-title: Reparaties
-description: Wat elke Panel Assistant-reparatie betekent, waarom die verschijnt en hoe je die oplost.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+title: 'Reparaties'
+description: 'Zo los je elke reparatiemelding van Panel Assistant in Home Assistant op.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-Open **Instellingen → Systeem → Reparaties** in Home Assistant en kies het Panel Assistant-bericht. De eerste link opent de betreffende instelling of herstelstappen. Gebruik **Meer informatie** voor de onderstaande uitleg.
+Open **Instellingen → Systeem → Reparaties** in Home Assistant en kies de melding van Panel Assistant. Met **Meer informatie** open je de bijbehorende sectie hieronder. Is die er niet, volg dan de instructies in de reparatiemelding.
 
-Als je in Panel Assistant 1.1 bij een reparatie **Verzend** kiest en de pagina open blijft met een foutmelding, kun je op diezelfde pagina **Opnieuw proberen**, **Naar de ontwikkelaar sturen** of **Ondersteuningsrapport** kiezen.
+Als geen van de reparatiemeldingen het probleem verklaart, raadpleeg dan [Problemen oplossen](/nl/manage/troubleshooting/).
 
-Bewaar het opgeslagen ondersteuningsrapport terwijl je een mislukte installatie of update onderzoekt. De actie **Fout wissen** verwijdert dat rapport; deze verandert niets aan het paneel.
+<a id="panel-assistant-van-panel-halen"></a>
 
-Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas nadat je het rapport en het paneel hebt gecontroleerd. Start geen nieuwe automatische installatie, verwijdering of reset zolang de geïnstalleerde toestand onbekend is. Zie [installatieherstel](/nl/manage/troubleshooting/#een-netwerkinstallatie-stopte-halverwege) en [ondersteuningsrapporten](/nl/home-assistant/support-report/).
+<a id="remove-panel-assistant-from-panel"></a>
 
-## Zoek je reparatie
+## Panel Assistant van &lt;panel&gt; verwijderen
 
-- [Panel Assistant van &lt;panel&gt; halen](#panel-assistant-van-panel-halen)
-- [Paneelapp te oud](#panel-app-too-old)
-- [Een paneel draait nog de oude app](#old-app-needs-090)
-- [Paneelmachtigingen](#panel-permissions)
-- [Rond de configuratie van het paneel af](#finish-setting-up)
-- [Nabijheid van paneel instellen](#panel-proximity-setup)
-- [Dashboard ongefilterd](#dashboard-unfiltered)
-- [Spraakmicrofoon stil](#voice-microphone-silent)
-- [Spraakmicrofoon zonder audio](#voice-microphone-no-audio)
-- [Spraakmicrofoon zonder audio: details](#voice-microphone-no-audio-detail)
-- [Activeringswoord behouden](#wake-word-kept)
-- [Activeringswoord geweigerd](#wake-word-refused)
-- [Volumegetal verwijderd](#volume-number-removed)
-- [Herstart vereist](#restart-required)
-- [Paneelgebruiker komt niet overeen](#panel-user-mismatch)
-- [Geen updateroute](#no-update-route)
-- [Samengevoegde paneelidentiteit](#merged-panel-identity)
-- [Installatiefout](#installer-failure)
-- [Installatiefout: autorisatie mislukt](#installer-failure-authorization-failed)
-- [Installatiefout: voorafgaande controle afgewezen](#installer-failure-preflight-rejected)
-- [Installatiefout: artefact afgewezen](#installer-failure-artifact-rejected)
-- [Installatiefout: transport mislukt](#installer-failure-transport-failed)
-- [Installatiefout: installatie mislukt](#installer-failure-install-failed)
-- [Installatiefout: starten mislukt](#installer-failure-launch-failed)
-- [Installatiefout: statuscontrole mislukt](#installer-failure-health-check-failed)
-- [Installatiefout: onduidelijke wijziging](#installer-failure-ambiguous-mutation)
-- [Installatiefout: verificatie vereist](#installer-failure-verification-required)
-- [Installatiefout: update](#installer-failure-update)
-- [Installatiefout: opnieuw proberen gepauzeerd](#installer-failure-retry-hold)
-- [Paneeladres onbereikbaar](#panel-address-unreachable)
-- [Paneeladres niet geverifieerd](#panel-address-unverified)
-- [Paneelidentiteit komt niet overeen](#panel-identity-mismatch)
-- [Paneelkoppeling gedeeld](#panel-link-shared)
-- [Paneelidentiteit bevestigen](#panel-identity-confirmation)
-- [Installatiefout: ADB-autorisatie](#installer-failure-adb-authorization)
-- [ADB-updateautorisatie](#adb-update-authorization)
-- [Home Assistant-certificaat](#home-assistant-certificate)
-- [Een andere Home Assistant](#another-home-assistant)
+Er verandert niets op het paneel totdat je dit bevestigt.
 
-## Panel Assistant van &lt;panel&gt; halen
+- **De app behouden:** kies **Panel Assistant behouden**.
+- **De app verwijderen:** kies **Panel Assistant verwijderen**, lees [wat er bij het verwijderen gebeurt en hoe je de app opnieuw installeert](/nl/manage/removal-risks/) en selecteer vervolgens **Verzend**.
 
-**Wat het betekent:** Iemand heeft op de apparaatpagina van dit paneel op **Van dit paneel verwijderen** gedrukt. De knop maakt een openstaand verzoek aan en laat het paneel zoals het is.
-
-**Waarom dit gebeurt:** Panel Assistant vraagt je om bevestiging voordat het de overdracht van het startscherm in gang zet en probeert ha-paneld te verwijderen. Als de verwijdering slaagt, verdwijnt het paneel ook uit Home Assistant.
-
-**Hoe je dit oplost:** Kies in het reparatiemenu **Panel Assistant behouden** om het verzoek in te trekken. Wil je doorgaan, kies dan **Panel Assistant verwijderen**, lees [wat verwijderen doet en hoe je opnieuw installeert](/nl/manage/removal-risks/) en kies **Verzend** (**Verzenden** in Home Assistant 2026.8.3). Als de reparatie vraagt Home Assistant op het paneel toe te staan, volg dan de aanwijzingen en bevestig de verwijdering opnieuw wanneer het bevestigingsformulier terugkomt.
+Als het verwijderen lukt, wordt het paneel ook uit Home Assistant verwijderd. Als de reparatiemelding je vraagt om Home Assistant op het paneel toe te staan, doe dat dan en bevestig het verwijderen opnieuw.
 
 <a id="panel-app-too-old"></a>
 
 ## Paneelapp te oud
 
-**Wat het betekent:** Home Assistant kan het paneel niet zien of bedienen via het huidige verbindingsprotocol.
-
-**Waarom dit gebeurt:** De paneelapp meldt geen ondersteund verbindingsprotocol, of zijn protocolbereik overlapt niet met het bereik dat deze Panel Assistant kan aanbieden.
-
-**Hoe je dit oplost:** Open Updates in Home Assistant en installeer een compatibele app-update voor dit paneel als die wordt aangeboden. Wacht tot het opnieuw verbinding maakt. Als er geen wordt aangeboden, gebruik dan de handleiding voor updateherstel; downgrade niet blindelings.
+Open **Instellingen → Systeem → Updates** in Home Assistant, installeer de app-update voor dit paneel en wacht tot het paneel opnieuw verbinding maakt. Als er geen update beschikbaar is, volg dan de [handleiding voor een paneel dat niet kan worden bijgewerkt](/nl/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Installeer niet op goed geluk een oudere versie.
 
 <a id="old-app-needs-090"></a>
-<a id="oude-app-heeft-090-nodig"></a>
 
-## Een paneel draait nog de oude app
+<a id="panel-still-runs-the-old-app"></a>
 
-**Wat het betekent:** Dit paneel draait nog de oude ha-paneld-app. De huidige Panel Assistant kan het niet automatisch overzetten.
+## Paneel gebruikt nog de oude app
 
-**Waarom dit gebeurt:** Automatische migratie vanaf de oude ha-paneld-app is verwijderd in 1.0.
+Vanaf versie 1.0 kan Panel Assistant de oude ha-paneld-app niet automatisch migreren. Als je de app vervangt, wordt het paneel in Home Assistant als nieuw apparaat toegevoegd en begint de geschiedenis opnieuw.
 
-**Hoe je dit oplost:** Gebruik de huidige versie van Panel Assistant om de oude app te vervangen. Dit vervangt de app en maakt een nieuw Home Assistant-apparaat: de geschiedenis begint opnieuw en automatiseringen met de oude entiteiten moeten worden gecontroleerd. Panel Assistant hoeft hiervoor niet te worden gedowngraded.
+1. Open **Installeren** in de webinterface van de oude app en kies **Instellingen exporteren**. Gebruik in versies ouder dan 0.9.5 **Bundel exporteren** op de pagina **Configureren**.
 
-1. Open in de webinterface van de oude app **Installeren** en gebruik **Instellingen exporteren**. Bewaar het bestand voordat je de app verwijdert. De export bevat standaard geen wachtwoorden en tokens; bewaar dus de inloggegevens die je opnieuw moet invoeren.
-2. Heb je met de oude app de apps van de fabrikant stilgelegd, gebruik dan **Startscherm herstellen** op de pagina **Installeren** voordat je de app verwijdert. Houd netwerk-ADB ingeschakeld op poort **5555**, zodat Panel Assistant de nieuwe app kan installeren.
-3. Verbind via ADB met het paneel en verwijder alleen de oude app:
+   Sla het bestand op voordat je de app verwijdert. Wachtwoorden en tokens worden standaard niet geëxporteerd, dus noteer de wachtwoorden en tokens die je later weer nodig hebt.
 
-   ```sh
-   adb connect PANEL_IP:5555
-   adb uninstall io.github.maxlyth.hapaneld
-   ```
+2. Lees [welke gevolgen het verwijderen voor je paneel kan hebben](/nl/manage/removal-risks/) voordat je het startscherm wijzigt. Laat ADB via het netwerk ingeschakeld op poort **5555**, zodat Panel Assistant de nieuwe app kan installeren.
 
-   Vervang `PANEL_IP` door het adres van je paneel. Reset het paneel niet.
+   Start het paneel niet opnieuw op tussen het verwijderen van de oude app en het installeren van de nieuwe. Vanuit sommige startschermen kun je de Android-instellingen niet openen. Dit geldt onder meer voor Shelly Wall Displays en Sonoff NSPanel Pro-panelen met een firmwareversie lager dan 4.0.0.
 
-4. Verwijder de bestaande vermelding van dit paneel uit Panel Assistant in Home Assistant, als die er is. Met de huidige Panel Assistant geïnstalleerd [voeg je het paneel toe](/nl/install/installing-ha-paneld/) om de huidige app te installeren. Rond de gekoppelde instelpagina van het paneel af, inclusief naam, Home Assistant-adres, aanmelden en dashboard; keer daarna terug naar Home Assistant en kies **Verzenden**.
-5. Open in de webinterface van de nieuwe app **Installeren**, kies **Instellingen importeren…** en selecteer je export. Controleer de lijst met wijzigingen voordat je ze toepast. MQTT-instellingen worden niet overgenomen. Opgeslagen standaardwaarden van de oude app kunnen de standaardwaarden van de nieuwe app vervangen; controleer daarom daarna de spraakassistent en het entiteitsfilter op **Configureren**.
-6. Open na het importeren **Configureren → Home Assistant-verbinding** en gebruik **Opnieuw verbinden** naast **Browseraanmelding** om opnieuw in te loggen. De import kan een deel van de aanmelding wissen en **Home Assistant-aanmelding geweigerd** veroorzaken wanneer het token opnieuw wordt vernieuwd. Controleer of het dashboard laadt en het paneel in Home Assistant verbinding maakt, en controleer daarna je instellingen en automatiseringen.
+   Je hebt de Android-instellingen nodig als het paneel niet in Panel Assistant staat of als de versie van de oude app lager is dan 0.9.8. Controleer nu of je [de Android-instellingen vanuit de oude app kunt openen](/nl/manage/removal-risks/#opening-android-settings-from-ha-paneld). Lukt dat niet, stop dan hier en blijf de oude app gebruiken.
+
+   Als je de oude app hebt gebruikt om apps van de fabrikant uit te schakelen, open dan de pagina **Installeren** van de oude app en kies **Startscherm herstellen**. Selecteer in versies ouder dan 0.9.8 **Opnieuw inschakelen** naast elke app onder **Pakketten van de fabrikant** (op de pagina **Configureren** in versies ouder dan 0.9.5).
+
+3. Verwijder de oude app. Als het paneel in Panel Assistant staat en versie 0.9.8 of hoger van de oude app gebruikt, open dan het menu **Configureren** van het paneel in Home Assistant.
+
+   Kies **Van dit paneel verwijderen** en selecteer **Verzend**. Hiermee verwijder je de oude app van het paneel en het paneel uit Home Assistant.
+
+   Open in alle andere gevallen, of als het verwijderen stopt met een fout die je niet kunt verhelpen, de Android-instellingen vanuit de oude app. Kies onder Apps eerst een andere startscherm-app als standaard. Open vervolgens ha-paneld en kies **Verwijderen**.
+
+   Als je de Android-instellingen niet kunt openen of geen andere startscherm-app kunt kiezen, verwijder de app dan niet. Blijf de oude app gebruiken. Reset het paneel niet.
+
+4. Verwijder het paneel uit Panel Assistant als het daar nog staat. [Voeg het paneel vervolgens toe](/nl/install/installing-ha-paneld/) met de huidige versie van Panel Assistant om de huidige app te installeren.
+
+   Rond de configuratie van het paneel af op de pagina waar de link naartoe leidt. Ga vervolgens terug naar Home Assistant en selecteer **Verzend**.
+
+5. Open **Installeren** in de webinterface van de nieuwe app, kies **Instellingen importeren…** en selecteer je exportbestand. Controleer de wijzigingen voordat je ze toepast.
+
+   De MQTT-instellingen worden niet overgenomen. De standaardinstellingen van de oude app kunnen die van de nieuwe app overschrijven. Controleer daarom de spraakassistent en het entiteitsfilter op de pagina **Configureren**.
+
+6. Open **Configureren → Verbinding met Home Assistant** en kies **Opnieuw verbinden** naast **Aanmelden via de browser**. Bij het importeren kan een deel van de aanmeldgegevens worden gewist.
+
+   Controleer of het dashboard wordt geladen en het paneel verbinding maakt met Home Assistant. Werk vervolgens de automatiseringen bij die de oude entiteiten gebruiken.
 
 <a id="panel-permissions"></a>
 
-## Paneelmachtigingen
+## Machtigingen voor het paneel
 
-**Wat het betekent:** Sommige paneelfuncties werken niet omdat Android hun machtigingen niet heeft verleend. Het dashboard blijft beschikbaar.
+Sommige paneelfuncties werken pas als Android er toestemming voor geeft. Het dashboard blijft werken.
 
-**Waarom dit gebeurt:** Door een oudere installatie of gewijzigde Android-machtiging kan een vereiste toestemming ontbreken. Cameratoestemming is relevant zolang de camera aan staat; microfoontoestemming zolang camera of spraak aan staat. Bij een onbekende functiestatus blijft de waarschuwing bestaan totdat die kan worden gecontroleerd.
+1. Open op het paneel de Android-instellingen → Apps → Panel Assistant. Geef toestemming voor de camera, de microfoon en meldingen als die opties worden vermeld.
+2. Sta onder Speciale app-toegang de opties Systeeminstellingen wijzigen en Weergeven over andere apps toe.
+3. Schakel Panel Assistant in onder Toegankelijkheid.
+4. Ga terug naar de reparatiemelding en selecteer **Verzend**.
 
-**Hoe je dit oplost:** Open op het fysieke paneel Android Instellingen → Apps → Panel Assistant. Sta camera, microfoon en meldingen toe waar die worden vermeld. Sta onder Speciale app-toegang Systeeminstellingen wijzigen en Weergeven over andere apps toe en schakel daarna Panel Assistant in onder Toegankelijkheid. Als de navigatie op Veeg om te tonen of Altijd aan staat en de overlaytoestemming ontbreekt, veeg je vanaf de onderkant van het dashboard omhoog om Weergeven over andere apps te openen. Sta dit toe, keer terug en veeg opnieuw. Ga terug naar de reparatie en kies Verzenden. Home Assistant moet elke relevante toestemming opnieuw verifiëren; alleen een mislukte uitlezing of app-update kan de reparatie niet sluiten.
+Toegang tot de camera is nodig zolang de camera is ingeschakeld. Toegang tot de microfoon is nodig zolang de camera of de spraakfunctie is ingeschakeld.
 
 <a id="finish-setting-up"></a>
 
-## Rond de configuratie van het paneel af
+## Configuratie voltooien
 
-**Wat het betekent.** Bij een installatie of update is de laatste configuratiestap niet voltooid. Deze stap past de instellingen voor het paneelmodel toe en stelt Panel Assistant in als startscherm als daarom is gevraagd. De stap kan de paneel-app ook rechten als apparaatbeheerder geven om het scherm te vergrendelen.
+1. Zorg dat het paneel is ingeschakeld en verbinding heeft. Rond zo nodig de configuratiewizard van het paneel af.
+2. Wacht tot alle lopende installaties of updates op dat paneel zijn voltooid.
+3. Open de reparatiemelding, kies **Configuratie nu voltooien** als die optie beschikbaar is en selecteer **Verzend**.
+4. Geef op het paneel toestemming voor Home Assistant als daarom wordt gevraagd. Als Android om apparaatbeheerdersrechten vraagt, geef dan toestemming zodat de app het scherm kan vergrendelen.
 
-**Waarom dit gebeurt.** Panel Assistant heeft een nieuwe reactie van het juiste paneel nodig. De eigen configuratie van het paneel moet klaar zijn en de verbinding moet het mogelijk maken om de stap af te ronden. Panel Assistant wist de reparatie zodra de configuratiecontroles zijn geslaagd en het paneel bevestigt dat er geen verzoek meer openstaat om het startscherm in te stellen. Als tijdens de configuratie om rechten als apparaatbeheerder wordt gevraagd, moet Android die bevestigen. Als de reparatie na het verzenden **Resultaat van de controle** toont, staat daar welke controle deze poging heeft gestopt.
+Als het nog steeds niet lukt, verhelp dan het probleem dat in de reparatiemelding onder **Resultaat van de controle** staat en probeer het opnieuw.
 
-**Hoe je dit oplost.** Zorg dat het paneel aan staat en verbonden is, doorloop zo nodig de installatiewizard op het paneel en wacht tot eventuele installaties of updates op dat paneel klaar zijn. Open de reparatie, kies **Configuratie nu afronden** als die optie beschikbaar is en selecteer **Verzenden**. Geef Home Assistant toestemming op het paneel als daarom wordt gevraagd. Als de controle nog steeds mislukt, verhelp dan eerst de gemelde oorzaak voordat je het opnieuw probeert.
-
-Als de reparatie **Niet meer vragen** aanbiedt, kies die optie om de reparatie te wissen en het paneel te laten zoals het is. Bij de volgende installatie of update die je voor dit paneel start, wordt de configuratiestap opnieuw uitgevoerd. Panel Assistant 1.0.4 toont meteen **Verzenden** en geeft een algemene foutmelding als het paneel nog niet klaar is.
+Wil je het paneel laten zoals het is, kies dan **Niet meer vragen** als die optie beschikbaar is. Bij de volgende installatie of update die je voor dat paneel start, wordt de configuratiestap opnieuw uitgevoerd.
 
 <a id="panel-proximity-setup"></a>
 
-## Nabijheid van paneel instellen
+## Nabijheidssensor van het paneel instellen
 
-**Wat het betekent:** Het paneel kan pas met een handgebaar worden gewekt als de nabijheidssensor is ingesteld. Nabijheid is optioneel: aanraken van het scherm wekt het paneel altijd, en alleen Wekken met handgebaar heeft de sensor nodig.
+Je kunt het paneel pas met een handbeweging activeren als de nabijheidssensor is ingesteld. Activeren door aanraking blijft mogelijk op panelen die dit ondersteunen.
 
-**Waarom dit gebeurt:** Wekken met handgebaar staat aan en het paneel meldt dat zijn nabijheidssensor geen opgeslagen kalibratie heeft. Kalibratie meet deze installatie en vereist iemand voor het paneel.
+1. Ga op de pagina **Configureren** van dit paneel naar **Aanwezigheid en activering** en kies **Nabijheidssensor op paneel instellen**.
+2. Ga voor het paneel staan en volg de instructies op het scherm.
 
-**Hoe je dit oplost:** Om Wekken met handgebaar te gebruiken, open je de pagina Configureren van dit paneel bij Aanwezigheid & wekken en kies je Nabijheid instellen op paneel. Volg daarna de instructies op het paneel; dit duurt ongeveer een minuut. De dashboardactie Nabijheidsinstelling openen is ook een startpunt op het paneel. De reparatie verdwijnt vanzelf zodra het paneel een opgeslagen kalibratie meldt. Als je het paneel niet met een handgebaar wilt wekken of de configuratie op jouw paneel niet kan worden voltooid, zet je de schakelaar Wekken met handgebaar uit of kies je Negeren bij de reparatie.
+Als je dit niet wilt of de configuratie niet kunt voltooien, schakel dan **Activeren met een handbeweging** uit of kies **Negeren** bij de reparatiemelding.
+
+Voor de automatische slaapstand kan dezelfde configuratie nodig zijn als **Aanwezigheid** is ingesteld op **Automatisch**, **Handmatig** of **Hybride**. De automatische slaapstand wordt onderbroken totdat de sensor is gekalibreerd. Op sommige panelen kunnen de modi **Automatisch** en **Hybride** leren van je aanrakingen.
 
 <a id="dashboard-unfiltered"></a>
 
 ## Dashboard ongefilterd
 
-**Wat het betekent:** Het paneel toont zijn dashboard met alle entiteiten van Home Assistant in plaats van alleen de entiteiten die zijn dashboard gebruikt.
+Het paneel laadt alle entiteiten van Home Assistant in plaats van alleen de entiteiten die het dashboard gebruikt.
 
-**Waarom dit gebeurt:** Terwijl het paneel leert welke entiteiten zijn dashboard gebruikt, wacht het achter een scherm dat uitlegt waarop het wacht. Duurt dit langer dan 90 seconden, dan toont het paneel het dashboard ongefilterd in plaats van je zonder dashboard te laten. Een korte periode zonder filtering geeft alleen een waarschuwing in het Home Assistant-logboek; de reparatie verschijnt als het dashboard na 30 minuten nog steeds ongefilterd is. Veelvoorkomende oorzaken zijn een scan waarop Home Assistant niet antwoordde, een geweigerde aanmelding, dashboardregels die jouw keuze vereisen en een browserengine die te oud is om te filteren. Het paneel blijft achter het dashboard proberen.
+1. Open dit paneel in de zijbalk van Panel Assistant en ga vervolgens naar **Entiteiten** om te zien waarop het paneel wacht.
+2. Geef daar aan wat er met de gemarkeerde regels moet gebeuren als daarom wordt gevraagd.
+3. Als Home Assistant de aanmelding heeft geweigerd, meld je dan opnieuw aan via **Configureren**.
+4. Als Panel Assistant een nieuwere browserengine voor het paneel aanbiedt, installeer die dan.
 
-**Hoe je dit oplost:** Open dit paneel in de Panel Assistant-zijbalk en vervolgens Entiteiten om te zien waarop het wacht. Beantwoord daar een keuze over gemarkeerde regels, of meld je opnieuw aan via Configureren als Home Assistant de aanmelding heeft geweigerd. Installeer een nieuwere browserengine als Panel Assistant die voor het paneel aanbiedt. Het paneel keert vanzelf terug naar het gefilterde dashboard en de reparatie verdwijnt.
+Het paneel keert vervolgens terug naar het gefilterde dashboard en de reparatiemelding verdwijnt automatisch.
 
 <a id="voice-microphone-silent"></a>
 
-## Spraakmicrofoon stil
+## Microfoon van de spraakassistent registreert alleen stilte of constant achtergrondgeluid
 
-**Wat het betekent:** Het paneel luistert niet naar een activeringswoord omdat de microfoonopnamecontrole alleen stilte heeft opgenomen.
+Het paneel luistert niet naar een activeringswoord omdat er bij de microfooncontrole alleen stilte of constant achtergrondgeluid is opgenomen.
 
-**Waarom dit gebeurt:** De controle vond alleen stilte of een stationaire audiobasis.
+1. Open dit paneel in de zijbalk van Panel Assistant en ga vervolgens naar **Configureren → Spraakassistent**.
+2. Schakel de spraakassistent uit en weer in om de controle opnieuw uit te voeren.
+3. Als de controle nog steeds mislukt, wijzig dan **Audiobron**, een geavanceerde instelling op dezelfde kaart.
 
-**Hoe je dit oplost:** Open dit paneel in de Panel Assistant-zijbalk en vervolgens Configureren → Spraakassistent. Zet die uit en weer aan om opnieuw te controleren. Als de controle nog steeds mislukt, wijzig dan Audiobron in dezelfde spraakkaart; de directe link toont de geavanceerde instelling. Een geslaagde controle wist de reparatie. Spraak uitschakelen trekt de reparatie ook in, omdat luisteren niet meer wordt gevraagd.
+Zodra de controle slaagt, verdwijnt de reparatiemelding. De melding verdwijnt ook als je de spraakfunctie uitschakelt.
 
 <a id="voice-microphone-no-audio"></a>
 
-## Spraakmicrofoon zonder audio
+## Geen audio van de microfoon van de spraakassistent
 
-**Wat het betekent:** Het paneel luistert niet naar een activeringswoord omdat de microfoonopnamecontrole geen audio ontving.
-
-**Waarom dit gebeurt:** De Android-opname leverde geen audio, zonder specifiekere fout.
-
-**Hoe je dit oplost:** Open dit paneel in de Panel Assistant-zijbalk en vervolgens Configureren → Spraakassistent. Zet die uit en weer aan om opnieuw te controleren. Als de controle nog steeds mislukt, wijzig dan Audiobron in dezelfde spraakkaart; de directe link toont de geavanceerde instelling. Een geslaagde controle wist de reparatie. Spraak uitschakelen trekt de reparatie ook in, omdat luisteren niet meer wordt gevraagd.
+Het paneel luistert niet naar een activeringswoord omdat er bij de microfooncontrole geen audio is ontvangen. Volg de stappen onder [Microfoon van de spraakassistent registreert alleen stilte of constant achtergrondgeluid](#voice-microphone-silent).
 
 <a id="voice-microphone-no-audio-detail"></a>
 
-## Spraakmicrofoon zonder audio: details
+## Geen audio van de microfoon van de spraakassistent (met foutdetails)
 
-**Wat het betekent:** Het paneel luistert niet naar een activeringswoord omdat de microfoonopnamecontrole geen audio ontving.
-
-**Waarom dit gebeurt:** De Android-opname gaf geen audio terug; het door het paneel gemelde detail verklaart de opnamefout.
-
-**Hoe je dit oplost:** Open dit paneel in de Panel Assistant-zijbalk en vervolgens Configureren → Spraakassistent. Zet die uit en weer aan om opnieuw te controleren. Als de controle nog steeds mislukt, wijzig dan Audiobron in dezelfde spraakkaart; de directe link toont de geavanceerde instelling. Een geslaagde controle wist de reparatie. Spraak uitschakelen trekt de reparatie ook in, omdat luisteren niet meer wordt gevraagd.
+Bij de microfooncontrole is geen audio ontvangen. In de reparatiemelding zie je de fout die het paneel heeft gemeld. Volg de stappen onder [Microfoon van de spraakassistent registreert alleen stilte of constant achtergrondgeluid](#voice-microphone-silent).
 
 <a id="wake-word-kept"></a>
 
 ## Activeringswoord behouden
 
-**Wat het betekent:** Dit paneel behield zijn eigen model onder het gedeelde activeringswoord-ID en gebruikt dus niet het gedeelde model.
+Dit paneel heeft een eigen model met dezelfde activeringswoord-ID en gebruikt daarom het gedeelde model niet. Als dat de bedoeling was, hoef je niets te doen.
 
-**Waarom dit gebeurt:** Het geïnstalleerde model heeft een andere SHA-256 dan het gedeelde model en is geen eerdere gedeelde kopie. Panel Assistant bewaart een afzonderlijk geïmporteerd model in plaats van het te overschrijven.
+Open het paneel in Panel Assistant en ga naar **Configureren**, **Activeringswoorden** om het gedeelde model te gebruiken. Importeer daar het bijbehorende .json-manifest en het bijbehorende .tflite-bestand van het gedeelde model. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
 
-**Hoe je dit oplost:** Open dit paneel in Panel Assistant, Configureren, Activeringswoorden. Als je daar het gedeelde model wilt, importeer dan het bijbehorende .json-manifest en .tflite-model op dit paneel. Laat het huidige model staan als dat bewust zo was; automatisch delen vervangt het nooit. Importeren via de zijbalk maakt het geïmporteerde model ook de gedeelde kopie; delen activeert geen activeringswoorden.
-
-Importeren via de zijbalk vervangt de gedeelde kopie en kan andere panelen bijwerken. Zie [eigen activeringswoorden](/nl/manage/custom-wake-words/).
+Toont het paneel in plaats daarvan **Wijzigen in Alle panelen**? Volg dan de instructies voor [het vervangen van een gedeeld activeringswoord](/nl/manage/custom-wake-words/#replacing-a-shared-wake-word). Je hebt beide bestanden en een nieuwe naam voor het activeringswoord nodig. Laat alles zoals het is als je de bestanden niet hebt.
 
 <a id="wake-word-refused"></a>
 
 ## Activeringswoord geweigerd
 
-**Wat het betekent:** Het gedeelde activeringswoord is niet op dit paneel geïnstalleerd; zijn andere geïnstalleerde activeringswoorden blijven beschikbaar.
+Dit paneel heeft het gedeelde activeringswoord geweigerd. De andere activeringswoorden van het paneel werken nog steeds.
 
-**Waarom dit gebeurt:** Het paneel weigerde het geïmporteerde model en meldde een reden. Een model kan een ongeldig manifest hebben, limieten overschrijden, zakken voor de controle van de activeringswoordengine of niet kunnen worden opgeslagen. Een model dat het ene paneel accepteert, kan een ander weigeren.
+1. Gebruik de reden die in de reparatiemelding staat om het microWakeWord-model te corrigeren of opnieuw te trainen.
+2. Open dit paneel in Panel Assistant en ga naar **Configureren**, **Activeringswoorden**.
+3. Importeer het bijbehorende .json-manifest en het bijbehorende .tflite-bestand. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
+4. Selecteer het activeringswoord als je wilt dat het paneel ernaar luistert.
 
-**Hoe je dit oplost:** Open dit paneel in Panel Assistant, Configureren, Activeringswoorden. Gebruik de gemelde reden om het microWakeWord-model te corrigeren of opnieuw te trainen en importeer daar het bijbehorende .json-manifest en .tflite-bestand. De import toont het antwoord van het paneel en bewaart bij weigering het laatste goede model. Delen activeert het activeringswoord niet; selecteer het als je wilt dat het paneel ernaar luistert. Niet-ondersteunde opdrachten van oudere apps en verbindingstime-outs veroorzaken waarschuwingen in plaats van deze reparatie.
-
-Importeren via de zijbalk vervangt de gedeelde kopie en kan andere panelen bijwerken. Zie [eigen activeringswoorden](/nl/manage/custom-wake-words/).
+Toont het paneel in plaats daarvan **Wijzigen in Alle panelen**? Volg dan met de gecorrigeerde bestanden de instructies voor [het vervangen van een gedeeld activeringswoord](/nl/manage/custom-wake-words/#replacing-a-shared-wake-word). Behoud het oude activeringswoord totdat het nieuwe werkt, want als je het verwijdert, verdwijnt het van alle panelen.
 
 <a id="volume-number-removed"></a>
 
-## Volumegetal verwijderd
+## Numerieke volume-entiteit verwijderd
 
-**Wat het betekent:** Automatiseringen of scripts verwijzen nog naar een afzonderlijke volumegetalentiteit die is verwijderd van een paneel dat nu een mediaspeler heeft. Die acties moeten worden aangepast.
+De mediaspeler van het paneel regelt nu het volume. De afzonderlijke numerieke volume-entiteit is verwijderd.
 
-**Waarom dit gebeurt:** De mediaspeler van het paneel beheert nu het volume. Panel Assistant verwijdert alleen de vroegere volumegetalentiteit van dat paneel nadat Home Assistant is gestart en noemt de automatiseringen en scripts die er nog naar verwijzen.
-
-**Hoe je dit oplost:** Open Automatiseringen of Scripts en zoek de items die de reparatie noemt. Vervang acties number.set_value voor de verwijderde getalentiteit door media_player.volume_set voor de mediaspeler van het paneel; stel volume_level in tussen 0 en 1, bijvoorbeeld 0.5 voor 50%. Pas andere verwijzingen aan op basis van hun doel. Sla op, controleer of de automatisering of het script werkt en negeer daarna de reparatie. Panel Assistant herschrijft ze niet automatisch.
+1. Open Automatiseringen of Scripts en zoek de automatiseringen of scripts die in de reparatiemelding staan.
+2. Vervang de acties number.set_value voor de verwijderde numerieke entiteit door media_player.volume_set voor de mediaspeler van het paneel.
+3. Stel volume_level in op een waarde tussen 0 en 1, bijvoorbeeld 0.5 voor 50%.
+4. Werk alle andere verwijzingen naar de oude numerieke entiteit bij, sla de wijzigingen op en controleer of elke verwijzing werkt. Negeer daarna de reparatiemelding.
 
 <a id="restart-required"></a>
 
-## Herstart vereist
+## Opnieuw opstarten vereist
 
-**Wat het betekent:** Home Assistant voert nog de vorige Panel Assistant-versie uit.
-
-**Waarom dit gebeurt:** De geïnstalleerde integratieversie/build verschilt van de code die al in Home Assistant is geladen.
-
-**Hoe je dit oplost:** Open de reparatie, controleer de geïnstalleerde en actieve versies en kies Verzenden wanneer je klaar bent om Home Assistant te herstarten en de geïnstalleerde versie te laden.
+Home Assistant gebruikt nog de vorige versie van Panel Assistant. Open de reparatiemelding en selecteer **Verzend** wanneer je klaar bent om Home Assistant opnieuw op te starten.
 
 <a id="panel-user-mismatch"></a>
 
 ## Paneelgebruiker komt niet overeen
 
-**Wat het betekent:** Een paneelaccountverzoek wacht op je bevestiging.
+Een aangemelde gebruiker van Home Assistant heeft gevraagd om verbinding te maken als dit paneel. Selecteer **Verzend** alleen als je de in de reparatiemelding genoemde gebruiker voor dit paneel hebt ingesteld. Als je dit verzoek niet verwachtte, sluit je het dialoogvenster en negeer je de reparatiemelding.
 
-**Waarom dit gebeurt:** Een aangemelde Home Assistant-gebruiker heeft gevraagd om als dit paneel te verbinden. Een eerste koppeling of wijziging ten opzichte van het opgeslagen account vereist jouw goedkeuring.
-
-**Hoe je dit oplost:** Open de reparatie en vergelijk het genoemde paneel en de gebruiker met het account dat je bewust hebt ingesteld. Kies alleen Verzenden als je het verzoek herkent. Als het paneel al een ander account heeft, stopt bevestigen van de wijziging het accepteren van dat account. Sluit bij een onverwacht verzoek het dialoogvenster en negeer het probleem: elke aangemelde gebruiker kan een paneelverbinding aanvragen.
+Als het paneel al een ander account heeft, wordt dat account na bevestiging niet meer geaccepteerd.
 
 <a id="no-update-route"></a>
 
-## Geen updateroute
+## Geen updatemogelijkheid
 
-**Wat het betekent:** Panel Assistant kan geen app-updates installeren; het paneel blijft op zijn huidige appversie terwijl de andere functies blijven werken.
+Volg [de handleiding voor een paneel dat niet kan worden bijgewerkt](/nl/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Herstel de toegang voor foutopsporing of maak opnieuw verbinding via USB, maar alleen als de handleiding dat aangeeft.
 
-**Waarom dit gebeurt:** Het paneel biedt geen bruikbare updateroute meer, wat kan volgen op firmwarewijzigingen of een reset.
-
-**Hoe je dit oplost:** Volg [de handleiding voor een paneel dat niet kan worden bijgewerkt](/nl/manage/updates-and-recovery/#een-paneel-dat-niet-kan-worden-bijgewerkt). Herstel hangt af van model en firmware: herstel foutopsporingstoegang of verbind opnieuw via USB alleen wanneer de handleiding dat voorschrijft. De reparatie verdwijnt zodra Home Assistant een werkende updateroute heeft.
+Het paneel blijft werken met de huidige appversie.
 
 <a id="merged-panel-identity"></a>
 
 ## Samengevoegde paneelidentiteit
 
-**Wat het betekent:** Meerdere vermeldingen claimen één identiteit, waardoor veilig native eigenaarschap niet mogelijk is.
+Meerdere panelen melden dezelfde identiteit, waardoor Home Assistant ze niet van elkaar kan onderscheiden.
 
-**Waarom dit gebeurt:** Gekloonde of historisch gedeelde identificatoren maken een sessie ambigu; de integratie weigert een paneel te kiezen.
-
-**Hoe je dit oplost:** Werk de app bij op elk betrokken fysiek paneel zodat elk zijn eigen identiteit meldt. Verwijder daarna het samengevoegde apparaat in Home Assistant en laat de panelen opnieuw registreren. Controleer entiteiten die een eerdere release heeft uitgeschakeld; ze worden niet automatisch hersteld.
+1. Werk de app op alle betrokken panelen bij, zodat elk paneel zijn eigen identiteit meldt.
+2. Verwijder het samengevoegde apparaat in Home Assistant. Hiermee verwijder je ook de bedieningselementen, sensoren, opslaggeschiedenis en activeringsopnamen van het apparaat, maar niet de app op het paneel of de instellingen ervan.
+3. Voeg elk paneel afzonderlijk opnieuw toe.
+4. Controleer alle entiteiten die door een eerdere versie zijn uitgeschakeld. Ze worden niet automatisch hersteld.
 
 <a id="installer-failure"></a>
 
-## Installatiefout
+## Fout in installatieprogramma
 
-**Wat het betekent:** De installatie of update is niet voltooid.
+Open het [ondersteuningsrapport](/nl/home-assistant/support-report/) in de reparatiemelding, neem de vermelde oorzaak weg en kies **Opnieuw proberen**.
 
-**Waarom dit gebeurt:** De fout kwam niet overeen met een specifiekere reparatiereden.
+Start geen nieuwe automatische installatie, verwijder de app niet en reset het paneel niet zolang je niet weet wat er is geïnstalleerd. Zie [de installatie herstellen](/nl/manage/troubleshooting/#a-network-install-stopped-partway).
 
-**Hoe je dit oplost:** Open het Ondersteuningsrapport om te zien wat er gebeurde en gebruik Opnieuw proberen nadat je de gemelde oorzaak hebt opgelost.
+Met **Fout wissen** verwijder je het rapport en blijft het paneel ongewijzigd.
 
 <a id="installer-failure-authorization-failed"></a>
 
-## Installatiefout: autorisatie mislukt
+## Fout in installatieprogramma: autorisatie mislukt
 
-**Wat het betekent:** De installatie kon geen verbinding maken met Android op het paneel.
-
-**Waarom dit gebeurt:** Het paneel accepteerde de ADB-verbinding van Home Assistant niet.
-
-**Hoe je dit oplost:** Controleer foutopsporing en de goedkeuringsvraag op het paneel met Paneel voorbereiden en gebruik daarna Opnieuw proberen in de reparatie.
+De installatie is gestopt voordat er iets op het paneel is gewijzigd. Voeg het paneel opnieuw toe met hetzelfde adres en geef Home Assistant toestemming op het paneel als daarom wordt gevraagd. Lukt dat niet, stuur dan een [ondersteuningsrapport](/nl/home-assistant/support-report/).
 
 <a id="installer-failure-preflight-rejected"></a>
 
-## Installatiefout: voorafgaande controle afgewezen
+## Fout in installatieprogramma: paneel afgekeurd bij voorafgaande controle
 
-**Wat het betekent:** De gevraagde app is niet geïnstalleerd.
-
-**Waarom dit gebeurt:** De installatiecontroles wezen het paneel vóór installatie af.
-
-**Hoe je dit oplost:** Open het Ondersteuningsrapport, corrigeer de gemelde controle en gebruik daarna Opnieuw proberen als het paneel en de geselecteerde release nog overeenkomen.
+De app is niet geïnstalleerd omdat het paneel niet door een controle kwam. Verhelp het probleem dat in het ondersteuningsrapport staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
-## Installatiefout: artefact afgewezen
+## Fout in installatieprogramma: installatiebestand geweigerd
 
-**Wat het betekent:** De gevraagde app is niet geïnstalleerd.
-
-**Waarom dit gebeurt:** De release kon niet worden geauthenticeerd of lokale stagingcontroles mislukten, waaronder een onveilig of bezet stagingpad.
-
-**Hoe je dit oplost:** Open het Ondersteuningsrapport om de afgewezen release of stagingcontrole te vinden en probeer opnieuw via de reparatie nadat die oorzaak is opgelost.
+De app is niet geïnstalleerd omdat de versie niet kon worden geverifieerd of voorbereid. Verhelp het probleem dat in het ondersteuningsrapport staat en probeer het opnieuw via de reparatiemelding.
 
 <a id="installer-failure-transport-failed"></a>
 
-## Installatiefout: transport mislukt
+## Fout in installatieprogramma: overdracht mislukt
 
-**Wat het betekent:** Home Assistant kon het overdragen of installeren van de app niet voltooien.
-
-**Waarom dit gebeurt:** Een transportbewerking mislukte; dit kan een verbindingsprobleem of een geweigerde overdrachts- of installatiebewerking zijn.
-
-**Hoe je dit oplost:** Herstel de verbinding van het paneel en gebruik daarna Opnieuw proberen in de reparatie, zodat Panel Assistant de huidige toestand controleert voordat het verdergaat.
+Home Assistant kon de overdracht of installatie van de app niet voltooien. Herstel de verbinding met het paneel en kies **Opnieuw proberen**. Panel Assistant controleert het paneel voordat het verdergaat.
 
 <a id="installer-failure-install-failed"></a>
 
-## Installatiefout: installatie mislukt
+## Fout in installatieprogramma: installatie mislukt
 
-**Wat het betekent:** Android weigerde de gevraagde installatie.
-
-**Waarom dit gebeurt:** De pakketinstallatie op het paneel mislukte; het Ondersteuningsrapport bevat het resultaat.
-
-**Hoe je dit oplost:** Lees het Ondersteuningsrapport en los de gemelde Android-fout op. Gebruik daarna Opnieuw proberen in de reparatie.
+Android heeft de installatie geweigerd. Verhelp de Android-fout die in het ondersteuningsrapport staat en kies **Opnieuw proberen**.
 
 <a id="installer-failure-launch-failed"></a>
 
-## Installatiefout: starten mislukt
+## Fout in installatieprogramma: opstarten mislukt
 
-**Wat het betekent:** De app is geïnstalleerd maar startte niet.
-
-**Waarom dit gebeurt:** Het installatieprogramma kon Panel Assistant na installatie niet starten.
-
-**Hoe je dit oplost:** Open Panel Assistant vanuit de applijst van het paneel en gebruik daarna Opnieuw proberen in de reparatie om de poging te controleren en af te ronden. Als de app niet opent, gebruik dan het Ondersteuningsrapport voor hulp.
+De app is geïnstalleerd, maar is niet gestart. Open Panel Assistant vanuit de applijst van het paneel en kies **Opnieuw proberen**. Lees het ondersteuningsrapport als de app niet opent.
 
 <a id="installer-failure-health-check-failed"></a>
 
-## Installatiefout: statuscontrole mislukt
+## Fout in installatieprogramma: statuscontrole mislukt
 
-**Wat het betekent:** De app is gestart maar er is nog niet bevestigd dat die gezond is.
+Home Assistant kreeg geen antwoord van de app op TCP-poort 8888.
 
-**Waarom dit gebeurt:** Het installatieprogramma ontving niet het vereiste gezonde antwoord.
-
-**Hoe je dit oplost:** Controleer de app op het paneel en gebruik daarna Opnieuw proberen in de reparatie om de status te controleren. Als die ongezond blijft, gebruik dan het Ondersteuningsrapport voor hulp.
+1. Controleer of het paneel aanstaat en met het gebruikelijke netwerk is verbonden. Open vervolgens Panel Assistant op het paneel.
+2. Controleer in je router of het adres van het paneel overeenkomt met het adres dat je in Home Assistant hebt ingevoerd.
+3. Als dat zo is, sta dan in je firewall of netwerkregels toe dat Home Assistant het paneel via TCP-poort 8888 bereikt.
+4. Voeg het paneel opnieuw toe met het huidige adres.
+5. Kies **Fout wissen** als de reparatiemelding daarna nog steeds zichtbaar is.
 
 <a id="installer-failure-ambiguous-mutation"></a>
 
-## Installatiefout: onduidelijke wijziging
+## Fout in installatieprogramma: onduidelijk of er iets is gewijzigd
 
-**Wat het betekent:** Panel Assistant kan niet bepalen of de mislukte poging het paneel heeft gewijzigd.
+Panel Assistant kan niet vaststellen of de mislukte poging iets op het paneel heeft gewijzigd. Verwijder de app niet, wis de appgegevens niet en reset het paneel niet om de melding te laten verdwijnen.
 
-**Waarom dit gebeurt:** Het installatieresultaat bewees de uiteindelijke pakkettoestand van het paneel niet.
+Lees het ondersteuningsrapport in de reparatiemelding.
 
-**Hoe je dit oplost:** Controleer wat er op het fysieke paneel staat en open het Ondersteuningsrapport van de reparatie. Gebruik de beveiligde actie Opnieuw proberen pas nadat je de gemelde toestand hebt gecontroleerd; verwijder de app niet, wis geen appgegevens en reset het paneel niet om het bericht te wissen.
+Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opnieuw proberen**. [Vraag anders om hulp](/nl/manage/troubleshooting/#the-install-may-have-changed-the-panel) voordat je het opnieuw probeert.
 
 <a id="installer-failure-verification-required"></a>
 
-## Installatiefout: verificatie vereist
+## Fout in installatieprogramma: verificatie vereist
 
-**Wat het betekent:** Een volgende installatie wordt tegengehouden totdat het paneel kan worden gecontroleerd.
+Panel Assistant moet het paneel controleren voordat het iets anders installeert.
 
-**Waarom dit gebeurt:** De vorige poging vereist verificatie vóór een volgende installatie.
+Verwijder de app niet, wis de appgegevens niet en reset het paneel niet om de melding te laten verdwijnen. Lees het ondersteuningsrapport.
 
-**Hoe je dit oplost:** Controleer het paneel en zijn Ondersteuningsrapport en gebruik daarna Opnieuw proberen in de reparatie om de huidige toestand opnieuw te controleren. Verwijder de app niet, wis geen appgegevens en reset het paneel niet om het bericht te wissen.
+Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opnieuw proberen**. [Vraag anders om hulp](/nl/manage/troubleshooting/#the-install-may-have-changed-the-panel) voordat je het opnieuw probeert.
 
 <a id="installer-failure-update"></a>
 
-## Installatiefout: update
+## Fout in installatieprogramma: update
 
-**Wat het betekent:** Home Assistant kon niet bevestigen dat de update is voltooid. De paneelapp kan al geïnstalleerd zijn terwijl de update van zijn browserengine nog niet is afgerond.
+Home Assistant kon niet bevestigen dat de update is voltooid. Mogelijk is de app al bijgewerkt, maar de browserengine (WebView) nog niet. Verwijder de app niet en reset het paneel niet zolang je hierover twijfelt.
 
-**Waarom dit gebeurt:** De app-update of de browserengine-update mislukte of kon niet worden geverifieerd. De reparatie bewaart het rapport voor de volledige poging.
+1. Als de reparatiemelding de optie **Updates toestaan** biedt, gebruik die dan om Home Assistant toestemming te geven op het paneel.
+2. Lees het ondersteuningsrapport en verhelp het verbindings- of installatieprobleem dat erin staat.
+3. Kies **Opnieuw proberen**. Als alleen de browserengine nog moet worden bijgewerkt en de appversie is bevestigd, wordt de app niet opnieuw geïnstalleerd.
 
-**Hoe je dit oplost:** Lees het Ondersteuningsrapport, herstel de gemelde verbindings- of installatievereiste en kies daarna **Opnieuw proberen**. De procedure gaat verder met alleen de browserengine-update, zonder de app opnieuw te installeren, als alleen die fase nog niet is afgerond en Panel Assistant bevestigt dat de gevraagde appversie is geïnstalleerd. Gebruik **Updates toestaan** eerst als dit wordt aangeboden om Home Assistant op het paneel goed te keuren. Zie de [WebView-handleiding](/nl/hardware/guides/update-the-webview/) als de browserengine niet kan worden bijgewerkt.
+Als de browserengine niet kan worden bijgewerkt, raadpleeg dan de [WebView-handleiding](/nl/hardware/guides/update-the-webview/).
 
 <a id="installer-failure-retry-hold"></a>
 
-## Installatiefout: opnieuw proberen gepauzeerd
+## Fout in installatieprogramma: nieuwe poging onderbroken
 
-**Wat het betekent:** De nieuwe poging is gepauzeerd en heeft geen toestemming om door te gaan.
+Een veiligheidscontrole of onverwachte fout heeft de nieuwe poging onderbroken. Installeer de app niet opnieuw, verwijder de app niet en reset het paneel niet zolang je niet zeker weet wat er is geïnstalleerd.
 
-**Waarom dit gebeurt:** Een veiligheidscontrole of onverwachte fout bij opnieuw proberen heeft deze poging gestopt. Het opgeslagen rapport legt vast wat is waargenomen; een pauze geeft geen toestemming voor herinstallatie.
-
-**Hoe je dit oplost:** Lees de gemelde fout bij opnieuw proberen en het Ondersteuningsrapport, controleer of het bedoelde paneel en de release nog overeenkomen en gebruik daarna Opnieuw proberen nadat de oorzaak is opgelost. De fout wissen verwijdert alleen de reparatie en het opgeslagen rapport.
+Neem de oorzaak weg die in het ondersteuningsrapport staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
 
 <a id="panel-address-unreachable"></a>
 
 ## Paneeladres onbereikbaar
 
-**Wat het betekent:** Bediening blijft beschikbaar via de liveverbinding, maar HTTP-bewerkingen hebben geen geverifieerd bereikbaar adres.
-
-**Waarom dit gebeurt:** Het opgeslagen adres antwoordde niet meer; automatisch herstel had geen bruikbare kandidaat of kon er geen verifiëren.
-
-**Hoe je dit oplost:** Herstel de netwerk-/HTTP-bereikbaarheid van het paneel of voeg hetzelfde paneel toe op zijn huidige adres; omzeil de identiteitscontrole niet.
+Home Assistant kan het paneel nog steeds bedienen, maar het opgeslagen adres van het paneel reageert niet meer. Verbind het paneel opnieuw met je netwerk of [voeg hetzelfde paneel opnieuw toe](/nl/install/installing-ha-paneld/) met het huidige adres. Keur geen ander paneel op dat adres goed.
 
 <a id="panel-address-unverified"></a>
 
 ## Paneeladres niet geverifieerd
 
-**Wat het betekent:** Bediening blijft beschikbaar via de liveverbinding, maar HTTP-bewerkingen hebben geen geverifieerd bereikbaar adres.
-
-**Waarom dit gebeurt:** Het opgeslagen adres antwoordde niet meer; automatisch herstel had geen bruikbare kandidaat of kon er geen verifiëren.
-
-**Hoe je dit oplost:** Herstel de netwerk-/HTTP-bereikbaarheid van het paneel of voeg hetzelfde paneel toe op zijn huidige adres; omzeil de identiteitscontrole niet.
+Home Assistant kan het paneel nog steeds bedienen, maar kon het adres van het paneel niet verifiëren. Verbind het paneel opnieuw met je netwerk of [voeg hetzelfde paneel opnieuw toe](/nl/install/installing-ha-paneld/) met het huidige adres. Keur geen ander paneel op dat adres goed.
 
 <a id="panel-identity-mismatch"></a>
 
 ## Paneelidentiteit komt niet overeen
 
-**Wat het betekent:** Paneelstatus en bediening worden geweigerd op een eindpunt met een andere identiteit.
+Mogelijk reageert er een ander paneel of een andere installatie op het adres van dit paneel. Daarom wordt de status van het paneel niet geaccepteerd en wordt de bediening geblokkeerd.
 
-**Waarom dit gebeurt:** Een adres antwoordt nu als een andere installatie, of opgeslagen identiteitsbewijs kan niet veilig worden verenigd.
-
-**Hoe je dit oplost:** Controleer het fysieke paneel en het adres; voeg het huidige bekende paneel opnieuw toe als het is verplaatst. Keur nooit een andere identiteit goed alleen omdat die het oude adres gebruikt.
+Controleer het paneel en het adres. Als het paneel een ander adres heeft gekregen, voeg het dan opnieuw toe met het huidige adres. Keur nooit een andere identiteit goed enkel omdat die het oude adres gebruikt.
 
 <a id="panel-link-shared"></a>
 
-## Paneelkoppeling gedeeld
+## Gedeelde paneelkoppeling
 
-**Wat het betekent:** Een opnieuw geïnstalleerd paneel kan niet veilig aan één bestaande configuratie worden toegewezen.
-
-**Waarom dit gebeurt:** Meerdere vermeldingen hebben dezelfde oude apparaatkoppeling vastgelegd; adresbereikbaarheid is op zichzelf niet de fout.
-
-**Hoe je dit oplost:** Behoud actieve zusterpanelen; verwijder alleen ongebruikte vermeldingen of voeg het opnieuw geïnstalleerde paneel apart toe.
+Panel Assistant kan niet bepalen bij welke bestaande vermelding een opnieuw geïnstalleerd paneel hoort. Behoud de vermeldingen van panelen die je nog gebruikt. Verwijder alleen ongebruikte vermeldingen of voeg het opnieuw geïnstalleerde paneel afzonderlijk toe.
 
 <a id="panel-identity-confirmation"></a>
 
 ## Paneelidentiteit bevestigen
 
-**Wat het betekent:** Bestaande paneelconfiguraties wachten op je bevestiging nadat de panelen nieuwe apparaatidentiteiten melden.
-
-**Waarom dit gebeurt:** Panel Assistant kon niet automatisch bewijzen dat elke nieuwe identiteit bij zijn vorige configuratie hoort.
-
-**Hoe je dit oplost:** Controleer elke paneelnaam en elk adres in de lijst. Kies alleen Verzenden als elk vermeld paneel bij zijn bestaande configuratie hoort. Het dialoogvenster openen verandert niets.
+Panel Assistant kon panelen met een nieuwe identiteit niet koppelen aan hun bestaande configuratie. Controleer de naam en het adres van elk paneel in de lijst. Selecteer **Verzend** alleen als elk paneel in de lijst bij zijn eigen bestaande configuratie hoort.
 
 <a id="installer-failure-adb-authorization"></a>
 
 ## Installatiefout: ADB-autorisatie
 
-**Wat het betekent:** De mislukte update kan pas verder als dit paneel Home Assistant toestaat.
-
-**Waarom dit gebeurt:** ADB-vertrouwensgoedkeuring is nog vereist; het rapport van de mislukte update blijft beschikbaar.
-
-**Hoe je dit oplost:** Kies Updates toestaan in de reparatie en Verzenden, vink daarna Altijd toestaan vanaf deze computer aan en tik op Toestaan op het genoemde paneel. Ga terug naar de reparatie en gebruik Opnieuw proberen voor de mislukte update.
+1. Kies **Updates toestaan** in de reparatie en selecteer **Verzend**.
+2. Vink op het genoemde paneel **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan**.
+3. Ga terug naar de reparatie en kies **Opnieuw proberen**.
 
 <a id="adb-update-authorization"></a>
 
-## ADB-updateautorisatie
+## Autorisatie voor updates via ADB
 
-**Wat het betekent:** Home Assistant kan ADB niet gebruiken om dit paneel bij te werken totdat het paneel dit toestaat.
-
-**Waarom dit gebeurt:** De updateroute vereist expliciete vertrouwensgoedkeuring op het paneel.
-
-**Hoe je dit oplost:** Open de reparatie en kies Verzenden. Vink daarna op het genoemde paneel Altijd toestaan vanaf deze computer aan en tik op Toestaan. Android kan Home Assistant een computer noemen; de procedure gaat verder na goedkeuring.
+Home Assistant kan dit paneel pas bijwerken als het paneel daar toestemming voor geeft. Open de reparatie en selecteer **Verzend**. Vink op het genoemde paneel **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan**.
 
 <a id="home-assistant-certificate"></a>
 
 ## Home Assistant-certificaat
 
-> Certificaatherstel en lokale HTTPS zijn beschikbaar vanaf Panel Assistant 1.1. Voor de onderstaande instructies moeten zowel de paneelapp als de Home Assistant-integratie deze functies ondersteunen.
+Het paneel is aangemeld, maar kan het certificaat op het ingestelde Home Assistant-adres niet verifiëren. Voor certificaatherstel heb je Panel Assistant 1.1 nodig en een paneel-app die certificaatherstel ondersteunt.
 
-**Wat het betekent:** Het paneel is aangemeld, maar kan het certificaat op zijn Home Assistant-adres niet verifiëren. Het dashboard en de bediening van Home Assistant kunnen onbeschikbaar zijn totdat het paneel opnieuw verbinding maakt.
+1. Als de reparatie aangeeft dat het herstel bezig is, geef het paneel dan de tijd om opnieuw verbinding te maken.
+2. Controleer anders of het adres op het paneel naar jouw Home Assistant verwijst.
+3. Controleer of het certificaat nog geldig is en ook voor dat adres geldt.
+4. Als een reverse proxy het certificaat aanbiedt, stel dan op de proxy een certificaat in dat het paneel al vertrouwt. Je kunt ook een Home Assistant-adres met een vertrouwd certificaat gebruiken.
 
-**Hoe herstel werkt:** Als Home Assistant zelf HTTPS aanbiedt, kan Panel Assistant het certificaat via een al geautoriseerde Android Debug Bridge-verbinding (ADB) versturen. Een paneel dat beheerde netwerk-ADB ondersteunt, kan die opnieuw openen als het vijf minuten geen verbinding met Panel Assistant heeft gehad en de certificaatfout aanhoudt. Het paneel sluit beheerde netwerk-ADB weer zodra het opnieuw verbinding maakt.
+Sommige panelen kunnen na vijf minuten zonder verbinding de beheerde ADB-toegang via het netwerk opnieuw openen voor certificaatherstel. Ze sluiten die toegang weer zodra ze opnieuw verbinding maken.
 
-**Hoe je dit oplost:** Als de reparatie meldt dat herstel bezig is, geef het paneel dan tijd om opnieuw verbinding te maken. Open anders de pagina **Logs** van het paneel om de mislukte verbinding te controleren. Controleer of de URL op het paneel naar jouw Home Assistant verwijst en of het certificaat nog geldig is en voor dat adres geldt. Als een reverse proxy het certificaat aanbiedt, configureer die dan met een certificaat dat het paneel al vertrouwt of gebruik een Home Assistant-adres met een vertrouwd certificaat. De reparatie verdwijnt zodra het paneel opnieuw verbinding maakt.
+<a id="local-https-for-new-panels"></a>
 
-### Lokale HTTPS voor nieuwe panelen
+### Lokaal HTTPS voor nieuwe panelen
 
-Als Home Assistant onbeveiligde HTTP aanbiedt, kun je een apart HTTPS-adres voor panelen inschakelen. Voeg het volgende toe aan `configuration.yaml` van Home Assistant (neem het op in het bestaande blok `panel_assistant` als dat er al is) en herstart Home Assistant.
+Als Home Assistant via onbeveiligd HTTP werkt, kun je een apart HTTPS-adres voor panelen toevoegen. Hiervoor heb je Panel Assistant 1.1 nodig en een paneel-app die dit ondersteunt. Voeg het volgende toe aan `configuration.yaml`. Als er al een `panel_assistant`-blok is, voeg de instellingen dan aan dat blok toe. Start Home Assistant vervolgens opnieuw op.
 
 ```yaml
 panel_assistant:
   local_https: true
 ```
 
-Panel Assistant gebruikt TCP-poort 8124 op het gedetecteerde privéadres van Home Assistant. Home Assistant behoudt zijn huidige HTTP-poort en bestaande clients en geconfigureerde panelen behouden hun URL's. Een compatibel nieuw paneel kan tijdens de installatie het HTTPS-adres en certificaat ontvangen. Rond de aanmelding op het paneel af zodat het het ontvangen certificaat kan gebruiken.
+Het adres gebruikt TCP-poort 8124 op het gedetecteerde privé-adres van Home Assistant. Je huidige HTTP-poort, bestaande clients en geconfigureerde panelen blijven ongewijzigd.
+
+Rond de aanmelding op een nieuw paneel af zodat het paneel het adres en het certificaat kan gebruiken.
 
 <a id="another-home-assistant"></a>
 
-## Een andere Home Assistant
+## Andere Home Assistant
 
-**Wat het betekent:** Het paneel hier toevoegen verandert zijn opgeslagen server of account niet.
+Dit paneel is geconfigureerd voor een andere Home Assistant. Als je het hier toevoegt, blijven de opgeslagen server en het account ongewijzigd.
 
-**Waarom dit gebeurt:** Het opgeslagen Home Assistant-adres van het paneel wijst naar een andere server dan deze.
+Als het paneel bij de andere server hoort, laat de instellingen dan ongewijzigd en negeer deze reparatie. Wil je het paneel hier verbinden, volg dan deze stappen:
 
-**Hoe je dit oplost:** Als je wilt dat dit paneel hier verbinding maakt, volg dan zijn reparatielink naar Configureren, voer dit Home Assistant-adres in, sla op, verbind opnieuw en meld je aan met het account dat het paneel moet gebruiken. Als het bij de andere server hoort, laat dan de instellingen staan en negeer deze reparatie. Als de zijbalk het niet kan bereiken, open Configureren dan rechtstreeks op het netwerk van het paneel.
+1. Volg de link in de reparatie naar **Configureren**. Als die pagina via de zijbalk niet bereikbaar is, open je **Configureren** rechtstreeks via het netwerk van het paneel.
+2. Voer het adres van deze Home Assistant in en sla het op.
+3. Maak opnieuw verbinding en meld je aan met het account dat het paneel moet gebruiken.
 
 <a id="entity-filter-not-converged"></a>
 
-## Het paneel heeft zijn entiteitsfilter niet geaccepteerd
+## Entiteitsfilter nog niet gesynchroniseerd
 
-> Entiteitsfiltering door de server is beschikbaar vanaf Panel Assistant 1.1.
+Het paneel heeft dezelfde update van het entiteitsfilter al minstens 30 minuten niet geaccepteerd. Het dashboard blijft de vorige verzameling entiteiten gebruiken. Deze reparatie is beschikbaar vanaf Panel Assistant 1.1.
 
-Het paneel weigert al minstens 30 minuten dezelfde update van het entiteitsfilter of slaagt er niet in die toe te passen. Het dashboard blijft de vorige set entiteiten gebruiken.
-
-Open vanuit de reparatie de **entiteitsinstellingen** om het filter en de verbindingsstatus van het paneel te controleren. Volg de aanwijzingen die daar worden getoond. De waarschuwing verdwijnt zodra het paneel de update accepteert of meldt dat de bijbehorende set entiteiten is toegepast of nog moet worden toegepast.
+Open **Entiteiten** vanuit de reparatie. Zoek naar een entiteit waarvan je verwachtte dat de wijziging die zou toevoegen of verwijderen. Zo zie je of het paneel die entiteit nu ontvangt. De reparatie verdwijnt zodra het paneel de update accepteert.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
-## Analyse voor het entiteitsfilter niet beschikbaar
+## Analyse van entiteitsfilter niet beschikbaar
 
-> Entiteitsfiltering door de server is beschikbaar vanaf Panel Assistant 1.1.
+Panel Assistant kon een dashboard niet lezen of analyseren. Controleer of het dashboard in Home Assistant opent. Als de status niet verandert, kijk dan bij **Instellingen → Systeem → Logboeken** of er fouten van Panel Assistant zijn.
 
-Dit is een status van de dashboardanalyse. Panel Assistant kan deze status tonen wanneer het een dashboard niet kan lezen of analyseren. Controleer of het dashboard in Home Assistant opent. Blijft de status staan, kijk dan in **Instellingen → Systeem → Logboeken** of er fouten van Panel Assistant staan.
+Deze status is beschikbaar vanaf Panel Assistant 1.1.
+
+<a id="panel-storage-writes"></a>
+
+## Schrijfacties naar de paneelopslag
+
+Het paneel werkt nog steeds. De laatste tijd heeft het zoveel gegevens naar de opslag geschreven dat die voortijdig kan slijten. De reparatie toont hoeveel gegevens het paneel per dag schrijft en welke limiet voor dit paneel geldt.
+
+1. Installeer alle app-updates die Home Assistant voor dit paneel aanbiedt. Nieuwere versies van de app schrijven minder gegevens.
+2. Verwijder via de Android-instellingen van het paneel de apps die je niet gebruikt. Laat Panel Assistant en de bijbehorende gegevens op het paneel staan.
+3. Als de reparatie een week later nog zichtbaar is, open die dan en kies **Vraag het de ontwikkelaar**. Laat **Automatisch** geselecteerd en selecteer **Verzend**.
+
+Eén dag met veel schrijfacties, bijvoorbeeld door een app-update, veroorzaakt deze reparatie niet. De reparatie verschijnt pas bij een hoog gemiddelde over drie tot zeven dagen en verdwijnt vanzelf zodra dat gemiddelde daalt. Dat kan enkele dagen duren.
+
+Wil je eerder zien of een wijziging heeft geholpen, kijk dan bij **Per dag naar opslag geschreven** op de apparaatpagina van het paneel. Deze waarde heeft betrekking op de afgelopen dag.
+
+Deze reparatie is beschikbaar vanaf Panel Assistant 1.1.

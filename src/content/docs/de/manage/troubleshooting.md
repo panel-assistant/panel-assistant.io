@@ -1,7 +1,7 @@
 ---
 title: Fehlerbehebung
 description: Was bei einem Wandpanel häufig schiefgeht und wo du zuerst nachsehen solltest.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Wenn keiner der folgenden Abschnitte zu deinem Problem passt, öffne den Bericht des Panels:
@@ -83,7 +83,7 @@ Home Assistant meldet möglicherweise, dass auf dem Panel bereits ein anderer Bu
 
 Die Meldung besagt, dass die Installation das Panel möglicherweise verändert hat, nicht abgeschlossen wurde oder nicht bestätigt oder überprüft werden konnte. Oder sie besagt, dass das Installationsprogramm „mit einem unbekannten Ergebnis angehalten“ hat oder Home Assistant nicht nachweisen kann, dass ein Fortfahren sicher ist.
 
-Wiederhole die automatische Installation noch nicht. Wähle bei einer Reparatur erst dann **Erneut versuchen**, wenn du das Panel und den **Supportbericht** geprüft hast. Sieh auf dem Panel nach:
+Versuche die automatische Installation noch nicht erneut. Wähle bei einer Reparatur erst dann **Erneut versuchen**, wenn du das Panel und den [Supportbericht](/de/home-assistant/support-report/) überprüft hast. Sieh dir das Panel an:
 
 - **Panel Assistant wird angezeigt oder lässt sich über die App-Liste öffnen:** Folge dem [vorherigen Abschnitt](#installed-but-not-started-or-checked), um die App zu verbinden.
 - **Panel Assistant ist nicht auf dem Panel:** Frage in den [Issues der Integration](https://github.com/panel-assistant/ha-integration/issues) nach. Gib das Panelmodell, die gewählte Version, die vollständige Meldung und die Home Assistant-Protokollzeilen mit `panel_assistant` an.

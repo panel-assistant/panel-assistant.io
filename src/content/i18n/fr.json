@@ -234,7 +234,7 @@
   "sidebar.rescue_panel": "Récupérer un panneau bloqué",
   "sidebar.slow_dashboard": "Tableau de bord lent",
   "sidebar.update_webview": "Mettre à jour WebView",
-  "sidebar.send_support_report": "Envoyer un rapport à l’assistance",
+  "sidebar.send_support_report": "Contacter le développeur",
   "sidebar.remove_panel_assistant": "Supprimer Panel Assistant",
   "sidebar.firmware_root": "Micrologiciel et accès root",
   "sidebar.firmware_versions": "Versions du micrologiciel",

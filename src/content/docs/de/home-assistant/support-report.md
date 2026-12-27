@@ -1,47 +1,114 @@
 ---
-title: Einen Supportbericht verstehen
-description: Einen Fehler bei der Installation oder Aktualisierung mit Panel Assistant nachvollziehen und den Bericht teilen, wenn du Hilfe benötigst.
-sourceCommit: 8eeaa5fae655155d6bdca33322869afe356ca542
+title: 'Entwickler fragen'
+description: 'Wende dich mit einem Problem oder einer Idee an den Entwickler und erfahre, was der Bericht enthält.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-Wenn eine Netzwerkinstallation oder ein Update der Panel-App fehlschlägt, öffne den zugehörigen Eintrag unter **Einstellungen → System → Reparaturen** in Home Assistant und wähle **Supportbericht**. Der Bericht bewahrt die genauen Feldnamen und Werte in einem kopierbaren Textblock. Er beginnt mit `panel_assistant.version` und `panel_assistant.build`, gefolgt von `home_assistant.version` und der Repair ID in `repair.issue_id`. Gespeicherte Ereignisse stehen unter `events[N]`, wobei `N` bei 0 beginnt.
+Ab 1.1.0-rc2 kannst du über **Entwickler fragen** ein Problem, eine Idee oder ein Dankeschön direkt an den Entwickler von Panel Assistant senden. Du findest die Funktion in der Seitenleiste von Panel Assistant, in den Reparaturen, im Menü **Konfigurieren** eines Panels und auf der Seite des Panels selbst.
 
-Ab Panel Assistant 1.0.7 steht der Bericht in einem Textfeld. Klicke in das Feld und wähle zuerst „Alles auswählen“ und dann „Kopieren“. Die Kopie zeigt das neueste Ereignis ausführlich und fasst frühere Ereignisse mit Zeitpunkt, Art und Grund zusammen, sofern diese Angaben vorliegen. Eine Zusammenfassung kann auch die Zielversion und die letzte Zeile der Ausnahme enthalten, falls diese Zeile von der des neuesten Ereignisses abweicht. Gemeinsame Werte können gesammelt unter `events[*]` stehen. `events.count` gibt die Anzahl der Ereignisse an. Ist die Kopie immer noch zu lang für ein einzelnes GitHub-Issue, kann sie beim neuesten Ereignis zuerst die ältesten Panel-Protokollzeilen weglassen und bei Bedarf danach den Anfang der Ausnahme-Trace kürzen. Eine Zeile mit `note:` gibt an, wie viel dabei gekürzt wurde.
+<a id="ask-from-the-sidebar"></a>
 
-## Bericht an den Entwickler senden
+## Über die Seitenleiste fragen
 
-Dieselbe Reparatur bietet auch die Option **An den Entwickler senden**. Sie sendet den vollständigen Bericht mit allen Ereignissen und ihren Feldern über einen privaten Kanal an den Entwickler von Panel Assistant. Nur der Entwickler kann den Bericht dort lesen. Nach dem Senden wird eine Referenz wie `PA-482913` angezeigt. Gib in einem [neuen Issue](https://panel-assistant.io/go/report-issue) oder auf Discord nur diese Referenz an und beschreibe, was du gerade getan hast und was auf dem Panel passiert ist. Das Senden ist freiwillig. Die Referenz hilft erst, wenn du sie dem Entwickler mitteilst.
+1. Öffne **Panel Assistant** in der Seitenleiste von Home Assistant und wähle das Panel aus, auf das sich deine Frage bezieht. Für alle anderen Anliegen bleibst du bei **Alle Panels**.
+2. Wähle **Entwickler fragen**. Auf dem Smartphone findest du die Funktion im Menü **⋮**.
+3. Schreib deine Nachricht, lass **Automatisch** ausgewählt und wähle **Absenden**.
+4. Notiere dir die Referenznummer, zum Beispiel `PA-482913`. Gib sie auf [GitHub](https://panel-assistant.io/go/report-issue) oder [Discord](https://panel-assistant.io/go/discord) an, wenn du eine Antwort möchtest. Einsendungen sind anonym. Anhand der Referenznummer kann der Entwickler deine Einsendung finden.
 
-Ab Panel Assistant 1.0.7 bieten einige Reparaturen auch bei anderen Fehlern als fehlgeschlagenen Installationen oder Updates die Option **An den Entwickler senden**. Falls die Reparatur keine Option zum Senden anbietet oder keine Reparatur das Problem beschreibt, öffne Panel Assistant in Home Assistant unter **Einstellungen → Geräte & Dienste**. Wähle beim Eintrag des Panels **Konfigurieren** und dann **Bericht zu diesem Panel senden**. Wenn du den Versand bestätigst, fügt Panel Assistant die Diagnosedaten und die neuesten Protokollzeilen des Panels hinzu, sofern es sie abrufen kann.
+Nur in der Seitenleiste gibt es ein Nachrichtenfeld. Dafür musst du Administrator in Home Assistant sein. Alle anderen sehen stattdessen einen Link zu GitHub.
 
-Mit Panel Assistant 1.0.7 kannst du auch auf der Statusseite des Panels einen Bericht senden. Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**. Klicke dann auf der Karte **Funktionen** auf **An Entwickler senden** und anschließend auf **Senden**. Kann das Panel den Bericht an Panel Assistant übergeben, sendet die Integration ihn, und das Panel braucht keinen eigenen Internetzugang. Andernfalls versucht das Panel, den Bericht direkt zu senden, und benötigt dafür Internetzugang. Falls der Versand fehlschlägt, lade die Diagnose über dieselbe Karte herunter und hänge sie an ein Issue an.
+<a id="what-is-in-the-report"></a>
 
-Wenn du in Panel Assistant 1.1 bei einer Reparatur **OK** wählst und die Seite mit einer Fehlermeldung geöffnet bleibt, kannst du dort **Erneut versuchen**, **An den Entwickler senden** oder **Supportbericht** wählen.
+## Was der Bericht enthält
+
+| Wo du die Anfrage gestellt hast        | Was der Bericht enthält                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Ein Panel, das sich öffnen lässt       | Diagnosedaten des Panels: Hardware, Softwareversionen, aktueller Status und, sofern verfügbar, die letzten Protokollzeilen |
+| Ein Panel, das sich nicht öffnen lässt | Die letzten Informationen, die Home Assistant zur Verbindung des Panels hatte                                              |
+| **Alle Panels**                        | Die Versionen von Panel Assistant und Home Assistant                                                                       |
+| Eine Reparatur                         | Die vollständige Aufzeichnung des Fehlers einschließlich aller gespeicherten Ereignisse                                    |
+
+<a id="ask-about-a-failed-installation-or-update"></a>
+
+## Fragen zu einer fehlgeschlagenen Installation oder einem fehlgeschlagenen Update
+
+1. Öffne in Home Assistant **Einstellungen → System → Reparaturen** und wähle den Eintrag für den fehlgeschlagenen Vorgang aus.
+2. Wähle **Entwickler fragen**, lass **Automatisch** ausgewählt und wähle **OK**. In Versionen vor 1.1.0-rc2 wählst du stattdessen **An den Entwickler senden**. Wenn du eine ältere Version als 1.0.7 verwendest, [kopiere den Bericht](#copy-the-report-instead).
+3. Gib die Referenz in einem [neuen Issue](https://panel-assistant.io/go/report-issue) oder auf [Discord](https://panel-assistant.io/go/discord) an. Beschreibe, was du gerade gemacht hast und was auf dem Panel passiert ist.
 
 Wenn eine [USB-Installation](/de/install/install-over-usb/) fehlgeschlagen ist, öffne stattdessen die Supportdetails des Installationsprogramms.
 
-Lies den kopierten Bericht, bevor du ihn irgendwo öffentlich einfügst. Er kann eine Panel-Adresse, Gerätekennungen, Details zur Veröffentlichung und eine Ausnahme-Trace enthalten. Entferne alles, was du nicht in einem öffentlichen Issue veröffentlichen möchtest. Behalte nach Möglichkeit den Fehlergrund und die zugehörigen Details bei; sie helfen zu erklären, was passiert ist.
+<a id="ask-from-configure-or-the-panels-page"></a>
 
-Wenn du den Bericht lieber nicht sendest, [öffne ein Issue für die Home Assistant-Integration](https://panel-assistant.io/go/report-issue) und füge den kopierten Bericht in den Beschreibungstext ein. Ergänze, was du getan hast, was du erwartet hast und was auf dem Panel passiert ist. Wenn das Panel erreichbar ist, kann sein [Diagnose-Download](/de/manage/troubleshooting/) weitere Hinweise liefern.
+## Über „Konfigurieren“ oder die Seite des Panels nachfragen
 
-## Die Felder verstehen
+Öffne in Home Assistant **Einstellungen → Geräte & Dienste** und wähle Panel Assistant aus. Wähle beim Eintrag des Panels **Konfigurieren** und dann **Entwickler fragen**. Wähle in Versionen vor 1.1.0-rc2 stattdessen **Bericht zu diesem Panel senden**.
 
-- `events[N]` führt gespeicherte Ereignisse der Reihe nach auf, beginnend mit `events[0]`. Ein späteres Ereignis kann eine zurückgehaltene Wiederholung beschreiben statt des ursprünglichen Fehlers.
-- `kind` gibt an, ob das Ereignis aus einem Versuch vom Typ `install`, `update` oder `retry_hold` stammt. `at` ist, sofern vorhanden, die gespeicherte Uhrzeit.
-- `panel` ist der Anzeigename oder die Adresse des Panels; `address` ist das Netzwerkziel, das Home Assistant verwendet hat. `entry_id` kennzeichnet den Home Assistant-Integrationseintrag. `job_id` kennzeichnet einen Installationsversuch.
-- `reason` enthält das gespeicherte Ergebnis oder die Fehlermeldung. Bei einer Installation gibt `receipt.result_code` das allgemeine Ergebnis an, und `receipt.failure_stage` nennt den Schritt, der beim Fehlschlag aktiv war. Ein `receipt.result_subcode` grenzt, sofern vorhanden, die Diagnose ein; sein Wert kann sich zwischen Veröffentlichungen ändern.
-- `target_version` und `artifact.*` beschreiben die für eine Aktualisierung ausgewählte Veröffentlichung. `receipt.*` enthält den Installationsbeleg einschließlich Angaben zum Ziel und zu den Schritten. `exception` ist eine technische Trace; ihre letzten Zeilen weisen häufig auf den unmittelbaren Fehler hin.
+Auf der Seite des Panels findest du **Entwickler fragen** auf der Karte **Funktionen**. Tippe in Versionen vor 1.1.0-rc2 auf **An den Entwickler senden** und dann auf **Senden**. Falls das Senden fehlschlägt, wähle **Manuell**, um die Diagnosedaten des Panels in ein Issue zu kopieren.
 
-Das Installationsergebnis `authorization_failed` bedeutet, dass Home Assistant keine Berechtigung für die Arbeit mit dem Panel erhalten konnte. `preflight_rejected` bedeutet, dass das Panel die Prüfungen vor der Installation nicht bestanden hat. `artifact_rejected` bedeutet, dass die ausgewählte App-Datei nicht akzeptiert wurde. `transport_failed` bedeutet, dass die Kommunikation mit dem Panel fehlgeschlagen ist. `install_failed` und `launch_failed` benennen den Installationsschritt beziehungsweise den App-Start. `health_check_failed` bedeutet, dass die App die Prüfung nach der Installation nicht bestanden hat. `ambiguous_mutation` oder `verification_required` bedeutet, dass Home Assistant den Zustand des Panels nicht nachweisen konnte; prüfe das Panel vor einem weiteren Versuch. Bei einer Aktualisierung oder Wiederholung kann `reason` stattdessen eine beschreibende Fehlermeldung enthalten.
+<a id="copy-the-report-instead"></a>
 
-## Einen KI-Assistenten um Hilfe beim Lesen bitten
+## Stattdessen den Bericht kopieren
 
-Kopiere diesen Prompt und füge anschließend deinen geprüften Bericht direkt dahinter ein. Ein Assistent kann die Hinweise erklären und Prüfungen vorschlagen, aber aus dem Bericht allein kann er den aktuellen Zustand des Panels nicht erkennen.
+1. Wähle **Entwickler fragen**, dann **Manuell** und anschließend **OK**. Öffne in Versionen vor 1.1.0-rc2 stattdessen die Reparatur und wähle **Supportbericht**.
+2. Kopiere den Text. Klicke ab Panel Assistant 1.0.7 in das Textfeld und wähle zuerst „Alles auswählen“ und dann „Kopieren“.
+3. [Erstelle ein Issue](https://panel-assistant.io/go/report-issue) und füge den Bericht ein. Ergänze, was du gerade gemacht hast und was passiert ist.
+
+<a id="how-to-read-the-fields"></a>
+
+## So liest du die Felder
+
+| Feld                                                                         | Bedeutung                                                                                                                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Softwareversionen                                                                                                                                                         |
+| `repair.issue_id`                                                            | Reparatur-ID                                                                                                                                                              |
+| `events[N]`                                                                  | Gespeicherte Ereignisse in zeitlicher Reihenfolge. Ein späteres Ereignis kann sich auf einen pausierten Wiederholungsversuch statt auf den ursprünglichen Fehler beziehen |
+| `events[*]`                                                                  | Werte, die mehrere Ereignisse gemeinsam haben                                                                                                                             |
+| `events.count`                                                               | Anzahl der Ereignisse                                                                                                                                                     |
+| `kind`                                                                       | `install`, `update` oder `retry_hold`                                                                                                                                     |
+| `at`                                                                         | Erfasster Zeitpunkt, sofern vorhanden                                                                                                                                     |
+| `panel`                                                                      | Name oder Adresse des Panels                                                                                                                                              |
+| `address`                                                                    | Adresse, die Home Assistant für das Panel verwendet hat                                                                                                                   |
+| `entry_id`                                                                   | Integrationseintrag                                                                                                                                                       |
+| `job_id`                                                                     | Installationsversuch                                                                                                                                                      |
+| `reason`                                                                     | Gespeichertes Ergebnis oder gespeicherte Fehlermeldung                                                                                                                    |
+| `target_version`, `artifact.*`                                               | Für ein Update ausgewählte Version                                                                                                                                        |
+| `receipt.*`                                                                  | Installationsziel und Details zu den einzelnen Schritten                                                                                                                  |
+| `receipt.result_code`                                                        | Allgemeines Ergebnis                                                                                                                                                      |
+| `receipt.failure_stage`                                                      | Schritt, bei dem der Fehler aufgetreten ist                                                                                                                               |
+| `receipt.result_subcode`                                                     | Genauere Diagnose. Die Werte können sich von Version zu Version ändern                                                                                                    |
+| `exception`                                                                  | Technische Fehlerdetails. Die letzten Zeilen zeigen oft, was unmittelbar fehlgeschlagen ist                                                                               |
+| `note:`                                                                      | Umfang der Kürzungen, damit der Bericht in ein einzelnes GitHub-Issue passt                                                                                               |
+
+<a id="installation-results"></a>
+
+### Installationsergebnisse
+
+Suche unten nach deinem `receipt.result_code`. Bei einem Update oder Wiederholungsversuch kann stattdessen eine Meldung in `reason` stehen.
+
+| Ergebnis                                      | Bedeutung                                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| `authorization_failed`                        | Home Assistant hat keine Berechtigung für den Zugriff auf das Panel erhalten |
+| `preflight_rejected`                          | Prüfungen vor der Installation fehlgeschlagen                                |
+| `artifact_rejected`                           | App-Datei nicht akzeptiert                                                   |
+| `transport_failed`                            | Kommunikation mit dem Panel fehlgeschlagen                                   |
+| `install_failed`                              | Installationsschritt fehlgeschlagen                                          |
+| `launch_failed`                               | Schritt zum Starten der App fehlgeschlagen                                   |
+| `health_check_failed`                         | Prüfung nach der Installation fehlgeschlagen                                 |
+| `ambiguous_mutation`, `verification_required` | Home Assistant konnte den Zustand des Panels nicht bestätigen                |
+
+[Überprüfe das Panel](/de/manage/troubleshooting/#the-install-may-have-changed-the-panel) nach `ambiguous_mutation` oder `verification_required`, bevor du es erneut versuchst. Bei den anderen Ergebnissen erfährst du unter [Reparaturen](/de/home-assistant/repairs/#installer-failure), was du beheben musst und wann du es erneut versuchen solltest.
+
+<a id="ask-an-ai-assistant-to-help-read-it"></a>
+
+## Einen KI-Assistenten um Hilfe bei der Auswertung des Berichts bitten
+
+Kopiere diesen Prompt und füge dahinter deinen überprüften Bericht ein. Der Bericht zeigt nicht den aktuellen Zustand des Panels.
 
 ```text
-I need help understanding a Panel Assistant support report from Home Assistant Repairs. Panel Assistant is a Home Assistant integration that installs or updates an app on an Android wall panel. The report is a text block with exact dotted field names and values. It starts with panel_assistant.version and panel_assistant.build, followed by home_assistant.version and the Repair ID in repair.issue_id. Saved install, update, or retry-hold events appear under events[N], starting at events[0]. In a compact copy, events.count gives the number of events and the newest event is shown in detail. Earlier events are summarized and may include the target version and a final exception line that differs from the newest event's. Shared values can appear once under events[*]. If the compact copy was too long, the newest event's log or traceback may be shortened.
+Ich brauche Hilfe beim Verstehen eines Supportberichts für Panel Assistant aus dem Bereich „Reparaturen“ in Home Assistant. Panel Assistant ist eine Home Assistant-Integration, die eine App auf einem Android-Wandpanel installiert oder aktualisiert. Der Bericht ist ein Textblock mit exakten, durch Punkte gegliederten Feldnamen und den zugehörigen Werten. Gespeicherte Ereignisse zu Installationen, Updates oder pausierten Wiederholungsversuchen stehen unter events[N], beginnend mit events[0]. In einer kompakten Kopie wird nur das neueste Ereignis ausführlich dargestellt. Frühere Ereignisse werden zusammengefasst und gemeinsame Werte können einmalig unter events[*] stehen. Das Protokoll oder der Traceback des neuesten Ereignisses kann gekürzt sein.
 
-Explain in plain language what happened, in time order. Identify the failure reason, the installation step if receipt.failure_stage is present, and the strongest evidence in the report. Treat receipt.result_subcode as diagnostic detail, not as a guaranteed public error code. Distinguish observed facts from guesses. Suggest safe checks I can make in Home Assistant or on the panel. If the panel's installed state is uncertain, do not suggest reinstalling, clearing data, or retrying until that state is checked. Tell me what information is missing and what to include in a GitHub issue. Do not repeat private addresses or identifiers in your answer.
+Erkläre in einfachen Worten und in zeitlicher Reihenfolge, was passiert ist. Nenne die Fehlerursache, den Installationsschritt, sofern receipt.failure_stage vorhanden ist, und die aussagekräftigsten Belege im Bericht. Behandle receipt.result_subcode als Diagnosedetail und gehe nicht davon aus, dass es sich um einen garantierten öffentlichen Fehlercode handelt. Unterscheide beobachtete Tatsachen von Vermutungen. Schlage sichere Prüfungen vor, die ich in Home Assistant oder auf dem Panel durchführen kann. Wenn der Installationszustand auf dem Panel unklar ist, schlage keine Neuinstallation, kein Löschen von Daten und keinen erneuten Versuch vor, bis dieser Zustand überprüft wurde. Sag mir, welche Informationen fehlen und was ich in ein GitHub-Issue aufnehmen sollte. Gib in deiner Antwort keine privaten Adressen oder Kennungen wieder.
 
-Support report:
+Supportbericht:
 ```

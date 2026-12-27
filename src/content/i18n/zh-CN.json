@@ -234,7 +234,7 @@
   "sidebar.rescue_panel": "恢复卡死的面板",
   "sidebar.slow_dashboard": "仪表盘运行缓慢",
   "sidebar.update_webview": "更新 WebView",
-  "sidebar.send_support_report": "发送支持报告",
+  "sidebar.send_support_report": "咨询开发者",
   "sidebar.remove_panel_assistant": "卸载 Panel Assistant",
   "sidebar.firmware_root": "固件和 root 权限",
   "sidebar.firmware_versions": "固件版本",

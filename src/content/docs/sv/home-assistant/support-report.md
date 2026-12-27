@@ -1,52 +1,114 @@
 ---
-title: Så läser du en supportrapport
-description: Så tolkar du en rapport om en misslyckad installation eller uppdatering av Panel Assistant och delar den när du ber om hjälp.
+title: 'Fråga utvecklaren'
+description: 'Fråga utvecklaren om ett problem eller en idé och läs vad rapporten innehåller.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-När en nätverksinstallation eller en uppdatering av panelappen misslyckas öppnar du den aktuella posten under **Inställningar → System → Lagningar** (<span lang="en">**Settings → System → Repairs**</span>) i Home Assistant och väljer **Supportrapport** (<span lang="en">**Support report**</span>). Rapporten är ett textblock som du kan kopiera och som innehåller exakta fältnamn och värden. Den börjar med `panel_assistant.version` och `panel_assistant.build`, följt av `home_assistant.version` och lagningens ID i `repair.issue_id`. Sparade händelser visas under `events[N]`, där `N` börjar på 0. I Panel Assistant 1.0.7 visar integrationen och panelappen de engelska alternativen inom parentes. De svenska alternativen visas i förhandsversion 1.1 när svenska är valt.
+Från och med 1.1.0-rc2 kan du använda **Fråga utvecklaren** för att rapportera ett problem, dela en idé eller skicka ett tack direkt till den som utvecklar Panel Assistant. Funktionen finns i sidofältet för Panel Assistant, under Reparationer, i panelens meny **Konfigurera** och på panelens egen sida.
 
-Från och med Panel Assistant 1.0.7 visas rapporten i en textruta. Klicka i den, välj **Markera allt** och sedan **Kopiera**. Kopian visar den senaste händelsen i detalj och sammanfattar tidigare händelser med tid, typ och orsak när uppgifterna finns. En sammanfattning kan också visa målversionen och sista raden i undantagets stackspår om den raden skiljer sig från motsvarande rad i den senaste händelsen. Gemensamma värden kan visas en gång under `events[*]`. `events.count` anger antalet händelser. Om kopian fortfarande är för lång för ett enda GitHub-ärende kan de äldsta raderna ur panelloggen för den senaste händelsen tas bort och vid behov även början av dess stackspår. På en rad som börjar med `note:` står det hur mycket som togs bort.
+<a id="ask-from-the-sidebar"></a>
 
-<a id="send-it-to-the-developer"></a>
+## Fråga från sidofältet
 
-## Skicka rapporten till utvecklaren
+1. Öppna **Panel Assistant** i sidofältet i Home Assistant och välj den panel som frågan gäller. Om frågan gäller något annat stannar du kvar på **Alla paneler**.
+2. Välj **Fråga utvecklaren**. På en telefon finns alternativet i menyn **⋮**.
+3. Skriv ditt meddelande, låt **Automatiskt** vara valt och välj **Skicka**.
+4. Anteckna referensen, till exempel `PA-482913`. Ange den på [GitHub](https://panel-assistant.io/go/report-issue) eller [Discord](https://panel-assistant.io/go/discord) om du vill ha svar. Rapporterna skickas anonymt, så utvecklaren behöver referensen för att hitta din rapport.
 
-I samma lagning finns också **Skicka till utvecklaren**. Det skickar hela rapporten, med samtliga fält för varje händelse, via en privat kanal där bara utvecklaren av Panel Assistant kan läsa den. Du får en referens, till exempel `PA-482913`. Ange referensen i stället för rapporten i ett [nytt ärende](https://panel-assistant.io/go/report-issue) eller på Discord. Beskriv också vad du gjorde och vad som hände på panelen. Det är frivilligt att skicka rapporten. För att utvecklaren ska kunna hitta den behöver du uppge referensen.
+Meddelandefältet finns bara i sidofältet. Du måste vara administratör i Home Assistant. Alla andra ser en länk till GitHub i stället.
 
-Från och med Panel Assistant 1.0.7 har vissa lagningar för andra fel än installations- och uppdateringsfel också alternativet **Skicka till utvecklaren** (<span lang="en">**Send to the developer**</span>). Om alternativet saknas eller om ingen lagning beskriver problemet öppnar du Panel Assistant under **Inställningar → Enheter och tjänster** i Home Assistant. Välj **Konfigurera** för panelen och sedan **Skicka en rapport om panelen** (<span lang="en">**Send a report about this panel**</span>). När du bekräftar att rapporten ska skickas bifogar Panel Assistant panelens diagnostik och de senaste loggraderna om de går att samla in.
+<a id="what-is-in-the-report"></a>
 
-Med Panel Assistant 1.0.7 kan du också skicka en rapport från panelens egen statussida. Välj **Besök** (<span lang="en">**Visit**</span>) på panelens enhetssida i Home Assistant. Välj **Skicka till utvecklaren** (<span lang="en">**Send to the developer**</span>) på kortet **Funktioner** (<span lang="en">**Capabilities**</span>) och sedan **Skicka** (<span lang="en">**Send**</span>). Om panelen kan lämna över rapporten till Panel Assistant skickar integrationen den, så panelen behöver ingen egen internetanslutning. Annars försöker panelen skicka rapporten direkt och behöver då internetåtkomst. Om rapporten inte går att skicka kan du ladda ned diagnostiken från samma kort och bifoga den i ett ärende.
+## Vad rapporten innehåller
 
-Om du väljer **Bekräfta** i en lagning i Panel Assistant 1.1 och sidan är kvar med ett felmeddelande kan du välja **Försök igen**, **Skicka till utvecklaren** eller **Supportrapport** på samma sida.
+| Härifrån ställde du frågan      | Det här innehåller rapporten                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| En panel som går att öppna      | Panelens diagnostik: maskinvara, programvaruversioner, aktuell status och de senaste loggraderna om de är tillgängliga |
+| En panel som inte går att öppna | Den senaste informationen som Home Assistant hade om panelens anslutning                                               |
+| **Alla paneler**                | Versionerna av Panel Assistant och Home Assistant                                                                      |
+| En reparation                   | Alla registrerade uppgifter om felet, inklusive samtliga sparade händelser                                             |
 
-Om en [USB-installation](/sv/install/install-over-usb/) misslyckades öppnar du i stället supportuppgifterna i installationsprogrammet.
+<a id="ask-about-a-failed-installation-or-update"></a>
 
-Läs igenom en kopierad rapport innan du klistrar in den någonstans offentligt. Den kan innehålla panelens adress, enhetsidentifierare, versionsuppgifter och ett stackspår för undantaget. Ta bort sådant du inte vill dela i ett offentligt ärende. Behåll om möjligt uppgifterna om felets orsak tillsammans med informationen runt dem. De hjälper till att förklara vad som hände.
+## Fråga om en misslyckad installation eller uppdatering
 
-Om du hellre låter bli att skicka rapporten till utvecklaren kan du [öppna ett ärende för Home Assistant-integrationen](https://panel-assistant.io/go/report-issue) och klistra in den kopierade rapporten i ärendets beskrivning. Skriv vad du gjorde, vad du förväntade dig och vad som hände på panelen. Om panelen går att nå kan [den nedladdade diagnostiken](/sv/manage/troubleshooting/) ge mer information.
+1. Öppna **Inställningar → System → Reparationer** i Home Assistant och välj den installation eller uppdatering som misslyckades.
+2. Välj **Fråga utvecklaren**, låt **Automatiskt** vara valt och välj **Bekräfta**. I versioner före 1.1.0-rc2 väljer du **Skicka till utvecklaren** i stället. I versioner äldre än 1.0.7 ska du [kopiera rapporten](#copy-the-report-instead).
+3. Ange referensen i ett [nytt ärende](https://panel-assistant.io/go/report-issue) eller på [Discord](https://panel-assistant.io/go/discord). Beskriv vad du gjorde och vad som hände på panelen.
+
+Om en [USB-installation](/sv/install/install-over-usb/) misslyckades öppnar du i stället installationsprogrammets supportinformation.
+
+<a id="ask-from-configure-or-the-panels-page"></a>
+
+## Ställ en fråga via Konfigurera eller panelens sida
+
+Öppna **Inställningar → Enheter och tjänster** i Home Assistant och välj Panel Assistant. Välj **Konfigurera** för panelens post och sedan **Fråga utvecklaren**. I versioner före 1.1.0-rc2 väljer du i stället **Skicka en rapport om den här panelen**.
+
+På panelens egen sida finns **Fråga utvecklaren** på kortet **Funktioner**. I versioner före 1.1.0-rc2 trycker du på **Skicka till utvecklaren** och sedan på **Skicka**. Om det inte går att skicka väljer du **Manuellt** för att kopiera panelens diagnostik till ett ärende.
+
+<a id="copy-the-report-instead"></a>
+
+## Kopiera rapporten i stället
+
+1. Välj **Fråga utvecklaren**, välj **Manuellt** och sedan **Bekräfta**. I versioner före 1.1.0-rc2 öppnar du i stället reparationen och väljer **Supportrapport**.
+2. Kopiera texten. Från och med Panel Assistant 1.0.7 klickar du i textrutan, väljer Markera allt och sedan Kopiera.
+3. [Skapa ett ärende](https://panel-assistant.io/go/report-issue) och klistra in rapporten. Beskriv också vad du gjorde och vad som hände.
 
 <a id="how-to-read-the-fields"></a>
 
-## Så läser du fälten
+## Så tolkar du fälten
 
-- `events[N]` visar sparade händelser i ordning, med början vid `events[0]`. En senare händelse kan handla om att ett nytt försök spärrades i stället för att beskriva det ursprungliga felet.
-- `kind` anger om händelsen kom från ett installationsförsök (`install`), ett uppdateringsförsök (`update`) eller en spärr mot ett nytt försök (`retry_hold`). `at` anger den registrerade tidpunkten när fältet finns.
-- `panel` är panelens visningsnamn eller adress. `address` är nätverksadressen som Home Assistant använde. `entry_id` identifierar integrationsposten i Home Assistant. `job_id` identifierar ett installationsförsök.
-- `reason` är det sparade resultatet eller felmeddelandet. Vid installation anger `receipt.result_code` det övergripande resultatet, och `receipt.failure_stage` anger vilket steg som pågick när felet inträffade. Om `receipt.result_subcode` finns ger det mer detaljer för felsökningen. Värdet kan ändras mellan versioner.
-- `target_version` och `artifact.*` beskriver den version som valdes för uppdateringen. `receipt.*` innehåller installationskvittot med uppgifter om målet och stegen. `exception` innehåller ett tekniskt stackspår vars sista rader ofta pekar på det omedelbara felet.
+| Fält                                                                         | Betydelse                                                                                                         |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Programvaruversioner                                                                                              |
+| `repair.issue_id`                                                            | Reparations-ID                                                                                                    |
+| `events[N]`                                                                  | Sparade händelser i tidsordning. En senare händelse kan avse ett pausat återförsök i stället för det första felet |
+| `events[*]`                                                                  | Värden som är gemensamma för flera händelser                                                                      |
+| `events.count`                                                               | Antal händelser                                                                                                   |
+| `kind`                                                                       | `install`, `update` eller `retry_hold`                                                                            |
+| `at`                                                                         | Registrerad tidpunkt, om den finns                                                                                |
+| `panel`                                                                      | Panelens namn eller adress                                                                                        |
+| `address`                                                                    | Adressen som Home Assistant använde för panelen                                                                   |
+| `entry_id`                                                                   | Integrationspost                                                                                                  |
+| `job_id`                                                                     | Installationsförsök                                                                                               |
+| `reason`                                                                     | Sparat resultat eller felmeddelande                                                                               |
+| `target_version`, `artifact.*`                                               | Version som valts för en uppdatering                                                                              |
+| `receipt.*`                                                                  | Installationsmål och information om stegen                                                                        |
+| `receipt.result_code`                                                        | Övergripande resultat                                                                                             |
+| `receipt.failure_stage`                                                      | Steget som pågick när felet inträffade                                                                            |
+| `receipt.result_subcode`                                                     | Mer specifik diagnos. Värdena kan ändras mellan versioner                                                         |
+| `exception`                                                                  | Teknisk information om felet. De sista raderna visar ofta vad som gick fel just då                                |
+| `note:`                                                                      | Hur mycket som togs bort för att rapporten skulle få plats i ett enda GitHub-ärende                               |
 
-Installationsresultatet `authorization_failed` betyder att Home Assistant inte kunde få behörighet att hantera panelen. `preflight_rejected` betyder att panelen inte klarade kontrollerna före installationen. `artifact_rejected` betyder att den valda appfilen inte godtogs. `transport_failed` betyder att kommunikationen med panelen misslyckades. `install_failed` och `launch_failed` anger fel vid installation respektive start av appen. `health_check_failed` betyder att appen inte klarade kontrollen efter installationen. `ambiguous_mutation` eller `verification_required` betyder att Home Assistant inte kunde verifiera panelens tillstånd. Kontrollera panelen innan du försöker igen. Vid en uppdatering eller ett nytt försök kan `reason` i stället innehålla ett beskrivande felmeddelande.
+<a id="installation-results"></a>
+
+### Installationsresultat
+
+Leta upp ditt värde för `receipt.result_code` nedan. Vid en uppdatering eller ett återförsök kan ett meddelande i stället visas i `reason`.
+
+| Resultat                                      | Betydelse                                                  |
+| --------------------------------------------- | ---------------------------------------------------------- |
+| `authorization_failed`                        | Home Assistant fick inte behörighet att arbeta med panelen |
+| `preflight_rejected`                          | Kontrollerna före installationen misslyckades              |
+| `artifact_rejected`                           | Appfilen godkändes inte                                    |
+| `transport_failed`                            | Kommunikationen med panelen misslyckades                   |
+| `install_failed`                              | Installationssteget misslyckades                           |
+| `launch_failed`                               | Steget för att starta appen misslyckades                   |
+| `health_check_failed`                         | Kontrollen efter installationen misslyckades               |
+| `ambiguous_mutation`, `verification_required` | Home Assistant kunde inte bekräfta panelens tillstånd      |
+
+Efter `ambiguous_mutation` eller `verification_required` ska du [kontrollera panelen](/sv/manage/troubleshooting/#the-install-may-have-changed-the-panel) innan du försöker igen. För övriga resultat anger [Reparationer](/sv/home-assistant/repairs/#installer-failure) vad du behöver åtgärda och när du kan försöka igen.
 
 <a id="ask-an-ai-assistant-to-help-read-it"></a>
 
-## Be en AI-assistent om hjälp att läsa rapporten
+## Be en AI-assistent om hjälp att tolka rapporten
 
-Kopiera texten nedan och klistra in den granskade rapporten efter den. En assistent kan förklara vad som framgår av rapporten och föreslå kontroller. Panelens aktuella tillstånd går bara att fastställa genom att kontrollera panelen.
+Kopiera den här instruktionen. Granska rapporten och klistra sedan in den efter instruktionen. Rapporten visar inte panelens aktuella tillstånd.
 
 ```text
-Jag behöver hjälp att förstå en supportrapport för Panel Assistant från Lagningar i Home Assistant. Panel Assistant är en integration för Home Assistant som installerar eller uppdaterar en app på en väggpanel med Android. Rapporten är ett textblock med exakta fältnamn med punktnotation och exakta värden. Den börjar med panel_assistant.version och panel_assistant.build, följt av home_assistant.version och lagningens ID i repair.issue_id. Sparade händelser för installationer, uppdateringar eller spärrade nya försök visas under events[N], med början vid events[0]. I en förkortad kopia anger events.count antalet händelser. Den senaste händelsen visas i detalj. Tidigare händelser sammanfattas och kan ta upp målversionen och den sista raden i undantagets stackspår om den skiljer sig från motsvarande rad i den senaste händelsen. Gemensamma värden kan visas en gång under events[*]. Om den förkortade kopian var för lång kan loggen eller stackspåret för den senaste händelsen ha kortats ned.
+Jag behöver hjälp att förstå en supportrapport för Panel Assistant från Reparationer i Home Assistant. Panel Assistant är en integration för Home Assistant som installerar eller uppdaterar en app på en väggmonterad Android-panel. Rapporten är ett textblock med exakta punktseparerade fältnamn och värden. Sparade händelser för installationer, uppdateringar eller pausade återförsök visas under events[N], med början på events[0]. I en kompakt kopia visas bara den senaste händelsen i detalj, tidigare händelser sammanfattas och gemensamma värden kan visas en enda gång under events[*]. Loggen eller stackspårningen för den senaste händelsen kan vara förkortad.
 
-Förklara på enkel svenska vad som hände, i tidsordning. Ange orsaken till felet, vilket installationssteg som pågick om receipt.failure_stage finns och vilka uppgifter i rapporten som bäst stöder slutsatsen. Använd receipt.result_subcode som en felsökningsdetalj. Värdet är ingen garanterad offentlig felkod. Håll isär observerade fakta och antaganden. Föreslå säkra kontroller som jag kan göra i Home Assistant eller på panelen. Om det är oklart vad som är installerat på panelen, föreslå ingen ominstallation, rensning av data eller nytt försök förrän det har kontrollerats. Berätta vilka uppgifter som saknas och vad jag bör ta med i ett GitHub-ärende. Återge inga privata adresser eller identifierare i ditt svar.
+Förklara med enkla ord och i tidsordning vad som hände. Ange orsaken till felet, vilket installationssteg det gäller om receipt.failure_stage finns med och vad i rapporten som ger starkast stöd för slutsatsen. Behandla receipt.result_subcode som diagnostisk information och utgå inte från att det är en offentlig felkod. Skilj mellan observerade fakta och gissningar. Föreslå säkra kontroller som jag kan göra i Home Assistant eller på panelen. Om det råder osäkerhet om installationens tillstånd på panelen ska du inte föreslå att jag installerar om, rensar data eller försöker igen förrän tillståndet har kontrollerats. Berätta vilken information som saknas och vad jag bör ta med i ett GitHub-ärende. Upprepa inte privata adresser eller identifierare i svaret.
 
-Supportrapport
+Supportrapport:
 ```

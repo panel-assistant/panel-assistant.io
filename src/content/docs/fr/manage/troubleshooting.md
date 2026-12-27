@@ -1,7 +1,7 @@
 ---
 title: Dépannage
 description: Les problèmes courants d’un panneau mural et les premiers points à vérifier.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Si aucune section ci-dessous ne correspond à votre problème, ouvrez le rapport du panneau :
@@ -83,7 +83,7 @@ Home Assistant peut indiquer qu’une autre version compilée de l’application
 
 Le message indique que l’installation a peut-être modifié le panneau, qu’elle ne s’est pas terminée ou qu’elle n’a pas pu être confirmée ou vérifiée. Il peut aussi indiquer que l’installateur « s’est arrêté avec un résultat non reconnu » ou que Home Assistant ne peut pas garantir qu’il est sûr de continuer.
 
-Ne relancez pas encore l’installation automatique. Dans une réparation, choisissez **Réessayer** uniquement après avoir vérifié le panneau et le **Rapport d’assistance**. Regardez le panneau :
+Ne relancez pas encore l’installation automatique. Dans une réparation, sélectionnez **Réessayer** uniquement après avoir vérifié le panneau et le [rapport d’assistance](/fr/home-assistant/support-report/). Regardez le panneau :
 
 - **Panel Assistant s’affiche ou s’ouvre depuis la liste des applications :** suivez [la section précédente](#installed-but-not-started-or-checked) pour le connecter.
 - **Panel Assistant n’est pas sur le panneau :** demandez de l’aide dans les [tickets de l’intégration](https://github.com/panel-assistant/ha-integration/issues). Indiquez le modèle du panneau, la version que vous avez choisie, le message complet et les lignes du journal de Home Assistant contenant `panel_assistant`.

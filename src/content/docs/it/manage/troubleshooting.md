@@ -1,7 +1,7 @@
 ---
 title: Risoluzione dei problemi
 description: I problemi più comuni di un pannello a parete e dove cercare per prima cosa.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Se nessuna delle sezioni seguenti descrive il tuo problema, apri il rapporto del pannello:
@@ -85,7 +85,7 @@ Home Assistant potrebbe segnalare che sul pannello è già installata una build 
 
 Il messaggio dice che l’installazione potrebbe aver modificato il pannello, che non è stata completata o che non è stato possibile confermarla o verificarla. Oppure dice che il programma di installazione si è "interrotto con un risultato non riconosciuto" o che Home Assistant non può accertare che sia sicuro continuare.
 
-Non riprovare ancora l’installazione automatica. In una Riparazione, scegli **Riprova** solo dopo aver controllato il pannello e il **Rapporto di assistenza**. Guarda il pannello:
+Per ora non ritentare l'installazione automatica. Nella schermata della riparazione, scegli **Riprova** solo dopo aver controllato il pannello e il [rapporto di supporto](/it/home-assistant/support-report/). Osserva il pannello:
 
 - **Panel Assistant è visibile o si apre dall’elenco delle app:** segui [la sezione precedente](#installed-but-not-started-or-checked) per connetterlo.
 - **Panel Assistant non è sul pannello:** chiedi aiuto nelle [segnalazioni dell’integrazione](https://github.com/panel-assistant/ha-integration/issues). Includi il modello del pannello, la versione che hai scelto, il messaggio completo e le righe del registro di Home Assistant che contengono `panel_assistant`.

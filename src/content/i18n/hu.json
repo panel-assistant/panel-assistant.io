@@ -234,7 +234,7 @@
   "sidebar.rescue_panel": "Lefagyott panel helyreállítása",
   "sidebar.slow_dashboard": "Lassú irányítópult",
   "sidebar.update_webview": "A WebView frissítése",
-  "sidebar.send_support_report": "Jelentés küldése az ügyfélszolgálatnak",
+  "sidebar.send_support_report": "Kérdezd a fejlesztőt",
   "sidebar.remove_panel_assistant": "A Panel Assistant eltávolítása",
   "sidebar.firmware_root": "Firmware és root-hozzáférés",
   "sidebar.firmware_versions": "Firmware-verziók",

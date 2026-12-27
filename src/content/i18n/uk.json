@@ -240,7 +240,7 @@
   "sidebar.rescue_panel": "Відновлення панелі, що зависла",
   "sidebar.slow_dashboard": "Повільна робота інформаційної панелі",
   "sidebar.update_webview": "Оновлення WebView",
-  "sidebar.send_support_report": "Надсилання звіту до служби підтримки",
+  "sidebar.send_support_report": "Звернутися до розробника",
   "sidebar.remove_panel_assistant": "Видалення Panel Assistant",
   "sidebar.firmware_root": "Прошивка та root-доступ",
   "sidebar.firmware_versions": "Версії прошивки",

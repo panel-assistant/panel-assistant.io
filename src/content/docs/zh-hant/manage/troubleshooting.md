@@ -1,7 +1,7 @@
 ---
 title: 疑難排解
 description: 壁掛面板的常見問題，以及遇到問題時該從哪裡查起。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 如果下方各節都不符合你遇到的問題，請開啟面板本身的報告：
@@ -83,7 +83,7 @@ Home Assistant 可能會顯示面板上已有不同的建置版本。若是如�
 
 訊息表示安裝可能已變更面板、安裝未完成，或無法確認或驗證安裝結果。也可能顯示安裝程式「已停止並回報無法辨識的結果」，或 Home Assistant 無法確認是否能安全繼續。
 
-請先不要重試自動安裝。在「修復」中，請先檢查面板和 **支援報告**，再選擇 **重試**。請查看面板：
+請先不要重試自動安裝。務必先檢查面板和[支援報告](/zh-hant/home-assistant/support-report/)，再於修復項目中選擇**再試一次**。請查看面板：
 
 - **畫面正顯示 Panel Assistant，或可從應用程式清單開啟：** 請依照[上一節](#installed-but-not-started-or-checked)的說明連線。
 - **面板上沒有 Panel Assistant：** 請到[整合的問題追蹤區](https://github.com/panel-assistant/ha-integration/issues)尋求協助。請提供面板機型、你選擇的版本、完整訊息，以及 Home Assistant 日誌中含有 `panel_assistant` 的各行記錄。

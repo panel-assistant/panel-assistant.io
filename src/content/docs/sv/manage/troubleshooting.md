@@ -1,7 +1,7 @@
 ---
 title: Felsökning
 description: Vanliga problem med väggpaneler och var du börjar felsöka.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Om inget av avsnitten nedan stämmer med ditt problem öppnar du panelens egen rapport:
@@ -83,7 +83,7 @@ Home Assistant kan meddela att panelen redan har en annan byggversion. Öppna i 
 
 I meddelandet står det att installationen kan ha ändrat panelen, att den inte slutfördes eller att den inte kunde bekräftas eller verifieras. Det kan också stå att installationsprogrammet ”stannade med ett okänt resultat” eller att Home Assistant inte kan fastställa att det är säkert att fortsätta.
 
-Försök inte installera automatiskt igen än. I en reparation ska du välja **Försök igen** först när du har kontrollerat panelen och **Supportrapporten**. Titta på panelen:
+Vänta med att försöka installera automatiskt igen. Välj **Försök igen** i en reparation först när du har kontrollerat panelen och [supportrapporten](/sv/home-assistant/support-report/). Titta på panelen:
 
 - **Panel Assistant visas eller går att öppna från applistan:** följ [avsnittet ovan](#installed-but-not-started-or-checked) för att ansluta appen.
 - **Panel Assistant finns inte på panelen:** be om hjälp i [integrationens ärenden](https://github.com/panel-assistant/ha-integration/issues). Ange panelmodell, den version du valde, hela meddelandet och de loggrader i Home Assistant som innehåller `panel_assistant`.

@@ -1,47 +1,114 @@
 ---
-title: Comprendre un rapport d'assistance
-description: Comprendre un échec d'installation ou de mise à jour de Panel Assistant et partager le rapport lorsque vous demandez de l'aide.
-sourceCommit: 9d098839121f176fd5c9e1c6a182c752fd4cfba5
+title: 'Contacter le développeur'
+description: 'Contactez le développeur au sujet d’un problème ou d’une idée et découvrez le contenu du rapport.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-Lorsqu’une installation réseau ou une mise à jour de l’application du panneau échoue, ouvrez l’élément correspondant sous **Paramètres → Système → Corrections** dans Home Assistant et choisissez **Rapport d'assistance**. Le rapport conserve les noms et valeurs exacts des champs dans un bloc de texte que vous pouvez copier. Il commence par `panel_assistant.version` et `panel_assistant.build`, suivis de `home_assistant.version` et de Repair ID dans `repair.issue_id`. Les événements enregistrés apparaissent sous `events[N]`, où `N` commence à 0.
+À partir de la version 1.1.0-rc2, **Contacter le développeur** permet de signaler un problème, de proposer une idée ou d’envoyer un remerciement directement à la personne qui développe Panel Assistant. Cette option se trouve dans la barre latérale de Panel Assistant, dans les réparations, dans le menu **Configurer** d’un panneau et sur la page du panneau lui-même.
 
-À partir de Panel Assistant 1.0.7, le rapport s’affiche dans une zone de texte. Cliquez dans la zone, choisissez « Tout sélectionner », puis « Copier ». La copie détaille l’événement le plus récent et résume les événements précédents en indiquant leur horodatage, leur type et leur motif lorsque ces informations sont disponibles. Un résumé peut aussi donner la version cible et la dernière ligne de l’exception si celle-ci diffère de celle de l’événement le plus récent. Les valeurs communes peuvent n’apparaître qu’une fois, sous `events[*]`. `events.count` indique le nombre d’événements. Si la copie reste trop longue pour tenir dans un seul ticket GitHub, elle peut omettre les lignes les plus anciennes du journal du panneau pour l’événement le plus récent, puis raccourcir le début de sa trace si nécessaire. Une ligne `note:` indique la quantité de texte ainsi retirée.
+<a id="ask-from-the-sidebar"></a>
 
-## Envoyer le rapport au développeur
+## Contacter le développeur depuis la barre latérale
 
-La même correction propose aussi l’option **Envoyer au développeur**. Elle envoie le rapport complet, avec tous les événements et chacun de leurs champs, au développeur de Panel Assistant par un canal privé où seul le développeur peut le lire. Elle affiche ensuite une référence comme `PA-482913`. Dans un [nouveau ticket](https://panel-assistant.io/go/report-issue) ou sur Discord, communiquez uniquement cette référence et précisez ce que vous faisiez et ce qui s’est passé sur le panneau. L’envoi est facultatif. La référence est utile une fois que vous l’avez communiquée au développeur.
+1. Ouvrez **Panel Assistant** dans la barre latérale de Home Assistant et choisissez le panneau concerné par votre demande. Pour tout autre sujet, restez sur **Tous les panneaux**.
+2. Sélectionnez **Contacter le développeur**. Sur un téléphone, cette option se trouve dans le menu **⋮**.
+3. Rédigez votre message, laissez **Automatique** sélectionné, puis sélectionnez **Envoyer**.
+4. Notez la référence, par exemple `PA-482913`. Mentionnez-la sur [GitHub](https://panel-assistant.io/go/report-issue) ou [Discord](https://panel-assistant.io/go/discord) si vous souhaitez une réponse. Les envois sont anonymes. C’est grâce à cette référence que le développeur retrouve le vôtre.
 
-À partir de Panel Assistant 1.0.7, certaines corrections proposent aussi l’option **Envoyer au développeur** pour des échecs autres que ceux d’installation ou de mise à jour. Si la correction ne propose pas d’envoi ou si aucune correction ne décrit le problème, ouvrez Panel Assistant dans **Paramètres → Appareils et services** dans Home Assistant. Sur l’entrée du panneau, choisissez **Configurer**, puis **Envoyer un rapport concernant ce panneau**. Lorsque vous confirmez l’envoi, Panel Assistant inclut les diagnostics du panneau et les dernières lignes de son journal s’il peut les récupérer.
+Seule la barre latérale propose un champ de saisie de message. Vous devez avoir les droits d’administration de Home Assistant. Les autres utilisateurs voient à la place un lien vers GitHub.
 
-Avec Panel Assistant 1.0.7, vous pouvez également envoyer un rapport depuis la page d’état du panneau. Choisissez **Visiter** depuis la page de l’appareil correspondant au panneau dans Home Assistant. Sur la carte **Fonctionnalités**, cliquez sur **Envoyer au développeur**, puis sur **Envoyer**. Si le panneau peut transmettre le rapport à Panel Assistant, l’intégration l’envoie et le panneau n’a pas besoin de son propre accès à Internet. Sinon, le panneau tente d’envoyer le rapport directement et doit pouvoir accéder à Internet. En cas d’échec de l’envoi, téléchargez les diagnostics depuis la même carte et joignez-les à un ticket.
+<a id="what-is-in-the-report"></a>
 
-Dans Panel Assistant 1.1, si vous sélectionnez **Valider** dans une réparation et que la page reste ouverte avec un message d’erreur, vous pouvez choisir **Réessayer**, **Envoyer au développeur** ou **Rapport d'assistance** sur cette même page.
+## Contenu du rapport
 
-En cas d’échec d’une [installation par USB](/fr/install/install-over-usb/), ouvrez plutôt les détails d’assistance de l’installateur.
+| Origine de la demande                  | Contenu du rapport                                                                                                                             |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Un panneau dont la page s’ouvre        | Les données de diagnostic du panneau : matériel, versions des logiciels, état actuel et dernières lignes du journal, si elles sont disponibles |
+| Un panneau dont la page ne s’ouvre pas | Les dernières informations dont disposait Home Assistant sur la connexion du panneau                                                           |
+| **Tous les panneaux**                  | Les versions de Panel Assistant et de Home Assistant                                                                                           |
+| Une réparation                         | L’historique complet de cet échec, y compris tous les événements enregistrés                                                                   |
 
-Lisez le rapport copié avant de le coller dans un espace public. Il peut contenir l'adresse d'un panneau, des identifiants d'appareils, des détails sur la version publiée et une trace d'exception. Supprimez tout ce que vous ne souhaitez pas publier dans un ticket public. Si possible, conservez le motif de l'échec et les détails associés ; ils aident à expliquer ce qui s'est passé.
+<a id="ask-about-a-failed-installation-or-update"></a>
 
-Si vous préférez ne pas envoyer le rapport, [ouvrez un ticket pour l'intégration Home Assistant](https://panel-assistant.io/go/report-issue) et collez le rapport copié dans le corps du ticket. Précisez ce que vous faisiez, ce que vous attendiez et ce qui s'est passé sur le panneau. Si le panneau est accessible, le [téléchargement de ses diagnostics](/fr/manage/troubleshooting/) peut apporter davantage de contexte.
+## Contacter le développeur en cas d’échec d’une installation ou d’une mise à jour
 
-## Comment lire les champs
+1. Dans Home Assistant, ouvrez **Paramètres → Système → Réparations** et sélectionnez l’élément en échec.
+2. Choisissez **Contacter le développeur**, laissez **Automatique** sélectionné, puis sélectionnez **Valider**. Avant la version 1.1.0-rc2, choisissez plutôt **Envoyer au développeur**. Si vous utilisez une version antérieure à 1.0.7, [copiez le rapport](#copy-the-report-instead).
+3. Indiquez la référence dans un [nouveau ticket](https://panel-assistant.io/go/report-issue) ou sur [Discord](https://panel-assistant.io/go/discord). Précisez ce que vous faisiez et ce qui s’est passé sur le panneau.
 
-- `events[N]` présente les événements enregistrés dans l'ordre, en commençant par `events[0]`. Un événement ultérieur peut décrire une nouvelle tentative mise en attente plutôt que l'échec initial.
-- `kind` indique si l'événement provient d'une tentative de type `install`, `update` ou `retry_hold`. `at`, lorsqu'il est présent, correspond à l'heure enregistrée.
-- `panel` est le nom affiché ou l'adresse du panneau ; `address` est la cible réseau utilisée par Home Assistant. `entry_id` identifie l'entrée de l'intégration Home Assistant. `job_id` identifie une tentative d'installation.
-- `reason` est le résultat enregistré ou le message d'erreur. Pour une installation, `receipt.result_code` indique le résultat général et `receipt.failure_stage` précise l'étape en cours au moment de l'échec. Un `receipt.result_subcode`, s'il est présent, affine le diagnostic ; sa valeur peut changer d'une version publiée à l'autre.
-- `target_version` et `artifact.*` décrivent la version publiée choisie pour une mise à jour. `receipt.*` contient le compte rendu d'installation, avec les détails de la cible et des étapes. `exception` est une trace technique ; ses dernières lignes indiquent souvent l'échec immédiat.
+En cas d’échec d’une [installation par USB](/fr/install/install-over-usb/), ouvrez plutôt les informations d’assistance du programme d’installation.
 
-Le résultat d'installation `authorization_failed` signifie que Home Assistant n'a pas pu obtenir l'autorisation d'intervenir sur le panneau. `preflight_rejected` signifie que le panneau n'a pas réussi les vérifications préalables à l'installation. `artifact_rejected` signifie que le fichier d'application sélectionné n'a pas été accepté. `transport_failed` signifie que la communication avec le panneau a échoué. `install_failed` et `launch_failed` désignent respectivement les étapes d'installation et de démarrage de l'application. `health_check_failed` signifie que l'application n'a pas réussi la vérification après installation. `ambiguous_mutation` ou `verification_required` signifie que Home Assistant n'a pas pu établir avec certitude l'état du panneau ; inspectez le panneau avant une nouvelle tentative. Une mise à jour ou une nouvelle tentative peut à la place afficher un message d'erreur descriptif dans `reason`.
+<a id="ask-from-configure-or-the-panels-page"></a>
 
-## Demander à un assistant IA de vous aider à le lire
+## Demander de l’aide depuis Configurer ou la page du panneau
 
-Copiez cette consigne, puis collez à sa suite le rapport que vous avez relu. Un assistant peut expliquer les éléments du rapport et proposer des vérifications, mais il ne peut pas connaître l'état actuel du panneau à partir du rapport seul.
+Dans Home Assistant, ouvrez **Paramètres → Appareils et services**, sélectionnez Panel Assistant, choisissez **Configurer** dans l’entrée du panneau, puis **Contacter le développeur**. Avant la version 1.1.0-rc2, choisissez plutôt **Envoyer un rapport sur ce panneau**.
+
+Sur la page du panneau, **Contacter le développeur** se trouve sur la carte **Fonctionnalités**. Avant la version 1.1.0-rc2, appuyez sur **Envoyer au développeur**, puis sur **Envoyer**. Si l’envoi échoue, sélectionnez **Manuel** pour copier les données de diagnostic du panneau dans un ticket.
+
+<a id="copy-the-report-instead"></a>
+
+## Copier le rapport au lieu de l’envoyer
+
+1. Choisissez **Contacter le développeur**, sélectionnez **Manuel**, puis **Valider**. Avant la version 1.1.0-rc2, ouvrez plutôt la réparation et choisissez **Rapport d’assistance**.
+2. Copiez le texte. À partir de Panel Assistant 1.0.7, cliquez dans la zone de texte, choisissez Tout sélectionner, puis Copier.
+3. [Ouvrez un ticket](https://panel-assistant.io/go/report-issue) et collez-y le rapport. Précisez ce que vous faisiez et ce qui s’est passé.
+
+<a id="how-to-read-the-fields"></a>
+
+## Comment interpréter les champs
+
+| Champ                                                                        | Signification                                                                                                                                        |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Versions des logiciels                                                                                                                               |
+| `repair.issue_id`                                                            | Identifiant de la réparation                                                                                                                         |
+| `events[N]`                                                                  | Événements enregistrés par ordre chronologique. Un événement ultérieur peut correspondre à une nouvelle tentative suspendue et non à l’échec initial |
+| `events[*]`                                                                  | Valeurs communes à plusieurs événements                                                                                                              |
+| `events.count`                                                               | Nombre d’événements                                                                                                                                  |
+| `kind`                                                                       | `install`, `update` ou `retry_hold`                                                                                                                  |
+| `at`                                                                         | Heure enregistrée, si disponible                                                                                                                     |
+| `panel`                                                                      | Nom ou adresse du panneau                                                                                                                            |
+| `address`                                                                    | Adresse utilisée par Home Assistant pour accéder au panneau                                                                                          |
+| `entry_id`                                                                   | Entrée de l’intégration                                                                                                                              |
+| `job_id`                                                                     | Tentative d’installation                                                                                                                             |
+| `reason`                                                                     | Résultat ou message d’erreur enregistré                                                                                                              |
+| `target_version`, `artifact.*`                                               | Version sélectionnée pour une mise à jour                                                                                                            |
+| `receipt.*`                                                                  | Cible de l’installation et détails des étapes                                                                                                        |
+| `receipt.result_code`                                                        | Résultat général                                                                                                                                     |
+| `receipt.failure_stage`                                                      | Étape en cours au moment de l’échec                                                                                                                  |
+| `receipt.result_subcode`                                                     | Diagnostic plus précis. Les valeurs peuvent changer d’une version à l’autre                                                                          |
+| `exception`                                                                  | Détails techniques de l’erreur. Les dernières lignes indiquent souvent ce qui a échoué dans l’immédiat                                               |
+| `note:`                                                                      | Quantité de contenu supprimée pour que le rapport tienne dans un seul ticket GitHub                                                                  |
+
+<a id="installation-results"></a>
+
+### Résultats de l’installation
+
+Recherchez ci-dessous la valeur de `receipt.result_code`. En cas de mise à jour ou de nouvelle tentative, un message peut apparaître à la place dans `reason`.
+
+| Résultat                                      | Signification                                                            |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| `authorization_failed`                        | Home Assistant n’a pas obtenu l’autorisation d’intervenir sur le panneau |
+| `preflight_rejected`                          | Échec des vérifications préalables à l’installation                      |
+| `artifact_rejected`                           | Fichier de l’application refusé                                          |
+| `transport_failed`                            | Échec de la communication avec le panneau                                |
+| `install_failed`                              | Échec de l’étape d’installation                                          |
+| `launch_failed`                               | Échec de l’étape de démarrage de l’application                           |
+| `health_check_failed`                         | Échec de la vérification après l’installation                            |
+| `ambiguous_mutation`, `verification_required` | Home Assistant n’a pas pu confirmer l’état du panneau                    |
+
+Après un résultat `ambiguous_mutation` ou `verification_required`, [vérifiez l’état du panneau](/fr/manage/troubleshooting/#the-install-may-have-changed-the-panel) avant toute nouvelle tentative. Pour les autres résultats, la rubrique [Réparations](/fr/home-assistant/repairs/#installer-failure) indique ce qu’il faut corriger et quand réessayer.
+
+<a id="ask-an-ai-assistant-to-help-read-it"></a>
+
+## Demander à un assistant IA de vous aider à interpréter le rapport
+
+Copiez cette consigne, relisez votre rapport, puis collez-le à la suite de la consigne. Le rapport n’indique pas l’état actuel du panneau.
 
 ```text
-I need help understanding a Panel Assistant support report from Home Assistant Repairs. Panel Assistant is a Home Assistant integration that installs or updates an app on an Android wall panel. The report is a text block with exact dotted field names and values. It starts with panel_assistant.version and panel_assistant.build, followed by home_assistant.version and the Repair ID in repair.issue_id. Saved install, update, or retry-hold events appear under events[N], starting at events[0]. In a compact copy, events.count gives the number of events and the newest event is shown in detail. Earlier events are summarized and may include the target version and a final exception line that differs from the newest event's. Shared values can appear once under events[*]. If the compact copy was too long, the newest event's log or traceback may be shortened.
+J’ai besoin d’aide pour comprendre un rapport d’assistance de Panel Assistant provenant de la rubrique Réparations de Home Assistant. Panel Assistant est une intégration de Home Assistant qui installe ou met à jour une application sur un panneau mural Android. Le rapport est un bloc de texte qui contient les noms exacts des champs en notation pointée et leurs valeurs. Les événements enregistrés lors d’une installation, d’une mise à jour ou de la suspension d’une nouvelle tentative figurent sous events[N], le premier étant events[0]. Dans une copie compacte, seul l’événement le plus récent est détaillé, les événements antérieurs sont résumés et les valeurs communes peuvent n’apparaître qu’une seule fois sous events[*]. Le journal ou la trace des appels de l’événement le plus récent peuvent être tronqués.
 
-Explain in plain language what happened, in time order. Identify the failure reason, the installation step if receipt.failure_stage is present, and the strongest evidence in the report. Treat receipt.result_subcode as diagnostic detail, not as a guaranteed public error code. Distinguish observed facts from guesses. Suggest safe checks I can make in Home Assistant or on the panel. If the panel's installed state is uncertain, do not suggest reinstalling, clearing data, or retrying until that state is checked. Tell me what information is missing and what to include in a GitHub issue. Do not repeat private addresses or identifiers in your answer.
+Explique-moi en termes simples ce qui s’est passé, par ordre chronologique. Indique la cause de l’échec, l’étape d’installation si receipt.failure_stage est présent et les éléments du rapport les plus probants. Considère receipt.result_subcode comme une précision de diagnostic, sans supposer qu’il s’agit d’un code d’erreur public garanti. Distingue les faits observés des hypothèses. Propose des vérifications que je peux effectuer sans risque dans Home Assistant ou sur le panneau. Si l’état de l’installation sur le panneau est incertain, ne propose pas de réinstaller l’application, d’effacer les données ni de réessayer tant que cet état n’a pas été vérifié. Indique-moi les informations manquantes et les éléments à inclure dans un ticket GitHub. Ne reprends aucune adresse privée ni aucun identifiant privé dans ta réponse.
 
-Support report:
+Rapport d’assistance :
 ```

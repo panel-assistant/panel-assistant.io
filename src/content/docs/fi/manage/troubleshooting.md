@@ -1,7 +1,7 @@
 ---
 title: Vianmääritys
 description: Seinäpaneelin yleisimmät ongelmat ja mistä niiden selvittäminen kannattaa aloittaa.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Jos mikään alla olevista kohdista ei vastaa ongelmaasi, avaa paneelin oma raportti:
@@ -83,7 +83,7 @@ Home Assistant saattaa ilmoittaa, että paneelissa on jo eri koontiversio. Avaa 
 
 Ilmoituksen mukaan asennus on saattanut muuttaa paneelia, asennus jäi kesken tai sen onnistumista ei voitu vahvistaa tai todentaa. Ilmoituksessa voi myös lukea, että asennusohjelma ”pysähtyi tunnistamattomaan tulokseen” tai ettei Home Assistant pysty varmistamaan, että jatkaminen on turvallista.
 
-Älä vielä yritä automaattista asennusta uudelleen. Valitse Korjaukset-näkymässä **Yritä uudelleen** vasta, kun olet tarkistanut paneelin ja **Tukiraportin**. Katso, mitä paneelissa näkyy:
+Älä vielä yritä automaattista asennusta uudelleen. Valitse korjauksessa **Yritä uudelleen** vasta, kun olet tarkistanut paneelin ja [tukiraportin](/fi/home-assistant/support-report/). Katso paneelia:
 
 - **Panel Assistant näkyy näytöllä tai avautuu sovellusluettelosta:** muodosta yhteys [edellisen kohdan ohjeiden](#installed-but-not-started-or-checked) mukaan.
 - **Paneelissa ei ole Panel Assistantia:** pyydä apua [integraation ongelmailmoituksissa](https://github.com/panel-assistant/ha-integration/issues). Kerro paneelin malli ja valitsemasi versio. Liitä mukaan koko ilmoitus sekä Home Assistantin lokirivit, joilla esiintyy `panel_assistant`.

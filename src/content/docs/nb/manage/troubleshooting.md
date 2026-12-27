@@ -1,7 +1,7 @@
 ---
 title: Feilsøking
 description: Vanlige problemer med veggpaneler og hvor du bør lete etter årsaken først.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Hvis ingen av avsnittene nedenfor passer til problemet ditt, åpner du panelets egen rapport:
@@ -83,7 +83,7 @@ Home Assistant kan melde at panelet allerede har en annen utgave av appen. I så
 
 Meldingen sier at installasjonen kan ha endret panelet, at den ikke ble fullført, eller at den ikke kunne bekreftes eller verifiseres. Det kan også stå at installasjonsprogrammet «stoppet med et ukjent resultat», eller at Home Assistant ikke kan fastslå at det er trygt å fortsette.
 
-Vent med å prøve automatisk installasjon på nytt. I en reparasjon skal du velge **Prøv igjen** først etter at du har sjekket panelet og **Støtterapport**. Se på panelet:
+Ikke prøv den automatiske installasjonen på nytt ennå. I en reparasjon skal du bare velge **Prøv igjen** etter at du har sjekket panelet og [støtterapporten](/nb/home-assistant/support-report/). Se på panelet:
 
 - **Panel Assistant vises eller kan åpnes fra applisten:** Følg [avsnittet ovenfor](#installed-but-not-started-or-checked) for å koble til appen.
 - **Panel Assistant finnes ikke på panelet:** Be om hjelp i [sakene for integrasjonen](https://github.com/panel-assistant/ha-integration/issues). Ta med panelmodellen, versjonen du valgte, hele meldingen og linjene i Home Assistant-loggen som inneholder `panel_assistant`.

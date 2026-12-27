@@ -239,7 +239,7 @@
   "sidebar.rescue_panel": "Rädda en panel som har hängt sig",
   "sidebar.slow_dashboard": "Långsam instrumentpanel",
   "sidebar.update_webview": "Uppdatera WebView",
-  "sidebar.send_support_report": "Skicka en supportrapport",
+  "sidebar.send_support_report": "Fråga utvecklaren",
   "sidebar.remove_panel_assistant": "Ta bort Panel Assistant",
   "sidebar.firmware_root": "Fast programvara och rootåtkomst",
   "sidebar.firmware_versions": "Versioner av fast programvara",

@@ -1,7 +1,7 @@
 ---
 title: Resolução de problemas
 description: Os problemas mais comuns num painel de parede e o que verificar primeiro.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Se nenhuma das secções abaixo corresponder ao seu problema, abra o relatório do próprio painel:
@@ -83,7 +83,7 @@ O Home Assistant pode indicar que o painel já tem uma compilação diferente. N
 
 A mensagem indica que a instalação pode ter alterado o painel, que não foi concluída ou que não foi possível confirmá-la ou verificá-la. Também pode indicar que o instalador «parou com um resultado não reconhecido» ou que o Home Assistant não consegue confirmar que é seguro prosseguir.
 
-Não volte já a tentar a instalação automática. Numa Reparação, selecione **Tentar novamente** só depois de verificar o painel e o **Relatório de suporte**. Veja o que aparece no painel:
+Para já, não volte a tentar a instalação automática. Numa Reparação, selecione **Tentar novamente** só depois de verificar o painel e o [relatório de suporte](/pt-pt/home-assistant/support-report/). Observe o painel:
 
 - **O Panel Assistant está visível ou abre a partir da lista de aplicações:** siga a [secção anterior](#installed-but-not-started-or-checked) para o ligar.
 - **O Panel Assistant não está no painel:** peça ajuda na [lista de problemas da integração](https://github.com/panel-assistant/ha-integration/issues). Inclua o modelo do painel, a versão que escolheu, a mensagem completa e as linhas do registo do Home Assistant que contêm `panel_assistant`.

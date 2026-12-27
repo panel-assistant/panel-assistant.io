@@ -234,7 +234,7 @@
   "sidebar.rescue_panel": "Recuperar un panel bloqueado",
   "sidebar.slow_dashboard": "Panel de control lento",
   "sidebar.update_webview": "Actualizar WebView",
-  "sidebar.send_support_report": "Enviar un informe al servicio técnico",
+  "sidebar.send_support_report": "Consultar al desarrollador",
   "sidebar.remove_panel_assistant": "Eliminar Panel Assistant",
   "sidebar.firmware_root": "Firmware y acceso root",
   "sidebar.firmware_versions": "Versiones de firmware",

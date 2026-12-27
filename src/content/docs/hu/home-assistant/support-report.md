@@ -1,52 +1,114 @@
 ---
-title: A támogatási jelentés értelmezése
-description: A Panel Assistant telepítési vagy frissítési hibájának értelmezése és a jelentés megosztása segítségkéréskor.
+title: 'Kérdezd a fejlesztőt'
+description: 'Kérdezd a fejlesztőt egy problémáról vagy ötletről, és nézd meg, mit tartalmaz a jelentés.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-Ha egy hálózati telepítés vagy a panelalkalmazás frissítése sikertelen, nyisd meg a hozzá tartozó bejegyzést a Home Assistant **Beállítások → Rendszer → Javítások** (<span lang="en">**Settings → System → Repairs**</span>) menüjében, és válaszd a **Támogatási jelentés** (<span lang="en">**Support report**</span>) lehetőséget. A jelentés másolható szöveg, amelyben a mezőnevek és az értékek pontosan szerepelnek. A `panel_assistant.version` és a `panel_assistant.build` mezővel kezdődik. Utánuk következik a `home_assistant.version`, majd a javítás azonosítója a `repair.issue_id` mezőben. A mentett események az `events[N]` alatt szerepelnek, ahol `N` 0-tól indul. A Panel Assistant 1.0.7-es verziójában az integráció és a panelalkalmazás a zárójelben szereplő angol feliratokat használja. A magyar feliratok az 1.1-es előzetes verzióban jelennek meg, ha a magyar nyelv van kiválasztva.
+Az 1.1.0-rc2 verziótól a **Kérdezd a fejlesztőt** funkcióval közvetlenül a Panel Assistant fejlesztőjének küldhetsz hibajelzést, ötletet vagy köszönetet. A funkció a Panel Assistant oldalsávján, a Javítások között, a panel **Konfigurálás** menüjében és a panel saját oldalán érhető el.
 
-A Panel Assistant 1.0.7-es verziójától a jelentés egy szövegmezőben jelenik meg. Kattints bele, válaszd az Összes kijelölése, majd a Másolás parancsot. A másolat a legújabb eseményt részletesen mutatja be, a korábbi eseményeket pedig összefoglalja az időponttal, a típussal és az okkal, ha ezek rendelkezésre állnak. Egy összefoglaló tartalmazhatja a célverziót és a kivétel utolsó sorát is, ha az eltér a legújabb esemény kivételének utolsó sorától. A közös értékek egyszer, az `events[*]` alatt szerepelhetnek. Az `events.count` az események számát adja meg. Ha a másolat még mindig túl hosszú egy GitHub-hibajegyhez, előbb kimaradhatnak belőle a legújabb esemény legrégebbi panelnaplósorai, majd szükség esetén a kivétel veremkövetésének eleje is. A `note:` kezdetű sor jelzi, mennyi maradt ki.
+<a id="ask-from-the-sidebar"></a>
 
-<a id="send-it-to-the-developer"></a>
+## Kérdés küldése az oldalsávról
 
-## A jelentés elküldése a fejlesztőnek
+1. A Home Assistant oldalsávján nyisd meg a **Panel Assistant** felületét, és válaszd ki azt a panelt, amelyről kérdezni szeretnél. Minden más esetben maradj az **Összes panel** nézetben.
+2. Válaszd a **Kérdezd a fejlesztőt** lehetőséget. Telefonon a **⋮** menüben találod.
+3. Írd meg az üzenetedet, hagyd kijelölve az **Automatikus** beállítást, majd válaszd a **Küldés** gombot.
+4. Jegyezd fel a hivatkozási számot, például ezt: `PA-482913`. Ha választ szeretnél, add meg a [GitHub](https://panel-assistant.io/go/report-issue) vagy a [Discord](https://panel-assistant.io/go/discord) felületén. A beküldés névtelen, így a fejlesztő a hivatkozási szám alapján találja meg a jelentésedet.
 
-Ugyanebben a javításban elérhető a **Küldés a fejlesztőnek** lehetőség is. Ez a teljes jelentést, az összes eseményt minden mezőjével együtt privát csatornán küldi el a Panel Assistant fejlesztőjének. Ott csak a fejlesztő olvashatja a jelentést. Küldés után megjelenik egy hivatkozási azonosító, például `PA-482913`. Egy [új hibajegyben](https://panel-assistant.io/go/report-issue) vagy a Discordon csak ezt az azonosítót add meg. Írd le azt is, hogy mit csináltál, és mi történt a panelen. A jelentés elküldése nem kötelező. Az azonosító akkor használható, ha közlöd a fejlesztővel.
+Csak az oldalsávon van üzenetmező. A használatához Home Assistant-rendszergazdának kell lenned. Mindenki más egy GitHub-hivatkozást lát helyette.
 
-A Panel Assistant 1.0.7-es verziójától egyes, telepítéstől és frissítéstől független hibákhoz tartozó javításoknál is elérhető a **Küldés a fejlesztőnek** (<span lang="en">**Send to the developer**</span>) lehetőség. Ha a javításnál nincs küldési lehetőség, vagy egyik javítás sem írja le a problémát, a Home Assistantban a **Beállítások → Eszközök és szolgáltatások** alatt nyisd meg a Panel Assistant integrációt. A panel bejegyzésén válaszd a **Konfigurálás**, majd a **Jelentés küldése erről a panelről** (<span lang="en">**Send a report about this panel**</span>) lehetőséget. Amikor megerősíted a küldést, a Panel Assistant a panel diagnosztikai adatait és legfrissebb naplósorait is mellékeli, ha össze tudja őket gyűjteni.
+<a id="what-is-in-the-report"></a>
 
-A Panel Assistant 1.0.7-es verziójától a panel saját állapotoldaláról is küldhetsz jelentést. A Home Assistantban a panel eszközoldalán válaszd az **Eszköz kezelőfelülete** (<span lang="en">**Visit**</span>) lehetőséget. A **Képességek** (<span lang="en">**Capabilities**</span>) kártyán kattints a **Küldés a fejlesztőnek** (<span lang="en">**Send to the developer**</span>), majd a **Küldés** (<span lang="en">**Send**</span>) gombra. Ha a panel át tudja adni a jelentést a Panel Assistantnak, az integráció küldi el, így magának a panelnek nincs szüksége internetelérésre. Ellenkező esetben a panel közvetlenül próbálja elküldeni a jelentést, amihez internetelérésre van szüksége. Ha a küldés sikertelen, töltsd le a diagnosztikát ugyanarról a kártyáról, és csatold egy hibajegyhez.
+## Mit tartalmaz a jelentés?
 
-Ha a Panel Assistant 1.1-ben egy javításnál a **Mehet** gombot választod, és az oldal hibaüzenettel nyitva marad, ugyanott választhatsz a következő lehetőségek közül: **Próbáld újra**, **Küldés a fejlesztőnek** vagy **Támogatási jelentés**.
+| Honnan küldted a kérdést? | A jelentés tartalma                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Megnyitható panel         | A panel diagnosztikai adatai: a hardver, a szoftververziók, az aktuális állapot és a legutóbbi naplóbejegyzések, ha elérhetők |
+| Nem megnyitható panel     | A Home Assistant legutóbbi adatai a panel kapcsolatáról                                                                       |
+| **Összes panel**          | A Panel Assistant és a Home Assistant verziója                                                                                |
+| Javítás                   | A hibáról rögzített összes adat, beleértve az összes mentett eseményt is                                                      |
 
-Sikertelen [USB-s telepítés](/hu/install/install-over-usb/) esetén a telepítő támogatási adatait nyisd meg.
+<a id="ask-about-a-failed-installation-or-update"></a>
 
-Mielőtt a másolt jelentést bárhová nyilvánosan beilleszted, olvasd át. Szerepelhet benne a panel címe, eszközazonosítók, a kiadás adatai és a kivétel veremkövetése. Töröld belőle, amit nem szeretnél nyilvános hibajegyben megosztani. Ha teheted, hagyd meg a hiba okát és a hozzá kapcsolódó részleteket. Ezekből derülhet ki, mi történt.
+## Kérdés sikertelen telepítésről vagy frissítésről
 
-Ha a másolt jelentést szeretnéd használni, [nyiss hibajegyet a Home Assistant-integrációhoz](https://panel-assistant.io/go/report-issue), és illeszd be a jelentést a hibajegy leírásába. Írd le, mit csináltál, milyen eredményt vártál, és mi történt a panelen. Ha a panel elérhető, a [letölthető diagnosztika](/hu/manage/troubleshooting/) további támpontot adhat.
+1. A Home Assistantban nyisd meg a **Beállítások → Rendszer → Javítások** menüpontot, és válaszd ki a sikertelen művelethez tartozó elemet.
+2. Válaszd a **Kérdezd a fejlesztőt** lehetőséget, hagyd kijelölve az **Automatikus** beállítást, majd válaszd a **Mehet** gombot. Az 1.1.0-rc2 előtti verziókban a **Küldés a fejlesztőnek** lehetőséget válaszd helyette. Az 1.0.7-nél régebbi verziókban [másold ki a jelentést](#copy-the-report-instead).
+3. Add meg a hivatkozási azonosítót egy [új hibajegyben](https://panel-assistant.io/go/report-issue) vagy a [Discordon](https://panel-assistant.io/go/discord). Írd le, mit csináltál, és mi történt a panelen.
+
+Ha az [USB-s telepítés](/hu/install/install-over-usb/) sikertelen volt, inkább a telepítő támogatási adatait nyisd meg.
+
+<a id="ask-from-configure-or-the-panels-page"></a>
+
+## Kérdésfeltevés a Konfigurálás menüpontban vagy a panel oldalán
+
+A Home Assistantban nyisd meg a **Beállítások → Eszközök és szolgáltatások** menüpontot, válaszd ki a Panel Assistant integrációt, majd a panel bejegyzésénél a **Konfigurálás**, végül a **Kérdezd a fejlesztőt** lehetőséget. Az 1.1.0-rc2 előtti verziókban ehelyett a **Jelentés küldése erről a panelről** lehetőséget válaszd.
+
+A panel saját oldalán a **Kérdezd a fejlesztőt** lehetőség a **Képességek** kártyán található. Az 1.1.0-rc2 előtti verziókban nyomd meg a **Küldés a fejlesztőnek**, majd a **Küldés** gombot. Ha a küldés sikertelen, válaszd a **Kézi** lehetőséget, hogy a panel diagnosztikai adatait egy hibajegybe másolhasd.
+
+<a id="copy-the-report-instead"></a>
+
+## A jelentés másolása küldés helyett
+
+1. Válaszd a **Kérdezd a fejlesztőt**, majd a **Kézi**, végül a **Mehet** lehetőséget. Az 1.1.0-rc2 előtti verziókban ehelyett nyisd meg a javítást, és válaszd a **Támogatási jelentés** lehetőséget.
+2. Másold ki a szöveget. A Panel Assistant 1.0.7-es verziójától kattints a szövegmezőbe, majd válaszd az Összes kijelölése, végül a Másolás parancsot.
+3. [Nyiss hibajegyet](https://panel-assistant.io/go/report-issue), és illeszd be a jelentést. Írd le azt is, mit csináltál, és mi történt.
 
 <a id="how-to-read-the-fields"></a>
 
-## A mezők jelentése
+## A mezők értelmezése
 
-- Az `events[N]` a mentett eseményeket sorrendben sorolja fel az `events[0]` bejegyzéstől kezdve. Egy későbbi esemény az eredeti hiba helyett az újrapróbálkozás visszatartását is jelezheti.
-- A `kind` az esemény típusát adja meg. Az `install` telepítést, az `update` frissítést, a `retry_hold` visszatartott újrapróbálkozást jelöl. Ha szerepel az `at` mező, az a rögzített időpont.
-- A `panel` a panel megjelenített neve vagy címe. Az `address` a Home Assistant által használt hálózati célcím. Az `entry_id` a Home Assistant integrációs bejegyzését azonosítja. A `job_id` egy telepítési kísérlet azonosítója.
-- A `reason` a rögzített eredmény vagy hibaüzenet. Telepítésnél a `receipt.result_code` az eredmény fő kategóriája, a `receipt.failure_stage` pedig megadja, melyik lépés volt folyamatban a hiba bekövetkezésekor. Ha szerepel a `receipt.result_subcode`, az pontosítja a diagnózist. Értéke kiadásonként változhat.
-- A `target_version` és az `artifact.*` mezők a frissítésre kiválasztott kiadást írják le. A `receipt.*` mezőkben található a telepítés visszaigazolása a cél és a lépések részleteivel. Az `exception` a kivétel technikai veremkövetése. Az utolsó sorai gyakran a közvetlen hibára utalnak.
+| Mező                                                                         | Jelentés                                                                                                                  |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Szoftververziók                                                                                                           |
+| `repair.issue_id`                                                            | Javítás azonosítója                                                                                                       |
+| `events[N]`                                                                  | A mentett események időrendben. Egy későbbi esemény lehet szüneteltetett újrapróbálkozás is, nem feltétlenül az első hiba |
+| `events[*]`                                                                  | Az események közös értékei                                                                                                |
+| `events.count`                                                               | Események száma                                                                                                           |
+| `kind`                                                                       | `install`, `update` vagy `retry_hold`                                                                                     |
+| `at`                                                                         | A rögzített időpont, ha van                                                                                               |
+| `panel`                                                                      | A panel neve vagy címe                                                                                                    |
+| `address`                                                                    | A cím, amelyen a Home Assistant elérte a panelt                                                                           |
+| `entry_id`                                                                   | Integrációs bejegyzés                                                                                                     |
+| `job_id`                                                                     | Telepítési kísérlet                                                                                                       |
+| `reason`                                                                     | Mentett eredmény vagy hibaüzenet                                                                                          |
+| `target_version`, `artifact.*`                                               | A frissítéshez kiválasztott kiadás                                                                                        |
+| `receipt.*`                                                                  | A telepítés célja és a lépés részletei                                                                                    |
+| `receipt.result_code`                                                        | Az eredmény általános besorolása                                                                                          |
+| `receipt.failure_stage`                                                      | A hiba bekövetkezésekor folyamatban lévő lépés                                                                            |
+| `receipt.result_subcode`                                                     | Pontosabb diagnózis. Az értékek kiadásonként változhatnak                                                                 |
+| `exception`                                                                  | A hiba technikai részletei. Az utolsó sorokból gyakran kiderül, mi hibásodott meg közvetlenül                             |
+| `note:`                                                                      | Mennyivel kellett rövidíteni a jelentést, hogy egyetlen GitHub-hibajegybe beleférjen                                      |
 
-Az `authorization_failed` telepítési eredmény azt jelzi, hogy a Home Assistant nem kapott engedélyt a panelen végzendő művelethez. A `preflight_rejected` azt jelzi, hogy a panel nem ment át a telepítés előtti ellenőrzéseken. Az `artifact_rejected` azt jelenti, hogy a rendszer nem fogadta el a kiválasztott alkalmazásfájlt. A `transport_failed` esetében megszakadt vagy nem jött létre a kommunikáció a panellel. Az `install_failed` a telepítési lépés, a `launch_failed` az alkalmazás indításának hibáját jelzi. A `health_check_failed` azt jelenti, hogy az alkalmazás nem ment át a telepítés utáni működésellenőrzésen. Az `ambiguous_mutation` vagy a `verification_required` azt jelzi, hogy a Home Assistant nem tudta igazolni a panel állapotát. Újabb próbálkozás előtt nézd meg a panelt. Frissítés vagy újrapróbálkozás esetén a `reason` mező szöveges hibaüzenetet is tartalmazhat.
+<a id="installation-results"></a>
+
+### Telepítési eredmények
+
+Keresd meg alább a `receipt.result_code` értékét. Frissítés vagy újrapróbálkozás esetén ehelyett a `reason` mezőben jelenhet meg üzenet.
+
+| Eredmény                                      | Jelentés                                                                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------- |
+| `authorization_failed`                        | A Home Assistant nem kapott engedélyt arra, hogy műveleteket végezzen a panelen |
+| `preflight_rejected`                          | A telepítés előtti ellenőrzések sikertelenek voltak                             |
+| `artifact_rejected`                           | A rendszer nem fogadta el az alkalmazásfájlt                                    |
+| `transport_failed`                            | Nem sikerült kommunikálni a panellel                                            |
+| `install_failed`                              | A telepítési lépés sikertelen volt                                              |
+| `launch_failed`                               | Az alkalmazás indítása sikertelen volt                                          |
+| `health_check_failed`                         | A telepítés utáni ellenőrzés sikertelen volt                                    |
+| `ambiguous_mutation`, `verification_required` | A Home Assistant nem tudta megerősíteni a panel állapotát                       |
+
+Az `ambiguous_mutation` vagy a `verification_required` eredmény után [ellenőrizd a panelt](/hu/manage/troubleshooting/#the-install-may-have-changed-the-panel), mielőtt újra próbálkoznál. A többi eredménynél a [Javítások](/hu/home-assistant/repairs/#installer-failure) menüpontban megtudhatod, mit kell javítani, és mikor próbálkozhatsz újra.
 
 <a id="ask-an-ai-assistant-to-help-read-it"></a>
 
-## Segítség kérése mesterségesintelligencia-asszisztenstől
+## Kérj segítséget egy MI-asszisztenstől a jelentés értelmezéséhez
 
-Másold ki az alábbi szöveget, és illeszd utána az átnézett jelentést. Az asszisztens elmagyarázhatja a jelentés adatait és ellenőrzéseket javasolhat. A panel aktuális állapotát csak a jelentésből nem tudja megállapítani.
+Másold ki az alábbi utasítást, majd illeszd utána az átnézett jelentést. A jelentés nem mutatja a panel aktuális állapotát.
 
 ```text
-Egy Panel Assistant támogatási jelentés értelmezéséhez kérek segítséget. A jelentés a Home Assistant Javítások menüjéből származik. A Panel Assistant a Home Assistant olyan integrációja, amely egy Android-alapú fali panelre telepít, illetve azon frissít egy alkalmazást. A jelentésben a pontokkal tagolt mezőnevek és az értékek pontosan szerepelnek. A panel_assistant.version és a panel_assistant.build mezővel kezdődik. Utánuk következik a home_assistant.version, majd a javítás azonosítója a repair.issue_id mezőben. A mentett telepítési, frissítési vagy visszatartott újrapróbálkozási események az events[N] alatt jelennek meg az events[0] bejegyzéstől kezdődően. A rövidített másolatban az events.count az események számát adja meg, és a legújabb esemény részletesen szerepel. A korábbi események összefoglalói tartalmazhatják a célverziót és a kivétel utolsó sorát, ha az eltér a legújabb esemény kivételének utolsó sorától. A közös értékek egyszer, az events[*] alatt szerepelhetnek. Ha a rövidített másolat túl hosszú volt, a legújabb esemény naplója vagy veremkövetése rövidebb lehet.
+Segíts értelmezni a Panel Assistant támogatási jelentését a Home Assistant Javítások menüpontjából. A Panel Assistant egy Home Assistant-integráció, amely alkalmazást telepít vagy frissít egy Android rendszerű fali panelen. A jelentés egy szövegblokk, amely a pontokkal tagolt mezőneveket és értékeiket pontosan tartalmazza. A telepítéshez, a frissítéshez vagy az újrapróbálkozás szüneteltetéséhez kapcsolódó mentett események az events[N] alatt szerepelnek, az events[0] elemtől kezdve. A rövidített másolatban csak a legújabb esemény szerepel részletesen, a korábbi eseményekről összefoglaló látható, a közös értékek pedig egyszer, az events[*] alatt jelenhetnek meg. A legújabb esemény naplója vagy veremkivonata rövidítve is szerepelhet.
 
-Magyarázd el közérthetően, időrendben, hogy mi történt. Nevezd meg a hiba okát, az érintett telepítési lépést, ha szerepel a receipt.failure_stage mező, valamint a jelentés legerősebb bizonyítékát. A receipt.result_subcode értékét kezeld diagnosztikai részletként, mert ez nem garantáltan állandó nyilvános hibakód. Különítsd el a megfigyelt tényeket a feltételezésektől. Javasolj biztonságos ellenőrzéseket a Home Assistantban vagy a panelen. Amíg nem ismert, mi van telepítve a panelre, ne javasolj újratelepítést, adattörlést vagy újrapróbálkozást az állapot ellenőrzése előtt. Mondd el, milyen adatok hiányoznak, és mi kerüljön a GitHub-hibajegybe. A válaszodban ne ismételj meg privát címeket vagy azonosítókat.
+Magyarázd el közérthetően, időrendben, mi történt. Azonosítsd a hiba okát, a telepítési lépést, ha szerepel a receipt.failure_stage mező, valamint a jelentésben található legerősebb bizonyítékot. A receipt.result_subcode értékét diagnosztikai részletként kezeld, ne tekintsd garantáltan nyilvános hibakódnak. Különítsd el a megfigyelt tényeket a feltételezésektől. Javasolj olyan ellenőrzéseket, amelyeket biztonságosan elvégezhetek a Home Assistantban vagy a panelen. Ha bizonytalan, hogy mi van telepítve a panelre, az állapot ellenőrzéséig ne javasolj újratelepítést, adattörlést vagy újrapróbálkozást. Mondd el, milyen információk hiányoznak, és mit érdemes beleírni egy GitHub-hibajegybe. A válaszodban ne ismételd meg a privát címeket vagy azonosítókat.
 
 Támogatási jelentés:
 ```

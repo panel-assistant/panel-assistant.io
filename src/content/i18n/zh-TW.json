@@ -235,7 +235,7 @@
   "sidebar.rescue_panel": "救回當機的面板",
   "sidebar.slow_dashboard": "儀表板運作緩慢",
   "sidebar.update_webview": "更新 WebView",
-  "sidebar.send_support_report": "傳送支援報告",
+  "sidebar.send_support_report": "詢問開發者",
   "sidebar.remove_panel_assistant": "解除安裝 Panel Assistant",
   "sidebar.firmware_root": "韌體與 root 權限",
   "sidebar.firmware_versions": "韌體版本",

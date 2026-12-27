@@ -1,7 +1,7 @@
 ---
 title: Depanare
 description: Cele mai frecvente probleme ale unui panou de perete și ce să verifici mai întâi.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Dacă problema ta nu se regăsește în secțiunile de mai jos, deschide raportul panoului:
@@ -83,7 +83,7 @@ Home Assistant poate semnala că pe panou este deja instalat un alt build al apl
 
 Mesajul spune că este posibil ca instalarea să fi modificat panoul, că instalarea nu s-a încheiat sau că nu a putut fi confirmată ori verificată. Sau spune că programul de instalare „s-a oprit cu un rezultat nerecunoscut” ori că Home Assistant nu poate confirma că este sigur să continue.
 
-Nu reîncerca încă instalarea automată. Într-o remediere, alege **Încearcă din nou** numai după ce ai verificat panoul și **Raportul de asistență**. Uită-te la panou:
+Nu încerca din nou instalarea automată deocamdată. În detaliile unei reparații, alege **Încearcă din nou** numai după ce ai verificat panoul și [raportul de asistență](/ro/home-assistant/support-report/). Uită-te la panou:
 
 - **Panel Assistant este afișat sau se deschide din lista de aplicații:** urmează indicațiile din [secțiunea anterioară](#installed-but-not-started-or-checked) ca să conectezi aplicația.
 - **Panel Assistant nu este pe panou:** cere ajutor pe [pagina de probleme a integrării](https://github.com/panel-assistant/ha-integration/issues). Include modelul panoului, versiunea aleasă, mesajul complet și liniile din jurnalul Home Assistant care conțin `panel_assistant`.

@@ -1,7 +1,7 @@
 ---
 title: Hibaelhárítás
 description: A fali panelek leggyakoribb hibái és az első ellenőrzési lépések.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Ha az alábbi szakaszok egyike sem illik a problémádra, nyisd meg a panel saját jelentését:
@@ -83,7 +83,7 @@ A Home Assistant jelezheti, hogy a panelen már egy másik build van. Ilyenkor n
 
 Az üzenet szerint a telepítés módosíthatta a panelt, nem fejeződött be, vagy az eredményét nem sikerült megerősíteni vagy ellenőrizni. Az is lehet, hogy az üzenet szerint a telepítő „ismeretlen eredménnyel állt le”, vagy a Home Assistant nem tudja igazolni, hogy biztonságos a folytatás.
 
-Még ne próbáld újra az automatikus telepítést. Javítás esetén csak akkor válaszd az **Újrapróbálkozás** lehetőséget, ha már ellenőrizted a panelt és a **Támogatási jelentést**. Nézd meg a panelt:
+Egyelőre ne próbálkozz újra az automatikus telepítéssel. A javításnál csak akkor válaszd az **Újrapróbálkozás** lehetőséget, ha már ellenőrizted a panelt és a [támogatási jelentést](/hu/home-assistant/support-report/). Nézd meg a panelt:
 
 - **A Panel Assistant látható, vagy megnyitható az alkalmazáslistából:** a csatlakoztatáshoz kövesd [az előző szakasz](#installed-but-not-started-or-checked) lépéseit.
 - **A Panel Assistant nincs a panelen:** kérj segítséget [az integráció hibajegyei között](https://github.com/panel-assistant/ha-integration/issues). Add meg a panel modelljét, a választott verziót, a teljes üzenetet és a Home Assistant naplójának a `panel_assistant` kifejezést tartalmazó sorait.

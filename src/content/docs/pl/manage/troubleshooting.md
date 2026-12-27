@@ -1,7 +1,7 @@
 ---
 title: Rozwiązywanie problemów
 description: Typowe problemy z panelem ściennym i co warto sprawdzić najpierw.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Jeśli żadna z poniższych sekcji nie opisuje twojego problemu, otwórz raport samego panelu:
@@ -85,7 +85,7 @@ Home Assistant może poinformować, że na panelu jest już inna kompilacja. Je�
 
 Komunikat informuje, że instalacja mogła wprowadzić zmiany na panelu, nie zakończyła się lub nie udało się jej potwierdzić albo zweryfikować. Może też informować, że instalator „zatrzymał się z nierozpoznanym wynikiem” lub że Home Assistant nie może potwierdzić, że kontynuowanie jest bezpieczne.
 
-Nie ponawiaj jeszcze automatycznej instalacji. W ramach naprawy wybierz **Spróbuj ponownie** dopiero po sprawdzeniu panelu i **Raportu dla pomocy technicznej**. Spójrz na panel:
+Na razie nie ponawiaj instalacji automatycznej. W oknie naprawy wybierz **Spróbuj ponownie** dopiero po sprawdzeniu panelu i [raportu dla pomocy technicznej](/pl/home-assistant/support-report/). Spójrz na panel:
 
 - **Panel Assistant jest widoczny na ekranie lub otwiera się z listy aplikacji:** aby go połączyć, wykonaj kroki z [poprzedniej sekcji](#installed-but-not-started-or-checked).
 - **Na panelu nie ma Panel Assistant:** poproś o pomoc w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues). Podaj model panelu, wybraną wersję, pełny komunikat oraz wiersze dziennika Home Assistant zawierające `panel_assistant`.

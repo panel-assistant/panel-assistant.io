@@ -1,7 +1,7 @@
 ---
 title: Fejlfinding
 description: Almindelige problemer med vægpaneler, og hvor du først skal lede efter årsagen.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
 Hvis ingen af afsnittene nedenfor passer til dit problem, skal du åbne panelets egen rapport:
@@ -83,7 +83,7 @@ Home Assistant kan oplyse, at panelet allerede har en anden build. Åbn i så fa
 
 Meddelelsen siger, at installationen kan have ændret panelet, ikke blev fuldført eller ikke kunne bekræftes eller verificeres. Den kan også sige, at installationsprogrammet »stoppede med et ukendt resultat«, eller at Home Assistant ikke kan fastslå, at det er sikkert at fortsætte.
 
-Vent med at prøve den automatiske installation igen. I en reparation skal du først vælge **Prøv igen**, når du har kontrolleret panelet og læst **Supportrapport**. Se på panelet:
+Forsøg ikke at installere automatisk igen endnu. Vælg først **Prøv igen** i en reparation, når du har tjekket panelet og [supportrapporten](/da/home-assistant/support-report/). Se på panelet:
 
 - **Panel Assistant vises eller kan åbnes fra listen over apps:** Følg [afsnittet ovenfor](#installed-but-not-started-or-checked) for at tilslutte appen.
 - **Panel Assistant findes ikke på panelet:** Bed om hjælp i [integrationens sager på GitHub](https://github.com/panel-assistant/ha-integration/issues). Oplys panelets model, den version, du valgte, hele meddelelsen og de loglinjer fra Home Assistant, der indeholder `panel_assistant`.

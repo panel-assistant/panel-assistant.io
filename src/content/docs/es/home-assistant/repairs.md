@@ -1,487 +1,427 @@
 ---
-title: Reparaciones
-description: Qué significa cada reparación de Panel Assistant, por qué aparece y cómo resolverla.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+title: 'Reparaciones'
+description: 'Cómo resolver cada aviso de reparación de Panel Assistant en Home Assistant.'
+sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 ---
 
-Abre **Configuración → Sistema → Reparaciones** en Home Assistant y elige el mensaje de Panel Assistant. Su primer enlace abre el ajuste o los pasos de recuperación pertinentes. Usa **Más información** para consultar la explicación siguiente.
+Abre **Ajustes → Sistema → Reparaciones** en Home Assistant y elige el mensaje de Panel Assistant. **Más información** abre la sección correspondiente más abajo. Si no la hay, sigue las instrucciones del aviso de reparación.
 
-En Panel Assistant 1.1, si seleccionas **Enviar** en una reparación y la página sigue abierta con un error, en esa misma página puedes elegir **Reintentar**, **Enviar al desarrollador** o **Informe de soporte**.
+Si ningún aviso de reparación explica el problema, consulta [Solución de problemas](/es/manage/troubleshooting/).
 
-Conserva el informe de soporte guardado mientras compruebas una instalación o actualización fallida. **Borrar error** elimina ese informe; no modifica el panel.
+<a id="quitar-panel-assistant-de-panel"></a>
 
-Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguridad, solo después de revisar el informe y el panel. No inicies otra instalación automática, desinstalación ni restablecimiento mientras se desconozca el estado instalado. Consulta la [recuperación de instalación](/es/manage/troubleshooting/#una-instalación-por-red-se-detuvo-a-mitad-del-proceso) y los [informes de soporte](/es/home-assistant/support-report/).
+<a id="remove-panel-assistant-from-panel"></a>
 
-<a id="find-your-repair"></a>
+## Eliminar Panel Assistant de &lt;panel&gt;
 
-## Busca tu reparación
+Nada cambiará en el panel hasta que confirmes.
 
-- [Quitar Panel Assistant de &lt;panel&gt;](#quitar-panel-assistant-de-panel)
-- [App del panel demasiado antigua](#panel-app-too-old)
-- [El panel todavía ejecuta la aplicación antigua](#old-app-needs-090)
-- [Permisos del panel](#panel-permissions)
-- [Terminar de configurar el panel](#finish-setting-up)
-- [Configuración de proximidad del panel](#panel-proximity-setup)
-- [Panel de control sin filtrar](#dashboard-unfiltered)
-- [Micrófono de voz en silencio](#voice-microphone-silent)
-- [Micrófono de voz sin audio](#voice-microphone-no-audio)
-- [Detalle del micrófono de voz sin audio](#voice-microphone-no-audio-detail)
-- [Palabra de activación conservada](#wake-word-kept)
-- [Palabra de activación rechazada](#wake-word-refused)
-- [Entidad numérica de volumen eliminada](#volume-number-removed)
-- [Reinicio necesario](#restart-required)
-- [El usuario del panel no coincide](#panel-user-mismatch)
-- [Sin vía de actualización](#no-update-route)
-- [Identidad de panel fusionada](#merged-panel-identity)
-- [Fallo del instalador](#installer-failure)
-- [Fallo del instalador: autorización fallida](#installer-failure-authorization-failed)
-- [Fallo del instalador: comprobación previa rechazada](#installer-failure-preflight-rejected)
-- [Fallo del instalador: archivo rechazado](#installer-failure-artifact-rejected)
-- [Fallo del instalador: transporte fallido](#installer-failure-transport-failed)
-- [Fallo del instalador: instalación fallida](#installer-failure-install-failed)
-- [Fallo del instalador: inicio fallido](#installer-failure-launch-failed)
-- [Fallo del instalador: comprobación de estado fallida](#installer-failure-health-check-failed)
-- [Fallo del instalador: cambio ambiguo](#installer-failure-ambiguous-mutation)
-- [Fallo del instalador: verificación necesaria](#installer-failure-verification-required)
-- [Fallo del instalador: actualización](#installer-failure-update)
-- [Fallo del instalador: reintento retenido](#installer-failure-retry-hold)
-- [Dirección del panel inaccesible](#panel-address-unreachable)
-- [Dirección del panel sin verificar](#panel-address-unverified)
-- [Identidad del panel no coincidente](#panel-identity-mismatch)
-- [Enlace del panel compartido](#panel-link-shared)
-- [Confirmación de identidad del panel](#panel-identity-confirmation)
-- [Fallo del instalador: autorización ADB](#installer-failure-adb-authorization)
-- [Autorización de actualización ADB](#adb-update-authorization)
-- [Certificado de Home Assistant](#home-assistant-certificate)
-- [Otro Home Assistant](#another-home-assistant)
+- **Para conservar la aplicación:** elige **Conservar Panel Assistant**.
+- **Para eliminarla:** elige **Eliminar Panel Assistant**, lee [qué implica eliminarla y cómo volver a instalarla](/es/manage/removal-risks/) y selecciona **Enviar**.
 
-## Quitar Panel Assistant de &lt;panel&gt;
-
-**Qué significa:** Alguien pulsó **Quitar de este panel** en la página del dispositivo de este panel. El botón crea una solicitud pendiente y el panel queda tal como está.
-
-**Por qué ocurre:** Panel Assistant pide confirmación antes de empezar a devolver el control de la pantalla de inicio e intentar desinstalar ha-paneld. Si la eliminación se completa correctamente, también se elimina el panel de Home Assistant.
-
-**Cómo resolverlo:** Para retirar la solicitud, selecciona **Conservar Panel Assistant** en el menú de la reparación. Para continuar, selecciona **Eliminar Panel Assistant**, lee [qué hace la eliminación y cómo reinstalar](/es/manage/removal-risks/) y pulsa **Enviar**. Si la reparación te pide que autorices a Home Assistant en el panel, sigue las indicaciones y vuelve a confirmar la eliminación cuando reaparezca el formulario de confirmación.
+Si la eliminación se completa correctamente, también se elimina el panel de Home Assistant. Si el aviso de reparación te pide que autorices a Home Assistant en el panel, hazlo y vuelve a confirmar la eliminación.
 
 <a id="panel-app-too-old"></a>
 
-## App del panel demasiado antigua
+## La aplicación del panel es demasiado antigua
 
-**Qué significa:** Home Assistant no puede ver ni controlar el panel mediante el protocolo de conexión actual.
-
-**Por qué ocurre:** La app no declara ningún protocolo de conexión compatible, o su intervalo de protocolos no coincide con el que esta versión de Panel Assistant puede atender.
-
-**Cómo resolverlo:** Abre Actualizaciones de Home Assistant e instala una actualización compatible para este panel si se ofrece. Espera a que vuelva a conectarse. Si no se ofrece ninguna, usa la guía de recuperación de actualizaciones; no cambies a una versión anterior a ciegas.
+Abre **Ajustes → Sistema → Actualizaciones** en Home Assistant, instala la actualización de la aplicación para este panel y espera a que vuelva a conectarse. Si no se ofrece ninguna actualización, sigue la [guía para paneles que no se pueden actualizar](/es/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). No instales una versión anterior a modo de prueba.
 
 <a id="old-app-needs-090"></a>
-<a id="la-app-antigua-necesita-090"></a>
 
-## El panel todavía ejecuta la aplicación antigua
+<a id="panel-still-runs-the-old-app"></a>
 
-**Qué significa:** Este panel aún ejecuta la antigua aplicación ha-paneld. El Panel Assistant actual no puede migrarlo automáticamente.
+## El panel sigue usando la aplicación antigua
 
-**Por qué ocurre:** La migración automática desde la antigua aplicación ha-paneld se eliminó en 1.0.
+Panel Assistant 1.0 y versiones posteriores no pueden migrar automáticamente la aplicación antigua ha-paneld. Al sustituirla, el panel pasa a ser un dispositivo nuevo en Home Assistant y su historial empieza de cero.
 
-**Cómo resolverlo:** Usa la versión actual de Panel Assistant para sustituir la aplicación antigua. Sustituye la aplicación y crea un dispositivo nuevo en Home Assistant; el historial empieza de nuevo y hay que revisar las automatizaciones que usaban las entidades antiguas. No requiere volver a una versión anterior de Panel Assistant.
+1. En la interfaz web de la aplicación antigua, abre **Instalar** y usa **Exportar ajustes**. En versiones anteriores a 0.9.5, usa **Exportar paquete** en **Configurar**.
 
-1. En la interfaz web de la aplicación antigua, abre **Instalar** y usa **Exportar ajustes**. Guarda el archivo antes de eliminar la aplicación. Por defecto, la exportación excluye contraseñas y tokens, así que conserva las credenciales que tendrás que introducir de nuevo.
-2. Si usaste la aplicación antigua para silenciar aplicaciones del fabricante, usa **Restaurar la pantalla de inicio** en su página **Instalar** antes de eliminarla. Mantén ADB por red activado en el puerto **5555** para que Panel Assistant pueda instalar la nueva aplicación.
-3. Conecta al panel con ADB y elimina solo la aplicación antigua:
+   Guarda el archivo antes de eliminar la aplicación. De forma predeterminada, no incluye contraseñas ni tokens, así que anota los que vayas a necesitar de nuevo.
 
-   ```sh
-   adb connect PANEL_IP:5555
-   adb uninstall io.github.maxlyth.hapaneld
-   ```
+2. Lee [cómo puede afectar la eliminación al panel](/es/manage/removal-risks/) antes de cambiar la pantalla de inicio. Mantén ADB por red habilitado en el puerto **5555** para que Panel Assistant pueda instalar la nueva aplicación.
 
-   Sustituye `PANEL_IP` por la dirección del panel. No restablezcas el panel.
+   No reinicies el panel entre la eliminación de la aplicación antigua y la instalación de la nueva. Algunas pantallas de inicio no permiten abrir los ajustes de Android. Es el caso de los paneles Shelly Wall Display y de los Sonoff NSPanel Pro con firmware anterior a 4.0.0.
 
-4. Elimina la entrada existente de este panel de Panel Assistant en Home Assistant, si tiene una. Con el Panel Assistant actual instalado, [añade el panel](/es/install/installing-ha-paneld/) para instalar la aplicación actual. Completa la página de configuración enlazada del panel, incluidos nombre, dirección de Home Assistant, inicio de sesión y panel de control; después vuelve a Home Assistant y selecciona **Enviar**.
-5. En la interfaz web de la nueva aplicación, abre **Instalar**, elige **Importar ajustes…** y selecciona la exportación. Revisa la lista de cambios antes de aplicarlos. Los ajustes de MQTT no se transfieren. Los ajustes guardados con los valores predeterminados de la aplicación antigua pueden sustituir los nuevos valores predeterminados; revisa después el asistente de voz y el filtro de entidades en **Configurar**.
-6. Tras importar, abre **Configurar → Conexión con Home Assistant** y usa **Reconectar** junto a **Inicio de sesión del navegador** para iniciar sesión de nuevo. La importación puede borrar parte del inicio de sesión y causar **Inicio de sesión de Home Assistant rechazado** en la siguiente renovación del token. Comprueba que carga el panel de control y que el panel se conecta en Home Assistant; revisa después los ajustes y las automatizaciones.
+   Necesitas acceder a los ajustes de Android si el panel no está en Panel Assistant o si la versión de la aplicación antigua es anterior a 0.9.8. Comprueba ahora que puedes [abrir los ajustes de Android desde la aplicación antigua](/es/manage/removal-risks/#opening-android-settings-from-ha-paneld). Si no puedes, detente aquí y sigue usando la aplicación antigua.
+
+   Si usaste la aplicación antigua para deshabilitar las aplicaciones del fabricante, abre su página **Instalar** y usa **Restaurar la pantalla de inicio**. En versiones anteriores a 0.9.8, selecciona **Volver a habilitar** junto a cada aplicación en **Paquetes del fabricante** (en **Configurar** en versiones anteriores a 0.9.5).
+
+3. Elimina la aplicación antigua. Si el panel está en Panel Assistant y tiene la versión 0.9.8 o posterior de la aplicación antigua, abre el menú **Configurar** del panel en Home Assistant.
+
+   Elige **Eliminar de este panel** y selecciona **Enviar**. Esto desinstala la aplicación antigua y elimina el panel de Home Assistant.
+
+   En caso contrario, o si la eliminación se interrumpe por un error que no puedes resolver, abre los ajustes de Android desde la aplicación antigua. En Aplicaciones, elige primero otra aplicación de inicio como predeterminada. Después, abre ha-paneld y elige **Desinstalar**.
+
+   Si no puedes abrir los ajustes de Android o no hay otra aplicación de inicio que puedas elegir, no desinstales la aplicación antigua. Sigue usándola. No restablezcas el panel.
+
+4. Elimina cualquier entrada de este panel que aún quede en Panel Assistant. Después, [añade el panel](/es/install/installing-ha-paneld/) con la versión actual de Panel Assistant para instalar la versión actual de la aplicación.
+
+   Completa los pasos de la página de configuración del panel a la que lleva el enlace, vuelve a Home Assistant y selecciona **Enviar**.
+
+5. En la interfaz web de la nueva aplicación, abre **Instalar**, elige **Importar ajustes…** y selecciona el archivo que exportaste. Revisa los cambios antes de aplicarlos.
+
+   Los ajustes de MQTT no se transfieren. Los valores predeterminados de la aplicación antigua pueden sustituir a los de la nueva, así que revisa el asistente de voz y el filtro de entidades en **Configurar**.
+
+6. Abre **Configurar → Conexión con Home Assistant** y usa **Volver a conectar** junto a **Inicio de sesión en el navegador**. La importación puede borrar parte de los datos de inicio de sesión.
+
+   Comprueba que el panel de control se carga y que el panel aparece conectado en Home Assistant. Después, actualiza las automatizaciones que usan las entidades antiguas.
 
 <a id="panel-permissions"></a>
 
 ## Permisos del panel
 
-**Qué significa:** Algunas funciones del panel no pueden funcionar porque Android no les ha concedido permisos. El panel de control sigue disponible.
+Algunas funciones del panel no estarán disponibles hasta que Android conceda los permisos necesarios. El panel de control sigue funcionando.
 
-**Por qué ocurre:** Una instalación antigua o un permiso de Android modificado puede dejar sin conceder un permiso necesario. El permiso de cámara importa mientras la cámara está activada; el de micrófono, mientras la cámara o la voz están activadas. Si se desconoce el estado de una función, el aviso permanece hasta poder comprobarlo.
+1. En el panel, abre Ajustes de Android → Aplicaciones → Panel Assistant. Concede los permisos de cámara, micrófono y notificaciones que aparezcan en la lista.
+2. En Acceso especial de aplicaciones, permite Modificar ajustes del sistema y Mostrar sobre otras aplicaciones.
+3. Habilita Panel Assistant en Accesibilidad.
+4. Vuelve al aviso de reparación y selecciona **Enviar**.
 
-**Cómo resolverlo:** En el panel físico, abre Ajustes de Android → Aplicaciones → Panel Assistant. Permite cámara, micrófono y notificaciones donde aparezcan. En Acceso especial de aplicaciones, permite Modificar ajustes del sistema y Mostrar sobre otras aplicaciones; después activa Panel Assistant en Accesibilidad. Si la navegación está en Mostrar al deslizar o Siempre activa y falta el permiso de superposición, desliza hacia arriba desde el borde inferior del panel de control para abrir Mostrar sobre otras aplicaciones, concédelo, vuelve y desliza de nuevo. Regresa a la reparación y pulsa Enviar. Home Assistant debe verificar de nuevo cada permiso pertinente; una lectura fallida o una actualización de la app por sí sola no puede cerrar la reparación.
+El permiso de cámara es necesario mientras la cámara esté activada. El permiso de micrófono es necesario mientras esté activada la cámara o la función de voz.
 
 <a id="finish-setting-up"></a>
 
-## Terminar de configurar el panel
+## Finalizar la configuración
 
-**Qué significa.** Una instalación o actualización dejó sin completar el último paso de la configuración. Este paso aplica los ajustes específicos del modelo y establece Panel Assistant como pantalla de inicio si se solicitó durante la configuración. También puede conceder a la aplicación del panel acceso de administrador del dispositivo para bloquear la pantalla.
+1. Asegúrate de que el panel esté encendido y conectado. Completa el asistente de configuración si es necesario.
+2. Espera a que termine cualquier instalación o actualización en curso en ese panel.
+3. Abre el aviso de reparación, elige **Finalizar la configuración ahora** si aparece la opción y selecciona **Enviar**.
+4. Autoriza a Home Assistant en el panel si te lo pide. Si Android solicita acceso de administrador del dispositivo, confírmalo para que la aplicación pueda bloquear la pantalla.
 
-**Por qué ocurre.** Panel Assistant necesita una respuesta nueva del panel correcto. La configuración en el propio panel debe estar completa y la conexión debe permitir terminar el trabajo. Panel Assistant cierra la reparación cuando se superan las comprobaciones de configuración y el panel confirma que la solicitud sobre la pantalla de inicio ya no está pendiente. Si durante la configuración se solicita acceso de administrador del dispositivo, Android debe confirmarlo. Si aparece **Resultado de la comprobación** tras pulsar **Enviar**, ahí se indica qué comprobación detuvo el intento.
+Si sigue fallando, corrige el problema indicado en **Resultado de la comprobación** en el aviso de reparación y vuelve a intentarlo.
 
-**Cómo resolverlo.** Asegúrate de que el panel esté encendido y conectado. Completa los pasos del asistente de configuración del panel si hace falta y espera a que finalice cualquier instalación o actualización en curso en ese panel. Abre la reparación, elige **Terminar la configuración ahora** si aparece esa opción y pulsa **Enviar**. Si el panel te pide que autorices a Home Assistant, hazlo en el propio panel. Si la comprobación sigue fallando, resuelve la causa indicada antes de volver a intentarlo.
-
-Si la reparación ofrece **No volver a preguntar**, elige esa opción para cerrar la reparación y dejar el panel como está. La próxima instalación o actualización que inicies para ese panel volverá a ejecutar el paso de configuración. Panel Assistant 1.0.4 muestra **Enviar** directamente y da un error genérico si el panel aún no está listo.
+Para dejar el panel como está, elige **No volver a preguntar** si aparece la opción. La próxima vez que inicies una instalación o actualización en ese panel, se volverá a ejecutar el paso de configuración.
 
 <a id="panel-proximity-setup"></a>
 
-## Configuración de proximidad del panel
+## Configuración del sensor de proximidad del panel
 
-**Qué significa:** El panel no puede activarse al pasar la mano hasta que se configure su sensor de proximidad. La proximidad es opcional: tocar la pantalla siempre activa el panel y solo la función Activar al pasar la mano la necesita.
+El panel no puede activarse al pasar la mano hasta que se configure el sensor de proximidad. Los paneles que admiten la activación táctil siguen activándose al tocarlos.
 
-**Por qué ocurre:** Activar al pasar la mano está activado y el panel informa de que su sensor de proximidad no tiene una calibración guardada. La calibración mide esta instalación y necesita una persona delante del panel.
+1. Abre la página **Configurar** de este panel, ve a **Presencia y activación** y elige **Configurar la proximidad en el panel**.
+2. Ponte delante del panel y sigue sus instrucciones.
 
-**Cómo resolverlo:** Para usar Activar al pasar la mano, abre Configurar en este panel, ve a Presencia y activación y elige Configurar proximidad en el panel. Sigue las instrucciones del panel, que tardan aproximadamente un minuto. La acción Abrir configuración de proximidad del panel de control también permite empezar en el propio panel. La reparación desaparece por sí sola cuando el panel informa de una calibración guardada. Si no quieres activar el panel al pasar la mano o la configuración no puede completarse en tu panel, desactiva su interruptor Activar al pasar la mano o selecciona Ignorar en la reparación.
+Si no quieres usar esta función o no se puede completar la configuración, desactiva **Activar al pasar la mano** o selecciona **Ignorar** en el aviso de reparación.
+
+La suspensión automática puede requerir la misma configuración si **Presencia** está en modo **Automático**, **Manual** o **Híbrido**. La suspensión automática se pausa hasta que se calibre el sensor. En algunos paneles, los modos **Automático** e **Híbrido** pueden aprender de tus toques en la pantalla.
 
 <a id="dashboard-unfiltered"></a>
 
 ## Panel de control sin filtrar
 
-**Qué significa:** El panel muestra su panel de control con todas las entidades de Home Assistant, en lugar de solo las que utiliza.
+El panel está cargando todas las entidades de Home Assistant en lugar de cargar solo las que usa su panel de control.
 
-**Por qué ocurre:** Mientras aprende qué entidades utiliza su panel de control, el panel espera tras una pantalla que explica qué está esperando. Si espera más de 90 segundos, muestra el panel de control sin filtrar para no dejarte sin él. Un breve período sin filtrar solo genera una advertencia en el registro de Home Assistant; la reparación aparece cuando el panel de control sigue sin filtrar después de 30 minutos. Entre las causas habituales están un análisis sin respuesta de Home Assistant, un inicio de sesión rechazado por Home Assistant, reglas del panel de control que necesitan tu decisión y un motor de navegador demasiado antiguo para filtrar. El panel sigue intentándolo en segundo plano.
+1. Abre este panel en la barra lateral de Panel Assistant y luego **Entidades** para ver a qué está esperando.
+2. Decide allí qué hacer con las reglas marcadas que requieran tu intervención.
+3. Si Home Assistant rechazó el inicio de sesión, vuelve a iniciar sesión desde **Configurar**.
+4. Si Panel Assistant ofrece una versión más reciente del motor del navegador para el panel, instálala.
 
-**Cómo resolverlo:** Abre este panel en la barra lateral de Panel Assistant y después Entidades para ver qué está esperando. Responde allí a la decisión sobre las reglas señaladas, o vuelve a iniciar sesión desde Configurar si Home Assistant lo rechazó. Si Panel Assistant ofrece un motor de navegador más reciente para el panel, instálalo. El panel vuelve por sí solo al panel de control filtrado y la reparación desaparece.
+A continuación, el panel vuelve a mostrar el panel de control filtrado y el aviso de reparación desaparece automáticamente.
 
 <a id="voice-microphone-silent"></a>
 
-## Micrófono de voz en silencio
+## El micrófono del asistente de voz solo capta silencio o ruido de fondo constante
 
-**Qué significa:** El panel no escucha palabras de activación porque la comprobación de captura del micrófono solo grabó silencio.
+El panel no está a la escucha de la palabra de activación porque la comprobación del micrófono solo registró silencio o ruido de fondo constante.
 
-**Por qué ocurre:** La comprobación solo encontró silencio o un nivel de fondo de audio constante.
+1. Abre este panel en la barra lateral de Panel Assistant y luego **Configurar → Asistente de voz**.
+2. Desactiva el asistente de voz y vuelve a activarlo para repetir la comprobación.
+3. Si sigue fallando, cambia **Fuente de audio**, un ajuste avanzado de la misma tarjeta.
 
-**Cómo resolverlo:** Abre este panel en la barra lateral de Panel Assistant y después Configurar → Asistente de voz. Desactívalo y actívalo para repetir la comprobación. Si sigue fallando, cambia Fuente de audio en la misma tarjeta de Voz; su enlace directo muestra el ajuste avanzado. Una comprobación correcta elimina la reparación. Desactivar la voz también la retira porque ya no se solicita escuchar.
+El aviso de reparación desaparece cuando la comprobación se completa correctamente. También desaparece si desactivas la función de voz.
 
 <a id="voice-microphone-no-audio"></a>
 
-## Micrófono de voz sin audio
+## No se recibe audio del micrófono del asistente de voz
 
-**Qué significa:** El panel no escucha palabras de activación porque la comprobación de captura del micrófono no recibió audio.
-
-**Por qué ocurre:** La captura de Android no entregó audio, sin un error más específico.
-
-**Cómo resolverlo:** Abre este panel en la barra lateral de Panel Assistant y después Configurar → Asistente de voz. Desactívalo y actívalo para repetir la comprobación. Si sigue fallando, cambia Fuente de audio en la misma tarjeta de Voz; su enlace directo muestra el ajuste avanzado. Una comprobación correcta elimina la reparación. Desactivar la voz también la retira porque ya no se solicita escuchar.
+El panel no está a la escucha de la palabra de activación porque no se recibió audio durante la comprobación del micrófono. Sigue los pasos de [El micrófono del asistente de voz solo capta silencio o ruido de fondo constante](#voice-microphone-silent).
 
 <a id="voice-microphone-no-audio-detail"></a>
 
-## Detalle del micrófono de voz sin audio
+## No se recibe audio del micrófono del asistente de voz (detalle del error)
 
-**Qué significa:** El panel no escucha palabras de activación porque la comprobación de captura del micrófono no recibió audio.
-
-**Por qué ocurre:** La captura de Android no devolvió audio; el detalle comunicado por el panel explica el error de captura.
-
-**Cómo resolverlo:** Abre este panel en la barra lateral de Panel Assistant y después Configurar → Asistente de voz. Desactívalo y actívalo para repetir la comprobación. Si sigue fallando, cambia Fuente de audio en la misma tarjeta de Voz; su enlace directo muestra el ajuste avanzado. Una comprobación correcta elimina la reparación. Desactivar la voz también la retira porque ya no se solicita escuchar.
+No se recibió audio durante la comprobación del micrófono y el aviso de reparación muestra el error que comunicó el panel. Sigue los pasos de [El micrófono del asistente de voz solo capta silencio o ruido de fondo constante](#voice-microphone-silent).
 
 <a id="wake-word-kept"></a>
 
-## Palabra de activación conservada
+## Se ha conservado la palabra de activación
 
-**Qué significa:** Este panel conservó su propio modelo con el ID de la palabra de activación compartida, por lo que no usa el modelo compartido.
+Este panel tiene su propio modelo con el mismo ID de palabra de activación, por lo que no usa el modelo compartido. Si eso es lo que querías, déjalo como está.
 
-**Por qué ocurre:** El modelo instalado tiene un SHA-256 distinto al compartido y no es una copia compartida anterior. Panel Assistant conserva un modelo importado de forma independiente en lugar de sobrescribirlo.
+Para usar el modelo compartido, abre el panel en Panel Assistant y selecciona **Configurar** y luego **Palabras de activación**. Importa allí el manifiesto .json y el archivo .tflite correspondientes al modelo compartido. Esto sustituye la copia compartida y puede actualizar otros paneles.
 
-**Cómo resolverlo:** Abre este panel en Panel Assistant, Configurar, Palabras de activación. Si quieres el modelo compartido allí, importa en este panel su manifiesto .json y modelo .tflite correspondientes. Deja el modelo actual si era intencionado; el uso compartido automático nunca lo sustituye. Importar desde la barra lateral también convierte el modelo importado en la copia compartida; compartir no activa palabras de activación.
-
-Importar desde la barra lateral sustituye la copia compartida y puede actualizar otros paneles. Consulta las [palabras de activación personalizadas](/es/manage/custom-wake-words/).
+Si en su lugar el panel muestra **Cambiar en todos los paneles**, sigue las instrucciones para [sustituir una palabra de activación compartida](/es/manage/custom-wake-words/#replacing-a-shared-wake-word). Necesitas ambos archivos y un nombre nuevo para ellos. Si no tienes los archivos, déjalo como está.
 
 <a id="wake-word-refused"></a>
 
 ## Palabra de activación rechazada
 
-**Qué significa:** La palabra de activación compartida no se instaló en este panel; sus demás palabras instaladas siguen disponibles.
+Este panel ha rechazado la palabra de activación compartida. Sus demás palabras de activación siguen funcionando.
 
-**Por qué ocurre:** El panel rechazó el modelo importado e indicó el motivo. Un modelo puede tener un manifiesto no válido, superar sus límites, no superar la comprobación del motor de palabras de activación o no guardarse. Un modelo aceptado por un panel puede ser rechazado por otro.
+1. Usa el motivo indicado en la reparación para corregir el modelo microWakeWord o volver a entrenarlo.
+2. Abre este panel en Panel Assistant y selecciona **Configurar** y luego **Palabras de activación**.
+3. Importa el manifiesto .json y el archivo .tflite correspondientes. Esto sustituye la copia compartida y puede actualizar otros paneles.
+4. Selecciona la palabra de activación si quieres que el panel la detecte.
 
-**Cómo resolverlo:** Abre este panel en Panel Assistant, Configurar, Palabras de activación. Usa el motivo indicado para corregir o volver a entrenar el modelo microWakeWord; después importa allí su manifiesto .json y archivo .tflite correspondientes. La importación muestra la respuesta del panel y conserva su último modelo válido si lo rechaza. Compartir no activa la palabra de activación; selecciónala si quieres que el panel la escuche. Los comandos no compatibles de apps antiguas y los tiempos de espera de conexión producen avisos en lugar de esta reparación.
-
-Importar desde la barra lateral sustituye la copia compartida y puede actualizar otros paneles. Consulta las [palabras de activación personalizadas](/es/manage/custom-wake-words/).
+Si en su lugar el panel muestra **Cambiar en todos los paneles**, sigue las instrucciones para [sustituir una palabra de activación compartida](/es/manage/custom-wake-words/#replacing-a-shared-wake-word) con los archivos corregidos. Conserva la palabra de activación anterior hasta que funcione la nueva, ya que al eliminarla se quita de todos los paneles.
 
 <a id="volume-number-removed"></a>
 
 ## Entidad numérica de volumen eliminada
 
-**Qué significa:** Hay automatizaciones o scripts que aún hacen referencia a una entidad numérica de volumen independiente que se eliminó de un panel que ahora tiene reproductor multimedia. Esas acciones necesitan actualizarse.
+El reproductor multimedia del panel ahora controla el volumen y ya no existe una entidad numérica independiente para el volumen.
 
-**Por qué ocurre:** El reproductor multimedia del panel gestiona ahora el volumen. Panel Assistant elimina solo la antigua entidad numérica de volumen de ese panel después de iniciar Home Assistant e indica las automatizaciones y scripts que aún la usan.
-
-**Cómo resolverlo:** Abre Automatizaciones o Scripts y busca los elementos enumerados en la reparación. Sustituye las acciones number.set_value dirigidas a la entidad eliminada por media_player.volume_set dirigido al reproductor multimedia del panel; establece volume_level entre 0 y 1, por ejemplo 0.5 para el 50%. Actualiza otras referencias según su finalidad. Guarda, comprueba que la automatización o el script funciona y después ignora la reparación. Panel Assistant no los reescribe automáticamente.
+1. Abre Automatizaciones o Scripts y busca los elementos que figuran en la reparación.
+2. Sustituye las acciones number.set_value de la entidad numérica eliminada por acciones media_player.volume_set para el reproductor multimedia del panel.
+3. Establece volume_level entre 0 y 1, por ejemplo, 0.5 para el 50 %.
+4. Actualiza las demás referencias a la antigua entidad numérica, guarda los cambios y comprueba que cada una funcione. Después, ignora la reparación.
 
 <a id="restart-required"></a>
 
 ## Reinicio necesario
 
-**Qué significa:** Home Assistant aún ejecuta la versión anterior de Panel Assistant.
-
-**Por qué ocurre:** La versión o compilación instalada de la integración difiere del código ya cargado en Home Assistant.
-
-**Cómo resolverlo:** Abre la reparación, comprueba las versiones instalada y en ejecución y pulsa Enviar cuando estés listo para reiniciar Home Assistant y cargar la versión instalada.
+Home Assistant sigue ejecutando la versión anterior de Panel Assistant. Abre la reparación y selecciona **Enviar** cuando quieras reiniciar Home Assistant.
 
 <a id="panel-user-mismatch"></a>
 
 ## El usuario del panel no coincide
 
-**Qué significa:** Una solicitud de cuenta del panel espera tu confirmación.
+Un usuario que ha iniciado sesión en Home Assistant ha solicitado conectarse como este panel. Selecciona **Enviar** solo si configuraste el usuario indicado en la reparación para este panel. Si no esperabas la solicitud, cierra el cuadro de diálogo e ignora la reparación.
 
-**Por qué ocurre:** Un usuario que ha iniciado sesión en Home Assistant pidió conectarse como este panel. La primera vinculación o un cambio de la cuenta guardada necesita tu aprobación.
-
-**Cómo resolverlo:** Abre la reparación y compara el panel y usuario indicados con la cuenta que configuraste deliberadamente. Pulsa Enviar solo si reconoces la solicitud. Si el panel ya tiene otra cuenta, confirmar el cambio deja de aceptar esa cuenta. Ante una solicitud inesperada, cierra el diálogo e ignora el problema: cualquier usuario con sesión iniciada puede solicitar una conexión de panel.
+Si el panel ya tiene otra cuenta, al confirmar se dejará de aceptar esa cuenta.
 
 <a id="no-update-route"></a>
 
-## Sin vía de actualización
+## No hay ninguna vía de actualización disponible
 
-**Qué significa:** Panel Assistant no puede instalar actualizaciones de la app; el panel conserva su versión actual mientras sus otras funciones siguen funcionando.
+Sigue [la guía para paneles que no se pueden actualizar](/es/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Restablece el acceso de depuración o vuelve a conectar el panel por USB solo cuando lo indique la guía.
 
-**Por qué ocurre:** El panel ya no ofrece una vía de actualización utilizable, algo que puede ocurrir tras cambios de firmware o un restablecimiento.
-
-**Cómo resolverlo:** Sigue [la guía para un panel que no se puede actualizar](/es/manage/updates-and-recovery/#un-panel-que-no-se-puede-actualizar). La recuperación depende del modelo y firmware: restablece el acceso de depuración o reconecta por USB solo cuando la guía lo indique. La reparación desaparece cuando Home Assistant dispone de una vía de actualización funcional.
+El panel sigue funcionando con la versión actual de la aplicación.
 
 <a id="merged-panel-identity"></a>
 
 ## Identidad de panel fusionada
 
-**Qué significa:** Varias entradas reclaman una identidad, lo que impide asignar su control nativo con seguridad.
+Varios paneles comunican la misma identidad, por lo que Home Assistant no puede distinguirlos.
 
-**Por qué ocurre:** Los identificadores clonados o compartidos históricos hacen ambigua la sesión; la integración se niega a elegir un panel.
-
-**Cómo resolverlo:** Actualiza la app en cada panel físico afectado para que cada uno comunique su propia identidad. Después elimina el dispositivo fusionado en Home Assistant y deja que los paneles se registren de nuevo. Revisa las entidades desactivadas por una versión anterior; no se restauran automáticamente.
+1. Actualiza la aplicación en todos los paneles afectados para que cada uno comunique su propia identidad.
+2. Elimina el dispositivo fusionado en Home Assistant. Esto también elimina sus controles, sensores, historial de almacenamiento y grabaciones de activación, pero no la aplicación del panel ni su configuración.
+3. Vuelve a añadir cada panel por separado.
+4. Revisa las entidades que haya deshabilitado una versión anterior. No se restauran automáticamente.
 
 <a id="installer-failure"></a>
 
-## Fallo del instalador
+## Error del instalador
 
-**Qué significa:** La instalación o actualización no terminó.
+Abre el [informe de soporte](/es/home-assistant/support-report/) de la reparación, corrige la causa indicada y selecciona **Volver a intentarlo**.
 
-**Por qué ocurre:** El fallo no coincidió con un motivo de reparación más específico.
+Hasta que sepas qué hay instalado, no inicies otra instalación automática, no desinstales nada ni restablezcas el panel. Consulta la sección sobre [recuperación de la instalación](/es/manage/troubleshooting/#a-network-install-stopped-partway).
 
-**Cómo resolverlo:** Abre su Informe de soporte para ver qué ocurrió y usa Reintentar después de resolver la causa indicada.
+**Borrar error** elimina el informe y no modifica el panel.
 
 <a id="installer-failure-authorization-failed"></a>
 
-## Fallo del instalador: autorización fallida
+## Error del instalador: fallo de autorización
 
-**Qué significa:** La instalación no pudo conectarse a Android en el panel.
-
-**Por qué ocurre:** El panel no aceptó la conexión ADB de Home Assistant.
-
-**Cómo resolverlo:** Comprueba la depuración y el aviso de autorización del panel siguiendo Preparar un panel; después usa Reintentar en la reparación.
+La instalación se detuvo antes de que se modificara nada en el panel. Vuelve a añadir el panel con la misma dirección y autoriza a Home Assistant en el panel si te lo solicita. Si esto falla, envía un [informe de soporte](/es/home-assistant/support-report/).
 
 <a id="installer-failure-preflight-rejected"></a>
 
-## Fallo del instalador: comprobación previa rechazada
+## Error del instalador: comprobación previa no superada
 
-**Qué significa:** La app solicitada no se instaló.
-
-**Por qué ocurre:** Las comprobaciones del instalador rechazaron el panel antes de instalar.
-
-**Cómo resolverlo:** Abre el Informe de soporte, corrige la comprobación indicada y usa Reintentar si el panel y la versión seleccionada aún coinciden.
+La aplicación no se instaló porque el panel no superó una comprobación. Corrige el problema indicado en el informe de soporte. Comprueba que el panel y la versión siguen siendo los que quieres y selecciona **Volver a intentarlo**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
-## Fallo del instalador: archivo rechazado
+## Error del instalador: paquete de instalación rechazado
 
-**Qué significa:** La app solicitada no se instaló.
-
-**Por qué ocurre:** No pudo autenticarse la versión o fallaron las comprobaciones de preparación local, incluida una ruta de preparación insegura u ocupada.
-
-**Cómo resolverlo:** Abre el Informe de soporte para identificar la versión o comprobación de preparación rechazada; después reintenta desde la reparación una vez resuelta la causa.
+La aplicación no se instaló porque no se pudo verificar o preparar la versión. Corrige el problema indicado en el informe de soporte y vuelve a intentarlo desde la reparación.
 
 <a id="installer-failure-transport-failed"></a>
 
-## Fallo del instalador: transporte fallido
+## Error del instalador: fallo de transporte
 
-**Qué significa:** Home Assistant no pudo terminar de transferir o instalar la app.
-
-**Por qué ocurre:** Falló una operación de transporte; puede ser un problema de conexión o una operación de transferencia o instalación rechazada.
-
-**Cómo resolverlo:** Restablece la conexión del panel y usa Reintentar en la reparación para que Panel Assistant compruebe su estado actual antes de continuar.
+Home Assistant no pudo completar la transferencia o la instalación de la aplicación. Restablece la conexión del panel y selecciona **Volver a intentarlo**. Panel Assistant comprueba el panel antes de continuar.
 
 <a id="installer-failure-install-failed"></a>
 
-## Fallo del instalador: instalación fallida
+## Error del instalador: fallo de instalación
 
-**Qué significa:** Android rechazó la instalación solicitada.
-
-**Por qué ocurre:** Falló la instalación del paquete en el panel; el Informe de soporte contiene el resultado.
-
-**Cómo resolverlo:** Lee el Informe de soporte y resuelve el error de Android indicado; después usa Reintentar en la reparación.
+Android rechazó la instalación. Corrige el error de Android indicado en el informe de soporte y selecciona **Volver a intentarlo**.
 
 <a id="installer-failure-launch-failed"></a>
 
-## Fallo del instalador: inicio fallido
+## Error del instalador: fallo de inicio
 
-**Qué significa:** La app está instalada pero no se inició.
-
-**Por qué ocurre:** El instalador no pudo iniciar Panel Assistant tras instalarlo.
-
-**Cómo resolverlo:** Abre Panel Assistant desde la lista de aplicaciones del panel y usa Reintentar en la reparación para comprobar y terminar el intento. Si no se abre, usa su Informe de soporte para pedir ayuda.
+La aplicación está instalada, pero no se inició. Abre Panel Assistant desde la lista de aplicaciones del panel y selecciona **Volver a intentarlo**. Si no se abre, lee el informe de soporte.
 
 <a id="installer-failure-health-check-failed"></a>
 
-## Fallo del instalador: comprobación de estado fallida
+## Error del instalador: fallo de la comprobación de estado
 
-**Qué significa:** La app se inició pero no se ha confirmado su buen estado.
+Home Assistant no recibió respuesta de la aplicación en el puerto TCP 8888.
 
-**Por qué ocurre:** El instalador no recibió la respuesta de buen estado necesaria.
-
-**Cómo resolverlo:** Comprueba la app en el panel y usa Reintentar en la reparación para comprobar su estado. Si sigue sin estar en buen estado, usa el Informe de soporte para pedir ayuda.
+1. Comprueba que el panel esté encendido y conectado a su red habitual y abre Panel Assistant en él.
+2. Comprueba en el router que la dirección del panel coincida con la que introdujiste en Home Assistant.
+3. Si coincide, configura el cortafuegos o las reglas de red para permitir que Home Assistant acceda al panel por el puerto TCP 8888.
+4. Vuelve a añadir el panel con su dirección actual.
+5. Si la reparación sigue apareciendo después, selecciona **Borrar error**.
 
 <a id="installer-failure-ambiguous-mutation"></a>
 
-## Fallo del instalador: cambio ambiguo
+## Error del instalador: se desconoce si hubo cambios
 
-**Qué significa:** Panel Assistant no puede determinar si el intento fallido modificó el panel.
+Panel Assistant no puede determinar si el intento fallido modificó el panel. No desinstales la aplicación, no borres sus datos ni restablezcas el panel para quitar el mensaje.
 
-**Por qué ocurre:** El resultado de instalación no demostró el estado final de los paquetes del panel.
+Lee el informe de soporte de la reparación.
 
-**Cómo resolverlo:** Comprueba qué hay en el panel físico y abre el Informe de soporte de la reparación. Usa su acción Reintentar con comprobaciones de seguridad solo después de comprobar el estado indicado; no desinstales, borres datos de la app ni restablezcas el panel para quitar el mensaje.
+Si Panel Assistant está instalado en el panel y se abre, selecciona **Volver a intentarlo**. De lo contrario, [pide ayuda](/es/manage/troubleshooting/#the-install-may-have-changed-the-panel) antes de volver a intentarlo.
 
 <a id="installer-failure-verification-required"></a>
 
-## Fallo del instalador: verificación necesaria
+## Error del instalador: verificación necesaria
 
-**Qué significa:** Otra instalación queda retenida hasta poder comprobar el panel.
+Panel Assistant debe comprobar el panel antes de instalar nada más.
 
-**Por qué ocurre:** El intento anterior necesita verificación antes de cualquier otra instalación.
+No desinstales la aplicación, no borres sus datos ni restablezcas el panel para quitar el mensaje. Lee el informe de soporte.
 
-**Cómo resolverlo:** Comprueba el panel y su Informe de soporte y usa Reintentar en la reparación para volver a comprobar su estado actual. No desinstales, borres datos de la app ni restablezcas el panel para quitar el mensaje.
+Si Panel Assistant está instalado en el panel y se abre, selecciona **Volver a intentarlo**. De lo contrario, [pide ayuda](/es/manage/troubleshooting/#the-install-may-have-changed-the-panel) antes de volver a intentarlo.
 
 <a id="installer-failure-update"></a>
 
-## Fallo del instalador: actualización
+## Error del instalador: actualización
 
-**Qué significa:** Home Assistant no pudo confirmar que la actualización terminó. La app del panel puede estar ya instalada mientras sigue pendiente la actualización de su motor de navegador.
+Home Assistant no pudo confirmar que se completara la actualización. Es posible que la aplicación ya esté actualizada y que su motor de navegación (WebView) aún no lo esté. Mientras tengas dudas, no desinstales la aplicación ni restablezcas el panel.
 
-**Por qué ocurre:** La actualización de la app o de su motor de navegador falló o no pudo verificarse. La reparación conserva el informe de todo el intento.
+1. Si la reparación ofrece la opción **Permitir actualizaciones**, úsala para autorizar a Home Assistant en el panel.
+2. Lee el informe de soporte y corrige el problema de conexión o instalación que se indica.
+3. Selecciona **Volver a intentarlo**. Si solo queda por actualizar el motor de navegación y se ha confirmado la versión de la aplicación, esta no se vuelve a instalar.
 
-**Cómo resolverlo:** Lee el Informe de soporte, restablece la conexión o el requisito de instalación indicado y elige **Reintentar**. Si solo queda pendiente la actualización del motor de navegador y Panel Assistant confirma que está instalada la versión solicitada de la app, continúa esa etapa sin reinstalar la app. Si se ofrece **Permitir actualizaciones**, úsalo para autorizar primero Home Assistant en el panel. Consulta la [guía de WebView](/es/hardware/guides/update-the-webview/) si el motor de navegador no puede actualizarse.
+Si no se puede actualizar el motor de navegación, consulta la [guía de WebView](/es/hardware/guides/update-the-webview/).
 
 <a id="installer-failure-retry-hold"></a>
 
-## Fallo del instalador: reintento retenido
+## Error del instalador: reintento en pausa
 
-**Qué significa:** El reintento está pausado y no se ha autorizado que continúe.
+Una comprobación de seguridad o un error inesperado ha puesto en pausa el reintento. Mientras tengas dudas sobre qué hay instalado, no reinstales ni desinstales nada ni restablezcas el panel.
 
-**Por qué ocurre:** Una comprobación de seguridad o un error inesperado del reintento detuvo este intento. El informe guardado registra lo observado; una retención no concede permiso para reinstalar.
-
-**Cómo resolverlo:** Lee el error del reintento y el Informe de soporte, comprueba que el panel previsto y la versión siguen coincidiendo y usa Reintentar después de resolver la causa. Borrar el error solo elimina su reparación y el informe guardado.
+Corrige la causa indicada en el informe de soporte. Comprueba que el panel y la versión siguen siendo los que quieres y selecciona **Volver a intentarlo**.
 
 <a id="panel-address-unreachable"></a>
 
-## Dirección del panel inaccesible
+## No se puede acceder a la dirección del panel
 
-**Qué significa:** Los controles siguen disponibles mediante la conexión activa, pero las operaciones HTTP carecen de una dirección accesible verificada.
-
-**Por qué ocurre:** La dirección guardada dejó de responder; la recuperación automática no tenía ningún candidato utilizable o no pudo verificarlo.
-
-**Cómo resolverlo:** Restablece la accesibilidad de red/HTTP del panel o añade el mismo panel en su dirección actual; no eludas la comprobación de identidad.
+Home Assistant aún puede controlar el panel, pero la dirección guardada del panel ha dejado de responder. Vuelve a conectar el panel a tu red o [vuelve a añadir el mismo panel](/es/install/installing-ha-paneld/) con su dirección actual. No apruebes otro panel en esa dirección.
 
 <a id="panel-address-unverified"></a>
 
 ## Dirección del panel sin verificar
 
-**Qué significa:** Los controles siguen disponibles mediante la conexión activa, pero las operaciones HTTP carecen de una dirección accesible verificada.
-
-**Por qué ocurre:** La dirección guardada dejó de responder; la recuperación automática no tenía ningún candidato utilizable o no pudo verificarlo.
-
-**Cómo resolverlo:** Restablece la accesibilidad de red/HTTP del panel o añade el mismo panel en su dirección actual; no eludas la comprobación de identidad.
+Home Assistant aún puede controlar el panel, pero no ha podido verificar su dirección. Vuelve a conectar el panel a tu red o [vuelve a añadir el mismo panel](/es/install/installing-ha-paneld/) con su dirección actual. No apruebes otro panel en esa dirección.
 
 <a id="panel-identity-mismatch"></a>
 
-## Identidad del panel no coincidente
+## La identidad del panel no coincide
 
-**Qué significa:** Se rechazan el estado y los controles del panel en un endpoint con una identidad diferente.
+Es posible que otro panel u otra instalación esté respondiendo en la dirección de este panel, por lo que se rechazan su estado y sus controles.
 
-**Por qué ocurre:** Una dirección ahora responde como otra instalación o las pruebas de identidad guardadas no pueden conciliarse con seguridad.
-
-**Cómo resolverlo:** Comprueba el panel físico y su dirección; vuelve a añadir el panel actual conocido si se trasladó. Nunca apruebes otra identidad únicamente porque utiliza la dirección antigua.
+Comprueba el panel y su dirección. Si el panel ha cambiado de dirección, vuelve a añadirlo con su dirección actual. Nunca apruebes una identidad distinta solo porque usa la dirección anterior.
 
 <a id="panel-link-shared"></a>
 
-## Enlace del panel compartido
+## Vínculo compartido del panel
 
-**Qué significa:** Un panel reinstalado no puede asignarse con seguridad a una configuración existente.
-
-**Por qué ocurre:** Varias entradas registraron el mismo enlace de dispositivo heredado; el problema no es la accesibilidad de la dirección en sí.
-
-**Cómo resolverlo:** Conserva los otros paneles activos; elimina solo las entradas sin uso o añade por separado el panel reinstalado.
+Panel Assistant no puede determinar a qué entrada existente corresponde un panel reinstalado. Conserva las entradas de los paneles que sigues usando. Elimina solo las entradas que ya no uses o añade el panel reinstalado por separado.
 
 <a id="panel-identity-confirmation"></a>
 
-## Confirmación de identidad del panel
+## Confirmación de la identidad del panel
 
-**Qué significa:** Las configuraciones existentes esperan tu confirmación después de que los paneles comuniquen nuevas identidades de dispositivo.
-
-**Por qué ocurre:** Panel Assistant no pudo demostrar automáticamente que cada identidad nueva pertenece a su configuración anterior.
-
-**Cómo resolverlo:** Revisa cada nombre y dirección de panel de la lista. Pulsa Enviar solo si cada panel enumerado pertenece a su configuración existente. Abrir el diálogo no cambia nada.
+Panel Assistant no ha podido asociar los paneles con identidades nuevas a sus configuraciones existentes. Comprueba el nombre y la dirección de cada panel de la lista. Selecciona **Enviar** solo si cada panel de la lista corresponde a su configuración existente.
 
 <a id="installer-failure-adb-authorization"></a>
 
-## Fallo del instalador: autorización ADB
+## Fallo del instalador: autorización de ADB
 
-**Qué significa:** La actualización fallida no puede continuar hasta que este panel autorice Home Assistant.
-
-**Por qué ocurre:** Todavía se necesita la aprobación de confianza ADB; el informe de la actualización fallida sigue disponible.
-
-**Cómo resolverlo:** Elige Permitir actualizaciones en la reparación y pulsa Enviar; después marca Permitir siempre desde este ordenador y pulsa Permitir en el panel indicado. Vuelve a la reparación y usa Reintentar para la actualización fallida.
+1. Elige **Permitir actualizaciones** en la reparación y selecciona **Enviar**.
+2. En el panel indicado, marca **Permitir siempre desde este ordenador** y toca **Permitir**.
+3. Vuelve a la reparación y elige **Volver a intentarlo**.
 
 <a id="adb-update-authorization"></a>
 
-## Autorización de actualización ADB
+## Autorización de actualizaciones mediante ADB
 
-**Qué significa:** Home Assistant no puede usar ADB para actualizar este panel hasta que el panel lo autorice.
-
-**Por qué ocurre:** La vía de actualización necesita aprobación de confianza explícita en el panel.
-
-**Cómo resolverlo:** Abre la reparación y pulsa Enviar; después, en el panel indicado, marca Permitir siempre desde este ordenador y pulsa Permitir. Android puede llamar ordenador a Home Assistant; el proceso continúa tras la aprobación.
+Home Assistant no puede actualizar este panel hasta que el panel lo autorice. Abre la reparación y selecciona **Enviar**. En el panel indicado, marca **Permitir siempre desde este ordenador** y toca **Permitir**.
 
 <a id="home-assistant-certificate"></a>
 
 ## Certificado de Home Assistant
 
-> La recuperación de certificados y el HTTPS local están disponibles a partir de Panel Assistant 1.1. Las instrucciones siguientes requieren que tanto la app del panel como la integración de Home Assistant admitan estas funciones.
+El panel ha iniciado sesión, pero no puede verificar el certificado de su dirección de Home Assistant. La recuperación del certificado requiere Panel Assistant 1.1 y una aplicación de panel compatible con esta función.
 
-**Qué significa:** El panel tiene la sesión iniciada, pero no puede verificar el certificado de su dirección de Home Assistant. Es posible que el panel de control y los controles de Home Assistant no estén disponibles hasta que se vuelva a conectar.
+1. Si la reparación indica que la recuperación está en curso, dale tiempo al panel para que vuelva a conectarse.
+2. De lo contrario, comprueba que la dirección configurada en el panel apunte a tu instancia de Home Assistant.
+3. Comprueba que el certificado esté vigente y cubra esa dirección.
+4. Si un proxy inverso presenta el certificado, configura el proxy con un certificado en el que el panel ya confíe. También puedes usar una dirección de Home Assistant con un certificado de confianza.
 
-**Cómo funciona la recuperación.** Cuando Home Assistant sirve HTTPS directamente, Panel Assistant puede enviar su certificado a través de una conexión de Android Debug Bridge (ADB) ya autorizada. Si el panel admite ADB de red gestionado, puede volver a abrirlo tras cinco minutos sin conexión con Panel Assistant si persiste el error del certificado. El panel vuelve a cerrar el ADB de red gestionado cuando se reconecta.
+Algunos paneles pueden volver a habilitar el acceso gestionado a ADB por red para recuperar el certificado tras cinco minutos sin conexión. Vuelven a deshabilitarlo al reconectarse.
 
-**Cómo resolverlo:** Si la reparación indica que la recuperación está en curso, da tiempo al panel para que se vuelva a conectar. De lo contrario, abre la página **Registros** del panel para comprobar la conexión fallida. Comprueba que la URL del panel apunta a tu Home Assistant y que el certificado está vigente y cubre esa dirección. Si el certificado lo presenta un proxy inverso, configura el proxy con un certificado en el que el panel ya confíe o utiliza una dirección de Home Assistant con un certificado de confianza. La reparación se cierra cuando el panel se vuelve a conectar.
+<a id="local-https-for-new-panels"></a>
 
 ### HTTPS local para paneles nuevos
 
-Si Home Assistant sirve HTTP sin cifrar, puedes habilitar una dirección HTTPS separada para los paneles. Añade lo siguiente al archivo `configuration.yaml` de Home Assistant. Si ya existe un bloque `panel_assistant`, añade el ajuste a ese bloque. Después, reinicia Home Assistant.
+Si Home Assistant usa HTTP sin cifrar, puedes añadir una dirección HTTPS independiente para los paneles. Para ello necesitas Panel Assistant 1.1 y una aplicación de panel compatible con esta función. Añade lo siguiente a `configuration.yaml`, intégralo en el bloque `panel_assistant` si ya existe y reinicia Home Assistant.
 
 ```yaml
 panel_assistant:
   local_https: true
 ```
 
-Panel Assistant usa el puerto TCP 8124 en la dirección privada detectada de Home Assistant. Home Assistant conserva su puerto HTTP actual. Los clientes existentes y los paneles ya configurados mantienen sus URL. Un panel nuevo compatible puede recibir la dirección HTTPS y el certificado durante la configuración. Completa el inicio de sesión en el panel para que pueda usar el certificado recibido.
+La dirección usa el puerto TCP 8124 en la dirección IP privada detectada para Home Assistant. El puerto HTTP actual, los clientes existentes y los paneles configurados se mantienen sin cambios.
+
+Completa el inicio de sesión en un panel nuevo para que pueda usar la dirección y el certificado.
 
 <a id="another-home-assistant"></a>
 
-## Otro Home Assistant
+## Otra instancia de Home Assistant
 
-**Qué significa:** Añadir aquí el panel no cambia su servidor ni cuenta guardados.
+Este panel está configurado para otra instancia de Home Assistant. Añadirlo aquí no cambia el servidor ni la cuenta que tiene guardados.
 
-**Por qué ocurre:** La dirección de Home Assistant guardada en el panel identifica un servidor distinto a este.
+Si el panel debe seguir en el otro servidor, deja su configuración como está e ignora esta reparación. Para conectarlo aquí en su lugar:
 
-**Cómo resolverlo:** Si quieres que este panel se conecte aquí, sigue el enlace de su reparación a Configurar, introduce esta dirección de Home Assistant, guarda, vuelve a conectar e inicia sesión con la cuenta que quieres que use el panel. Si corresponde al otro servidor, deja sus ajustes como están e ignora esta reparación. Si la barra lateral no puede acceder a él, abre Configurar directamente en la red del panel.
+1. Sigue el enlace de la reparación a **Configurar**. Si la barra lateral no puede acceder a esa página, abre **Configurar** directamente desde la red del panel.
+2. Introduce la dirección de esta instancia de Home Assistant y guarda los cambios.
+3. Vuelve a conectarte e inicia sesión con la cuenta que quieres que use el panel.
 
 <a id="entity-filter-not-converged"></a>
 
-## El panel no ha aceptado su filtro de entidades
+## Filtro de entidades sin sincronizar
 
-> El filtrado de entidades gestionado por el servidor está disponible a partir de Panel Assistant 1.1.
+El panel lleva al menos 30 minutos sin aceptar la misma actualización del filtro de entidades. Su panel de control sigue usando el conjunto de entidades anterior. Esta reparación está disponible a partir de Panel Assistant 1.1.
 
-Desde hace al menos 30 minutos, el panel rechaza la misma actualización del filtro de entidades o no consigue aplicarla. Su panel de control sigue utilizando el conjunto de entidades anterior.
-
-Abre la **configuración de entidades** desde la reparación para revisar el filtro del panel y el estado de su conexión. Sigue las indicaciones que aparezcan. La advertencia desaparece cuando el panel acepta la actualización o informa de que el conjunto de entidades correspondiente ya se ha aplicado o está pendiente de aplicarse.
+Abre **Entidades** desde la reparación. Busca una entidad que esperabas que el cambio añadiera o eliminara para comprobar si el panel la recibe ahora. La reparación desaparece cuando el panel acepta la actualización.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
 ## Análisis del filtro de entidades no disponible
 
-> El filtrado de entidades gestionado por el servidor está disponible a partir de Panel Assistant 1.1.
+Panel Assistant no ha podido leer o analizar un panel de control. Comprueba que el panel de control se abra en Home Assistant. Si el estado persiste, busca errores de Panel Assistant en **Ajustes → Sistema → Registros**.
 
-Este es un estado del análisis del panel de control. Panel Assistant puede mostrarlo cuando no consigue leer o analizar un panel de control. Comprueba que el panel de control se abre en Home Assistant. Si el estado persiste, comprueba si hay errores de Panel Assistant en **Configuración → Sistema → Registros**.
+Este estado está disponible a partir de Panel Assistant 1.1.
+
+<a id="panel-storage-writes"></a>
+
+## Escrituras en el almacenamiento del panel
+
+El panel sigue funcionando. Últimamente ha escrito tantos datos en su almacenamiento que este podría desgastarse antes de tiempo. La reparación muestra cuántos datos escribe al día y el límite de este panel.
+
+1. Instala todas las actualizaciones de la aplicación que Home Assistant ofrezca para este panel. Las versiones más recientes de la aplicación escriben menos datos.
+2. En los ajustes de Android del panel, desinstala las aplicaciones que no uses. Conserva Panel Assistant y sus datos en el panel.
+3. Si la reparación sigue apareciendo al cabo de una semana, ábrela, elige **Consultar al desarrollador**, deja seleccionada la opción **Automático** y selecciona **Enviar**.
+
+Un solo día de mucha actividad, por ejemplo al actualizar una aplicación, no activa esta reparación. Para que se active, la media de un periodo de tres a siete días debe ser alta. La reparación desaparece por sí sola cuando baja la media. Esto puede tardar varios días.
+
+Para comprobar antes si un cambio ha ayudado, consulta **Escrito en el almacenamiento al día** en la página del dispositivo del panel. Este valor abarca el último día.
+
+Esta reparación está disponible a partir de Panel Assistant 1.1.
