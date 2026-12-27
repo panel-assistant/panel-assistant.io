@@ -6,5 +6,5 @@
 # address: a redirect would not do, because the forum stores the address it ends at.
 # The preview picture is drawn for the purpose, not a frame of the film: a player takes one picture and
 # shrinks it, so its few words must still be readable about 360 pixels wide.
-/tour.mp4 /hero/a-desktop-light.mp4 200
+/tour.mp4 /hero/e-desktop-light.mp4 200
 /tour.webp /hero/tour-poster.webp 200
