@@ -4,5 +4,7 @@
 # The video tour's permanent address and its preview picture, for posts on other sites that we cannot
 # rewrite later. Re-point them when the film changes; never remove them. 200 serves the file at this
 # address: a redirect would not do, because the forum stores the address it ends at.
+# The preview picture is drawn for the purpose, not a frame of the film: a player takes one picture and
+# shrinks it, so its few words must still be readable about 360 pixels wide.
 /tour.mp4 /hero/a-desktop-light.mp4 200
-/tour.webp /hero/a-desktop-light-1600.webp 200
+/tour.webp /hero/tour-poster.webp 200
