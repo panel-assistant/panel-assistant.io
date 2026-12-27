@@ -1,7 +1,7 @@
 ---
 title: 'Riparazioni'
 description: 'Come risolvere i singoli problemi segnalati da Panel Assistant nella sezione Riparazioni di Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Apri **Impostazioni → Sistema → Riparazioni** in Home Assistant e scegli il messaggio di Panel Assistant. **Scopri di più** apre la sezione corrispondente qui sotto. Se non c'è, segui le istruzioni della riparazione.
@@ -420,7 +420,7 @@ Il pannello funziona ancora. Ultimamente ha scritto così tanti dati sulla memor
 2. Nelle impostazioni Android del pannello, rimuovi le app che non usi. Mantieni Panel Assistant e i relativi dati sul pannello.
 3. Se dopo una settimana la riparazione è ancora presente, aprila, scegli **Chiedi allo sviluppatore**, lascia selezionata l’opzione **Automatico** e seleziona **Invia**.
 
-Un solo giorno di attività intensa, ad esempio per un aggiornamento dell’app, non fa comparire questa riparazione. La riparazione compare solo se la media è elevata su un periodo da tre a sette giorni e scompare automaticamente quando la media scende. Potrebbero volerci diversi giorni.
+Un solo giorno di attività intensa, ad esempio per un aggiornamento dell’app, di solito non fa comparire questa riparazione. La riparazione compare solo se la media è elevata su un periodo da tre a sette giorni e scompare automaticamente quando la media scende. Potrebbero volerci diversi giorni.
 
 Per verificare prima se una modifica ha migliorato la situazione, controlla **Scritto nella memoria al giorno** nella pagina del dispositivo del pannello. Il valore si riferisce alle ultime 24 ore.
 

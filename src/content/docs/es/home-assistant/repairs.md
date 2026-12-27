@@ -1,7 +1,7 @@
 ---
 title: 'Reparaciones'
 description: 'Cómo resolver cada aviso de reparación de Panel Assistant en Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Abre **Ajustes → Sistema → Reparaciones** en Home Assistant y elige el mensaje de Panel Assistant. **Más información** abre la sección correspondiente más abajo. Si no la hay, sigue las instrucciones del aviso de reparación.
@@ -420,7 +420,7 @@ El panel sigue funcionando. Últimamente ha escrito tantos datos en su almacenam
 2. En los ajustes de Android del panel, desinstala las aplicaciones que no uses. Conserva Panel Assistant y sus datos en el panel.
 3. Si la reparación sigue apareciendo al cabo de una semana, ábrela, elige **Consultar al desarrollador**, deja seleccionada la opción **Automático** y selecciona **Enviar**.
 
-Un solo día de mucha actividad, por ejemplo al actualizar una aplicación, no activa esta reparación. Para que se active, la media de un periodo de tres a siete días debe ser alta. La reparación desaparece por sí sola cuando baja la media. Esto puede tardar varios días.
+Un solo día de mucha actividad, por ejemplo al actualizar una aplicación, normalmente no activa esta reparación. Para que se active, la media de un periodo de tres a siete días debe ser alta. La reparación desaparece por sí sola cuando baja la media. Esto puede tardar varios días.
 
 Para comprobar antes si un cambio ha ayudado, consulta **Escrito en el almacenamiento al día** en la página del dispositivo del panel. Este valor abarca el último día.
 

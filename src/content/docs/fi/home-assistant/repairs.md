@@ -1,7 +1,7 @@
 ---
 title: 'Korjaukset'
 description: 'Näin ratkaiset Panel Assistantin ilmoittamat ongelmat Home Assistantin Korjaukset-osiossa.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Avaa Home Assistantissa **Asetukset → Järjestelmä → Korjaukset** ja valitse Panel Assistantin ilmoitus. **Lue lisää** avaa vastaavan osion alla. Jos vastaavaa osiota ei ole, noudata korjausilmoituksen ohjeita.
@@ -418,7 +418,7 @@ Paneeli toimii edelleen. Se on viime aikoina kirjoittanut tallennusmuistiinsa ni
 2. Poista käyttämättömät sovellukset paneelin Android-asetuksista. Säilytä Panel Assistant ja sen tiedot paneelissa.
 3. Jos korjaus näkyy vielä viikon kuluttua, avaa se, valitse **Kysy kehittäjältä**, jätä **Automaattinen** valituksi ja valitse **Lähetä**.
 
-Yksittäinen päivä, jolloin tietoa kirjoitetaan paljon esimerkiksi sovelluspäivityksen vuoksi, ei aiheuta tätä korjausta. Korjaus tulee näkyviin vasta, kun kirjoitusmäärän keskiarvo on suuri kolmen–seitsemän päivän ajalta. Se poistuu itsestään keskiarvon laskettua. Siihen voi kulua useita päiviä.
+Yksittäinen päivä, jolloin tietoa kirjoitetaan paljon esimerkiksi sovelluspäivityksen vuoksi, ei yleensä aiheuta tätä korjausta. Korjaus tulee näkyviin vasta, kun kirjoitusmäärän keskiarvo on suuri kolmen–seitsemän päivän ajalta. Se poistuu itsestään keskiarvon laskettua. Siihen voi kulua useita päiviä.
 
 Jos haluat nähdä nopeammin, auttoiko muutos, tarkista paneelin laitesivulta **Tallennustilaan kirjoitettu päivässä**. Arvo kattaa viime vuorokauden.
 

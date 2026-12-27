@@ -1,7 +1,7 @@
 ---
 title: 'Reparaturen'
 description: 'So behebst du die Probleme, die Panel Assistant in Home Assistant unter „Reparaturen“ meldet.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Öffne in Home Assistant **Einstellungen → System → Reparaturen** und wähle die Meldung von Panel Assistant aus. **Mehr erfahren** öffnet den passenden Abschnitt weiter unten. Gibt es keinen passenden Abschnitt, folge den Anweisungen in der Reparaturmeldung.
@@ -418,7 +418,7 @@ Das Panel funktioniert weiterhin. In letzter Zeit hat es so viele Daten geschrie
 2. Entferne in den Android-Einstellungen des Panels alle Apps, die du nicht verwendest. Behalte Panel Assistant und die zugehörigen Daten auf dem Panel.
 3. Wenn die Reparatur nach einer Woche noch angezeigt wird, öffne sie, wähle **Entwickler fragen**, lass **Automatisch** ausgewählt und wähle **OK**.
 
-Ein einzelner Tag mit einer hohen Schreibmenge, etwa durch ein App-Update, löst diese Reparatur nicht aus. Dafür muss die durchschnittliche tägliche Schreibmenge über drei bis sieben Tage hoch sein. Sobald dieser Durchschnitt sinkt, verschwindet die Reparatur von selbst. Das kann mehrere Tage dauern.
+Ein einzelner Tag mit einer hohen Schreibmenge, etwa durch ein App-Update, löst diese Reparatur normalerweise nicht aus. Dafür muss die durchschnittliche tägliche Schreibmenge über drei bis sieben Tage hoch sein. Sobald dieser Durchschnitt sinkt, verschwindet die Reparatur von selbst. Das kann mehrere Tage dauern.
 
 Um früher zu sehen, ob eine Änderung geholfen hat, prüfe auf der Geräteseite des Panels den Wert **Pro Tag auf den Speicher geschrieben**. Er bezieht sich auf die letzten 24 Stunden.
 

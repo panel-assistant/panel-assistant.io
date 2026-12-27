@@ -1,64 +1,23 @@
 ---
-title: Varsler
-description: Vis varsler fra Home Assistant på panelet som kort med bilder, knapper og nedtelling ved hjelp av de samme valgene som i Companion-appen.
+title: 'Varsler'
+description: 'Vis varsler fra Home Assistant som kort på et panel med bilder, direktesendte kamerabilder, knapper og nedtelling. Du kan bruke de samme innstillingene som i Companion-appen.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Denne funksjonen følger med Panel Assistant 1.1.
+Dette krever Panel Assistant 1.1, panelappen i versjon 1.1 og [den innebygde visningsmotoren](/nb/manage/built-in-renderer/).
 
-Når en Home Assistant-automasjon sender et varsel til et panel, vises det over dashbordet som et kort i panelets egen utforming. Kortet er lyst på et mørkt dashbord og mørkt på et lyst. Valgene er de samme som i Home Assistant Companion-appen på en telefon. Du kan derfor bruke en eksisterende telefonautomasjon på panelet ved bare å endre varslingshandlingen.
+1. På panelets **Konfigurer**-side åpner du de avanserte innstillingene og slår på **Panelvarsler** under System.
+2. I Home Assistant åpner du **Verktøy → Handlinger** og skriver `panel_assistant`. Finn handlingen for panelet ditt: `notify.panel_assistant_` etterfulgt av panelets navn og en kode.
+3. Bruk handlingen i en automatisering. Hvis du har en automatisering for Companion-appen, bruker du meldingen og innstillingene fra den. Alternativer som ikke støttes, for eksempel en video, et vedlegg eller en svarknapp, fører til at handlingen mislykkes.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Et tidssensitivt varselkort om en åpen garasjeport, med knapper for å lukke porten, la den stå åpen eller avvise varselet på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Et tidssensitivt varselkort om en åpen garasjeport, med knapper for å lukke porten, la den stå åpen eller avvise varselet på et lyst dashbord">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Et tidskritisk varselkort over et mørkt dashbord med teksten «Garasjeporten er åpen» og knappene «Lukk porten», «La stå åpen» og «Avvis»">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Et tidskritisk varselkort over et lyst dashbord med teksten «Garasjeporten er åpen» og knappene «Lukk porten», «La stå åpen» og «Avvis»">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Slå på varsler
+## Eksempel med knapper
 
-Velg **Avansert** på panelets side **Konfigurer**, og slå på **Panelvarsler** under **System**. Dashbordet lastes inn på nytt én gang.
-
-Hvert panel har sin egen varslingshandling i Home Assistant. Navnet begynner med `notify.panel_assistant_`, etterfulgt av panelnavnet og en kode. Du finner handlingen ved å åpne **Verktøy → Handlinger** (i Home Assistant 2026.8.3: <span lang="en">**Tools → Actions**</span>) og skrive `panel_assistant`. Eksemplene nedenfor bruker `notify.panel_assistant_living_room_panel`. Bytt den ut med handlingen for ditt panel.
-
-<a id="how-a-message-appears"></a>
-
-## Slik vises et varsel
-
-Alle meldinger legges til i Home Assistants egen liste **Varsler**, der du kan lese eller avvise dem senere. Listen er felles, så hvis du avviser en melding, fjernes den fra alle dashbord.
-
-Avbruddsnivået avgjør hvor mye et varsel avbryter, som på en telefon.
-
-| Nivå                        | På panelet                                                            |
-| --------------------------- | --------------------------------------------------------------------- |
-| `passive` eller ikke angitt | Vises bare i listen Varsler hvis meldingen ikke har knapper           |
-| `active`                    | En liten melding i 5 sekunder, eller et kort hvis meldingen har bilde |
-| `time-sensitive`            | Et kort i 10 sekunder                                                 |
-| `critical`                  | Et kort med rød kant i 20 sekunder                                    |
-
-En melding med knapper vises alltid som et kort og blir på panelet til noen håndterer den. Varsler vekker ikke skjermen og tenner ingen LED. Med versjon 1.1 av både panelappen og integrasjonen kan paneler som støtter varslingslyd, spille av en innebygd lyd for meldinger med `time-sensitive` eller `critical`. En gyldig verdi i `push.sound` kan be om samme lyd på alle avbruddsnivåer. Lyden følger panelets egne lydinnstillinger.
-
-**Lukk** skjuler kortet og lar meldingen bli i listen Varsler. **Avvis** fjerner meldingen fra Home Assistant. **Vis varsler** åpner listen.
-
-<a id="buttons"></a>
-
-## Knapper
-
-Legg til opptil tre knapper på samme måte som i Companion-appen. Kortet blir stående til noen trykker på en knapp eller **Avvis**, kortets `timeout` utløper, eller meldingen fjernes fra Home Assistant.
-
-- Et trykk utløser hendelsen `mobile_app_notification_action`, slik at automasjoner som reagerer på telefonens knapper, også reagerer på panelets. Meldingen fjernes deretter, med mindre du har satt `sticky: true`.
-- **Avvis** utløser `mobile_app_notification_cleared`.
-- En knapp med `action: URI` åpner en side i Home Assistant, for eksempel `/lovelace/cameras`.
-- En ny melding med samme `tag` erstatter kortet som vises.
-
-Hvis knappene ikke får plass på én rad på et lite panel, legges de to på hver rad. Hvis meldingen fremdeles ikke får plass, forkortes den til hele linjer og avsluttes med tre prikker. Hele teksten blir værende i listen Varsler.
-
-<a id="examples"></a>
-
-## Eksempler
-
-<a id="garage-door-left-open"></a>
-
-### Garasjeporten står åpen
-
-Et tidssensitivt kort med to knapper. Den første er hovedhandlingen, og en annen automasjon svarer ved å lukke porten.
+Erstatt `notify.panel_assistant_living_room_panel` med handlingen for panelet ditt. Den andre automatiseringen lukker porten når noen trykker på **Lukk porten**.
 
 ```yaml
 automation:
@@ -95,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Vannlekkasje
+## Velg hvor påtrengende varselet skal være
 
-Et kritisk kort har rød kant. `sticky` holder kortet synlig etter et knappetrykk, slik at «Silence» ikke skjuler en lekkasje som fortsatt må håndteres. **Avvis** fjerner meldingen.
+Angi `interruption-level` under `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Et kritisk varselkort med rød kant om en vannlekkasje, med knapper for å stenge vannet, slå av lyden eller avvise varselet på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Et kritisk varselkort med rød kant om en vannlekkasje, med knapper for å stenge vannet, slå av lyden eller avvise varselet på et lyst dashbord">
+| Nivå                                  | På panelet                        |
+| ------------------------------------- | --------------------------------- |
+| `passive`, `active` eller ikke angitt | Et kort                           |
+| `time-sensitive`                      | Et kort med varsellyd             |
+| `critical`                            | Et kort med rød kant og varsellyd |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Water leak'
-      message: 'The sensor under the kitchen sink is wet.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Shut off water'
-          - action: LEAK_SILENCE
-            title: 'Silence'
-```
+Bare meldinger med nivået `time-sensitive` eller `critical` slår på skjermen når den er av. Andre meldinger vises hvis skjermen slås på før meldingens `ttl` utløper. Standardverdien er 60 sekunder.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+Kortet blir stående til noen håndterer det, `timeout` utløper eller Home Assistant fjerner meldingen. Angi `timeout` for vanlige meldinger som skal forsvinne av seg selv.
 
-### Et kort som forsvinner av seg selv
+Varsler får ingen LED-indikator til å lyse. Bare paneler som støtter varsellyd, kan spille av lyden.
 
-Med `timeout`, angitt i sekunder, viser **Avvis** hvor lenge kortet blir stående. Ved null forsvinner kortet fra panelet. Meldingen blir værende i listen Varsler.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Et tidssensitivt varselkort om en ulåst ytterdør, med en knapp for å låse døren og en knapp for å avvise varselet som teller ned fra 4:59 på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Et tidssensitivt varselkort om en ulåst ytterdør, med en knapp for å låse døren og en knapp for å avvise varselet som teller ned fra 4:59 på et lyst dashbord">
+## Vis direktesendt video fra ringeklokkekameraet
+
+Dette krever 1.1.0-rc2 eller nyere. Angi kameraet med `entity_id`, så spiller kortet av videoen.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Et tidskritisk varslingskort med teksten «Noen står ved døren» og knappene «Lås opp» og «Avvis» over et mørkt dashbord. Et direktebilde av en besøkende som holder en pakke, fyller kortet.">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Et tidskritisk varslingskort med teksten «Noen står ved døren» og knappene «Lås opp» og «Avvis» over et lyst dashbord. Et direktebilde av en besøkende som holder en pakke, fyller kortet.">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Front door unlocked'
-      message: 'The front door has been unlocked for 10 minutes.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Lock it'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+Videoen fra kameraet spilles av uten lyd i opptil to minutter, og skjermen forblir på under avspillingen. Etter det, eller hvis panelet ikke kan spille av videoen, viser kortet et stillbilde som oppdateres og er merket **Ikke direkte**.
 
-### Et kamerabilde
+<a id="options"></a>
 
-Bildet vises ved siden av overskriften. Her er det et øyeblikksbilde fra en registrering på kameraet.
+## Alternativer
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Et varselkort om en rev utenfor, med et kamerabilde av reven ved siden av overskriften på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Et varselkort om en rev utenfor, med et kamerabilde av reven ved siden av overskriften på et lyst dashbord">
+Legg disse på samme nivå som `tag` i eksemplet.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fox outside'
-      message: 'The north camera saw a fox.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Alternativ     | Funksjon                                                                                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Legger til opptil tre knapper. Et trykk utløser hendelsen `mobile_app_notification_action` og fjerner deretter meldingen. `action: URI` åpner en side i Home Assistant, for eksempel `/lovelace/cameras`. |
+| `sticky: true` | Beholder meldingen etter et trykk på en knapp.                                                                                                                                                            |
+| `timeout: 300` | Fjerner kortet etter 300 sekunder, med nedtelling på **Avvis**. Meldingen blir værende i listen Varsler.                                                                                                  |
+| `tag`          | En ny melding med samme tagg erstatter kortet.                                                                                                                                                            |
+| `entity_id`    | Viser video fra et kamera på kortet, for eksempel `camera.front_door`.                                                                                                                                    |
+| `image`        | Viser et bilde ved siden av tittelen, for eksempel `/api/image_proxy/image.north_camera_fox`.                                                                                                             |
 
-Bildet må komme fra din egen Home Assistant, være høyst 1024 piksler på hver side og ikke være større enn 2 MiB. Et større bilde, for eksempel et helt bilde fra et kamera med høy oppløsning, hoppes over. Da vises bare teksten. Øyeblikksbilder som eksemplet ovenfor får plass.
+Bildet må være i JPEG- eller PNG-format og komme fra din egen Home Assistant-instans. Det vises ikke hvis bredden eller høyden overstiger 1024 piksler, eller hvis filen er større enn 2 MiB.
 
-<a id="a-reminder-with-a-button"></a>
+Kortet viser teksten slik den er skrevet, uten Markdown. Lang tekst kan bli forkortet på kortet, men ikke i listen Varsler.
 
-### En påminnelse med en knapp
+<a id="close-or-dismiss-a-message"></a>
 
-Som i de fleste telefonautomasjoner er avbruddsnivået ikke angitt. Kortet vises likevel fordi det har en knapp. Det blir stående til du velger «Done» eller **Avvis**.
+## Lukk eller avvis en melding
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Et varselkort om søppelhenting i morgen, med knapper for å markere påminnelsen som fullført eller avvise den på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Et varselkort om søppelhenting i morgen, med knapper for å markere påminnelsen som fullført eller avvise den på et lyst dashbord">
+- **Lukk** skjuler kortet og lar meldingen bli værende i listen **Varsler** i Home Assistant. Kort med egne knapper har ingen **Lukk**-knapp.
+- **Avvis** fjerner meldingen fra alle dashbord. Hvis du har lagt til knapper, utløses også hendelsen `mobile_app_notification_cleared`.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Bin day tomorrow'
-      message: 'Put the green bin out tonight.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Done'
-```
-
-<a id="plain-text"></a>
-
-### Ren tekst
-
-En aktiv melding uten bilde eller knapper vises som en liten melding nederst på skjermen i 5 sekunder. Trykk på den for å åpne listen Varsler.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Et lite varsel nederst på skjermen om at klesvasken er ferdig, med en lukkeknapp på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Et lite varsel nederst på skjermen om at klesvasken er ferdig, med en lukkeknapp på et lyst dashbord">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Laundry ready'
-      message: 'The washing machine has finished.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## På et større panel
-
-På et panel på 10 tommer har kortet samme utforming og blir maksimalt 600 piksler bredt.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Kortet om vannlekkasjen på et panel på 10 tommer på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Kortet om vannlekkasjen på et panel på 10 tommer på et lyst dashbord">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Kortet om den ulåste ytterdøren på et panel på 10 tommer på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Kortet om den ulåste ytterdøren på et panel på 10 tommer på et lyst dashbord">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Kortet om reven på et panel på 10 tommer på et mørkt dashbord">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Kortet om reven på et panel på 10 tommer på et lyst dashbord">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Begrensninger
-
-En melding kan legges til i listen Varsler selv om panelet er frakoblet. Det betyr ikke at meldingen ble vist på panelet. Teksten på kortet vises slik den er skrevet, uten Markdown. Bruk [tekst til tale](/nb/manage/text-to-speech/) hvis panelet skal lese opp en melding.
+Panelet kan ha gått glipp av en melding i listen mens det var frakoblet.

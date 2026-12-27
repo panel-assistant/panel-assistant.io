@@ -1,7 +1,7 @@
 ---
 title: 'Reparasjoner'
 description: 'Slik løser du hvert av problemene som Panel Assistant melder om under Reparasjoner i Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Åpne **Innstillinger → System → Reparasjoner** i Home Assistant og velg meldingen fra Panel Assistant. **Les mer** åpner det aktuelle avsnittet nedenfor. Hvis det ikke finnes noe slikt avsnitt, følger du instruksjonene i reparasjonsmeldingen.
@@ -418,7 +418,7 @@ Panelet fungerer fortsatt. I det siste har panelet skrevet så mye til lagringsm
 2. Gå til Android-innstillingene på panelet og fjern apper du ikke bruker. Behold Panel Assistant og tilhørende data på panelet.
 3. Hvis reparasjonen fortsatt vises etter en uke, åpner du den, velger **Spør utvikleren**, lar **Automatisk** være valgt og velger **Send inn**.
 
-Én dag med mye aktivitet, for eksempel på grunn av en appoppdatering, utløser ikke denne reparasjonen. Det kreves et høyt gjennomsnitt over tre til sju dager. Reparasjonen forsvinner av seg selv når gjennomsnittet synker. Det kan ta flere dager.
+Én dag med mye aktivitet, for eksempel på grunn av en appoppdatering, utløser vanligvis ikke denne reparasjonen. Det kreves et høyt gjennomsnitt over tre til sju dager. Reparasjonen forsvinner av seg selv når gjennomsnittet synker. Det kan ta flere dager.
 
 Hvis du vil se raskere om en endring hjalp, kan du sjekke **Skrevet til lagringen per dag** på enhetssiden til panelet. Verdien gjelder det siste døgnet.
 

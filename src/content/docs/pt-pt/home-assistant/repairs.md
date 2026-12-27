@@ -1,7 +1,7 @@
 ---
 title: 'Reparações'
 description: 'Como resolver cada problema indicado nas reparações do Panel Assistant no Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Abra **Definições → Sistema → Reparações** no Home Assistant e escolha a mensagem do Panel Assistant. **Saiba mais** abre a secção correspondente abaixo. Se não houver nenhuma, siga as instruções da reparação.
@@ -418,7 +418,7 @@ O painel continua a funcionar. Ultimamente, tem escrito tantos dados no armazena
 2. Nas definições do Android do painel, remova as aplicações que não utiliza. Mantenha o Panel Assistant e os respetivos dados no painel.
 3. Se a Reparação ainda aparecer ao fim de uma semana, abra-a, escolha **Perguntar ao programador**, mantenha **Automático** selecionado e selecione **Enviar**.
 
-Um único dia de atividade intensa, por exemplo devido a uma atualização da aplicação, não faz surgir esta Reparação. É necessária uma média elevada ao longo de três a sete dias. A Reparação desaparece automaticamente quando a média diminui, o que pode demorar vários dias.
+Um único dia de atividade intensa, por exemplo devido a uma atualização da aplicação, normalmente não faz surgir esta Reparação. É necessária uma média elevada ao longo de três a sete dias. A Reparação desaparece automaticamente quando a média diminui, o que pode demorar vários dias.
 
 Para verificar mais cedo se uma alteração ajudou, consulte **Escrito no armazenamento por dia** na página do dispositivo do painel. Este valor refere-se às últimas 24 horas.
 

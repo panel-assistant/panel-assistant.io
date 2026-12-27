@@ -1,7 +1,7 @@
 ---
 title: 'Reparationer'
 description: 'Så här åtgärdar du varje reparationsärende för Panel Assistant i Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Öppna **Inställningar → System → Reparationer** i Home Assistant och välj meddelandet från Panel Assistant. **Läs mer** öppnar motsvarande avsnitt nedan. Om det inte finns något sådant avsnitt följer du anvisningarna i reparationsärendet.
@@ -418,7 +418,7 @@ Panelen fungerar fortfarande. På senare tid har den skrivit så mycket data til
 2. Gå till panelens Android-inställningar och ta bort appar som du inte använder. Behåll Panel Assistant och dess data på panelen.
 3. Om reparationen finns kvar efter en vecka öppnar du den, väljer **Fråga utvecklaren**, låter **Automatiskt** vara valt och väljer **Bekräfta**.
 
-En enstaka dag med hög aktivitet, till exempel vid en appuppdatering, utlöser inte den här reparationen. Det krävs ett högt genomsnitt under tre till sju dagar. Reparationen försvinner automatiskt när genomsnittet sjunker. Det kan ta flera dagar.
+En enstaka dag med hög aktivitet, till exempel vid en appuppdatering, utlöser vanligtvis inte den här reparationen. Det krävs ett högt genomsnitt under tre till sju dagar. Reparationen försvinner automatiskt när genomsnittet sjunker. Det kan ta flera dagar.
 
 Om du vill se snabbare om en ändring hjälpte kan du kontrollera **Skrivet till lagringen per dag** på panelens enhetssida. Värdet gäller det senaste dygnet.
 

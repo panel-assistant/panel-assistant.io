@@ -1,7 +1,7 @@
 ---
 title: 'Reparații'
 description: 'Cum să rezolvi fiecare problemă semnalată de Panel Assistant în secțiunea Reparații din Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 În Home Assistant, deschide **Setări → Sistem → Reparații** și alege mesajul Panel Assistant. **Află mai multe** deschide secțiunea corespunzătoare de mai jos. Dacă nu există o astfel de secțiune, urmează instrucțiunile din mesajul de reparație.
@@ -418,7 +418,7 @@ Panoul funcționează în continuare. În ultima vreme, a scris atât de multe d
 2. Din setările Android ale panoului, dezinstalează aplicațiile pe care nu le folosești. Păstrează Panel Assistant și datele sale pe panou.
 3. Dacă notificarea de reparare apare și după o săptămână, deschide-o, alege **Întreabă dezvoltatorul**, lasă selectată opțiunea **Automat** și selectează **Trimite**.
 
-O singură zi cu activitate intensă, de exemplu la actualizarea unei aplicații, nu declanșează această notificare de reparare. Notificarea apare doar dacă media pe o perioadă de trei până la șapte zile este ridicată și dispare automat când media scade. Acest lucru poate dura câteva zile.
+O singură zi cu activitate intensă, de exemplu la actualizarea unei aplicații, de obicei nu declanșează această notificare de reparare. Notificarea apare doar dacă media pe o perioadă de trei până la șapte zile este ridicată și dispare automat când media scade. Acest lucru poate dura câteva zile.
 
 Pentru a vedea mai repede dacă o modificare a ajutat, verifică **Scris în spațiul de stocare pe zi** pe pagina dispozitivului corespunzător panoului. Valoarea se referă la ultimele 24 de ore.
 

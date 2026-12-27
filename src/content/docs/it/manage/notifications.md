@@ -1,69 +1,27 @@
 ---
-title: Notifiche
-description: Visualizzazione delle notifiche di Home Assistant sul pannello come schede con immagini, pulsanti e conto alla rovescia, using the same options as the Companion app.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: 'Notifiche'
+description: 'Mostra le notifiche di Home Assistant sul pannello sotto forma di schede con immagini, video in diretta dalle telecamere, pulsanti e un conto alla rovescia, usando le stesse opzioni dell’app Companion.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Questa funzionalità è disponibile con Panel Assistant 1.1.
+Sono necessari Panel Assistant 1.1, la versione 1.1 dell’app per il pannello e il [renderer integrato](/it/manage/built-in-renderer/).
 
-Quando un'automazione di Home Assistant invia una notifica al pannello, la notifica appare sopra la plancia come una scheda nello stile del pannello, chiara su una plancia scura e scura su una plancia chiara. <span lang="en">The options are the ones the Home Assistant Companion app uses on a phone, so an automation you already wrote for your phone works on a panel by changing only the notify action.</span>
+1. Nella pagina **Configura** del pannello, apri le impostazioni avanzate e attiva **Notifiche del pannello** nella sezione Sistema.
+2. In Home Assistant, apri **Strumenti → Azioni** e digita `panel_assistant`. Cerca l’azione del tuo pannello: `notify.panel_assistant_` seguito dal nome del pannello e da un codice.
+3. Usa questa azione in un’automazione. Se hai già un’automazione per l’app Companion, puoi riutilizzarne il messaggio e le opzioni. Le opzioni non supportate, come un video, un allegato o un pulsante di risposta, impediscono la riuscita dell’azione.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Una scheda di notifica urgente con il titolo Porta del garage aperta e i pulsanti Chiudila, Lascia aperta ed Elimina, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Una scheda di notifica urgente con il titolo Porta del garage aperta e i pulsanti Chiudila, Lascia aperta ed Elimina, sopra una plancia chiara">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Scheda di notifica urgente «Porta del garage aperta» con i pulsanti Chiudi, Lascia aperta e Ignora, sovrapposta a una plancia scura">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Scheda di notifica urgente «Porta del garage aperta» con i pulsanti Chiudi, Lascia aperta e Ignora, sovrapposta a una plancia chiara">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Attivare le notifiche
+## Esempio con pulsanti
 
-Nella pagina **Configura** del pannello, apri le impostazioni avanzate e attiva **Notifiche del pannello** nella sezione Sistema. La plancia si ricarica una volta.
-
-Ogni pannello ha una propria azione di notifica in Home Assistant. Il nome inizia con `notify.panel_assistant_`, seguito dal nome del pannello e da un codice. Per trovarla, apri **Strumenti → Azioni** e digita `panel_assistant`. Gli esempi qui sotto usano `notify.panel_assistant_living_room_panel`. Sostituiscila con l'azione del tuo pannello.
-
-<a id="how-a-message-appears"></a>
-
-## Come appare un messaggio
-
-Ogni messaggio viene inserito nell'elenco **Notifiche** di Home Assistant, dove puoi leggerlo o eliminarlo in seguito. L'elenco è condiviso. Eliminare un messaggio lo rimuove da tutte le plance.
-
-Il livello di interruzione determina quanto il messaggio richiama l'attenzione, come sul telefono.
-
-| Livello                    | Sul pannello                                                          |
-| -------------------------- | --------------------------------------------------------------------- |
-| `passive` o nessun livello | Senza pulsanti, il messaggio appare solo nell'elenco Notifiche        |
-| `active`                   | Un piccolo avviso per 5 secondi, o una scheda se contiene un'immagine |
-| `time-sensitive`           | Una scheda per 10 secondi                                             |
-| `critical`                 | Una scheda con bordo rosso per 20 secondi                             |
-
-Un messaggio con pulsanti viene sempre mostrato come scheda e rimane sul pannello finché qualcuno non se ne occupa. Le notifiche non accendono lo schermo e non fanno accendere alcun LED. Con la versione 1.1 sia dell'app del pannello sia dell'integrazione, i pannelli che supportano i suoni di notifica possono riprodurre un suono integrato per i messaggi `time-sensitive` e `critical`. Un valore valido per `push.sound` consente di richiedere lo stesso suono a qualsiasi livello di interruzione. La riproduzione segue le impostazioni audio del pannello.
-
-**Chiudi** nasconde la scheda e lascia il messaggio nell'elenco Notifiche. **Elimina** rimuove il messaggio da Home Assistant. **Mostra notifiche** apre l'elenco.
-
-<a id="buttons"></a>
-
-## Pulsanti
-
-Aggiungi fino a tre pulsanti come nell'app Companion. <span lang="en">The card then stays until someone taps a button or Dismiss, its `timeout` passes, or the message is removed from Home Assistant.</span>
-
-- Toccando un pulsante viene emesso l'evento `mobile_app_notification_action`, così le automazioni che rispondono ai pulsanti del telefono rispondono anche a quelli del pannello. Il messaggio viene poi eliminato, salvo che tu abbia impostato `sticky: true`.
-- Elimina emette l'evento `mobile_app_notification_cleared`.
-- Un pulsante con `action: URI` apre una pagina del tuo Home Assistant, ad esempio `/lovelace/cameras`.
-- Un nuovo messaggio con lo stesso `tag` sostituisce la scheda visualizzata.
-
-Se su un pannello piccolo i pulsanti non entrano tutti affiancati, vengono disposti due per riga. Se anche così il messaggio non entra, viene troncato dopo l'ultima riga intera con i puntini di sospensione. Il testo completo rimane nell'elenco Notifiche.
-
-<a id="examples"></a>
-
-## Esempi
-
-<a id="garage-door-left-open"></a>
-
-### Porta del garage lasciata aperta
-
-Una scheda urgente con due pulsanti. Il primo è l'azione principale. Una seconda automazione risponde chiudendo la porta del garage.
+Sostituisci `notify.panel_assistant_living_room_panel` con l’azione del tuo pannello. La seconda automazione chiude la porta quando qualcuno tocca **Chiudi**.
 
 ```yaml
 automation:
-  - alias: 'Garage lasciato aperto'
+  - alias: 'Garage left open'
     triggers:
       - trigger: state
         entity_id: cover.garage_door
@@ -72,19 +30,19 @@ automation:
     actions:
       - action: notify.panel_assistant_living_room_panel
         data:
-          title: 'Porta del garage aperta'
-          message: 'La porta del garage è aperta da 15 minuti.'
+          title: 'Garage door open'
+          message: 'The garage door has been open for 15 minutes.'
           data:
             tag: garage
             push:
               interruption-level: time-sensitive
             actions:
               - action: CLOSE_GARAGE
-                title: 'Chiudila'
+                title: 'Close it'
               - action: LEAVE_GARAGE
-                title: 'Lascia aperta'
+                title: 'Leave open'
 
-  - alias: 'Chiudi la porta del garage dal pannello'
+  - alias: 'Close the garage from the panel'
     triggers:
       - trigger: event
         event_type: mobile_app_notification_action
@@ -96,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Perdita d'acqua
+## Scegli il livello di interruzione
 
-Una scheda critica ha un bordo rosso. `sticky` la mantiene visibile anche dopo la pressione di un pulsante. Silenzia quindi non nasconde una perdita ancora da gestire. Elimina rimuove la scheda.
+Imposta `interruption-level` in `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Una scheda di notifica critica con bordo rosso e il titolo Perdita d'acqua, con i pulsanti Chiudi l'acqua, Silenzia ed Elimina, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Una scheda di notifica critica con bordo rosso e il titolo Perdita d'acqua, con i pulsanti Chiudi l'acqua, Silenzia ed Elimina, sopra una plancia chiara">
+| Livello                                        | Sul pannello                                     |
+| ---------------------------------------------- | ------------------------------------------------ |
+| `passive`, `active` o nessun livello impostato | Una scheda                                       |
+| `time-sensitive`                               | Una scheda con un segnale acustico               |
+| `critical`                                     | Una scheda con bordo rosso e un segnale acustico |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: "Perdita d'acqua"
-      message: 'Il sensore sotto il lavello della cucina è bagnato.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: "Chiudi l'acqua"
-          - action: LEAK_SILENCE
-            title: 'Silenzia'
-```
+Solo i messaggi `time-sensitive` e `critical` accendono lo schermo spento. Gli altri messaggi vengono visualizzati se lo schermo si accende entro il rispettivo `ttl`, che è di 60 secondi se non imposti un valore diverso.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+La scheda rimane visibile finché qualcuno non gestisce la notifica, non scade il `timeout` o Home Assistant non rimuove il messaggio. Per un messaggio ordinario che deve scomparire da solo, imposta `timeout`.
 
-### Una scheda che scompare da sola
+Le notifiche non accendono alcun LED. Solo i pannelli che supportano l’audio delle notifiche possono riprodurre il segnale acustico.
 
-Con `timeout`, espresso in secondi, il pulsante Elimina mostra il tempo residuo della scheda. Allo zero, la scheda scompare dal pannello e il messaggio resta nell'elenco Notifiche.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Una scheda di notifica urgente con il titolo Porta d'ingresso sbloccata, il pulsante Blocca e il pulsante Elimina con conto alla rovescia da 4:59, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Una scheda di notifica urgente con il titolo Porta d'ingresso sbloccata, il pulsante Blocca e il pulsante Elimina con conto alla rovescia da 4:59, sopra una plancia chiara">
+## Mostrare la diretta della videocamera del campanello
+
+È richiesta la versione 1.1.0-rc2 o successiva. Indica la videocamera con `entity_id` e la scheda ne riprodurrà la diretta.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Scheda di notifica urgente «C'è qualcuno alla porta» su una dashboard scura, con i pulsanti Sblocca e Ignora e un'immagine in diretta di un visitatore con un pacco in mano che occupa l'intera scheda">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Scheda di notifica urgente «C'è qualcuno alla porta» su una dashboard chiara, con i pulsanti Sblocca e Ignora e un'immagine in diretta di un visitatore con un pacco in mano che occupa l'intera scheda">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: "Porta d'ingresso sbloccata"
-      message: "La porta d'ingresso è sbloccata da 10 minuti."
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Blocca'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+La diretta viene riprodotta senza audio per un massimo di due minuti e lo schermo resta acceso durante la riproduzione. Trascorso questo tempo, o se il pannello non riesce a riprodurre la diretta, la scheda mostra un'immagine statica che si aggiorna periodicamente, con la dicitura **Non in diretta**.
 
-### Un'immagine della telecamera
+<a id="options"></a>
 
-L'immagine appare in un riquadro accanto al titolo. In questo esempio è un'istantanea acquisita quando una telecamera ha rilevato qualcosa.
+## Opzioni
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Una scheda di notifica con il titolo Volpe all'esterno, con un'immagine della volpe accanto al titolo, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Una scheda di notifica con il titolo Volpe all'esterno, con un'immagine della volpe accanto al titolo, sopra una plancia chiara">
+Aggiungi queste opzioni accanto a `tag` nell'esempio.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: "Volpe all'esterno"
-      message: 'La telecamera a nord ha rilevato una volpe.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Opzione        | Funzione                                                                                                                                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Aggiunge fino a tre pulsanti. Toccando un pulsante si genera l'evento `mobile_app_notification_action`, quindi il messaggio viene rimosso. `action: URI` apre una pagina di Home Assistant, ad esempio `/lovelace/cameras`. |
+| `sticky: true` | Mantiene il messaggio dopo il tocco di un pulsante.                                                                                                                                                                         |
+| `timeout: 300` | Rimuove la scheda dopo 300 secondi, con un conto alla rovescia sul pulsante **Ignora**. Il messaggio resta nell'elenco Notifiche.                                                                                           |
+| `tag`          | Un nuovo messaggio con lo stesso tag sostituisce la scheda.                                                                                                                                                                 |
+| `entity_id`    | Riproduce sulla scheda la diretta di una videocamera, ad esempio `camera.front_door`.                                                                                                                                       |
+| `image`        | Mostra un'immagine accanto al titolo, ad esempio `/api/image_proxy/image.north_camera_fox`.                                                                                                                                 |
 
-L'immagine deve provenire dal tuo Home Assistant e non superare i 1024 pixel per lato e i 2 MiB. Se è più grande, come un fotogramma intero di una telecamera ad alta risoluzione, appare solo il testo. Le istantanee dei rilevamenti come quella qui sopra rientrano nei limiti.
+L'immagine deve essere in formato JPEG o PNG e provenire dalla tua istanza di Home Assistant. Viene ignorata se supera i 1024 pixel di larghezza o altezza oppure i 2 MiB.
 
-<a id="a-reminder-with-a-button"></a>
+La scheda mostra il testo così com'è scritto, senza formattazione Markdown. I testi lunghi potrebbero essere abbreviati sulla scheda, ma non nell'elenco Notifiche.
 
-### Un promemoria con un pulsante
+<a id="close-or-dismiss-a-message"></a>
 
-Come nella maggior parte delle automazioni per il telefono, non è impostato alcun livello di interruzione. La scheda appare comunque perché ha un pulsante. Resta visibile fino a quando tocchi Fatto o Elimina.
+## Chiudere o ignorare un messaggio
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Una scheda di notifica con il titolo Domani ritirano i rifiuti, con i pulsanti Fatto ed Elimina, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Una scheda di notifica con il titolo Domani ritirano i rifiuti, con i pulsanti Fatto ed Elimina, sopra una plancia chiara">
+- **Chiudi** nasconde la scheda e lascia il messaggio nell'elenco **Notifiche** di Home Assistant. Le schede con pulsanti personalizzati non hanno il pulsante **Chiudi**.
+- **Ignora** rimuove il messaggio da tutte le dashboard. Se hai aggiunto pulsanti, genera anche l'evento `mobile_app_notification_cleared`.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Domani ritirano i rifiuti'
-      message: 'Metti fuori il bidone verde stasera.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Fatto'
-```
-
-<a id="plain-text"></a>
-
-### Solo testo
-
-Un messaggio attivo senza immagine né pulsanti appare come un piccolo avviso in fondo allo schermo per 5 secondi. Toccalo per aprire l'elenco Notifiche.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Un piccolo avviso in fondo allo schermo con il titolo Bucato pronto e un pulsante di chiusura, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Un piccolo avviso in fondo allo schermo con il titolo Bucato pronto e un pulsante di chiusura, sopra una plancia chiara">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Bucato pronto'
-      message: 'La lavatrice ha terminato il lavaggio.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## Su un pannello più grande
-
-Su un pannello da 10 pollici la scheda mantiene lo stesso aspetto e arriva a una larghezza massima di 600 pixel.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="La scheda Perdita d'acqua su un pannello da 10 pollici, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="La scheda Perdita d'acqua su un pannello da 10 pollici, sopra una plancia chiara">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="La scheda Porta d'ingresso sbloccata su un pannello da 10 pollici, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="La scheda Porta d'ingresso sbloccata su un pannello da 10 pollici, sopra una plancia chiara">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="La scheda Volpe all'esterno su un pannello da 10 pollici, sopra una plancia scura">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="La scheda Volpe all'esterno su un pannello da 10 pollici, sopra una plancia chiara">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Limiti sul pannello
-
-Un messaggio può essere aggiunto all'elenco Notifiche mentre il pannello è offline, anche se non appare sul pannello. Il testo della scheda appare così com'è scritto, senza formattazione Markdown. <span lang="en">To have a panel speak a message, use [text-to-speech](/it/manage/text-to-speech/).</span>
+Mentre era offline, il pannello potrebbe non aver ricevuto un messaggio presente nell'elenco.

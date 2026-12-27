@@ -1,64 +1,23 @@
 ---
-title: Ilmoitukset
-description: Näytä Home Assistantin ilmoitukset paneelissa kortteina, joissa on kuvia, painikkeita ja ajastin. Käytä samoja asetuksia kuin Companion-sovelluksessa.
+title: 'Ilmoitukset'
+description: 'Näytä Home Assistantin ilmoitukset paneelissa kortteina, joissa voi olla kuvia, reaaliaikaista kamerakuvaa, painikkeita ja lähtölaskenta. Käytettävissä ovat samat asetukset kuin Companion-sovelluksessa.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Tämä toiminto sisältyy Panel Assistantin versioon 1.1.
+Tämä edellyttää Panel Assistantin versiota 1.1, paneelisovelluksen versiota 1.1 ja [sisäänrakennettua hahmonninta](/fi/manage/built-in-renderer/).
 
-Kun lähetät paneeliin ilmoituksen Home Assistantin automaatiosta, se näkyy kojelaudan päällä paneelin tyylisenä korttina. Kortti on vaalea tummalla kojelaudalla ja tumma vaalealla kojelaudalla. Asetukset ovat samat kuin puhelimen Home Assistant Companion -sovelluksessa. Saat puhelimelle tehdyn automaation toimimaan paneelilla vaihtamalla ilmoitustoiminnon.
+1. Avaa paneelin **Määritä**-sivulla lisäasetukset ja ota **Paneelin ilmoitukset** käyttöön Järjestelmä-osiossa.
+2. Avaa Home Assistantissa **Työkalut → Toiminnot** ja kirjoita `panel_assistant`. Etsi paneelisi toiminto, jonka alussa on `notify.panel_assistant_` ja sen jälkeen paneelin nimi ja koodi.
+3. Käytä toimintoa automaatiossa. Jos sinulla on Companion-sovelluksen automaatio, käytä sen viestiä ja asetuksia. Jos käytät asetuksia, joita ei tueta, kuten videota, liitettä tai vastauspainiketta, toiminto epäonnistuu.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Aikaherkkä avointa autotallin ovea koskeva kortti, jossa on painikkeet oven sulkemiseen, auki jättämiseen ja ilmoituksen kuittaamiseen, tummalla kojelaudalla.">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Aikaherkkä avointa autotallin ovea koskeva kortti, jossa on painikkeet oven sulkemiseen, auki jättämiseen ja ilmoituksen kuittaamiseen, vaalealla kojelaudalla.">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Tumman kojelaudan päällä näkyy aikakriittinen ilmoituskortti ”Autotallin ovi on auki”. Kortissa on painikkeet Sulje ovi, Jätä auki ja Hylkää">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Vaalean kojelaudan päällä näkyy aikakriittinen ilmoituskortti ”Autotallin ovi on auki”. Kortissa on painikkeet Sulje ovi, Jätä auki ja Hylkää">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Ota ilmoitukset käyttöön
+## Esimerkki painikkeiden käytöstä
 
-Avaa paneelin **Määritä**-sivun **Lisäasetukset** ja ota **Paneelin ilmoitukset** käyttöön kohdassa **Järjestelmä**. Kojelauta latautuu kerran uudelleen.
-
-Jokaisella paneelilla on Home Assistantissa oma ilmoitustoiminto. Sen nimi alkaa merkkijonolla `notify.panel_assistant_`, jonka jälkeen tulevat paneelin nimi ja koodi. Löydät sen avaamalla kohdan **Työkalut → Toiminnot** ja kirjoittamalla `panel_assistant`. Alla olevissa esimerkeissä käytetään toimintoa `notify.panel_assistant_living_room_panel`. Korvaa se oman paneelisi toiminnolla.
-
-<a id="how-a-message-appears"></a>
-
-## Miten viesti näkyy
-
-Jokainen viesti lisätään Home Assistantin omaan **Ilmoitukset**-luetteloon, jossa sen voi lukea tai kuitata myöhemmin. Luettelo on yhteinen. Kun kuittaat viestin, se poistuu kaikilta kojelaudoilta.
-
-Keskeytystaso määrää puhelimen tapaan, kuinka näkyvästi viesti ilmoitetaan.
-
-| Taso                        | Paneelissa                                                       |
-| --------------------------- | ---------------------------------------------------------------- |
-| `passive` tai ei määritetty | Ilman painikkeita viesti näkyy vain ilmoitusluettelossa          |
-| `active`                    | Pieni ilmoitus 5 sekunnin ajan tai kortti, jos viestissä on kuva |
-| `time-sensitive`            | Kortti 10 sekunnin ajan                                          |
-| `critical`                  | Punareunainen kortti 20 sekunnin ajan                            |
-
-Painikkeellinen viesti näkyy aina korttina ja pysyy paneelissa, kunnes joku käsittelee sen. Ilmoitukset eivät herätä näyttöä eivätkä sytytä merkkivaloa. Kun sekä paneelisovellus että integraatio ovat versiota 1.1, ilmoitusääntä tukevat paneelit voivat toistaa sisäisen merkkiäänen `time-sensitive`- ja `critical`-viesteille. Kelvollinen `push.sound`-arvo voi pyytää samaa ääntä millä tahansa keskeytystasolla. Ääni toistetaan paneelin omilla ääniasetuksilla.
-
-**Sulje** piilottaa kortin mutta jättää viestin ilmoitusluetteloon. **Kuittaa** poistaa viestin Home Assistantista. **Näytä ilmoitukset** avaa luettelon.
-
-<a id="buttons"></a>
-
-## Painikkeet
-
-Voit lisätä enintään kolme painiketta kuten Companion-sovelluksessa. Kortti pysyy näkyvissä, kunnes joku painaa jotakin painiketta tai valitsee **Kuittaa**, `timeout` umpeutuu tai viesti poistetaan Home Assistantista.
-
-- Painallus laukaisee tapahtuman `mobile_app_notification_action`, joten puhelimen painikkeisiin reagoivat automaatiot toimivat myös paneelin painikkeita käytettäessä. Viesti poistetaan painalluksen jälkeen, ellei asetuksena ole `sticky: true`.
-- **Kuittaa** laukaisee tapahtuman `mobile_app_notification_cleared`.
-- Painike, jonka toimintona on `action: URI`, avaa oman Home Assistantisi sivun, esimerkiksi `/lovelace/cameras`.
-- Uusi viesti korvaa näkyvän kortin, jos sillä on sama `tag`.
-
-Jos painikkeet eivät mahdu rinnakkain pieneen paneeliin, niitä näytetään kaksi rivillä. Jos viesti ei vieläkään mahdu, se lyhennetään kokonaisiin riveihin ja loppuun lisätään kolme pistettä. Koko teksti säilyy ilmoitusluettelossa.
-
-<a id="examples"></a>
-
-## Esimerkkejä
-
-<a id="garage-door-left-open"></a>
-
-### Autotallin ovi jäi auki
-
-Aikaherkkä kortti, jossa on kaksi painiketta. Ensimmäinen on päätoiminto. Toinen automaatio reagoi siihen sulkemalla oven.
+Korvaa `notify.panel_assistant_living_room_panel` paneelisi toiminnolla. Toinen automaatio sulkee oven, kun joku napauttaa **Sulje ovi**.
 
 ```yaml
 automation:
@@ -95,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Vesivuoto
+## Valitse, miten ilmoitus herättää huomion
 
-Kriittisen ilmoituksen kortissa on punainen reunus. `sticky` pitää kortin näkyvissä painalluksen jälkeen, joten <span lang="en">**Silence**</span> ei piilota ilmoitusta hoitamattomasta vuodosta. **Kuittaa** poistaa ilmoituksen.
+Määritä `interruption-level` kohdassa `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Kriittinen punareunainen vesivuotokortti, jossa on painikkeet veden katkaisemiseen, hälytyksen hiljentämiseen ja ilmoituksen kuittaamiseen, tummalla kojelaudalla.">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Kriittinen punareunainen vesivuotokortti, jossa on painikkeet veden katkaisemiseen, hälytyksen hiljentämiseen ja ilmoituksen kuittaamiseen, vaalealla kojelaudalla.">
+| Taso                                  | Paneelissa                         |
+| ------------------------------------- | ---------------------------------- |
+| `passive`, `active` tai ei määritetty | Kortti                             |
+| `time-sensitive`                      | Kortti ja merkkiääni               |
+| `critical`                            | Punareunainen kortti ja merkkiääni |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Water leak'
-      message: 'The sensor under the kitchen sink is wet.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Shut off water'
-          - action: LEAK_SILENCE
-            title: 'Silence'
-```
+Vain `time-sensitive`- ja `critical`-viestit sytyttävät sammuneen näytön. Muut viestit näkyvät, jos näyttö syttyy viestin `ttl`-ajan kuluessa. Oletusaika on 60 sekuntia, ellet määritä muuta arvoa.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+Kortti pysyy näkyvissä, kunnes joku käsittelee sen, `timeout`-aika kuluu umpeen tai Home Assistant poistaa viestin. Jos haluat tavallisen viestin poistuvan itsestään, määritä `timeout`.
 
-### Itsestään poistuva kortti
+Ilmoitukset eivät sytytä LED-valoa. Vain ilmoitusääniä tukevat paneelit voivat toistaa merkkiäänen.
 
-Kun `timeout` annetaan sekunteina, **Kuittaa**-painike näyttää kortin jäljellä olevan ajan. Nollassa kortti poistuu paneelista, mutta viesti säilyy ilmoitusluettelossa.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Aikaherkkä lukitsematonta ulko-ovea koskeva kortti, jossa on lukituspainike ja ajasta 4:59 alaspäin laskeva kuittauspainike, tummalla kojelaudalla.">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Aikaherkkä lukitsematonta ulko-ovea koskeva kortti, jossa on lukituspainike ja ajasta 4:59 alaspäin laskeva kuittauspainike, vaalealla kojelaudalla.">
+## Näytä ovikellokameran kuvaa suorana
+
+Tämä edellyttää versiota 1.1.0-rc2 tai uudempaa. Määritä kamera `entity_id`-kentässä, niin kortti näyttää sen kuvaa.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Tumman kojelaudan päällä on kiireellisen ilmoituksen kortti, jonka otsikko on Ovella on joku. Kortin täyttää suora kamerakuva pakettia pitelevästä vierailijasta. Kortissa on painikkeet Avaa lukitus ja Kuittaa.">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Vaalean kojelaudan päällä on kiireellisen ilmoituksen kortti, jonka otsikko on Ovella on joku. Kortin täyttää suora kamerakuva pakettia pitelevästä vierailijasta. Kortissa on painikkeet Avaa lukitus ja Kuittaa.">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Front door unlocked'
-      message: 'The front door has been unlocked for 10 minutes.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Lock it'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+Kamerakuvaa näytetään äänettömänä enintään kaksi minuuttia, ja näyttö pysyy sen ajan päällä. Sen jälkeen tai jos paneeli ei pysty toistamaan kamerakuvaa, kortissa näkyy päivittyvä pysäytyskuva, jossa on merkintä **Ei suoraa kuvaa**.
 
-### Kamerakuva
+<a id="options"></a>
 
-Kuva näkyy ruutuna otsikon vieressä. Tässä käytetään kameran havaitsemasta tapahtumasta otettua tilannekuvaa.
+## Asetukset
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Tumman kojelaudan ilmoituskortti, jossa ilmoitetaan ulkona olevasta ketusta ja näytetään kamerakuva ketusta otsikon vieressä.">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Vaalean kojelaudan ilmoituskortti, jossa ilmoitetaan ulkona olevasta ketusta ja näytetään kamerakuva ketusta otsikon vieressä.">
+Lisää nämä esimerkissä samalle tasolle kuin `tag`.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fox outside'
-      message: 'The north camera saw a fox.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Asetus         | Toiminta                                                                                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Lisää enintään kolme painiketta. Painikkeen napautus laukaisee `mobile_app_notification_action`-tapahtuman ja poistaa sitten viestin. `action: URI` avaa Home Assistantin sivun, esimerkiksi `/lovelace/cameras`. |
+| `sticky: true` | Säilyttää viestin painikkeen napautuksen jälkeen.                                                                                                                                                                 |
+| `timeout: 300` | Poistaa kortin 300 sekunnin kuluttua. Jäljellä oleva aika näkyy **Kuittaa**-painikkeessa. Viesti säilyy Ilmoitukset-luettelossa.                                                                                  |
+| `tag`          | Uusi viesti, jolla on sama tunniste, korvaa kortin.                                                                                                                                                               |
+| `entity_id`    | Näyttää kortissa suoraa kuvaa kamerasta, esimerkiksi kamerasta `camera.front_door`.                                                                                                                               |
+| `image`        | Näyttää otsikon vieressä kuvan, esimerkiksi `/api/image_proxy/image.north_camera_fox`.                                                                                                                            |
 
-Kuvan on tultava omasta Home Assistantistasi. Se saa olla kummaltakin sivulta enintään 1024 pikseliä ja kooltaan enintään 2 MiB. Jos kuva on suurempi, esimerkiksi suuren tarkkuuden kameran kokonainen kuvaruutu, viesti näkyy ilman kuvaa. Yllä olevan kaltaiset tapahtumakuvat mahtuvat rajoihin.
+Kuvan on oltava JPEG- tai PNG-kuva omasta Home Assistantistasi. Kuvaa ei näytetä, jos sen leveys tai korkeus ylittää 1024 pikseliä tai tiedostokoko ylittää 2 MiB.
 
-<a id="a-reminder-with-a-button"></a>
+Kortissa teksti näkyy sellaisenaan ilman Markdown-muotoilua. Pitkää tekstiä saatetaan lyhentää kortissa, mutta Ilmoitukset-luettelossa se näkyy kokonaan.
 
-### Muistutus, jossa on painike
+<a id="close-or-dismiss-a-message"></a>
 
-Keskeytystasoa ei aseteta, kuten useimmissa puhelinautomaatioissa. Kortti näkyy silti, koska siinä on painike. Se pysyy näkyvissä, kunnes painat <span lang="en">**Done**</span> tai **Kuittaa**.
+## Viestin sulkeminen tai kuittaaminen
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Tumman kojelaudan muistutus seuraavan päivän jätehuollosta. Kortissa on painikkeet tehtävän merkitsemiseen valmiiksi ja ilmoituksen kuittaamiseen.">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Vaalean kojelaudan muistutus seuraavan päivän jätehuollosta. Kortissa on painikkeet tehtävän merkitsemiseen valmiiksi ja ilmoituksen kuittaamiseen.">
+- **Sulje** piilottaa kortin ja jättää viestin Home Assistantin **Ilmoitukset**-luetteloon. Jos olet lisännyt korttiin omia painikkeita, siinä ei ole **Sulje**-painiketta.
+- **Kuittaa** poistaa viestin kaikilta kojelaudoilta. Jos olet lisännyt painikkeita, kuittaus laukaisee myös `mobile_app_notification_cleared`-tapahtuman.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Bin day tomorrow'
-      message: 'Put the green bin out tonight.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Done'
-```
-
-<a id="plain-text"></a>
-
-### Pelkkä teksti
-
-Aktiivinen viesti ilman kuvaa tai painikkeita näkyy pienenä ilmoituksena näytön alareunassa 5 sekunnin ajan. Avaa ilmoitusluettelo napauttamalla ilmoitusta.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Pieni pyykin valmistumisesta kertova ilmoitus tumman kojelaudan alareunassa. Ilmoituksessa on sulkemispainike.">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Pieni pyykin valmistumisesta kertova ilmoitus vaalean kojelaudan alareunassa. Ilmoituksessa on sulkemispainike.">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Laundry ready'
-      message: 'The washing machine has finished.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## Suuremmalla paneelilla
-
-Kortti näyttää 10 tuuman paneelilla samalta ja on enintään 600 pikseliä leveä.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Vesivuotokortti tummalla kojelaudalla 10 tuuman paneelissa.">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Vesivuotokortti vaalealla kojelaudalla 10 tuuman paneelissa.">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Lukitsematonta ulko-ovea koskeva kortti tummalla kojelaudalla 10 tuuman paneelissa.">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Lukitsematonta ulko-ovea koskeva kortti vaalealla kojelaudalla 10 tuuman paneelissa.">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Ulkona olevasta ketusta kertova kortti tummalla kojelaudalla 10 tuuman paneelissa.">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Ulkona olevasta ketusta kertova kortti vaalealla kojelaudalla 10 tuuman paneelissa.">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Paneelin rajoitukset
-
-Viesti voi ilmestyä ilmoitusluetteloon, vaikka paneeli olisi pois verkosta. Se ei silloin välttämättä ole näkynyt paneelissa. Kortin teksti näytetään sellaisenaan ilman Markdown-muotoilua. Jos haluat paneelin lukevan viestin ääneen, käytä [tekstistä puheeksi -toimintoa](/fi/manage/text-to-speech/).
+Paneelilta on saattanut jäädä luettelossa oleva viesti vastaanottamatta, kun paneeli oli poissa verkosta.

@@ -1,7 +1,7 @@
 ---
 title: 'Reparaties'
 description: 'Zo los je elke reparatiemelding van Panel Assistant in Home Assistant op.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 Open **Instellingen → Systeem → Reparaties** in Home Assistant en kies de melding van Panel Assistant. Met **Meer informatie** open je de bijbehorende sectie hieronder. Is die er niet, volg dan de instructies in de reparatiemelding.
@@ -420,7 +420,7 @@ Het paneel werkt nog steeds. De laatste tijd heeft het zoveel gegevens naar de o
 2. Verwijder via de Android-instellingen van het paneel de apps die je niet gebruikt. Laat Panel Assistant en de bijbehorende gegevens op het paneel staan.
 3. Als de reparatie een week later nog zichtbaar is, open die dan en kies **Vraag het de ontwikkelaar**. Laat **Automatisch** geselecteerd en selecteer **Verzend**.
 
-Eén dag met veel schrijfacties, bijvoorbeeld door een app-update, veroorzaakt deze reparatie niet. De reparatie verschijnt pas bij een hoog gemiddelde over drie tot zeven dagen en verdwijnt vanzelf zodra dat gemiddelde daalt. Dat kan enkele dagen duren.
+Eén dag met veel schrijfacties, bijvoorbeeld door een app-update, veroorzaakt deze reparatie meestal niet. De reparatie verschijnt pas bij een hoog gemiddelde over drie tot zeven dagen en verdwijnt vanzelf zodra dat gemiddelde daalt. Dat kan enkele dagen duren.
 
 Wil je eerder zien of een wijziging heeft geholpen, kijk dan bij **Per dag naar opslag geschreven** op de apparaatpagina van het paneel. Deze waarde heeft betrekking op de afgelopen dag.
 

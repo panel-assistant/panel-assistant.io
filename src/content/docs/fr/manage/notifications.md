@@ -1,69 +1,27 @@
 ---
-title: Notifications
-description: Affichez les notifications de Home Assistant sur un panneau sous forme de cartes avec des images, des boutons et un compte à rebours, using the same options as the Companion app.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: 'Notifications'
+description: 'Affichez les notifications Home Assistant sur un panneau sous forme de cartes avec des images, des flux de caméras en direct, des boutons et un compte à rebours, en utilisant les mêmes options que dans l’application Companion.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Cette fonctionnalité arrive avec Panel Assistant 1.1.
+Cette fonctionnalité nécessite Panel Assistant 1.1, la version 1.1 de l’application du panneau et le [moteur de rendu intégré](/fr/manage/built-in-renderer/).
 
-Envoyez une notification depuis une automatisation Home Assistant. Elle s’affiche par-dessus le tableau de bord sous la forme d’une carte qui reprend le style du panneau, claire sur un tableau de bord sombre et sombre sur un tableau de bord clair. <span lang="en">The options are the ones the Home Assistant Companion app uses on a phone, so an automation you already wrote for your phone works on a panel by changing only the notify action.</span>
+1. Sur la page **Configurer** du panneau, ouvrez les paramètres avancés et activez **Notifications du panneau** dans la section Système.
+2. Dans Home Assistant, ouvrez **Outils → Actions** et saisissez `panel_assistant`. Recherchez l’action de votre panneau : `notify.panel_assistant_` suivi du nom du panneau et d’un code.
+3. Utilisez cette action dans une automatisation. Si vous avez déjà une automatisation pour l’application Companion, vous pouvez en reprendre le message et les options. Les options non prises en charge, comme une vidéo, une pièce jointe ou un bouton de réponse, font échouer l’action.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Carte de notification urgente « Porte du garage ouverte », avec les boutons « Fermer la porte », « Laisser ouverte » et « Supprimer », sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Carte de notification urgente « Porte du garage ouverte », avec les boutons « Fermer la porte », « Laisser ouverte » et « Supprimer », sur un tableau de bord clair">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Carte de notification urgente « Porte du garage ouverte » avec les boutons « Fermer », « Laisser ouverte » et « Ignorer », superposée à un tableau de bord sombre">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Carte de notification urgente « Porte du garage ouverte » avec les boutons « Fermer », « Laisser ouverte » et « Ignorer », superposée à un tableau de bord clair">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Activer les notifications
+## Exemple avec des boutons
 
-Sur la page **Configurer** du panneau, ouvrez les réglages avancés et activez **Notifications du panneau** dans la section Système. Le tableau de bord se recharge une fois.
-
-Chaque panneau a sa propre action de notification dans Home Assistant. Son nom commence par `notify.panel_assistant_`, suivi du nom du panneau et d’un code. Pour la trouver, ouvrez **Outils → Actions** et saisissez `panel_assistant`. Les exemples ci-dessous utilisent `notify.panel_assistant_living_room_panel`. Remplacez-la par l’action de votre panneau.
-
-<a id="how-a-message-appears"></a>
-
-## Affichage des messages
-
-Chaque message rejoint la liste **Notifications** de Home Assistant, où vous pouvez le lire ou le supprimer plus tard. Cette liste est partagée. Supprimer un message le retire de tous les tableaux de bord.
-
-Comme sur un téléphone, le niveau d’interruption détermine la visibilité du message.
-
-| Niveau             | Sur le panneau                                                                  |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `passive` ou aucun | Sans boutons, le message apparaît uniquement dans la liste des notifications    |
-| `active`           | Un petit avis pendant 5 secondes, ou une carte si le message contient une image |
-| `time-sensitive`   | Une carte pendant 10 secondes                                                   |
-| `critical`         | Une carte bordée de rouge pendant 20 secondes                                   |
-
-Un message avec des boutons s’affiche toujours sous forme de carte et reste sur le panneau jusqu’à ce que quelqu’un s’en occupe. Les notifications ne réveillent pas l’écran et n’allument aucune LED. Avec la version 1.1 de l’application du panneau et de l’intégration, les panneaux qui prennent en charge les sons de notification peuvent jouer un signal sonore intégré pour les messages `time-sensitive` et `critical`. Une valeur `push.sound` valide permet de demander le même signal à n’importe quel niveau d’interruption. La lecture suit les réglages audio du panneau.
-
-**Fermer** masque la carte et laisse le message dans la liste des notifications. **Supprimer** retire le message de Home Assistant. **Voir les notifications** ouvre la liste.
-
-<a id="buttons"></a>
-
-## Boutons d’action
-
-Ajoutez jusqu’à trois boutons, comme dans l’application Companion. <span lang="en">The card then stays until someone taps a button or Dismiss, its `timeout` passes, or the message is removed from Home Assistant.</span>
-
-- Une pression déclenche l’événement `mobile_app_notification_action`. Les automatisations qui répondent aux boutons du téléphone répondent donc aussi à ceux du panneau. Le message est ensuite supprimé, sauf si vous avez défini `sticky: true`.
-- La suppression déclenche `mobile_app_notification_cleared`.
-- Un bouton avec `action: URI` ouvre une page de votre Home Assistant, par exemple `/lovelace/cameras`.
-- Un nouveau message portant le même `tag` remplace la carte affichée.
-
-Si les boutons ne tiennent pas sur une seule ligne sur un petit panneau, ils sont répartis à raison de deux par ligne. Si le message ne tient toujours pas, il est tronqué à la fin d’une ligne et suivi de points de suspension. Le texte intégral reste dans la liste des notifications.
-
-<a id="examples"></a>
-
-## Exemples de notifications
-
-<a id="garage-door-left-open"></a>
-
-### Porte du garage restée ouverte
-
-Une carte de niveau `time-sensitive` avec deux boutons. Le premier est l’action principale et une deuxième automatisation y répond en fermant la porte.
+Remplacez `notify.panel_assistant_living_room_panel` par l’action de votre panneau. La deuxième automatisation ferme la porte lorsque quelqu’un appuie sur **Fermer**.
 
 ```yaml
 automation:
-  - alias: 'Garage resté ouvert'
+  - alias: 'Garage left open'
     triggers:
       - trigger: state
         entity_id: cover.garage_door
@@ -72,19 +30,19 @@ automation:
     actions:
       - action: notify.panel_assistant_living_room_panel
         data:
-          title: 'Porte du garage ouverte'
-          message: 'La porte du garage est ouverte depuis 15 minutes.'
+          title: 'Garage door open'
+          message: 'The garage door has been open for 15 minutes.'
           data:
             tag: garage
             push:
               interruption-level: time-sensitive
             actions:
               - action: CLOSE_GARAGE
-                title: 'Fermer la porte'
+                title: 'Close it'
               - action: LEAVE_GARAGE
-                title: 'Laisser ouverte'
+                title: 'Leave open'
 
-  - alias: 'Fermer le garage depuis le panneau'
+  - alias: 'Close the garage from the panel'
     triggers:
       - trigger: event
         event_type: mobile_app_notification_action
@@ -96,140 +54,74 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Fuite d’eau
+## Choisir le niveau d’interruption
 
-Une carte critique est bordée de rouge. `sticky` la maintient à l’écran après une pression sur un bouton. Ainsi, **Mettre en sourdine** ne masque pas une fuite qui reste à traiter. **Supprimer** la retire.
+Définissez `interruption-level` sous `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Carte de notification critique « Fuite d’eau », bordée de rouge, avec les boutons « Couper l’eau », « Mettre en sourdine » et « Supprimer », sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Carte de notification critique « Fuite d’eau », bordée de rouge, avec les boutons « Couper l’eau », « Mettre en sourdine » et « Supprimer », sur un tableau de bord clair">
+| Niveau                                     | Sur le panneau                                  |
+| ------------------------------------------ | ----------------------------------------------- |
+| `passive`, `active` ou aucun niveau défini | Une carte                                       |
+| `time-sensitive`                           | Une carte avec un signal sonore                 |
+| `critical`                                 | Une carte bordée de rouge avec un signal sonore |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fuite d’eau'
-      message: 'Le capteur sous l’évier de la cuisine est mouillé.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Couper l’eau'
-          - action: LEAK_SILENCE
-            title: 'Mettre en sourdine'
-```
+Seuls les messages `time-sensitive` et `critical` allument un écran éteint. Tout autre message s’affiche si l’écran s’allume avant l’expiration de sa durée de vie (`ttl`), fixée par défaut à 60 secondes.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+La carte reste affichée jusqu’à ce que quelqu’un réagisse à la notification, que le délai `timeout` expire ou que Home Assistant supprime le message. Pour qu’un message courant disparaisse de lui-même, définissez `timeout`.
 
-### Une carte qui disparaît d’elle-même
+Les notifications n’allument aucun voyant LED. Seuls les panneaux qui prennent en charge les notifications sonores peuvent émettre le signal sonore.
 
-Avec `timeout`, exprimé en secondes, le bouton **Supprimer** affiche le décompte du temps restant pour la carte. À zéro, la carte disparaît du panneau et le message reste dans la liste des notifications.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Carte de notification urgente « Porte d’entrée déverrouillée », avec le bouton « Verrouiller » et le bouton « Supprimer » dont le décompte part de 4:59, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Carte de notification urgente « Porte d’entrée déverrouillée », avec le bouton « Verrouiller » et le bouton « Supprimer » dont le décompte part de 4:59, sur un tableau de bord clair">
+## Afficher la caméra de la sonnette en direct
+
+La version 1.1.0-rc2 ou ultérieure est requise. Indiquez la caméra avec `entity_id` pour que la carte diffuse son flux.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Carte de notification urgente « Quelqu’un est à la porte » sur un tableau de bord sombre, avec les boutons Déverrouiller et Ignorer et, en plein cadre, l’image en direct d’un visiteur tenant un colis">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Carte de notification urgente « Quelqu’un est à la porte » sur un tableau de bord clair, avec les boutons Déverrouiller et Ignorer et, en plein cadre, l’image en direct d’un visiteur tenant un colis">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Porte d’entrée déverrouillée'
-      message: 'La porte d’entrée est déverrouillée depuis 10 minutes.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Verrouiller'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+Le flux de la caméra est diffusé sans son pendant deux minutes maximum. L’écran reste allumé pendant la diffusion. Passé ce délai, ou si le panneau ne peut pas lire le flux, la carte affiche une image fixe régulièrement actualisée portant la mention **Hors direct**.
 
-### Une image de caméra
+## Options
 
-L’image s’affiche dans une vignette à côté du titre. Ici, il s’agit d’un instantané pris par la caméra lors d’une détection.
+Ajoutez ces options à côté de `tag` dans l’exemple.
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Carte de notification « Un renard dehors », avec une image du renard captée par la caméra à côté du titre, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Carte de notification « Un renard dehors », avec une image du renard captée par la caméra à côté du titre, sur un tableau de bord clair">
+| Option         | Fonction                                                                                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Ajoute jusqu’à trois boutons. Un appui déclenche l’événement `mobile_app_notification_action`, puis supprime le message. `action: URI` ouvre une page de Home Assistant, par exemple `/lovelace/cameras`. |
+| `sticky: true` | Conserve le message après un appui sur un bouton.                                                                                                                                                         |
+| `timeout: 300` | Retire la carte au bout de 300 secondes, avec un compte à rebours sur le bouton **Ignorer**. Le message reste dans la liste Notifications.                                                                |
+| `tag`          | Un nouveau message portant le même tag remplace la carte.                                                                                                                                                 |
+| `entity_id`    | Diffuse sur la carte le flux d’une caméra, par exemple `camera.front_door`.                                                                                                                               |
+| `image`        | Affiche une image à côté du titre, par exemple `/api/image_proxy/image.north_camera_fox`.                                                                                                                 |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Un renard dehors'
-      message: 'La caméra nord a détecté un renard.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+L’image doit être au format JPEG ou PNG et provenir de votre propre instance de Home Assistant. Elle est ignorée si sa largeur ou sa hauteur dépasse 1024 pixels ou si sa taille dépasse 2 MiB.
 
-L’image doit provenir de votre propre Home Assistant et ne pas dépasser 1024 pixels de chaque côté ni 2 Mio. Une image plus grande, comme une image complète d’une caméra haute résolution, est ignorée et seul le texte s’affiche. Les instantanés de détection comme celui de l’exemple respectent ces limites.
+La carte affiche le texte tel quel, sans mise en forme Markdown. Les textes longs peuvent être tronqués sur la carte, mais pas dans la liste Notifications.
 
-<a id="a-reminder-with-a-button"></a>
+<a id="close-or-dismiss-a-message"></a>
 
-### Un rappel avec un bouton
+## Fermer ou ignorer un message
 
-Aucun niveau d’interruption n’est défini, comme dans la plupart des automatisations pour téléphone. La carte s’affiche parce qu’elle contient un bouton. Elle reste visible jusqu’à ce que vous appuyiez sur **Terminé** ou **Supprimer**.
+- **Fermer** masque la carte et laisse le message dans la liste **Notifications** de Home Assistant. Une carte avec vos propres boutons ne comporte pas de bouton **Fermer**.
+- **Ignorer** supprime le message de tous les tableaux de bord. Si vous avez ajouté des boutons, cette action déclenche également l’événement `mobile_app_notification_cleared`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Carte de notification « Collecte des déchets demain », avec les boutons « Terminé » et « Supprimer », sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Carte de notification « Collecte des déchets demain », avec les boutons « Terminé » et « Supprimer », sur un tableau de bord clair">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Collecte des déchets demain'
-      message: 'Sortez le bac vert ce soir.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Terminé'
-```
-
-<a id="plain-text"></a>
-
-### Texte brut
-
-Un message actif sans image ni bouton s’affiche sous forme de petit avis en bas de l’écran pendant 5 secondes. Touchez-le pour ouvrir la liste des notifications.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Petit avis « Lessive terminée » en bas de l’écran, avec un bouton de fermeture, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Petit avis « Lessive terminée » en bas de l’écran, avec un bouton de fermeture, sur un tableau de bord clair">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Lessive terminée'
-      message: 'Le lave-linge a terminé son cycle.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## Sur un panneau plus grand
-
-Sur un panneau de 10 pouces, la carte conserve sa présentation et sa largeur est limitée à 600 pixels.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Carte « Fuite d’eau » sur un panneau de 10 pouces, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Carte « Fuite d’eau » sur un panneau de 10 pouces, sur un tableau de bord clair">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Carte « Porte d’entrée déverrouillée » sur un panneau de 10 pouces, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Carte « Porte d’entrée déverrouillée » sur un panneau de 10 pouces, sur un tableau de bord clair">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Carte « Un renard dehors » sur un panneau de 10 pouces, sur un tableau de bord sombre">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Carte « Un renard dehors » sur un panneau de 10 pouces, sur un tableau de bord clair">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Limites sur le panneau
-
-Un message peut rejoindre la liste des notifications pendant que le panneau est hors ligne, même s’il ne s’est pas affiché sur celui-ci. Le texte de la carte s’affiche tel qu’il a été saisi, sans mise en forme Markdown. <span lang="en">To have a panel speak a message, use [text-to-speech](/fr/manage/text-to-speech/).</span>
+Pendant qu’il était hors ligne, le panneau peut avoir manqué un message figurant dans la liste.

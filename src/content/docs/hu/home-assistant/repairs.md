@@ -1,7 +1,7 @@
 ---
 title: 'Javítások'
 description: 'A Panel Assistant javítási üzeneteiben jelzett problémák megoldása a Home Assistantban.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 A Home Assistantban nyisd meg a **Beállítások → Rendszer → Javítások** menüpontot, és válaszd ki a Panel Assistant üzenetét. A **További információ** hivatkozás az alábbiak közül a megfelelő szakaszt nyitja meg. Ha nincs ilyen, kövesd a javítási üzenet utasításait.
@@ -418,7 +418,7 @@ A panel továbbra is működik. Az utóbbi időben olyan sok adatot írt a tárh
 2. A panel Android-beállításaiban távolítsd el a nem használt alkalmazásokat. A Panel Assistantot és az adatait hagyd a panelen.
 3. Ha a javítás egy hét múlva is látható, nyisd meg, válaszd a **Kérdezd a fejlesztőt** lehetőséget, hagyd kijelölve az **Automatikus** beállítást, majd válaszd a **Mehet** gombot.
 
-Ha a panel egyetlen napon sok adatot ír, például egy alkalmazásfrissítés miatt, az még nem váltja ki ezt a javítást. A javítás akkor jelenik meg, ha a három–hét napra számított átlag magas, és magától eltűnik, amint az átlag lecsökken. Ez több napig is eltarthat.
+Ha a panel egyetlen napon sok adatot ír, például egy alkalmazásfrissítés miatt, az általában még nem váltja ki ezt a javítást. A javítás akkor jelenik meg, ha a három–hét napra számított átlag magas, és magától eltűnik, amint az átlag lecsökken. Ez több napig is eltarthat.
 
 Ha hamarabb szeretnéd látni, hogy segített-e egy módosítás, nézd meg a panel eszközoldalán a **Naponta a tárhelyre írt adat** értékét. Ez az elmúlt nap adatait mutatja.
 

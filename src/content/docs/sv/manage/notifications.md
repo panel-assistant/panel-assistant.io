@@ -1,64 +1,23 @@
 ---
-title: Aviseringar
-description: Visa aviseringar från Home Assistant på panelen som kort med bilder, knappar och nedräkning. Använd samma alternativ som i Companion-appen.
+title: 'Aviseringar'
+description: 'Visa aviseringar från Home Assistant som kort på en panel med bilder, direktsänd video från kameror, knappar och en nedräkning. Du kan använda samma alternativ som i Companion-appen.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Den här funktionen ingår i Panel Assistant 1.1.
+Detta kräver Panel Assistant 1.1, version 1.1 av panelappen och den [inbyggda renderaren](/sv/manage/built-in-renderer/).
 
-Skicka en avisering från en Home Assistant-automation till en panel så visas den som ett kort ovanpå kontrollpanelen, med panelens eget utseende. Kortet är ljust på en mörk kontrollpanel och mörkt på en ljus. Alternativen är desamma som i Home Assistant Companion-appen på telefonen. För att använda en befintlig telefonautomation på panelen räcker det att byta aviseringsåtgärd.
+1. Öppna de avancerade inställningarna på panelens sida **Konfigurera** och aktivera **Panelaviseringar** i avsnittet System.
+2. Öppna **Verktyg → Åtgärder** i Home Assistant och skriv `panel_assistant`. Leta upp åtgärden för din panel: `notify.panel_assistant_` följt av panelens namn och en kod.
+3. Använd åtgärden i en automatisering. Om du har en automatisering för Companion-appen kan du använda meddelandet och alternativen från den. Alternativ som inte stöds, till exempel en video, en bilaga eller en svarsknapp, gör att åtgärden misslyckas.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Ett tidskänsligt kort om en öppen garageport, med knappar för att stänga porten, lämna den öppen eller avfärda aviseringen, på en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Ett tidskänsligt kort om en öppen garageport, med knappar för att stänga porten, lämna den öppen eller avfärda aviseringen, på en ljus kontrollpanel.">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Ett kort med den tidskänsliga aviseringen ”Garageporten är öppen” och knapparna ”Stäng porten”, ”Låt stå öppen” och ”Avvisa” ovanpå en mörk instrumentpanel">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Ett kort med den tidskänsliga aviseringen ”Garageporten är öppen” och knapparna ”Stäng porten”, ”Låt stå öppen” och ”Avvisa” ovanpå en ljus instrumentpanel">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Slå på aviseringar
+## Exempel med knappar
 
-Öppna **Avancerat** på panelens sida **Konfigurera** och slå på **Panelaviseringar** under **System**. Kontrollpanelen laddas om en gång.
-
-Varje panel har en egen aviseringsåtgärd i Home Assistant. Namnet börjar med `notify.panel_assistant_` och följs av panelens namn och en kod. Öppna **Verktyg → Åtgärder** och skriv `panel_assistant` för att hitta den. Exemplen nedan använder `notify.panel_assistant_living_room_panel`. Byt ut den mot din panels åtgärd.
-
-<a id="how-a-message-appears"></a>
-
-## Så visas ett meddelande
-
-Alla meddelanden hamnar i Home Assistants egen lista **Aviseringar**, där du kan läsa eller avfärda dem senare. Listan är gemensam. När du avfärdar ett meddelande försvinner det från alla kontrollpaneler.
-
-Avbrottsnivån avgör hur mycket ett meddelande märks, precis som på en telefon.
-
-| Nivå                       | På panelen                                                         |
-| -------------------------- | ------------------------------------------------------------------ |
-| `passive` eller ej angiven | Utan knappar visas meddelandet bara i aviseringslistan             |
-| `active`                   | En liten avisering i 5 sekunder, eller ett kort om den har en bild |
-| `time-sensitive`           | Ett kort i 10 sekunder                                             |
-| `critical`                 | Ett kort med röd kant i 20 sekunder                                |
-
-Ett meddelande med knappar visas alltid som ett kort och stannar på panelen tills någon hanterar det. Aviseringar väcker inte skärmen och tänder ingen lysdiod. Med version 1.1 av både panelappen och integrationen kan paneler med stöd för aviseringsljud spela upp en inbyggd ljudsignal för `time-sensitive` och `critical`. Ett giltigt värde för `push.sound` kan begära samma ljudsignal oavsett avbrottsnivå. Panelens egna ljudinställningar används.
-
-**Stäng** lägger undan kortet och behåller meddelandet i aviseringslistan. **Avfärda** tar bort meddelandet från Home Assistant. **Visa aviseringar** öppnar listan.
-
-<a id="buttons"></a>
-
-## Knappar
-
-Du kan lägga till upp till tre knappar på samma sätt som i Companion-appen. Kortet finns då kvar tills någon trycker på en knapp eller på **Avfärda**, tiden i `timeout` löper ut eller meddelandet tas bort från Home Assistant.
-
-- Ett knapptryck utlöser händelsen `mobile_app_notification_action`, så automationer som reagerar på telefonens knappar fungerar också med panelens. Därefter tas meddelandet bort om du inte har angett `sticky: true`.
-- **Avfärda** utlöser `mobile_app_notification_cleared`.
-- En knapp med `action: URI` öppnar en sida i din Home Assistant, exempelvis `/lovelace/cameras`.
-- Ett nytt meddelande med samma `tag` ersätter det kort som visas.
-
-Om knapparna inte får plats bredvid varandra på en liten panel visas två per rad. Om meddelandet ändå inte får plats kortas det till hela rader och avslutas med tre punkter. Hela texten finns kvar i aviseringslistan.
-
-<a id="examples"></a>
-
-## Exempel
-
-<a id="garage-door-left-open"></a>
-
-### Garageporten lämnades öppen
-
-Ett tidskänsligt kort med två knappar. Den första är huvudåtgärden. En andra automation reagerar på den och stänger porten.
+Ersätt `notify.panel_assistant_living_room_panel` med åtgärden för din panel. Den andra automatiseringen stänger porten när någon trycker på **Stäng porten**.
 
 ```yaml
 automation:
@@ -95,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Vattenläcka
+## Välj hur mycket aviseringen får störa
 
-Ett kritiskt kort har röd kant. Med `sticky` visas kortet även efter ett knapptryck. Därför döljer knappen <span lang="en">**Silence**</span> inte en läcka som fortfarande behöver åtgärdas. **Avfärda** tar bort aviseringen.
+Ange `interruption-level` under `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Ett kritiskt kort om en vattenläcka, med röd kant och knappar för att stänga av vattnet, tysta larmet eller avfärda aviseringen, på en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Ett kritiskt kort om en vattenläcka, med röd kant och knappar för att stänga av vattnet, tysta larmet eller avfärda aviseringen, på en ljus kontrollpanel.">
+| Nivå                                         | På panelen                             |
+| -------------------------------------------- | -------------------------------------- |
+| `passive`, `active` eller ingen angiven nivå | Ett kort                               |
+| `time-sensitive`                             | Ett kort med en ljudsignal             |
+| `critical`                                   | Ett kort med röd ram och en ljudsignal |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Water leak'
-      message: 'The sensor under the kitchen sink is wet.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Shut off water'
-          - action: LEAK_SILENCE
-            title: 'Silence'
-```
+Endast meddelanden med nivån `time-sensitive` eller `critical` tänder en släckt skärm. Övriga meddelanden visas om skärmen tänds innan meddelandets `ttl` löper ut. Standardvärdet är 60 sekunder.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+Kortet visas tills någon hanterar det, tiden som anges av `timeout` löper ut eller Home Assistant tar bort meddelandet. Ange `timeout` för vanliga meddelanden som ska försvinna av sig själva.
 
-### Ett kort som försvinner automatiskt
+Aviseringar tänder ingen lysdiod. Endast paneler med stöd för aviseringsljud kan spela upp ljudsignalen.
 
-Med `timeout` i sekunder visar knappen **Avfärda** hur länge kortet finns kvar. Vid noll försvinner kortet från panelen och meddelandet ligger kvar i aviseringslistan.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Ett tidskänsligt kort om en olåst ytterdörr, med en knapp för att låsa dörren och en knapp för att avfärda aviseringen som räknar ned från 4:59, på en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Ett tidskänsligt kort om en olåst ytterdörr, med en knapp för att låsa dörren och en knapp för att avfärda aviseringen som räknar ned från 4:59, på en ljus kontrollpanel.">
+## Visa livevideo från en dörrklockekamera
+
+Det här kräver 1.1.0-rc2 eller senare. Ange kameran med `entity_id` så spelar kortet upp videon.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Ett kort för en tidskritisk avisering med texten Någon står vid dörren och knapparna Lås upp och Avvisa, ovanpå en mörk kontrollpanel. En livebild från kameran fyller kortet och visar en besökare som håller i ett paket.">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Ett kort för en tidskritisk avisering med texten Någon står vid dörren och knapparna Lås upp och Avvisa, ovanpå en ljus kontrollpanel. En livebild från kameran fyller kortet och visar en besökare som håller i ett paket.">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Front door unlocked'
-      message: 'The front door has been unlocked for 10 minutes.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Lock it'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+Videon från kameran spelas upp utan ljud i upp till två minuter och skärmen förblir på under tiden. Därefter, eller om panelen inte kan spela upp videon, visar kortet en stillbild som uppdateras och är märkt **Inte live**.
 
-### En kamerabild
+<a id="options"></a>
 
-Bilden visas som en ruta bredvid rubriken. Här är den en ögonblicksbild som kameran tog vid en upptäckt.
+## Alternativ
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Ett aviseringskort om en räv utanför huset, med en kamerabild av räven bredvid rubriken, på en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Ett aviseringskort om en räv utanför huset, med en kamerabild av räven bredvid rubriken, på en ljus kontrollpanel.">
+Lägg till de här alternativen på samma nivå som `tag` i exemplet.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fox outside'
-      message: 'The north camera saw a fox.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Alternativ     | Funktion                                                                                                                                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Lägger till upp till tre knappar. Ett tryck utlöser händelsen `mobile_app_notification_action` och tar sedan bort meddelandet. `action: URI` öppnar en sida i Home Assistant, till exempel `/lovelace/cameras`. |
+| `sticky: true` | Behåller meddelandet efter ett knapptryck.                                                                                                                                                                      |
+| `timeout: 300` | Tar bort kortet efter 300 sekunder med en nedräkning på knappen **Avvisa**. Meddelandet finns kvar i listan Aviseringar.                                                                                        |
+| `tag`          | Ett nytt meddelande med samma tagg ersätter kortet.                                                                                                                                                             |
+| `entity_id`    | Spelar upp video från en kamera på kortet, till exempel `camera.front_door`.                                                                                                                                    |
+| `image`        | Visar en bild bredvid rubriken, till exempel `/api/image_proxy/image.north_camera_fox`.                                                                                                                         |
 
-Bilden måste komma från din egen Home Assistant och vara högst 1024 pixlar på varje sida och 2 MiB stor. Om den är större, till exempel en hel bildruta från en högupplöst kamera, visas texten utan bild. Ögonblicksbilder från kamerans detektering, som den ovan, ryms.
+Bilden måste vara en JPEG- eller PNG-bild från din egen Home Assistant. Den utelämnas om bredden eller höjden överstiger 1024 pixlar eller om filen är större än 2 MiB.
 
-<a id="a-reminder-with-a-button"></a>
+Kortet visar texten som den är skriven, utan Markdown. Lång text kan kortas ned på kortet, men inte i listan Aviseringar.
 
-### En påminnelse med en knapp
+<a id="close-or-dismiss-a-message"></a>
 
-Ingen avbrottsnivå anges, precis som i de flesta telefonautomationer. Kortet visas ändå eftersom det har en knapp. Det finns kvar tills du trycker på <span lang="en">**Done**</span> eller **Avfärda**.
+## Stäng eller avvisa ett meddelande
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="En påminnelse om morgondagens sophämtning, med knappar för att markera som klart eller avfärda aviseringen, på en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="En påminnelse om morgondagens sophämtning, med knappar för att markera som klart eller avfärda aviseringen, på en ljus kontrollpanel.">
+- **Stäng** döljer kortet och lämnar kvar meddelandet i listan **Aviseringar** i Home Assistant. Kort med egna knappar saknar knappen **Stäng**.
+- **Avvisa** tar bort meddelandet från alla kontrollpaneler. Om du har lagt till knappar utlöses även händelsen `mobile_app_notification_cleared`.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Bin day tomorrow'
-      message: 'Put the green bin out tonight.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Done'
-```
-
-<a id="plain-text"></a>
-
-### Vanlig text
-
-Ett aktivt meddelande utan bild eller knappar visas som en liten avisering längst ned på skärmen i 5 sekunder. Tryck på den för att öppna aviseringslistan.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="En liten avisering längst ned på en mörk kontrollpanel som säger att tvätten är klar, med en stängningsknapp.">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="En liten avisering längst ned på en ljus kontrollpanel som säger att tvätten är klar, med en stängningsknapp.">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Laundry ready'
-      message: 'The washing machine has finished.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## På en större panel
-
-På en 10-tumspanel har kortet samma utseende och är högst 600 pixlar brett.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Kortet om en vattenläcka på en 10-tumspanel, över en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Kortet om en vattenläcka på en 10-tumspanel, över en ljus kontrollpanel.">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Kortet om en olåst ytterdörr på en 10-tumspanel, över en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Kortet om en olåst ytterdörr på en 10-tumspanel, över en ljus kontrollpanel.">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Kortet om en räv utanför huset på en 10-tumspanel, över en mörk kontrollpanel.">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Kortet om en räv utanför huset på en 10-tumspanel, över en ljus kontrollpanel.">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Begränsningar på panelen
-
-Ett meddelande kan läggas till i aviseringslistan medan panelen är frånkopplad. Det betyder inte att det har visats på panelen. Kortet visar texten som den är skriven, utan Markdown-formatering. Använd [talsyntes](/sv/manage/text-to-speech/) om du vill att panelen ska läsa upp ett meddelande.
+Panelen kan ha missat ett meddelande i listan när den var offline.

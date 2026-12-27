@@ -1,7 +1,7 @@
 ---
 title: 'Naprawy'
 description: 'Jak rozwiązać każdy problem zgłoszony przez Panel Assistant w sekcji Naprawy w Home Assistant.'
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
 W Home Assistant otwórz **Ustawienia → System → Naprawy** i wybierz komunikat Panel Assistant. Opcja **Dowiedz się więcej** otwiera odpowiednią sekcję poniżej. Jeśli takiej sekcji nie ma, postępuj zgodnie z instrukcjami w zgłoszeniu naprawy.
@@ -420,7 +420,7 @@ Panel nadal działa. Ostatnio zapisywał w pamięci tak dużo danych, że pamię
 2. W ustawieniach systemu Android na panelu usuń aplikacje, których nie używasz. Pozostaw na panelu aplikację Panel Assistant i jej dane.
 3. Jeśli po tygodniu naprawa nadal jest widoczna, otwórz ją, wybierz **Zapytaj programistę**, pozostaw zaznaczoną opcję **Automatycznie** i wybierz **Zatwierdź**.
 
-Jeden dzień intensywnego zapisu danych, np. podczas aktualizacji aplikacji, nie powoduje pojawienia się tej naprawy. Pojawia się ona dopiero przy wysokiej średniej z okresu od trzech do siedmiu dni i znika samoczynnie, gdy średnia spadnie. Może to potrwać kilka dni.
+Jeden dzień intensywnego zapisu danych, np. podczas aktualizacji aplikacji, zwykle nie powoduje pojawienia się tej naprawy. Pojawia się ona dopiero przy wysokiej średniej z okresu od trzech do siedmiu dni i znika samoczynnie, gdy średnia spadnie. Może to potrwać kilka dni.
 
 Aby szybciej sprawdzić, czy zmiana pomogła, na stronie panelu wśród urządzeń sprawdź wartość **Zapis w pamięci na dobę**. Obejmuje ona ostatnią dobę.
 

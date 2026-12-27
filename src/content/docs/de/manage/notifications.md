@@ -1,69 +1,27 @@
 ---
-title: Benachrichtigungen
-description: Benachrichtigungen aus Home Assistant auf einem Panel als Karten mit Bildern, Schaltflächen und Countdown anzeigen, using the same options as the Companion app.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: 'Benachrichtigungen'
+description: 'Zeige Benachrichtigungen von Home Assistant auf einem Panel als Karten mit Bildern, Live-Kamerabildern, Schaltflächen und einem Countdown an. Dafür stehen dir dieselben Optionen wie in der Companion-App zur Verfügung.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Diese Funktion kommt mit Panel Assistant 1.1.
+Dafür benötigst du Panel Assistant 1.1, die Panel-App in Version 1.1 und den [integrierten Renderer](/de/manage/built-in-renderer/).
 
-Wenn du aus einer Home-Assistant-Automatisierung eine Benachrichtigung an ein Panel sendest, erscheint über dem Dashboard eine Karte im Design des Panels: hell auf einem dunklen Dashboard und dunkel auf einem hellen. <span lang="en">The options are the ones the Home Assistant Companion app uses on a phone, so an automation you already wrote for your phone works on a panel by changing only the notify action.</span>
+1. Öffne auf der Seite **Konfigurieren** des Panels die erweiterten Einstellungen und aktiviere im Abschnitt „System“ die Option **Panel-Benachrichtigungen**.
+2. Öffne in Home Assistant **Entwicklerwerkzeuge → Aktionen** und gib `panel_assistant` ein. Suche nach der Aktion deines Panels. Ihr Name beginnt mit `notify.panel_assistant_`, gefolgt vom Namen des Panels und einem Code.
+3. Verwende diese Aktion in einer Automation. Falls du bereits eine Automation für die Companion-App hast, übernimm daraus die Nachricht und die Optionen. Nicht unterstützte Optionen wie ein Video, ein Anhang oder eine Schaltfläche zum Antworten führen dazu, dass die Aktion fehlschlägt.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Garagentor offen“ mit den Schaltflächen „Schließen“, „Offen lassen“ und „Entfernen“ über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Garagentor offen“ mit den Schaltflächen „Schließen“, „Offen lassen“ und „Entfernen“ über einem hellen Dashboard">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Garagentor offen“ mit den Schaltflächen „Schließen“, „Offen lassen“ und „Ausblenden“ über einem dunklen Dashboard">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Garagentor offen“ mit den Schaltflächen „Schließen“, „Offen lassen“ und „Ausblenden“ über einem hellen Dashboard">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Benachrichtigungen einschalten
+## Beispiel mit Schaltflächen
 
-Öffne auf der Seite **Konfiguration** des Panels die erweiterten Einstellungen und aktiviere im Abschnitt **System** die Option **Panel-Benachrichtigungen**. Das Dashboard wird einmal neu geladen.
-
-Jedes Panel hat in Home Assistant eine eigene Benachrichtigungsaktion. Ihr Name beginnt mit `notify.panel_assistant_`, gefolgt vom Panelnamen und einem Code. Öffne **Werkzeuge → Aktionen** und gib `panel_assistant` ein, um sie zu finden. Die Beispiele unten verwenden `notify.panel_assistant_living_room_panel`. Setze dort die Aktion deines Panels ein.
-
-<a id="how-a-message-appears"></a>
-
-## Wie eine Nachricht erscheint
-
-Jede Nachricht landet in der Liste **Benachrichtigungen** von Home Assistant. Dort kannst du sie später lesen oder verwerfen. Alle Dashboards teilen sich diese Liste. Wenn du eine Nachricht verwirfst, verschwindet sie auf allen Dashboards.
-
-Wie stark eine Nachricht unterbricht, hängt wie beim Smartphone von ihrer Dringlichkeitsstufe ab.
-
-| Stufe                      | Auf dem Panel                                                                     |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| `passive` oder keine Stufe | Nachrichten ohne Schaltflächen erscheinen nur in der Liste der Benachrichtigungen |
-| `active`                   | Ein kleiner Hinweis für 5 Sekunden, mit Bild eine Karte                           |
-| `time-sensitive`           | Eine Karte für 10 Sekunden                                                        |
-| `critical`                 | Eine Karte mit rotem Rand für 20 Sekunden                                         |
-
-Eine Nachricht mit Schaltflächen wird immer als Karte angezeigt und bleibt auf dem Panel, bis jemand darauf reagiert. Benachrichtigungen schalten weder den Bildschirm ein noch lassen sie eine LED aufleuchten. Mit Version 1.1 der Panel-App und der Integration können Panels, die Benachrichtigungstöne unterstützen, bei Nachrichten der Stufen `time-sensitive` und `critical` ihren integrierten Signalton abspielen. Ein gültiger Wert für `push.sound` kann denselben Signalton bei jeder Unterbrechungsstufe anfordern. Dabei gelten die Audioeinstellungen des Panels.
-
-**Schließen** blendet die Karte aus und lässt die Nachricht in der Liste der Benachrichtigungen. **Entfernen** entfernt die Nachricht aus Home Assistant. **Benachrichtigungen anzeigen** öffnet die Liste.
-
-<a id="buttons"></a>
-
-## Schaltflächen
-
-Füge wie in der Companion-App bis zu drei Schaltflächen hinzu. <span lang="en">The card then stays until someone taps a button or Dismiss, its `timeout` passes, or the message is removed from Home Assistant.</span>
-
-- Beim Antippen wird das Ereignis `mobile_app_notification_action` ausgelöst. Automatisierungen, die auf die Schaltflächen am Smartphone reagieren, reagieren dadurch auch auf die am Panel. Die Nachricht wird anschließend entfernt, außer du setzt `sticky: true`.
-- Über **Entfernen** wird `mobile_app_notification_cleared` ausgelöst.
-- Eine Schaltfläche mit `action: URI` öffnet eine Seite deines Home Assistant, zum Beispiel `/lovelace/cameras`.
-- Eine neue Nachricht mit demselben `tag` ersetzt die gerade angezeigte Karte.
-
-Passen die Schaltflächen auf einem kleinen Panel nicht nebeneinander, werden sie zu zweit pro Zeile angeordnet. Passt die Nachricht dann immer noch nicht, wird sie auf ganze Zeilen gekürzt und endet mit Auslassungspunkten. In der Liste der Benachrichtigungen bleibt der vollständige Text erhalten.
-
-<a id="examples"></a>
-
-## Beispiele für Benachrichtigungen
-
-<a id="garage-door-left-open"></a>
-
-### Offenes Garagentor
-
-Eine zeitkritische Karte mit zwei Schaltflächen. Die erste ist die Hauptaktion. Eine zweite Automatisierung reagiert darauf und schließt das Tor.
+Ersetze `notify.panel_assistant_living_room_panel` durch die Aktion deines Panels. Die zweite Automation schließt das Tor, wenn jemand auf **Schließen** tippt.
 
 ```yaml
 automation:
-  - alias: 'Garagentor offen geblieben'
+  - alias: 'Garage left open'
     triggers:
       - trigger: state
         entity_id: cover.garage_door
@@ -72,19 +30,19 @@ automation:
     actions:
       - action: notify.panel_assistant_living_room_panel
         data:
-          title: 'Garagentor offen'
-          message: 'Das Garagentor ist seit 15 Minuten offen.'
+          title: 'Garage door open'
+          message: 'The garage door has been open for 15 minutes.'
           data:
             tag: garage
             push:
               interruption-level: time-sensitive
             actions:
               - action: CLOSE_GARAGE
-                title: 'Schließen'
+                title: 'Close it'
               - action: LEAVE_GARAGE
-                title: 'Offen lassen'
+                title: 'Leave open'
 
-  - alias: 'Garagentor vom Panel aus schließen'
+  - alias: 'Close the garage from the panel'
     triggers:
       - trigger: event
         event_type: mobile_app_notification_action
@@ -96,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Wasseraustritt
+## Festlegen, wie stark dich die Benachrichtigung unterbricht
 
-Eine kritische Karte hat einen roten Rand. Mit `sticky` bleibt sie nach dem Antippen einer Schaltfläche sichtbar. **Stumm schalten** blendet einen noch nicht behobenen Wasseraustritt dadurch nicht aus. **Entfernen** entfernt die Nachricht.
+Lege `interruption-level` unter `push` fest.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Kritische Benachrichtigungskarte „Wasseraustritt“ mit rotem Rand und den Schaltflächen „Wasser abstellen“, „Stumm schalten“ und „Entfernen“ über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Kritische Benachrichtigungskarte „Wasseraustritt“ mit rotem Rand und den Schaltflächen „Wasser abstellen“, „Stumm schalten“ und „Entfernen“ über einem hellen Dashboard">
+| Stufe                                           | Auf dem Panel                          |
+| ----------------------------------------------- | -------------------------------------- |
+| `passive`, `active` oder keine Stufe festgelegt | Eine Karte                             |
+| `time-sensitive`                                | Eine Karte mit Signalton               |
+| `critical`                                      | Eine rot umrandete Karte mit Signalton |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Wasseraustritt'
-      message: 'Der Sensor unter der Küchenspüle ist nass.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Wasser abstellen'
-          - action: LEAK_SILENCE
-            title: 'Stumm schalten'
-```
+Nur Nachrichten der Stufen `time-sensitive` und `critical` schalten einen dunklen Bildschirm ein. Alle anderen Nachrichten werden angezeigt, wenn sich der Bildschirm innerhalb ihrer Gültigkeitsdauer (`ttl`) einschaltet. Diese beträgt standardmäßig 60 Sekunden.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+Die Karte bleibt sichtbar, bis jemand darauf reagiert, ihr `timeout` abläuft oder Home Assistant die Nachricht entfernt. Lege für alltägliche Nachrichten, die von selbst verschwinden sollen, `timeout` fest.
 
-### Eine Karte, die sich von selbst schließt
+Benachrichtigungen lassen keine LED aufleuchten. Nur Panels, die Benachrichtigungstöne unterstützen, können den Signalton wiedergeben.
 
-Mit `timeout` in Sekunden zählt die Schaltfläche **Entfernen** die verbleibende Anzeigedauer herunter. Bei null verschwindet die Karte vom Panel. Die Nachricht bleibt in der Liste der Benachrichtigungen.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Haustür nicht abgeschlossen“ mit der Schaltfläche „Abschließen“ und der Schaltfläche „Entfernen“, die ab 4:59 herunterzählt, über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Zeitkritische Benachrichtigungskarte „Haustür nicht abgeschlossen“ mit der Schaltfläche „Abschließen“ und der Schaltfläche „Entfernen“, die ab 4:59 herunterzählt, über einem hellen Dashboard">
+## Livebild einer Türklingelkamera anzeigen
+
+Dafür brauchst du 1.1.0-rc2 oder neuer. Gib die Kamera mit `entity_id` an, dann zeigt die Karte das Livebild.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Karte mit der zeitkritischen Benachrichtigung „Jemand steht vor der Tür“ über einem dunklen Dashboard. Das Livebild eines Besuchers mit einem Paket in der Hand füllt die Karte aus. Darauf sind die Schaltflächen „Entriegeln“ und „Verwerfen“ zu sehen.">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Karte mit der zeitkritischen Benachrichtigung „Jemand steht vor der Tür“ über einem hellen Dashboard. Das Livebild eines Besuchers mit einem Paket in der Hand füllt die Karte aus. Darauf sind die Schaltflächen „Entriegeln“ und „Verwerfen“ zu sehen.">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Haustür nicht abgeschlossen'
-      message: 'Die Haustür ist seit 10 Minuten nicht abgeschlossen.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Abschließen'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+Das Livebild wird bis zu zwei Minuten lang ohne Ton wiedergegeben. Dabei bleibt der Bildschirm eingeschaltet. Danach oder wenn das Panel das Livebild nicht wiedergeben kann, zeigt die Karte ein regelmäßig aktualisiertes Standbild mit dem Hinweis **Nicht live**.
 
-### Ein Kamerabild
+<a id="options"></a>
 
-Das Bild erscheint als Kachel neben dem Titel. Hier zeigt es eine Momentaufnahme einer Kameraerkennung.
+## Optionen
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Benachrichtigungskarte „Fuchs draußen“ mit einem Kamerabild des Fuchses neben dem Titel über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Benachrichtigungskarte „Fuchs draußen“ mit einem Kamerabild des Fuchses neben dem Titel über einem hellen Dashboard">
+Füge diese Optionen im Beispiel auf derselben Ebene wie `tag` ein.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fuchs draußen'
-      message: 'Die Kamera an der Nordseite hat einen Fuchs erkannt.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Option         | Funktion                                                                                                                                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Fügt bis zu drei Schaltflächen hinzu. Wenn du eine davon antippst, wird das Ereignis `mobile_app_notification_action` ausgelöst und anschließend die Nachricht entfernt. `action: URI` öffnet eine Seite in Home Assistant, etwa `/lovelace/cameras`. |
+| `sticky: true` | Behält die Nachricht bei, nachdem du eine Schaltfläche angetippt hast.                                                                                                                                                                                |
+| `timeout: 300` | Entfernt die Karte nach 300 Sekunden. Auf der Schaltfläche **Verwerfen** läuft ein Countdown. Die Nachricht bleibt in der Liste „Benachrichtigungen“.                                                                                                 |
+| `tag`          | Eine neue Nachricht mit demselben Tag ersetzt die Karte.                                                                                                                                                                                              |
+| `entity_id`    | Zeigt auf der Karte das Livebild einer Kamera an, etwa `camera.front_door`.                                                                                                                                                                           |
+| `image`        | Zeigt neben dem Titel ein Bild an, etwa `/api/image_proxy/image.north_camera_fox`.                                                                                                                                                                    |
 
-Das Bild muss aus deinem eigenen Home Assistant stammen und darf in Breite und Höhe jeweils höchstens 1024 Pixel und insgesamt höchstens 2 MiB haben. Ein größeres Bild, etwa ein vollständiges Bild einer hochauflösenden Kamera, wird übersprungen. Dann erscheint nur der Text. Momentaufnahmen einer Erkennung wie im Beispiel passen.
+Das Bild muss eine JPEG- oder PNG-Datei aus deiner eigenen Installation von Home Assistant sein. Es wird übersprungen, wenn es breiter oder höher als 1024 Pixel oder größer als 2 MiB ist.
 
-<a id="a-reminder-with-a-button"></a>
+Die Karte zeigt den Text wie eingegeben an, ohne Markdown-Formatierung. Langer Text wird auf der Karte möglicherweise gekürzt, in der Liste „Benachrichtigungen“ jedoch nicht.
 
-### Eine Erinnerung mit Schaltfläche
+<a id="close-or-dismiss-a-message"></a>
 
-Wie bei den meisten Smartphone-Automatisierungen ist keine Dringlichkeitsstufe festgelegt. Die Karte erscheint wegen ihrer Schaltfläche trotzdem. Sie bleibt, bis jemand **Erledigt** oder **Entfernen** antippt.
+## Nachricht schließen oder verwerfen
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Benachrichtigungskarte „Morgen Müllabfuhr“ mit den Schaltflächen „Erledigt“ und „Entfernen“ über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Benachrichtigungskarte „Morgen Müllabfuhr“ mit den Schaltflächen „Erledigt“ und „Entfernen“ über einem hellen Dashboard">
+- **Schließen** blendet die Karte aus. Die Nachricht bleibt in der Liste **Benachrichtigungen** in Home Assistant. Karten mit eigenen Schaltflächen haben keine Schaltfläche **Schließen**.
+- **Verwerfen** entfernt die Nachricht von allen Dashboards. Wenn du Schaltflächen hinzugefügt hast, wird außerdem das Ereignis `mobile_app_notification_cleared` ausgelöst.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Morgen Müllabfuhr'
-      message: 'Stell heute Abend die grüne Tonne raus.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Erledigt'
-```
-
-<a id="plain-text"></a>
-
-### Nur Text
-
-Eine aktive Nachricht ohne Bild oder Schaltflächen erscheint für 5 Sekunden als kleiner Hinweis am unteren Bildschirmrand. Tippe ihn an, um die Liste der Benachrichtigungen zu öffnen.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Kleiner Hinweis „Wäsche fertig“ mit Schließen-Schaltfläche am unteren Bildschirmrand über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Kleiner Hinweis „Wäsche fertig“ mit Schließen-Schaltfläche am unteren Bildschirmrand über einem hellen Dashboard">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Wäsche fertig'
-      message: 'Die Waschmaschine ist fertig.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## Auf einem größeren Panel
-
-Auf einem 10-Zoll-Panel behält die Karte ihr Design und wird höchstens 600 Pixel breit.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Karte „Wasseraustritt“ auf einem 10-Zoll-Panel über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Karte „Wasseraustritt“ auf einem 10-Zoll-Panel über einem hellen Dashboard">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Karte „Haustür nicht abgeschlossen“ auf einem 10-Zoll-Panel über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Karte „Haustür nicht abgeschlossen“ auf einem 10-Zoll-Panel über einem hellen Dashboard">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Karte „Fuchs draußen“ auf einem 10-Zoll-Panel über einem dunklen Dashboard">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Karte „Fuchs draußen“ auf einem 10-Zoll-Panel über einem hellen Dashboard">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Anzeigegrenzen auf dem Panel
-
-Eine Nachricht kann in der Liste der Benachrichtigungen landen, während das Panel offline ist. Daraus folgt nicht, dass sie auf dem Panel erschienen ist. Die Karte zeigt den Text wie geschrieben, ohne Markdown-Formatierung. <span lang="en">To have a panel speak a message, use [text-to-speech](/de/manage/text-to-speech/).</span>
+Möglicherweise hat das Panel eine Nachricht aus der Liste verpasst, während es offline war.

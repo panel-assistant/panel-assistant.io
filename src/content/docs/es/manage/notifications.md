@@ -1,69 +1,27 @@
 ---
-title: Notificaciones
-description: Muestra las notificaciones de Home Assistant en un panel como tarjetas con imágenes, botones y una cuenta atrás, using the same options as the Companion app.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: 'Notificaciones'
+description: 'Muestra las notificaciones de Home Assistant en un panel en forma de tarjetas con imágenes, vídeo en directo de cámaras, botones y una cuenta atrás, con las mismas opciones que la aplicación Companion.'
+sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
 ---
 
-Esta función llega con Panel Assistant 1.1.
+Se necesitan Panel Assistant 1.1, la versión 1.1 de la aplicación del panel y el [motor de renderizado integrado](/es/manage/built-in-renderer/).
 
-Envía una notificación desde una automatización de Home Assistant y aparecerá sobre el panel de control en una tarjeta que sigue el diseño del panel: clara sobre un fondo oscuro y oscura sobre un fondo claro. <span lang="en">The options are the ones the Home Assistant Companion app uses on a phone, so an automation you already wrote for your phone works on a panel by changing only the notify action.</span>
+1. En la página **Configurar** del panel, abre los ajustes avanzados y activa **Notificaciones del panel** en la sección Sistema.
+2. En Home Assistant, abre **Herramientas → Acciones** y escribe `panel_assistant`. Busca la acción de tu panel: `notify.panel_assistant_` seguido del nombre del panel y un código.
+3. Usa esa acción en una automatización con el mensaje y las opciones de una automatización de la aplicación Companion, si tienes una. Las opciones no compatibles, como un vídeo, un archivo adjunto o un botón de respuesta, hacen que la acción falle.
 
-<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta del garaje abierta», con los botones «Cerrar puerta», «Dejar abierta» y «Descartar», sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta del garaje abierta», con los botones «Cerrar puerta», «Dejar abierta» y «Descartar», sobre un panel de control claro">
+<img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta del garaje abierta» con los botones «Cerrar», «Dejar abierta» y «Descartar» sobre un panel de control oscuro">
+<img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta del garaje abierta» con los botones «Cerrar», «Dejar abierta» y «Descartar» sobre un panel de control claro">
 
-<a id="turn-it-on"></a>
+<a id="example-with-buttons"></a>
 
-## Activar las notificaciones
+## Ejemplo con botones
 
-En la página **Configurar** del panel, abre los ajustes avanzados y activa **Notificaciones del panel** en la sección Sistema. El panel de control se recarga una vez.
-
-Cada panel tiene su propia acción de notificación en Home Assistant. Su nombre empieza por `notify.panel_assistant_`, seguido del nombre del panel y un código. Para encontrarla, abre **Herramientas → Acciones** y escribe `panel_assistant`. Los ejemplos de abajo usan `notify.panel_assistant_living_room_panel`. Sustitúyela por la acción de tu panel.
-
-<a id="how-a-message-appears"></a>
-
-## Cómo aparece un mensaje
-
-Todos los mensajes se añaden a la lista **Notificaciones** de Home Assistant, donde puedes leerlos o descartarlos más tarde. La lista es compartida. Al descartar un mensaje, desaparece de todos los paneles de control.
-
-El nivel de interrupción determina cuánto destaca un mensaje, igual que en un teléfono.
-
-| Nivel                 | En el panel                                                              |
-| --------------------- | ------------------------------------------------------------------------ |
-| `passive` o sin nivel | Sin botones, solo aparece en la lista de notificaciones                  |
-| `active`              | Un aviso pequeño durante 5 segundos, o una tarjeta si incluye una imagen |
-| `time-sensitive`      | Una tarjeta durante 10 segundos                                          |
-| `critical`            | Una tarjeta con borde rojo durante 20 segundos                           |
-
-Los mensajes con botones siempre se muestran como tarjetas y permanecen en el panel hasta que alguien los atiende. Las notificaciones no encienden la pantalla ni ningún LED. Con la versión 1.1 de la app del panel y de la integración, los paneles compatibles con el audio de notificaciones pueden reproducir un tono integrado para los mensajes de nivel `time-sensitive` y `critical`. Un valor válido de `push.sound` puede solicitar el mismo tono en cualquier nivel de interrupción, con los ajustes de audio del propio panel.
-
-**Cerrar** oculta la tarjeta y deja el mensaje en la lista de notificaciones. **Descartar** elimina el mensaje de Home Assistant. **Ver notificaciones** abre la lista.
-
-<a id="buttons"></a>
-
-## Botones
-
-Añade hasta tres botones del mismo modo que en la aplicación Companion. <span lang="en">The card then stays until someone taps a button or Dismiss, its `timeout` passes, or the message is removed from Home Assistant.</span>
-
-- Al tocar un botón se emite el evento `mobile_app_notification_action`. Así, las automatizaciones que responden a los botones del teléfono también responden a los del panel. Después se elimina el mensaje, a menos que hayas definido `sticky: true`.
-- Descartar emite `mobile_app_notification_cleared`.
-- Un botón con `action: URI` abre una página de tu Home Assistant, como `/lovelace/cameras`.
-- Un mensaje nuevo con el mismo `tag` sustituye la tarjeta que se muestra.
-
-En un panel pequeño, cuando los botones no caben en una sola fila, se colocan dos por fila. Si el mensaje sigue sin caber, el texto se recorta en líneas completas y termina con puntos suspensivos. El texto completo queda en la lista de notificaciones.
-
-<a id="examples"></a>
-
-## Ejemplos
-
-<a id="garage-door-left-open"></a>
-
-### Puerta del garaje abierta
-
-Una tarjeta de nivel `time-sensitive` con dos botones. El primero es la acción principal y una segunda automatización responde cerrando la puerta.
+Sustituye `notify.panel_assistant_living_room_panel` por la acción de tu panel. La segunda automatización cierra la puerta cuando alguien pulsa **Cerrar**.
 
 ```yaml
 automation:
-  - alias: 'Garaje abierto'
+  - alias: 'Garage left open'
     triggers:
       - trigger: state
         entity_id: cover.garage_door
@@ -72,19 +30,19 @@ automation:
     actions:
       - action: notify.panel_assistant_living_room_panel
         data:
-          title: 'Puerta del garaje abierta'
-          message: 'La puerta del garaje lleva abierta 15 minutos.'
+          title: 'Garage door open'
+          message: 'The garage door has been open for 15 minutes.'
           data:
             tag: garage
             push:
               interruption-level: time-sensitive
             actions:
               - action: CLOSE_GARAGE
-                title: 'Cerrar puerta'
+                title: 'Close it'
               - action: LEAVE_GARAGE
-                title: 'Dejar abierta'
+                title: 'Leave open'
 
-  - alias: 'Cerrar el garaje desde el panel'
+  - alias: 'Close the garage from the panel'
     triggers:
       - trigger: event
         event_type: mobile_app_notification_action
@@ -96,140 +54,76 @@ automation:
           entity_id: cover.garage_door
 ```
 
-<a id="water-leak"></a>
+<a id="choose-how-much-it-interrupts"></a>
 
-### Fuga de agua
+## Elige el nivel de interrupción
 
-Una tarjeta crítica tiene un borde rojo. `sticky` la mantiene visible después de tocar un botón, así que **Silenciar** no oculta una fuga pendiente de resolver. **Descartar** la elimina.
+Configura `interruption-level` dentro de `push`.
 
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-dark.png" width="480" height="480" alt="Tarjeta de notificación crítica «Fuga de agua», con borde rojo y los botones «Cortar el agua», «Silenciar» y «Descartar», sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-light.png" width="480" height="480" alt="Tarjeta de notificación crítica «Fuga de agua», con borde rojo y los botones «Cortar el agua», «Silenciar» y «Descartar», sobre un panel de control claro">
+| Nivel                                 | En el panel                                  |
+| ------------------------------------- | -------------------------------------------- |
+| `passive`, `active` o sin especificar | Una tarjeta                                  |
+| `time-sensitive`                      | Una tarjeta con un aviso sonoro              |
+| `critical`                            | Una tarjeta con borde rojo y un aviso sonoro |
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Fuga de agua'
-      message: 'El sensor bajo el fregadero de la cocina está mojado.'
-      data:
-        tag: leak
-        sticky: true
-        push:
-          interruption-level: critical
-        actions:
-          - action: WATER_OFF
-            title: 'Cortar el agua'
-          - action: LEAK_SILENCE
-            title: 'Silenciar'
-```
+Solo los mensajes `time-sensitive` y `critical` encienden la pantalla si está apagada. Los demás mensajes se muestran si la pantalla se enciende antes de que venza su `ttl`, que es de 60 segundos salvo que especifiques otro valor.
 
-<a id="a-card-that-leaves-on-its-own"></a>
+La tarjeta permanece visible hasta que alguien atienda la notificación, venza su `timeout` o Home Assistant retire el mensaje. Para que un mensaje cotidiano desaparezca por sí solo, configura `timeout`.
 
-### Una tarjeta que se cierra sola
+Las notificaciones no encienden ningún LED. Solo los paneles compatibles con el audio de las notificaciones pueden reproducir el aviso sonoro.
 
-Con `timeout`, en segundos, el botón **Descartar** muestra el tiempo que le queda a la tarjeta. Cuando llega a cero, la tarjeta desaparece del panel y el mensaje permanece en la lista de notificaciones.
+<a id="show-a-live-doorbell-camera"></a>
 
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-dark.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta de entrada sin cerrar con llave», con un botón «Cerrar con llave» y un botón «Descartar» que cuenta hacia atrás desde 4:59, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-light.png" width="480" height="480" alt="Tarjeta de notificación urgente «Puerta de entrada sin cerrar con llave», con un botón «Cerrar con llave» y un botón «Descartar» que cuenta hacia atrás desde 4:59, sobre un panel de control claro">
+## Mostrar la imagen en directo de la cámara del timbre
+
+Se necesita la versión 1.1.0-rc2 o posterior. Indica la cámara con `entity_id` y la tarjeta reproducirá el vídeo.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="Tarjeta de notificación urgente «Hay alguien en la puerta» sobre un panel de control oscuro. La imagen en directo de la cámara ocupa toda la tarjeta y muestra a un visitante que sostiene un paquete. La tarjeta incluye los botones Desbloquear y Descartar">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="Tarjeta de notificación urgente «Hay alguien en la puerta» sobre un panel de control claro. La imagen en directo de la cámara ocupa toda la tarjeta y muestra a un visitante que sostiene un paquete. La tarjeta incluye los botones Desbloquear y Descartar">
 
 ```yaml
 actions:
   - action: notify.panel_assistant_living_room_panel
     data:
-      title: 'Puerta de entrada sin cerrar con llave'
-      message: 'La puerta de entrada lleva 10 minutos sin cerrar con llave.'
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
       data:
-        tag: front_door
-        timeout: 300
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
         push:
           interruption-level: time-sensitive
         actions:
-          - action: LOCK_DOOR
-            title: 'Cerrar con llave'
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
 ```
 
-<a id="a-camera-picture"></a>
+El vídeo de la cámara se reproduce sin sonido durante un máximo de dos minutos y la pantalla permanece encendida durante la reproducción. Pasado ese tiempo, o si el panel no puede reproducir el vídeo, la tarjeta muestra una imagen fija que se actualiza periódicamente y lleva la etiqueta **Sin vídeo en directo**.
 
-### Una imagen de cámara
+<a id="options"></a>
 
-La imagen aparece en un recuadro junto al título. En este ejemplo es una captura de una detección de la cámara.
+## Opciones
 
-<img class="light:sl-hidden" src="/screenshots/notification-fox-dark.png" width="480" height="480" alt="Tarjeta de notificación «Un zorro fuera», con una imagen de cámara del zorro junto al título, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-light.png" width="480" height="480" alt="Tarjeta de notificación «Un zorro fuera», con una imagen de cámara del zorro junto al título, sobre un panel de control claro">
+Añade estas opciones junto a `tag` en el ejemplo.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Un zorro fuera'
-      message: 'La cámara del norte ha detectado un zorro.'
-      data:
-        image: /api/image_proxy/image.north_camera_fox
-        push:
-          interruption-level: active
-```
+| Opción         | Función                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions`      | Añade hasta tres botones. Al tocar uno, se dispara el evento `mobile_app_notification_action` y luego se elimina el mensaje. `action: URI` abre una página de Home Assistant, como `/lovelace/cameras`. |
+| `sticky: true` | Conserva el mensaje tras tocar un botón.                                                                                                                                                                |
+| `timeout: 300` | Retira la tarjeta al cabo de 300 segundos, con una cuenta atrás en **Descartar**. El mensaje permanece en la lista de Notificaciones.                                                                   |
+| `tag`          | Un mensaje nuevo con la misma etiqueta sustituye a la tarjeta.                                                                                                                                          |
+| `entity_id`    | Reproduce en la tarjeta el vídeo de una cámara, como `camera.front_door`.                                                                                                                               |
+| `image`        | Muestra una imagen junto al título, como `/api/image_proxy/image.north_camera_fox`.                                                                                                                     |
 
-La imagen debe proceder de tu propio Home Assistant y no superar los 1024 píxeles por lado ni los 2 MiB. Si es mayor, como una imagen completa de una cámara de alta resolución, se omite y solo aparece el texto. Las capturas de detección como la del ejemplo sí caben.
+La imagen debe ser un archivo JPEG o PNG de tu propia instancia de Home Assistant. Se omite si supera los 1024 píxeles de ancho o de alto, o si ocupa más de 2 MiB.
 
-<a id="a-reminder-with-a-button"></a>
+La tarjeta muestra el texto tal como se ha escrito, sin aplicar formato Markdown. Los textos largos pueden aparecer recortados en la tarjeta, pero no en la lista de Notificaciones.
 
-### Un recordatorio con un botón
+<a id="close-or-dismiss-a-message"></a>
 
-No se define ningún nivel de interrupción, como en la mayoría de las automatizaciones para el móvil. La tarjeta aparece porque incluye un botón y permanece hasta que se pulsa **Hecho** o **Descartar**.
+## Cerrar o descartar un mensaje
 
-<img class="light:sl-hidden" src="/screenshots/notification-bins-dark.png" width="480" height="480" alt="Tarjeta de notificación «Mañana recogen la basura», con los botones «Hecho» y «Descartar», sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-bins-light.png" width="480" height="480" alt="Tarjeta de notificación «Mañana recogen la basura», con los botones «Hecho» y «Descartar», sobre un panel de control claro">
+- **Cerrar** oculta la tarjeta y deja el mensaje en la lista de **Notificaciones** de Home Assistant. Las tarjetas con botones personalizados no tienen el botón **Cerrar**.
+- **Descartar** elimina el mensaje de todos los paneles de control. Si has añadido botones, también dispara el evento `mobile_app_notification_cleared`.
 
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Mañana recogen la basura'
-      message: 'Saca el cubo verde esta noche.'
-      data:
-        tag: bins
-        actions:
-          - action: BINS_DONE
-            title: 'Hecho'
-```
-
-<a id="plain-text"></a>
-
-### Texto sin formato
-
-Un mensaje activo sin imagen ni botones aparece como un aviso pequeño en la parte inferior de la pantalla durante 5 segundos. Tócalo para abrir la lista de notificaciones.
-
-<img class="light:sl-hidden" src="/screenshots/notification-laundry-dark.png" width="480" height="480" alt="Aviso pequeño «Lavadora lista» en la parte inferior de la pantalla, con un botón para cerrarlo, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-laundry-light.png" width="480" height="480" alt="Aviso pequeño «Lavadora lista» en la parte inferior de la pantalla, con un botón para cerrarlo, sobre un panel de control claro">
-
-```yaml
-actions:
-  - action: notify.panel_assistant_living_room_panel
-    data:
-      title: 'Lavadora lista'
-      message: 'La lavadora ha terminado.'
-      data:
-        push:
-          interruption-level: active
-```
-
-<a id="on-a-larger-panel"></a>
-
-## En un panel más grande
-
-En un panel de 10 pulgadas, la tarjeta conserva su diseño y alcanza un máximo de 600 píxeles de ancho.
-
-<img class="light:sl-hidden" src="/screenshots/notification-water-leak-10in-dark.png" width="640" height="400" alt="Tarjeta «Fuga de agua» en un panel de 10 pulgadas, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-water-leak-10in-light.png" width="640" height="400" alt="Tarjeta «Fuga de agua» en un panel de 10 pulgadas, sobre un panel de control claro">
-
-<img class="light:sl-hidden" src="/screenshots/notification-front-door-10in-dark.png" width="640" height="400" alt="Tarjeta «Puerta de entrada sin cerrar con llave» en un panel de 10 pulgadas, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-front-door-10in-light.png" width="640" height="400" alt="Tarjeta «Puerta de entrada sin cerrar con llave» en un panel de 10 pulgadas, sobre un panel de control claro">
-
-<img class="light:sl-hidden" src="/screenshots/notification-fox-10in-dark.png" width="640" height="400" alt="Tarjeta «Un zorro fuera» en un panel de 10 pulgadas, sobre un panel de control oscuro">
-<img class="dark:sl-hidden" src="/screenshots/notification-fox-10in-light.png" width="640" height="400" alt="Tarjeta «Un zorro fuera» en un panel de 10 pulgadas, sobre un panel de control claro">
-
-<a id="what-a-panel-does-not-do"></a>
-
-## Límites en el panel
-
-Un mensaje puede aparecer en la lista de notificaciones mientras el panel está desconectado, aunque no se haya mostrado en el panel. El texto de la tarjeta se muestra tal como está escrito, sin formato Markdown. <span lang="en">To have a panel speak a message, use [text-to-speech](/es/manage/text-to-speech/).</span>
+Es posible que el panel no haya recibido algún mensaje de la lista mientras estaba sin conexión.
