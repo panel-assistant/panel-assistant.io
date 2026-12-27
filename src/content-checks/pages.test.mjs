@@ -381,12 +381,12 @@ test('the active old-app Repair contains the manual route in every locale', () =
     const path = `${locale}/home-assistant/repairs/`;
     const body = content(path);
     const section = body.match(/<a id="old-app-needs-090">[\s\S]*?<\/ol>/)?.[0] ?? '';
-    // Translated pages keep the earlier route until they are translated again.
-    assert.match(
-      section,
-      locale ? /adb uninstall|Remove from this panel/ : /Remove from this panel/,
-      path,
-    );
+    const removal = content(`${locale}/manage/removal-risks/`)
+      .split('<p>')
+      .find((p) => p.includes(`href="${locale}/home-assistant/repairs/#`));
+    const action = locale ? removal?.match(/<strong>([^<]+)<\/strong>/)?.[1] : REMOVE_MENU;
+    assert.ok(action && section.includes(`<strong>${action}</strong>`), path);
+    assert.doesNotMatch(section, /adb (connect|uninstall)/i, path);
     assert.ok(section.includes(`href="${locale}/install/installing-ha-paneld/"`), path);
     assert.equal([...section.matchAll(/<li>/g)].length, 6, path);
     assert.doesNotMatch(body, /upgrade-to-1-0|mqtt-panel-needs-090/, path);

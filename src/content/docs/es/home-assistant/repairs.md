@@ -49,7 +49,7 @@ Panel Assistant 1.0 y versiones posteriores no pueden migrar automáticamente la
 
 3. Elimina la aplicación antigua. Si el panel está en Panel Assistant y tiene la versión 0.9.8 o posterior de la aplicación antigua, abre el menú **Configurar** del panel en Home Assistant.
 
-   Elige **Eliminar de este panel** y selecciona **Enviar**. Esto desinstala la aplicación antigua y elimina el panel de Home Assistant.
+   Elige **Quitar de este panel** y selecciona **Enviar**. Esto desinstala la aplicación antigua y elimina el panel de Home Assistant.
 
    En caso contrario, o si la eliminación se interrumpe por un error que no puedes resolver, abre los ajustes de Android desde la aplicación antigua. En Aplicaciones, elige primero otra aplicación de inicio como predeterminada. Después, abre ha-paneld y elige **Desinstalar**.
 

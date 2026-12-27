@@ -49,7 +49,7 @@ Panel Assistant 1.0 et les versions ultérieures ne peuvent pas migrer automatiq
 
 3. Supprimez l’ancienne application. Si le panneau figure dans Panel Assistant et que la version de l’ancienne application est 0.9.8 ou ultérieure, ouvrez le menu **Configurer** du panneau dans Home Assistant.
 
-   Choisissez **Supprimer de ce panneau**, puis sélectionnez **Valider**. L’ancienne application est alors désinstallée et le panneau est supprimé de Home Assistant.
+   Choisissez **Retirer de ce panneau**, puis sélectionnez **Valider**. L’ancienne application est alors désinstallée et le panneau est supprimé de Home Assistant.
 
    Dans les autres cas, ou si la suppression s’interrompt sur une erreur que vous ne parvenez pas à résoudre, ouvrez les paramètres Android depuis l’ancienne application. Sous Applications, choisissez d’abord une autre application d’accueil par défaut. Ouvrez ensuite ha-paneld et choisissez **Désinstaller**.
 
