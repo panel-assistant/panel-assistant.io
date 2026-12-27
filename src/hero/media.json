@@ -1,22 +1,22 @@
 {
-  "a": {
+  "e": {
     "desktop": {
       "width": 2400,
       "height": 1350,
       "dark": {
-        "video": "/hero/a-desktop-dark.mp4",
-        "bytes": 1873269,
+        "video": "/hero/e-desktop-dark.mp4",
+        "bytes": 2587149,
         "posters": [
-          { "src": "/hero/a-desktop-dark-1600.webp", "width": 1600 },
-          { "src": "/hero/a-desktop-dark-2400.webp", "width": 2400 }
+          { "src": "/hero/e-desktop-dark-1600.webp", "width": 1600 },
+          { "src": "/hero/e-desktop-dark-2400.webp", "width": 2400 }
         ]
       },
       "light": {
-        "video": "/hero/a-desktop-light.mp4",
-        "bytes": 1985891,
+        "video": "/hero/e-desktop-light.mp4",
+        "bytes": 2704178,
         "posters": [
-          { "src": "/hero/a-desktop-light-1600.webp", "width": 1600 },
-          { "src": "/hero/a-desktop-light-2400.webp", "width": 2400 }
+          { "src": "/hero/e-desktop-light-1600.webp", "width": 1600 },
+          { "src": "/hero/e-desktop-light-2400.webp", "width": 2400 }
         ]
       }
     },
@@ -24,19 +24,19 @@
       "width": 1440,
       "height": 1800,
       "dark": {
-        "video": "/hero/a-phone-dark.mp4",
-        "bytes": 2558740,
+        "video": "/hero/e-phone-dark.mp4",
+        "bytes": 3589528,
         "posters": [
-          { "src": "/hero/a-phone-dark-540.webp", "width": 540 },
-          { "src": "/hero/a-phone-dark-1080.webp", "width": 1080 }
+          { "src": "/hero/e-phone-dark-540.webp", "width": 540 },
+          { "src": "/hero/e-phone-dark-1080.webp", "width": 1080 }
         ]
       },
       "light": {
-        "video": "/hero/a-phone-light.mp4",
-        "bytes": 2742963,
+        "video": "/hero/e-phone-light.mp4",
+        "bytes": 3871233,
         "posters": [
-          { "src": "/hero/a-phone-light-540.webp", "width": 540 },
-          { "src": "/hero/a-phone-light-1080.webp", "width": 1080 }
+          { "src": "/hero/e-phone-light-540.webp", "width": 540 },
+          { "src": "/hero/e-phone-light-1080.webp", "width": 1080 }
         ]
       }
     }

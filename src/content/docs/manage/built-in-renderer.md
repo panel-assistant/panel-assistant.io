@@ -25,6 +25,19 @@ If the dashboard is the wrong size, change **Zoom (%)**, an advanced setting tha
 
 To return to the main dashboard when nobody touches the panel, set **Idle return to home (min)** in the **Built-in renderer** card. `0` turns it off. **Home dashboard**, in the **Dashboard** card, chooses where it returns.
 
+## Show a page you built yourself
+
+A panel can show your own web page inside a normal Home Assistant dashboard. Home Assistant's own **Webpage** card does this, with nothing extra to install.
+
+1. Put the page in the `www` folder of your Home Assistant configuration, for example as `www/hallway.html`. If you had to create the folder, restart Home Assistant.
+2. In Home Assistant, add a view to a dashboard and set its **Layout** to **Panel (single card)**.
+3. Add a **Webpage** card to it with the address `/local/hallway.html`.
+4. On the panel's Configure page, choose that dashboard under **Home dashboard**.
+
+The page fills the dashboard below Home Assistant's top bar, and [panel notifications](/manage/notifications/) still appear over it.
+
+Anyone who can reach your Home Assistant can open files in `www` without signing in, so keep passwords and access tokens out of the page. If the page reads Home Assistant entities through the dashboard and the [entity filter](#entity-filter) is on, pin those entities.
+
 ## Entity filter
 
 The filter makes Home Assistant send the panel only the entities its dashboard uses. This is usually the [biggest improvement on a slow panel](/manage/performance/). It works only with the built-in renderer.

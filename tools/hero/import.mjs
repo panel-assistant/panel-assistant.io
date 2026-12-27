@@ -8,7 +8,8 @@
 //   S-<theme>.mp4 and S-<theme>-poster.png              the desktop cut (16:9)
 //   S-phone-<theme>.mp4 and S-phone-<theme>-poster.png  the phone cut (4:5)
 // for both themes, dark and light. A cut is imported only when both themes are present.
-// Running it again replaces everything it wrote before.
+// Running it again replaces the files of each cut it imports. Files of other candidates stay: the
+// integration's README shows four of candidate a's posters by address.
 import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -27,7 +28,6 @@ const CUTS = {
   desktop: { suffix: '', widths: [1600, 2400] },
   phone: { suffix: '-phone', widths: [540, 1080] },
 };
-const OWNED = /^[a-z0-9]+-(desktop|phone)-(dark|light)(-\d+)?\.(mp4|webp)$/;
 
 const source = process.argv[2];
 if (!source || !existsSync(source)) {
@@ -36,7 +36,6 @@ if (!source || !existsSync(source)) {
 }
 
 await mkdir(OUT, { recursive: true });
-for (const name of await readdir(OUT)) if (OWNED.test(name)) await rm(join(OUT, name));
 
 const manifest = {};
 for (const [id, { source: stem }] of Object.entries(variants.candidates)) {
@@ -53,6 +52,8 @@ for (const [id, { source: stem }] of Object.entries(variants.candidates)) {
       );
       continue;
     }
+    const owned = new RegExp(`^${id}-${cut}-(dark|light)(-\\d+)?\\.(mp4|webp)$`);
+    for (const name of await readdir(OUT)) if (owned.test(name)) await rm(join(OUT, name));
     const entry = {};
     for (const f of files) {
       const base = `${id}-${cut}-${f.theme}`;
