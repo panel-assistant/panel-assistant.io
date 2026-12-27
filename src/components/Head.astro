@@ -6,15 +6,16 @@ import Default from '@astrojs/starlight/components/Head.astro';
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import sourceSans from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import { SOCIAL_CARD } from '../hero/social-card.mjs';
-// Starlight sends twitter:card summary_large_image but no image, so a shared link showed no
-// picture. Every page names one card, a frame of the home page film. Link-preview fetchers need
-// an absolute address.
+// Starlight sends twitter:card summary_large_image but no image. Every page names one picture, and
+// only one: a second og:image turns a Discord preview into a gallery. Link-preview fetchers need an
+// absolute address. The touch icon is what a small preview or a home screen shows.
 const card = new URL(SOCIAL_CARD.src, Astro.site).href;
 ---
 
 <Default />
 <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={sourceSans} as="font" type="font/woff2" crossorigin />
+<link rel="apple-touch-icon" href="/brand/icon-square-180.png" />
 <meta property="og:image" content={card} />
 <meta property="og:image:width" content={String(SOCIAL_CARD.width)} />
 <meta property="og:image:height" content={String(SOCIAL_CARD.height)} />

@@ -8,3 +8,5 @@
 # shrinks it, so its few words must still be readable about 360 pixels wide.
 /tour.mp4 /hero/e-desktop-light.mp4 200
 /tour.webp /hero/tour-poster.webp 200
+# The link-preview picture's first address, still named by previews that services made earlier.
+/hero/social-card.jpg /hero/link-preview.jpg 200

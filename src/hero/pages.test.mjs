@@ -18,7 +18,7 @@ test('the English home page has the stage exactly when candidates are listed', (
     assert.doesNotMatch(html, /class="scene/);
   } else {
     // The link-preview picture lives in /hero/ and is named on every page, stage or no stage.
-    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\/(?!social-card\.jpg)/);
+    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\/(?!link-preview\.jpg)/);
     assert.match(html, /<figure class="scene/);
   }
 });
@@ -37,6 +37,7 @@ test('every page names a link-preview picture that the site serves at the stated
     const meta = (key) =>
       html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1];
     const image = meta('og:image');
+    assert.equal(html.match(/<meta property="og:image" /g)?.length, 1, path);
     assert.match(image ?? '', /^https:\/\/panel-assistant\.io\//, path);
     assert.equal(meta('twitter:image'), image, path);
     const file = new URL(`../../dist${new URL(image).pathname}`, import.meta.url);
@@ -77,11 +78,11 @@ test('link previews describe the picture in the site language even on untranslat
   }
 });
 
-test('the tour keeps its permanent addresses, each served in place from a file that exists', () => {
+test('permanent addresses are each served in place from a file that exists', () => {
   const rules = page('_redirects')
     .split('\n')
     .map((line) => line.trim().split(/\s+/));
-  for (const address of ['/tour.mp4', '/tour.webp']) {
+  for (const address of ['/tour.mp4', '/tour.webp', '/hero/social-card.jpg']) {
     const [, target, status] = rules.find(([from]) => from === address) ?? [];
     assert.equal(status, '200', address);
     assert.ok(existsSync(new URL(`../../dist${target}`, import.meta.url)), `${address} ${target}`);

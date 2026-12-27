@@ -1,15 +1,5 @@
-// The picture that link previews show for every page (og:image in src/components/Head.astro).
-// Pages name `src`. The site Worker answers that address with one of `variants` at random, the
-// same card in different wordings; without the Worker (a local preview) `src` is the first one.
-// The cards are rendered images, 1200 x 630 JPEG because some preview fetchers still refuse WebP.
-export const SOCIAL_CARD = {
-  src: '/hero/social-card.jpg',
-  width: 1200,
-  height: 630,
-  variants: [
-    '/hero/social-card.jpg',
-    '/hero/social-card-2.jpg',
-    '/hero/social-card-3.jpg',
-    '/hero/social-card-4.jpg',
-  ],
-};
+// The picture that link previews show for every page (og:image in src/components/Head.astro). It has
+// one panel and few, large words because a forum shows it as small as 59 pixels wide. JPEG, because
+// some preview fetchers still refuse WebP. Services remember a picture by its address, so a new
+// picture needs a new file name; public/_redirects keeps the old address answering.
+export const SOCIAL_CARD = { src: '/hero/link-preview.jpg', width: 1200, height: 630 };
