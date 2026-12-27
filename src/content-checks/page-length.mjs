@@ -13,7 +13,10 @@ export function measure(source) {
     .replace(/^---\n[\s\S]*?\n---\n/, '')
     .replace(/```[\s\S]*?```/g, '\n\n')
     .replace(/^(import|export) .*$/gm, '')
-    .replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, '');
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .split('<!--')
+    .map((part, index) => (index === 0 ? part : part.split('-->').slice(1).join('-->')))
+    .join('');
   const boxes =
     (text.match(/^\s*:::(note|tip|caution|danger)/gm) ?? []).length +
     (text.match(/<Aside\b/g) ?? []).length;
