@@ -5,7 +5,7 @@
       "height": 1350,
       "dark": {
         "video": "/hero/e-desktop-dark.mp4",
-        "bytes": 2587149,
+        "bytes": 3202967,
         "posters": [
           { "src": "/hero/e-desktop-dark-1600.webp", "width": 1600 },
           { "src": "/hero/e-desktop-dark-2400.webp", "width": 2400 }
@@ -13,7 +13,7 @@
       },
       "light": {
         "video": "/hero/e-desktop-light.mp4",
-        "bytes": 2704178,
+        "bytes": 3437931,
         "posters": [
           { "src": "/hero/e-desktop-light-1600.webp", "width": 1600 },
           { "src": "/hero/e-desktop-light-2400.webp", "width": 2400 }
@@ -25,7 +25,7 @@
       "height": 1800,
       "dark": {
         "video": "/hero/e-phone-dark.mp4",
-        "bytes": 3589528,
+        "bytes": 3102813,
         "posters": [
           { "src": "/hero/e-phone-dark-540.webp", "width": 540 },
           { "src": "/hero/e-phone-dark-1080.webp", "width": 1080 }
@@ -33,7 +33,7 @@
       },
       "light": {
         "video": "/hero/e-phone-light.mp4",
-        "bytes": 3871233,
+        "bytes": 3336609,
         "posters": [
           { "src": "/hero/e-phone-light-540.webp", "width": 540 },
           { "src": "/hero/e-phone-light-1080.webp", "width": 1080 }
