@@ -26,7 +26,7 @@ Op een paneel dat al is ingesteld:
 
 Heeft het dashboard de verkeerde grootte, pas dan **Zoom (%)** aan, een geavanceerde instelling die standaard op 100% staat, of zie [Beeldschermgrootte](/nl/manage/display-sizing/).
 
-Wil je dat het paneel terugkeert naar het hoofddashboard als niemand het aanraakt, stel dan **Terug naar startdashboard bij inactiviteit (min)** in op de kaart **Ingebouwde renderer**. Met `0` schakel je dit uit. Met **Startdashboard** op de kaart **Dashboard** kies je waarnaar het paneel terugkeert.
+Wil je dat het paneel terugkeert naar het startdashboard als niemand het aanraakt, stel dan **Terug naar startdashboard bij inactiviteit (min)** in op de kaart **Ingebouwde renderer**. Met `0` schakel je dit uit. Onder **Startdashboard** op de kaart **Dashboard** kies je waarnaar het paneel terugkeert.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Een paneel kan je eigen webpagina weergeven in een gewoon Home Assistant-dashboa
 1. Plaats de pagina in de map `www` van je Home Assistant-configuratie, bijvoorbeeld als `www/hallway.html`. Als je de map moest aanmaken, start je Home Assistant opnieuw op.
 2. Voeg in Home Assistant een weergave toe aan een dashboard en stel de **Indeling** in op **Paneel (één kaart)**.
 3. Voeg hieraan een kaart **Webpagina** toe met het adres `/local/hallway.html`.
-4. Kies op de configuratiepagina van het paneel dat dashboard onder **Startdashboard**.
+4. Kies op de configuratiepagina van het paneel dat dashboard onder **Startdashboard**. Geef zo nodig de weergave op via de optie voor een aangepast pad.
 
 De pagina vult het dashboard onder de bovenbalk van Home Assistant en [paneelmeldingen](/nl/manage/notifications/) verschijnen er nog steeds overheen.
 

@@ -36,7 +36,7 @@ Verifique a versão do firmware do painel antes de começar. Estes passos foram 
 2. [Substitua o WebView](#webview-update-this-first), o motor do navegador que apresenta o seu painel de controlo. A versão de origem é demasiado antiga para um painel de controlo atual do Home Assistant.
 3. [Instale a aplicação do painel](/pt-pt/install/installing-ha-paneld/).
 
-No firmware `3.6.023`, o WebView é suficientemente recente e não precisa de root, mas o painel rejeita aplicações enviadas por ADB. [Instale a aplicação a partir da aplicação Ficheiros do painel](#install-on-firmware-36023).
+No firmware `3.6.023`, o WebView é suficientemente recente e não precisa de root, mas o painel recusa a instalação de aplicações por ADB. [Instale a aplicação a partir da aplicação Ficheiros do painel](#install-on-firmware-36023).
 
 Para qualquer outra versão, leia primeiro [Firmware e acesso root](#firmware-and-root-access). A versão pode não ter root, que é necessário para os passos relativos ao WebView.
 
@@ -220,7 +220,7 @@ Um fornecedor indica que o TPA10-M2E e o TPA10-M2U são [compatíveis com sistem
 
 ### Instalar no firmware 3.6.023
 
-Este firmware rejeita todas as aplicações enviadas por ADB com o erro `SHELL Not Allowed`. A aplicação Ficheiros do próprio painel permite instalá-las sem root. spsneo descobriu este método e Jonnyboyraver usou-o para instalar o Panel Assistant 1.0.11, cada um no seu TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Não testámos este método diretamente.
+Este firmware recusa qualquer instalação de aplicações por ADB com o erro `SHELL Not Allowed`. A aplicação Ficheiros do próprio painel permite instalá-las sem root. spsneo descobriu este método e Jonnyboyraver usou-o para instalar o Panel Assistant 1.0.11, cada um no seu TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Não testámos este método diretamente.
 
 Precisa de um computador com [`adb`](/pt-pt/hardware/tools/) e de um cabo USB. O [guia de spsneo](https://diy.spsneo.com/tpa10-home-assistant/) mostra como ativar o ADB neste firmware e inclui a palavra-passe.
 

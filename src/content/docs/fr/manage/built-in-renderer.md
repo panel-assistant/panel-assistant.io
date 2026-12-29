@@ -26,7 +26,7 @@ Sur un panneau déjà configuré :
 
 Si le tableau de bord n’a pas la bonne taille, modifiez **Zoom (%)**, un paramètre avancé réglé par défaut sur 100 %, ou consultez [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
 
-Pour revenir au tableau de bord principal lorsque personne ne touche le panneau, réglez **Retour à l’accueil après inactivité (min)** dans la carte **Moteur de rendu intégré**. La valeur `0` désactive ce retour. **Tableau de bord d’accueil**, dans la carte **Tableau de bord**, définit la destination du retour.
+Pour revenir au tableau de bord d’accueil lorsque personne ne touche le panneau, réglez **Retour à l’accueil après inactivité (min)** dans la carte **Moteur de rendu intégré**. La valeur `0` désactive ce retour. **Tableau de bord d’accueil**, dans la carte **Tableau de bord**, définit la destination du retour.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Un panneau peut afficher votre propre page web dans un tableau de bord Home Assi
 1. Placez la page dans le dossier `www` de votre configuration Home Assistant, par exemple sous le nom `www/hallway.html`. Si vous avez dû créer le dossier, redémarrez Home Assistant.
 2. Dans Home Assistant, ajoutez une vue à un tableau de bord et réglez sa **Disposition** sur **Panneau (carte unique)**.
 3. Ajoutez-y une carte **Page web** avec l’adresse `/local/hallway.html`.
-4. Sur la page de configuration du panneau, sélectionnez ce tableau de bord sous **Tableau de bord d’accueil**.
+4. Sur la page de configuration du panneau, sélectionnez ce tableau de bord sous **Tableau de bord d’accueil** et, si nécessaire, précisez la vue à afficher à l’aide de l’option de chemin personnalisé.
 
 La page occupe tout le tableau de bord sous la barre supérieure de Home Assistant et les [notifications du panneau](/fr/manage/notifications/) continuent de s’afficher par-dessus.
 

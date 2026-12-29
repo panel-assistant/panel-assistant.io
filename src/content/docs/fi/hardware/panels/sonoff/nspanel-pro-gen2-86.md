@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Tämä ottaa käyttöön **verkko-ADB:n TCP-portissa 5555** sekä USB-virheenkorjauksen. Molemmat palautuvat käyttöön jokaisen uudelleenkäynnistyksen jälkeen.
 3. [Asenna verkon kautta](/fi/install/installing-ha-paneld/#over-the-network).
 
-Menetelmä varmistettiin tutkimalla kansainvälisiä laiteohjelmistoversioita `4.8.0`–`4.9.6`. Sitä ei testattu paneelilla. Tiedot toiminnasta oikeilla paneeleilla perustuvat vain omistajien raportteihin versioista `4.6.0` ja `4.7.0`. Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+Menetelmä varmistettiin tutkimalla kansainvälisiä laiteohjelmistoversioita `4.8.0`–`4.9.6`. Sitä ei testattu paneelilla. Omistajien raportteja tämän virheenkorjausmenettelyn toimivuudesta oikeilla paneeleilla on vain versioista `4.6.0` ja `4.7.0`. Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. In questo modo si attivano **ADB di rete sulla porta TCP 5555** e il debug USB. Entrambi si riattivano dopo ogni riavvio.
 3. [Installa tramite la rete](/it/install/installing-ha-paneld/#over-the-network).
 
-La procedura è stata confermata esaminando le versioni internazionali del firmware dalla `4.8.0` alla `4.9.6`, senza provarla su un pannello. Le uniche verifiche su pannelli reali provengono da segnalazioni dei proprietari relative alle versioni `4.6.0` e `4.7.0`. Se il pannello si blocca, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+La procedura di debug è stata confermata esaminando le versioni internazionali del firmware dalla `4.8.0` alla `4.9.6`, senza provarla su un pannello. Le uniche verifiche di questa procedura su pannelli reali sono state segnalate dai proprietari per le versioni `4.6.0` e `4.7.0`. Se il pannello si blocca, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

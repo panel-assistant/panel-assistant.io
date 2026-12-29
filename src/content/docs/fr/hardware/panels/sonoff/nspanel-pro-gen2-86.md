@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Cette opération active **ADB sur le réseau via le port TCP 5555** et le débogage USB. Les deux se réactivent à chaque redémarrage.
 3. [Installez l’application via le réseau](/fr/install/installing-ha-paneld/#over-the-network).
 
-Cette procédure a été confirmée par examen des versions `4.8.0` à `4.9.6` du micrologiciel international, sans essai sur un panneau. Les seules vérifications sur des panneaux réels proviennent de rapports de propriétaires sous `4.6.0` et `4.7.0`. Si un panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
+Cette procédure de débogage a été confirmée par examen des versions `4.8.0` à `4.9.6` du micrologiciel international, sans essai sur un panneau. Seuls des propriétaires de panneaux sous `4.6.0` et `4.7.0` ont signalé avoir vérifié cette procédure sur des panneaux réels. Si un panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

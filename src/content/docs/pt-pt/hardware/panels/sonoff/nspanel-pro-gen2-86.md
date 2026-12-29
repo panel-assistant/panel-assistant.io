@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Ficam ativos o **ADB pela rede na porta TCP 5555** e a depuração por USB. Ambos voltam a ficar ativos após cada reinício.
 3. [Instale pela rede](/pt-pt/install/installing-ha-paneld/#over-the-network).
 
-Este procedimento foi confirmado por análise do firmware internacional da versão `4.8.0` à `4.9.6`, sem testes num painel. As verificações em painéis reais baseiam-se apenas em relatos de proprietários com as versões `4.6.0` e `4.7.0`. Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
+Este procedimento de depuração foi confirmado por análise do firmware internacional da versão `4.8.0` à `4.9.6`, sem testes num painel. As verificações deste procedimento em painéis reais baseiam-se apenas em relatos de proprietários com as versões `4.6.0` e `4.7.0`. Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

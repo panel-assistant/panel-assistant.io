@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Ezzel bekapcsolod a **hálózati ADB-t az 5555-ös TCP-porton** és az USB-hibakeresést. Mindkettő minden újraindítás után újra bekapcsol.
 3. [Telepítsd hálózaton keresztül](/hu/install/installing-ha-paneld/#over-the-network).
 
-Az eljárást a `4.8.0`–`4.9.6` nemzetközi firmware-verziók vizsgálata igazolta, panelen nem tesztelték. A fizikai paneleken végzett ellenőrzésekről csak a `4.6.0` és `4.7.0` verziót használó tulajdonosok beszámolói állnak rendelkezésre. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+A hibakeresési eljárást a `4.8.0`–`4.9.6` nemzetközi firmware-verziók vizsgálata igazolta, ezeken a verziókon panelen nem tesztelték. Az eljárás fizikai panelen végzett ellenőrzéséről csak a `4.6.0` és a `4.7.0` verziót használó tulajdonosok számoltak be. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
 
 <a id="what-works"></a>
 

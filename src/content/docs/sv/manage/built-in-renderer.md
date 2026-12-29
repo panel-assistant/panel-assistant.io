@@ -26,7 +26,7 @@ På en panel som redan är konfigurerad:
 
 Om kontrollpanelen visas i fel storlek ändrar du **Zoom (%)**, en avancerad inställning med standardvärdet 100 %, eller läser om [visningsstorlek](/sv/manage/display-sizing/).
 
-Om du vill att panelen ska återgå till huvudkontrollpanelen när ingen rör vid skärmen ställer du in **Återgå till start vid inaktivitet (min)** på kortet **Inbyggd renderare**. `0` stänger av funktionen. Med **Startkontrollpanel** på kortet **Kontrollpanel** väljer du vilken kontrollpanel den ska återgå till.
+Om du vill att panelen ska återgå till startinstrumentpanelen när ingen rör vid skärmen ställer du in **Återgå till start vid inaktivitet (min)** på kortet **Inbyggd renderare**. `0` stänger av funktionen. Med **Startinstrumentpanel** på kortet **Kontrollpanel** väljer du vilken instrumentpanel den ska återgå till.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Panelen kan visa din egen webbsida i en vanlig Home Assistant-instrumentpanel. D
 1. Lägg sidan i mappen `www` i din Home Assistant-konfiguration, till exempel som `www/hallway.html`. Om du behövde skapa mappen startar du om Home Assistant.
 2. Lägg till en vy på en instrumentpanel i Home Assistant och ställ in **Layout** på **Panel (ett enda kort)**.
 3. Lägg till ett kort av typen **Webbsida** i vyn med adressen `/local/hallway.html`.
-4. På panelens konfigurationssida väljer du den instrumentpanelen under **Heminstrumentpanel**.
+4. På panelens konfigurationssida väljer du instrumentpanelen under **Startinstrumentpanel**. Ange vid behov vilken vy som ska visas via alternativet för anpassad sökväg.
 
 Sidan fyller instrumentpanelen under Home Assistants översta fält, och [panelaviseringar](/sv/manage/notifications/) visas fortfarande ovanpå sidan.
 

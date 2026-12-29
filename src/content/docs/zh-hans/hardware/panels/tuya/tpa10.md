@@ -36,7 +36,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. [更换 WebView](#webview-update-this-first)。这是用于显示仪表盘的浏览器引擎。原厂版本太旧，无法正常显示当前的 Home Assistant 仪表盘。
 3. [安装面板应用](/zh-hans/install/installing-ha-paneld/)。
 
-固件 `3.6.023` 的 WebView 版本足够新，无需 root 权限，但面板拒绝安装通过 ADB 发送的应用。请改用[面板自带的“文件”应用安装](#install-on-firmware-36023)。
+固件 `3.6.023` 的 WebView 版本足够新，无需 root 权限，但面板拒绝通过 ADB 安装应用。请改用[面板自带的“文件”应用安装](#install-on-firmware-36023)。
 
 如果使用其他版本，请先阅读[固件与 root 权限](#firmware-and-root-access)。这些版本可能没有 root 权限，而更新 WebView 的步骤需要此权限。
 
@@ -220,7 +220,7 @@ adb -s $IP reboot
 
 ### 在固件 3.6.023 上安装
 
-该固件拒绝安装所有通过 ADB 发送的应用，并报错 `SHELL Not Allowed`。仍可通过面板自带的“文件”应用安装，无需 root 权限。spsneo 发现了这个方法，Jonnyboyraver 用它安装了 Panel Assistant 1.0.11，两人使用的都是各自的 TPA10-M2E（[android #249](https://github.com/panel-assistant/android/issues/249)）。我们尚未亲自测试。
+该固件拒绝通过 ADB 安装任何应用，并报错 `SHELL Not Allowed`。仍可通过面板自带的“文件”应用安装，无需 root 权限。spsneo 发现了这个方法，Jonnyboyraver 用它安装了 Panel Assistant 1.0.11，两人使用的都是各自的 TPA10-M2E（[android #249](https://github.com/panel-assistant/android/issues/249)）。我们尚未亲自测试。
 
 你需要一台装有 [`adb`](/zh-hans/hardware/tools/) 的电脑和一根 USB 数据线。[spsneo 的指南](https://diy.spsneo.com/tpa10-home-assistant/)介绍了如何在该固件上启用 ADB，并提供了所需密码。
 

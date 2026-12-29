@@ -36,7 +36,7 @@ Sjekk fastvareversjonen på panelet før du begynner. Disse trinnene ble testet 
 2. [Bytt ut WebView](#webview-update-this-first), nettlesermotoren som viser dashbordet. Den medfølgende versjonen er for gammel for dagens Home Assistant-dashbord.
 3. [Installer panelappen](/nb/install/installing-ha-paneld/).
 
-På fastvare `3.6.023` er WebView ny nok, og du trenger ikke root-tilgang, men panelet avviser apper som sendes via ADB. [Installer appen fra Filer-appen på panelet](#install-on-firmware-36023) i stedet.
+På fastvare `3.6.023` er WebView ny nok, og du trenger ikke root-tilgang, men panelet avviser installasjon av apper via ADB. [Installer appen fra Filer-appen på panelet](#install-on-firmware-36023) i stedet.
 
 Har du en annen versjon, bør du først lese [Fastvare og root-tilgang](#firmware-and-root-access). Versjonen kan mangle root-tilgang, som kreves for WebView-trinnene.
 
@@ -220,7 +220,7 @@ En leverandør oppgir at TPA10-M2E og TPA10-M2U er [kompatible med porttelefonan
 
 ### Installer på fastvare 3.6.023
 
-Denne fastvaren avviser alle apper som sendes via ADB, med feilmeldingen `SHELL Not Allowed`. Panelets egen Filer-app kan likevel installere apper uten root-tilgang. spsneo fant denne metoden, og Jonnyboyraver brukte den til å installere Panel Assistant 1.0.11, begge på hver sin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har ikke testet metoden selv.
+Denne fastvaren avviser all installasjon av apper via ADB med feilmeldingen `SHELL Not Allowed`. Panelets egen Filer-app kan likevel installere apper uten root-tilgang. spsneo fant denne metoden, og Jonnyboyraver brukte den til å installere Panel Assistant 1.0.11, begge på hver sin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har ikke testet metoden selv.
 
 Du trenger en datamaskin med [`adb`](/nb/hardware/tools/) og en USB-kabel. [Veiledningen til spsneo](https://diy.spsneo.com/tpa10-home-assistant/) viser hvordan du aktiverer ADB på denne fastvaren, og oppgir passordet.
 

@@ -26,7 +26,7 @@ På et panel, der allerede er sat op:
 
 Hvis betjeningspanelet har den forkerte størrelse, kan du ændre **Zoom (%)**, en avanceret indstilling med standardværdien 100 %, eller se [Skalering og tekststørrelse](/da/manage/display-sizing/).
 
-Hvis panelet skal vende tilbage til hovedbetjeningspanelet, når ingen rører skærmen, skal du indstille **Tilbage til startpanelet ved inaktivitet (min)** på kortet **Indbygget visningsmotor**. `0` slår funktionen fra. **Startpanel** på kortet **Betjeningspanel** bestemmer, hvor panelet vender tilbage til.
+Hvis panelet skal vende tilbage til hovedbetjeningspanelet, når ingen rører skærmen, skal du indstille **Tilbage til startpanelet ved inaktivitet (min)** på kortet **Indbygget visningsmotor**. `0` slår funktionen fra. **Startkontrolpanel** på kortet **Betjeningspanel** bestemmer, hvor panelet vender tilbage til.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Et panel kan vise din egen webside i et almindeligt Home Assistant-dashboard. De
 1. Læg siden i mappen `www` i din Home Assistant-konfiguration, f.eks. som `www/hallway.html`. Hvis du måtte oprette mappen, skal du genstarte Home Assistant.
 2. Tilføj en visning til et dashboard i Home Assistant, og indstil dens **Layout** til **Panel (ét kort)**.
 3. Tilføj et **Webside**-kort til visningen med adressen `/local/hallway.html`.
-4. Vælg dette dashboard under **Hjemmedashboard** på panelets konfigurationsside.
+4. Vælg dette dashboard under **Startkontrolpanel** på panelets konfigurationsside. Angiv om nødvendigt dashboardets visning via indstillingen for brugerdefineret sti.
 
 Siden fylder dashboardet under Home Assistants topbjælke, og [panelnotifikationer](/da/manage/notifications/) vises stadig oven på siden.
 

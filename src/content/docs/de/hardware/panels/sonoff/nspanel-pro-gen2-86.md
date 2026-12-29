@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Dadurch werden **Netzwerk-ADB auf TCP-Port 5555** und USB-Debugging aktiviert. Beides wird nach jedem Neustart wieder aktiviert.
 3. [Über das Netzwerk installieren](/de/install/installing-ha-paneld/#over-the-network).
 
-Dieser Ablauf wurde durch Untersuchung der internationalen Firmware `4.8.0` bis `4.9.6` bestätigt, ohne ihn auf einem Panel zu testen. Tests auf realen Panels sind nur durch Besitzerberichte zu `4.6.0` und `4.7.0` belegt. Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
+Dieses Debugging-Verfahren wurde durch Untersuchung der internationalen Firmware `4.8.0` bis `4.9.6` bestätigt, ohne es auf einem Panel zu testen. Nur für `4.6.0` und `4.7.0` berichten Besitzer, dass sie dieses Verfahren auf ihren Panels getestet haben. Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

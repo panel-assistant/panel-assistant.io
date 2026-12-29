@@ -26,7 +26,7 @@ Már beállított panelen:
 
 Ha az irányítópult mérete nem megfelelő, módosítsa a **Nagyítás (%)** speciális beállítást, amelynek alapértéke 100%, vagy tekintse meg a [kijelző méretezéséről szóló útmutatót](/hu/manage/display-sizing/).
 
-Ha szeretné, hogy a panel visszatérjen a fő irányítópultra, amikor senki sem ér hozzá, a **Beépített megjelenítő** kártyán állítsa be a **Visszatérés a kezdőlapra tétlenség után (perc)** értékét. A `0` kikapcsolja ezt a funkciót. Az **Irányítópult** kártyán a **Kezdő irányítópult** beállítás adja meg, hová térjen vissza a panel.
+Ha szeretné, hogy a panel visszatérjen a kezdő irányítópultra, amikor senki sem ér hozzá, a **Beépített megjelenítő** kártyán állítsa be a **Visszatérés a kezdőlapra tétlenség után (perc)** értékét. A `0` kikapcsolja ezt a funkciót. Az **Irányítópult** kártyán a **Kezdő irányítópult** beállítás adja meg, hová térjen vissza a panel.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ A panel egy szokásos Home Assistant-irányítópulton belül is megjelenítheti
 1. Helyezd az oldalt a Home Assistant konfigurációs könyvtárának `www` mappájába, például `www/hallway.html` néven. Ha most hoztad létre a mappát, indítsd újra a Home Assistantot.
 2. A Home Assistantban adj hozzá egy nézetet az egyik irányítópulthoz, és az **Elrendezés** beállításnál válaszd a **Panel (egy kártya)** lehetőséget.
 3. Adj hozzá egy **Weboldal** kártyát, és címként add meg a `/local/hallway.html` útvonalat.
-4. A panel konfigurációs oldalán a **Kezdő irányítópult** beállításnál válaszd ki ezt az irányítópultot.
+4. A panel konfigurációs oldalán a **Kezdő irányítópult** beállításnál válaszd ki ezt az irányítópultot. Szükség esetén az egyéni útvonal beállításával add meg a nézetét.
 
 Az oldal kitölti az irányítópultot a Home Assistant felső sávja alatt, és a [panel értesítései](/hu/manage/notifications/) továbbra is megjelennek fölötte.
 

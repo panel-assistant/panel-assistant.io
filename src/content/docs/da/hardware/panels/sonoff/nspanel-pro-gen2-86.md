@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Det aktiverer **netværks-ADB på TCP-port 5555** og USB-fejlfinding. Begge aktiveres igen efter hver genstart.
 3. [Installer via netværket](/da/install/installing-ha-paneld/#over-the-network).
 
-Fremgangsmåden er bekræftet ved gennemgang af den internationale firmware fra `4.8.0` til `4.9.6` uden test på et panel. De eneste oplysninger om test på fysiske paneler kommer fra ejerrapporter for `4.6.0` og `4.7.0`. Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
+Fremgangsmåden er bekræftet ved gennemgang af den internationale firmware fra `4.8.0` til `4.9.6` uden test på et panel. Kun ejere med `4.6.0` og `4.7.0` har rapporteret at have afprøvet denne fejlfindingsprocedure på fysiske paneler. Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

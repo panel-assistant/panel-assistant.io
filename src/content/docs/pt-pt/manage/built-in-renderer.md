@@ -26,7 +26,7 @@ Num painel já configurado:
 
 Se o painel de controlo não tiver o tamanho certo, altere **Zoom (%)**, uma definição avançada com o valor inicial de 100%, ou consulte [Tamanho dos elementos no ecrã](/pt-pt/manage/display-sizing/).
 
-Para voltar ao painel de controlo principal quando ninguém toca no painel, defina **Regresso ao início após inatividade (min)** no cartão **Renderizador integrado**. O valor `0` desativa esta função. A opção **Painel de controlo inicial**, no cartão **Painel de controlo**, determina para onde regressa.
+Para voltar ao **Painel de controlo inicial** quando ninguém toca no painel, defina **Regresso ao início após inatividade (min)** no cartão **Renderizador integrado**. O valor `0` desativa esta função. A opção **Painel de controlo inicial**, no cartão **Painel de controlo**, determina para onde regressa.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ O painel pode mostrar uma página Web criada por si num painel de controlo norma
 1. Coloque a página na pasta `www` da configuração do Home Assistant, por exemplo, como `www/hallway.html`. Se tiver de criar a pasta, reinicie o Home Assistant.
 2. No Home Assistant, adicione uma vista a um painel de controlo e defina o **Esquema** como **Painel (cartão único)**.
 3. Adicione à vista um cartão **Página Web** com o endereço `/local/hallway.html`.
-4. Na página Configurar do painel, selecione esse painel de controlo em **Painel de controlo inicial**.
+4. Na página Configurar do painel, selecione esse painel de controlo em **Painel de controlo inicial**. Se necessário, indique a respetiva vista através da opção de caminho personalizado.
 
 A página ocupa todo o painel de controlo abaixo da barra superior do Home Assistant e as [notificações do painel](/pt-pt/manage/notifications/) continuam a aparecer sobre a página.
 

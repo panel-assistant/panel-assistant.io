@@ -36,7 +36,7 @@ Tjek panelets firmwareversion, før du går i gang. Disse trin er testet på en 
 2. [Udskift WebView](#webview-update-this-first), den browsermotor, der viser dit dashboard. Den medfølgende version er for gammel til et aktuelt Home Assistant-dashboard.
 3. [Installer panelappen](/da/install/installing-ha-paneld/).
 
-På firmware `3.6.023` er WebView ny nok, og du behøver ikke root-adgang, men panelet afviser apps sendt via ADB. [Installer i stedet appen fra panelets app Filer](#install-on-firmware-36023).
+På firmware `3.6.023` er WebView ny nok, og du behøver ikke root-adgang, men panelet afviser installation af apps via ADB. [Installer i stedet appen fra panelets app Filer](#install-on-firmware-36023).
 
 På alle andre versioner skal du først læse [Firmware og root-adgang](#firmware-and-root-access). Versionen har muligvis ikke root-adgang, som trinnene til WebView kræver.
 
@@ -220,7 +220,7 @@ En leverandør angiver, at TPA10-M2E og TPA10-M2U er [kompatible med dørtelefon
 
 ### Installation på firmware 3.6.023
 
-Denne firmware afviser alle apps sendt via ADB med fejlen `SHELL Not Allowed`. Panelets egen app Filer kan stadig installere apps uden root-adgang. spsneo fandt denne metode, og Jonnyboyraver brugte den til at installere Panel Assistant 1.0.11, begge på deres egen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har ikke selv testet metoden.
+Denne firmware afviser alle forsøg på at installere apps via ADB med fejlen `SHELL Not Allowed`. Panelets egen app Filer kan stadig installere apps uden root-adgang. spsneo fandt denne metode, og Jonnyboyraver brugte den til at installere Panel Assistant 1.0.11, begge på deres egen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har ikke selv testet metoden.
 
 Du skal bruge en computer med [`adb`](/da/hardware/tools/) og et USB-kabel. [Vejledningen fra spsneo](https://diy.spsneo.com/tpa10-home-assistant/) viser, hvordan du aktiverer ADB på denne firmware, og angiver adgangskoden.
 

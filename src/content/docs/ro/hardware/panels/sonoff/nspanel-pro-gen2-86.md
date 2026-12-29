@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Astfel se activează **ADB prin rețea pe portul TCP 5555** și depanarea USB. Ambele se reactivează după fiecare repornire.
 3. [Instalează prin rețea](/ro/install/installing-ha-paneld/#over-the-network).
 
-Procedura a fost confirmată prin examinarea versiunilor internaționale de firmware de la `4.8.0` la `4.9.6`, fără a fi testată pe un panou. Singurele verificări pe panouri reale provin din rapoartele proprietarilor pentru versiunile `4.6.0` și `4.7.0`. Dacă panoul se blochează, vezi [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
+Procedura de depanare a fost confirmată prin examinarea versiunilor internaționale de firmware de la `4.8.0` la `4.9.6`, fără a fi testată pe un panou. Proprietarii au raportat verificarea acestei proceduri pe panouri reale doar pentru versiunile `4.6.0` și `4.7.0`. Dacă panoul se blochează, vezi [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

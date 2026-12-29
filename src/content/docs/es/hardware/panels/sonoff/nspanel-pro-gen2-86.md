@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Así se habilitan **ADB por red en el puerto TCP 5555** y la depuración por USB. Ambos vuelven a activarse tras cada reinicio.
 3. [Instala la app por red](/es/install/installing-ha-paneld/#over-the-network).
 
-Este procedimiento se confirmó mediante el análisis del firmware internacional de `4.8.0` a `4.9.6`, sin probarlo en un panel. Las únicas comprobaciones en paneles reales proceden de informes de propietarios sobre las versiones `4.6.0` y `4.7.0`. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
+Este procedimiento de depuración se confirmó mediante el análisis del firmware internacional de `4.8.0` a `4.9.6`, sin probarlo en un panel. Las únicas comprobaciones de este procedimiento en paneles reales proceden de informes de propietarios sobre las versiones `4.6.0` y `4.7.0`. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

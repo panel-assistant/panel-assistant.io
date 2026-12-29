@@ -36,7 +36,7 @@ Mielőtt elkezded, ellenőrizd a panel firmware-verzióját. A lépéseket egy [
 2. [Cseréld le a WebView-t](#webview-update-this-first), az irányítópultot megjelenítő böngészőmotort. A gyári verzió túl régi a Home Assistant jelenlegi irányítópultjához.
 3. [Telepítsd a panelalkalmazást](/hu/install/installing-ha-paneld/).
 
-A `3.6.023` firmware-en a WebView elég új, és nincs szükség rootjogra, de a panel elutasítja az ADB-n keresztül küldött alkalmazásokat. [Telepítsd az alkalmazást a panel Fájlok alkalmazásából](#install-on-firmware-36023).
+A `3.6.023` firmware-en a WebView elég új, és nincs szükség rootjogra, de a panel elutasítja az alkalmazások ADB-n keresztüli telepítését. [Telepítsd az alkalmazást a panel Fájlok alkalmazásából](#install-on-firmware-36023).
 
 Más verziók esetén először olvasd el a [Firmware és rootjog](#firmware-and-root-access) részt. Előfordulhat, hogy nincs rootjog, pedig a WebView frissítéséhez szükség van rá.
 
@@ -220,7 +220,7 @@ Egy beszállító szerint a TPA10-M2E és a TPA10-M2U [kompatibilis az épülete
 
 ### Telepítés a 3.6.023 firmware-en
 
-Ez a firmware minden ADB-n keresztül küldött alkalmazást elutasít a `SHELL Not Allowed` hibával. A panel saját Fájlok alkalmazásával viszont rootjog nélkül is telepíthetsz alkalmazásokat. A módszert spsneo fedezte fel, Jonnyboyraver pedig így telepítette a Panel Assistant 1.0.11 verzióját. Mindketten a saját TPA10-M2E készüléküket használták ([android #249](https://github.com/panel-assistant/android/issues/249)). Mi magunk még nem teszteltük.
+Ez a firmware minden ADB-n keresztüli alkalmazástelepítést elutasít a `SHELL Not Allowed` hibával. A panel saját Fájlok alkalmazásával viszont rootjog nélkül is telepíthetsz alkalmazásokat. A módszert spsneo fedezte fel, Jonnyboyraver pedig így telepítette a Panel Assistant 1.0.11 verzióját. Mindketten a saját TPA10-M2E készüléküket használták ([android #249](https://github.com/panel-assistant/android/issues/249)). Mi magunk még nem teszteltük.
 
 Egy számítógépre lesz szükséged, amelyen elérhető az [`adb`](/hu/hardware/tools/), valamint egy USB-kábelre. [spsneo útmutatója](https://diy.spsneo.com/tpa10-home-assistant/) bemutatja, hogyan kapcsolhatod be az ADB-t ezen a firmware-en, és a jelszót is megadja.
 

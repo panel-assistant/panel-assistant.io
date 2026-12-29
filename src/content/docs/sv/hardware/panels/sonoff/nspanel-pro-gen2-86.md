@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Då aktiveras **nätverks-ADB på TCP-port 5555** och USB-felsökning. Båda aktiveras igen efter varje omstart.
 3. [Installera via nätverket](/sv/install/installing-ha-paneld/#over-the-network).
 
-Förfarandet har bekräftats genom granskning av internationell firmware `4.8.0` till `4.9.6`, utan test på en panel. De enda kontrollerna på fysiska paneler kommer från ägarrapporter om `4.6.0` och `4.7.0`. Om panelen har fastnat, se [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/).
+Felsökningsförfarandet har bekräftats genom granskning av internationell firmware `4.8.0` till `4.9.6`, utan test på en panel. Panelägare har rapporterat tester av just detta felsökningsförfarande på fysiska paneler endast för `4.6.0` och `4.7.0`. Om panelen har fastnat, se [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

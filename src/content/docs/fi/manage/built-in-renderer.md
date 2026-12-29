@@ -26,7 +26,7 @@ Jos paneeli on jo otettu käyttöön:
 
 Jos kojelauta näkyy väärän kokoisena, muuta lisäasetusta **Zoomaus (%)**, jonka oletusarvo on 100 %, tai katso [Näytön mitoitus](/fi/manage/display-sizing/).
 
-Jos haluat paneelin palaavan pääkojelaudalle, kun kukaan ei kosketa sitä, määritä **Sisäinen renderöintimoottori** -kortissa **Paluu aloituskojelaudalle käyttötauon jälkeen (min)**. Arvo `0` poistaa toiminnon käytöstä. **Kojelauta**-kortin **Aloituskojelauta** määrittää, mihin paneeli palaa.
+Jos haluat paneelin palaavan kotikojelaudalle, kun kukaan ei kosketa sitä, määritä **Sisäinen renderöintimoottori** -kortissa **Paluu kotikojelaudalle käyttötauon jälkeen (min)**. Arvo `0` poistaa toiminnon käytöstä. **Kojelauta**-kortin **Kotikojelauta** määrittää, mihin paneeli palaa.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Paneeli voi näyttää oman verkkosivusi tavallisessa Home Assistant -koontinäy
 1. Tallenna sivu Home Assistantin asetushakemiston `www`-kansioon esimerkiksi nimellä `www/hallway.html`. Jos jouduit luomaan kansion, käynnistä Home Assistant uudelleen.
 2. Lisää Home Assistantissa koontinäyttöön näkymä ja valitse sen **Asettelu**-asetukseksi **Paneeli (yksi kortti)**.
 3. Lisää näkymään **Verkkosivu**-kortti ja anna osoitteeksi `/local/hallway.html`.
-4. Valitse paneelin määrityssivun kohdassa **Aloituskoontinäyttö** kyseinen koontinäyttö.
+4. Valitse paneelin määrityssivun kohdassa **Kotikojelauta** kyseinen kojelauta. Määritä tarvittaessa sen näkymä valitsemalla mukautetun polun vaihtoehto.
 
 Sivu täyttää koontinäytön Home Assistantin yläpalkin alapuolella, ja [paneelin ilmoitukset](/fi/manage/notifications/) näkyvät edelleen sivun päällä.
 

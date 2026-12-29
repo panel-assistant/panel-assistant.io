@@ -37,7 +37,7 @@ Panel może wyświetlać Twoją stronę internetową na zwykłym pulpicie Home A
 1. Umieść stronę w folderze `www` w katalogu konfiguracji Home Assistant, na przykład jako `www/hallway.html`. Jeśli trzeba było utworzyć folder, uruchom ponownie Home Assistant.
 2. W Home Assistant dodaj widok do pulpitu i ustaw jego **Układ** na **Panel (jedna karta)**.
 3. Dodaj do niego kartę **Strona internetowa** z adresem `/local/hallway.html`.
-4. Na stronie konfiguracji panelu wybierz ten pulpit w sekcji **Pulpit główny**.
+4. Na stronie konfiguracji panelu wybierz ten pulpit w polu **Pulpit główny**. W razie potrzeby wskaż jego widok za pomocą opcji niestandardowej ścieżki.
 
 Strona wypełnia pulpit poniżej górnego paska Home Assistant, a [powiadomienia panelu](/pl/manage/notifications/) nadal pojawiają się nad nią.
 

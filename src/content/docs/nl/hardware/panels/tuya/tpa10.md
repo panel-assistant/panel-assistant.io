@@ -36,7 +36,7 @@ Controleer de firmwareversie van het paneel voordat je begint. Deze stappen zijn
 2. [Vervang de WebView](#webview-update-this-first), de browserengine die je dashboard weergeeft. De standaardversie is te oud voor een actueel Home Assistant-dashboard.
 3. [Installeer de paneelapp](/nl/install/installing-ha-paneld/).
 
-Op firmware `3.6.023` is de WebView nieuw genoeg en heb je geen roottoegang nodig, maar het paneel weigert apps die via ADB worden verstuurd. [Installeer de app via de app Bestanden op het paneel](#install-on-firmware-36023).
+Op firmware `3.6.023` is de WebView nieuw genoeg en heb je geen roottoegang nodig, maar het paneel weigert apps via ADB te installeren. [Installeer de app via de app Bestanden op het paneel](#install-on-firmware-36023).
 
 Lees bij andere builds eerst [Firmware en roottoegang](#firmware-and-root-access). Mogelijk ontbreekt de roottoegang die nodig is voor de WebView-stappen.
 
@@ -220,7 +220,7 @@ Volgens een leverancier zijn de TPA10-M2E en TPA10-M2U [compatibel met intercoms
 
 ### Installeren op firmware 3.6.023
 
-Deze firmware weigert elke app die via ADB wordt verstuurd met de foutmelding `SHELL Not Allowed`. Via de ingebouwde app Bestanden kun je wel apps installeren zonder roottoegang. spsneo ontdekte deze methode en Jonnyboyraver installeerde er Panel Assistant 1.0.11 mee, elk op hun eigen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We hebben dit zelf niet getest.
+Deze firmware weigert elke app-installatie via ADB met de foutmelding `SHELL Not Allowed`. Via de ingebouwde app Bestanden kun je wel apps installeren zonder roottoegang. spsneo ontdekte deze methode en Jonnyboyraver installeerde er Panel Assistant 1.0.11 mee, elk op hun eigen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We hebben dit zelf niet getest.
 
 Je hebt een computer met [`adb`](/nl/hardware/tools/) en een USB-kabel nodig. [De handleiding van spsneo](https://diy.spsneo.com/tpa10-home-assistant/) laat zien hoe je ADB op deze firmware inschakelt en vermeldt ook het wachtwoord.
 

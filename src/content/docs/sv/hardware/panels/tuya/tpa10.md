@@ -36,7 +36,7 @@ Kontrollera panelens firmwareversion innan du börjar. Stegen har testats på en
 2. [Byt ut WebView](#webview-update-this-first), webbläsarmotorn som visar din kontrollpanel. Den förinstallerade versionen är för gammal för en aktuell kontrollpanel i Home Assistant.
 3. [Installera panelappen](/sv/install/installing-ha-paneld/).
 
-På firmware `3.6.023` är WebView tillräckligt ny och du behöver inte root, men panelen avvisar appar som skickas via ADB. [Installera i stället appen via panelens filapp](#install-on-firmware-36023).
+På firmware `3.6.023` är WebView tillräckligt ny och du behöver inte root, men panelen tillåter inte installation av appar via ADB. [Installera i stället appen via panelens filapp](#install-on-firmware-36023).
 
 För alla andra versioner bör du först läsa [Firmware och rootåtkomst](#firmware-and-root-access). Root kan saknas och krävs för WebView-stegen.
 
@@ -220,7 +220,7 @@ En leverantör anger att TPA10-M2E och TPA10-M2U är [kompatibla med porttelefon
 
 ### Installera på firmware 3.6.023
 
-Den här firmwareversionen avvisar alla appar som skickas via ADB med felet `SHELL Not Allowed`. Panelens egen filapp kan ändå installera appar utan root. spsneo hittade metoden och Jonnyboyraver använde den för att installera Panel Assistant 1.0.11, båda på varsin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har inte testat metoden själva.
+Den här firmwareversionen avvisar alla försök att installera appar via ADB med felet `SHELL Not Allowed`. Panelens egen filapp kan ändå installera appar utan root. spsneo hittade metoden och Jonnyboyraver använde den för att installera Panel Assistant 1.0.11, båda på varsin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har inte testat metoden själva.
 
 Du behöver en dator med [`adb`](/sv/hardware/tools/) och en USB-kabel. [Guiden från spsneo](https://diy.spsneo.com/tpa10-home-assistant/) visar hur du aktiverar ADB på den här firmwareversionen och anger lösenordet.
 

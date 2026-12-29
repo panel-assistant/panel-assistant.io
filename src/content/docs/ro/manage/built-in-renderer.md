@@ -37,7 +37,7 @@ Panoul poate afișa propria ta pagină web într-un tablou de bord Home Assistan
 1. Pune pagina în dosarul `www` din directorul de configurare Home Assistant, de exemplu ca `www/hallway.html`. Dacă a trebuit să creezi dosarul, repornește Home Assistant.
 2. În Home Assistant, adaugă o vizualizare într-un tablou de bord și setează **Aspect** la **Panou (un singur card)**.
 3. Adaugă în vizualizare un card **Pagină web** cu adresa `/local/hallway.html`.
-4. Pe pagina de configurare a panoului, alege acel tablou de bord la **Tablou de bord principal**.
+4. Pe pagina de configurare a panoului, alege acel tablou de bord la **Tablou de bord principal**. Dacă este necesar, specifică vizualizarea acestuia folosind opțiunea de cale personalizată.
 
 Pagina ocupă întregul tablou de bord sub bara de sus din Home Assistant, iar [notificările panoului](/ro/manage/notifications/) apar în continuare peste ea.
 

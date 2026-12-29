@@ -26,7 +26,7 @@ En un panel ya configurado:
 
 Si el tamaño del panel de control no es el adecuado, cambia **Nivel de zoom (%)**, un ajuste avanzado cuyo valor inicial es del 100 %, o consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
 
-Para volver al panel de control principal cuando nadie toque el panel, configura **Volver al inicio tras inactividad (min)** en la tarjeta **Renderizador integrado**. El valor `0` desactiva esta función. **Panel de control de inicio**, en la tarjeta **Panel de control**, determina adónde vuelve.
+Para volver al **Panel de control de inicio** cuando nadie toque el panel, configura **Volver al inicio tras inactividad (min)** en la tarjeta **Renderizador integrado**. El valor `0` desactiva esta función. **Panel de control de inicio**, en la tarjeta **Panel de control**, determina adónde vuelve.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ El panel puede mostrar tu propia página web dentro de un panel de control norma
 1. Guarda la página en la carpeta `www` de la configuración de Home Assistant, por ejemplo como `www/hallway.html`. Si has tenido que crear la carpeta, reinicia Home Assistant.
 2. En Home Assistant, añade una vista a un panel de control y selecciona **Panel (una sola tarjeta)** en **Diseño**.
 3. Añade a la vista una tarjeta **Página web** con la dirección `/local/hallway.html`.
-4. En la página Configurar del panel, selecciona ese panel de control en **Panel de control de inicio**.
+4. En la página Configurar del panel, selecciona ese panel de control en **Panel de control de inicio**. Si es necesario, especifica la vista mediante la opción de ruta personalizada.
 
 La página ocupa todo el panel de control bajo la barra superior de Home Assistant y las [notificaciones del panel](/es/manage/notifications/) siguen apareciendo sobre ella.
 

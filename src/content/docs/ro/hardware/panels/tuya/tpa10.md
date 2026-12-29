@@ -36,7 +36,7 @@ Verifică versiunea de firmware a panoului înainte de a începe. Acești pași 
 2. [Înlocuiește WebView](#webview-update-this-first), motorul de browser care afișează tabloul de bord. Versiunea preinstalată este prea veche pentru un tablou de bord Home Assistant actual.
 3. [Instalează aplicația pentru panou](/ro/install/installing-ha-paneld/).
 
-Pe firmware-ul `3.6.023`, WebView este suficient de nou și nu ai nevoie de acces root, dar panoul refuză aplicațiile trimise prin ADB. [Instalează în schimb aplicația din aplicația Fișiere a panoului](#install-on-firmware-36023).
+Pe firmware-ul `3.6.023`, WebView este suficient de nou și nu ai nevoie de acces root, dar panoul refuză instalarea aplicațiilor prin ADB. [Instalează în schimb aplicația din aplicația Fișiere a panoului](#install-on-firmware-36023).
 
 Pentru orice altă versiune, citește mai întâi [Firmware și acces root](#firmware-and-root-access). Este posibil să nu ai acces root, iar pașii pentru WebView îl necesită.
 
@@ -220,7 +220,7 @@ Un furnizor indică modelele TPA10-M2E și TPA10-M2U drept [compatibile cu inter
 
 ### Instalare pe firmware-ul 3.6.023
 
-Acest firmware refuză orice aplicație trimisă prin ADB și afișează eroarea `SHELL Not Allowed`. Aplicația Fișiere a panoului poate totuși instala aplicații fără acces root. spsneo a descoperit metoda, iar Jonnyboyraver a folosit-o pentru a instala Panel Assistant 1.0.11, fiecare pe propriul TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Noi nu am testat metoda.
+Acest firmware refuză instalarea oricărei aplicații prin ADB și afișează eroarea `SHELL Not Allowed`. Aplicația Fișiere a panoului poate totuși instala aplicații fără acces root. spsneo a descoperit metoda, iar Jonnyboyraver a folosit-o pentru a instala Panel Assistant 1.0.11, fiecare pe propriul TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Noi nu am testat metoda.
 
 Ai nevoie de un computer cu [`adb`](/ro/hardware/tools/) și de un cablu USB. [Ghidul lui spsneo](https://diy.spsneo.com/tpa10-home-assistant/) arată cum să activezi ADB pe acest firmware și include parola necesară.
 

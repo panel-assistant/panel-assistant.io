@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. 這會啟用 **TCP 5555 連接埠上的網路 ADB** 和 USB 偵錯。每次重新啟動後，兩者都會再次啟用。
 3. [透過網路安裝](/zh-hant/install/installing-ha-paneld/#over-the-network)。
 
-上述流程已透過檢查國際版韌體 `4.8.0` 至 `4.9.6` 確認，尚未在面板上實測。實機驗證僅來自使用 `4.6.0` 和 `4.7.0` 的使用者回報。面板卡住時，請參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
+上述偵錯流程已透過檢查國際版韌體 `4.8.0` 至 `4.9.6` 確認，尚未在面板上實測。此偵錯流程的實機驗證僅來自使用 `4.6.0` 和 `4.7.0` 的面板擁有者回報。面板卡住時，請參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
 
 <a id="what-works"></a>
 

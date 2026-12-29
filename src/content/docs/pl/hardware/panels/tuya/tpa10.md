@@ -36,7 +36,7 @@ Zanim zaczniesz, sprawdź wersję firmware panelu. Poniższe kroki przetestowano
 2. [Wymień WebView](#webview-update-this-first), czyli silnik przeglądarki wyświetlający pulpit. Fabryczna wersja jest za stara dla aktualnego pulpitu Home Assistant.
 3. [Zainstaluj aplikację panelu](/pl/install/installing-ha-paneld/).
 
-W wersji oprogramowania `3.6.023` komponent WebView jest wystarczająco nowy i nie potrzebujesz roota, ale panel odrzuca aplikacje przesyłane przez ADB. [Zainstaluj aplikację z poziomu aplikacji Pliki na panelu](#install-on-firmware-36023).
+W wersji oprogramowania `3.6.023` komponent WebView jest wystarczająco nowy i nie potrzebujesz roota, ale panel blokuje instalację aplikacji przez ADB. [Zainstaluj aplikację z poziomu aplikacji Pliki na panelu](#install-on-firmware-36023).
 
 W przypadku innych wersji najpierw przeczytaj sekcję [Oprogramowanie układowe i dostęp do roota](#firmware-and-root-access). Twoja wersja może nie zapewniać dostępu do roota, którego wymagają czynności związane z WebView.
 
@@ -220,7 +220,7 @@ Według dostawcy modele TPA10-M2E i TPA10-M2U są [zgodne z instalacjami domofon
 
 ### Instalacja w wersji oprogramowania 3.6.023
 
-Ta wersja oprogramowania odrzuca każdą aplikację przesłaną przez ADB i wyświetla błąd `SHELL Not Allowed`. Wbudowana aplikacja Pliki na panelu nadal pozwala instalować aplikacje bez roota. Ten sposób odkrył spsneo, a Jonnyboyraver zainstalował w ten sposób Panel Assistant 1.0.11. Każdy z nich korzystał z własnego TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Sami nie testowaliśmy tej metody.
+Ta wersja oprogramowania blokuje każdą próbę instalacji aplikacji przez ADB i wyświetla błąd `SHELL Not Allowed`. Wbudowana aplikacja Pliki na panelu nadal pozwala instalować aplikacje bez roota. Ten sposób odkrył spsneo, a Jonnyboyraver zainstalował w ten sposób Panel Assistant 1.0.11. Każdy z nich korzystał z własnego TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Sami nie testowaliśmy tej metody.
 
 Potrzebujesz komputera z [`adb`](/pl/hardware/tools/) i kabla USB. [Poradnik spsneo](https://diy.spsneo.com/tpa10-home-assistant/) pokazuje, jak włączyć ADB w tej wersji oprogramowania, i podaje wymagane hasło.
 

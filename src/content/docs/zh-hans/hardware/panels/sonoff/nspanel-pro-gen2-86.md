@@ -54,7 +54,7 @@ sidebar:
 2. 这会启用 **TCP 5555 端口上的网络 ADB** 和 USB 调试。每次重启后，两者都会重新启用。
 3. [通过网络安装](/zh-hans/install/installing-ha-paneld/#over-the-network)。
 
-上述流程已通过检查国际版固件 `4.8.0` 至 `4.9.6` 确认，尚未经面板实测。实机验证仅来自使用 `4.6.0` 和 `4.7.0` 的设备所有者报告。如果面板卡住，请参阅[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)。
+上述调试流程已通过检查国际版固件 `4.8.0` 至 `4.9.6` 确认，尚未经面板实测。仅有使用 `4.6.0` 和 `4.7.0` 的设备所有者报告已在实机上验证该调试流程。如果面板卡住，请参阅[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)。
 
 <a id="what-works"></a>
 

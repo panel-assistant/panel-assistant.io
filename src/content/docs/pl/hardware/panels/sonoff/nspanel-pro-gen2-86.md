@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. W ten sposób włączysz **sieciowe ADB na porcie TCP 5555** i debugowanie USB. Obie funkcje włączają się ponownie po każdym restarcie.
 3. [Zainstaluj przez sieć](/pl/install/installing-ha-paneld/#over-the-network).
 
-Tę procedurę potwierdzono na podstawie analizy międzynarodowych wersji oprogramowania układowego od `4.8.0` do `4.9.6`, bez testów na panelu. Informacje o testach na rzeczywistych panelach pochodzą wyłącznie ze zgłoszeń właścicieli korzystających z wersji `4.6.0` i `4.7.0`. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+Tę procedurę debugowania potwierdzono na podstawie analizy międzynarodowych wersji oprogramowania układowego od `4.8.0` do `4.9.6`, bez testów na panelu. Testy tej procedury na rzeczywistych panelach zgłosili wyłącznie właściciele korzystający z wersji `4.6.0` i `4.7.0`. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

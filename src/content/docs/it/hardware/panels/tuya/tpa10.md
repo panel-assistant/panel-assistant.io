@@ -36,7 +36,7 @@ Controlla la versione del firmware del pannello prima di iniziare. Questa proced
 2. [Sostituisci WebView](#webview-update-this-first), il motore del browser che visualizza la plancia. Quello di serie è troppo vecchio per una plancia attuale di Home Assistant.
 3. [Installa l'app del pannello](/it/install/installing-ha-paneld/).
 
-Sul firmware `3.6.023`, la WebView è abbastanza recente e non serve l'accesso root, ma il pannello rifiuta le app inviate tramite ADB. [Installa l'app dall'app File del pannello](#install-on-firmware-36023).
+Sul firmware `3.6.023`, la WebView è abbastanza recente e non serve l'accesso root, ma il pannello rifiuta l'installazione di app tramite ADB. [Installa l'app dall'app File del pannello](#install-on-firmware-36023).
 
 Per qualsiasi altra build, leggi prima [Firmware e accesso root](#firmware-and-root-access). L'accesso root potrebbe mancare ed è necessario per la procedura relativa alla WebView.
 
@@ -220,7 +220,7 @@ Un fornitore indica che il TPA10-M2E e il TPA10-M2U sono [compatibili con gli im
 
 ### Installazione sul firmware 3.6.023
 
-Questo firmware rifiuta tutte le app inviate tramite ADB con l'errore `SHELL Not Allowed`. L'app File del pannello può comunque installarle senza root. spsneo ha scoperto questo metodo e Jonnyboyraver lo ha usato per installare Panel Assistant 1.0.11, ciascuno sul proprio TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Non lo abbiamo testato direttamente.
+Questo firmware rifiuta l'installazione di qualsiasi app tramite ADB con l'errore `SHELL Not Allowed`. L'app File del pannello può comunque installare le app senza root. spsneo ha scoperto questo metodo e Jonnyboyraver lo ha usato per installare Panel Assistant 1.0.11, ciascuno sul proprio TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Non lo abbiamo testato direttamente.
 
 Ti servono un computer con [`adb`](/it/hardware/tools/) e un cavo USB. La [guida di spsneo](https://diy.spsneo.com/tpa10-home-assistant/) spiega come attivare ADB su questo firmware e indica anche la password.
 

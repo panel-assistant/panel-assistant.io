@@ -26,7 +26,7 @@ Su un pannello già configurato:
 
 Se la plancia ha le dimensioni sbagliate, modifica **Zoom (%)**, un'impostazione avanzata con valore iniziale del 100%, oppure consulta [dimensioni dello schermo](/it/manage/display-sizing/).
 
-Per tornare alla plancia principale quando nessuno tocca il pannello, imposta **Ritorno alla plancia iniziale dopo inattività (min)** nella scheda **Renderer integrato**. Il valore `0` disattiva la funzione. **Plancia iniziale**, nella scheda **Plancia**, determina a quale plancia tornare.
+Per tornare alla plancia principale quando nessuno tocca il pannello, imposta **Ritorno alla plancia principale dopo inattività (min)** nella scheda **Renderer integrato**. Il valore `0` disattiva la funzione. **Plancia principale**, nella scheda **Plancia**, determina a quale plancia tornare.
 
 <a id="show-a-page-you-built-yourself"></a>
 
@@ -37,7 +37,7 @@ Il pannello può mostrare una tua pagina web all'interno di una normale dashboar
 1. Salva la pagina nella cartella `www` della configurazione di Home Assistant, ad esempio come `www/hallway.html`. Se hai dovuto creare la cartella, riavvia Home Assistant.
 2. In Home Assistant, aggiungi una vista a una dashboard e impostane il **Layout** su **Pannello (scheda singola)**.
 3. Aggiungi alla vista una scheda **Pagina web** con l'indirizzo `/local/hallway.html`.
-4. Nella pagina Configura del pannello, seleziona quella dashboard in **Dashboard principale**.
+4. Nella pagina Configura del pannello, seleziona quella plancia alla voce **Plancia principale**. Se necessario, specifica la vista tramite l'opzione del percorso personalizzato.
 
 La pagina occupa tutta la dashboard sotto la barra superiore di Home Assistant e le [notifiche del pannello](/it/manage/notifications/) continuano a comparire in sovrimpressione.
 

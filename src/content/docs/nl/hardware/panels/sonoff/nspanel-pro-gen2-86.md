@@ -54,7 +54,7 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 2. Hiermee schakel je **netwerk-ADB op TCP-poort 5555** en USB-foutopsporing in. Beide worden na elke herstart opnieuw ingeschakeld.
 3. [Installeer via het netwerk](/nl/install/installing-ha-paneld/#over-the-network).
 
-Deze werkwijze is bevestigd door onderzoek van de internationale firmware `4.8.0` tot en met `4.9.6`, zonder tests op een paneel. Alleen eigenaren hebben tests op echte panelen gemeld, met firmware `4.6.0` en `4.7.0`. Loopt het paneel vast, zie dan [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/).
+Deze foutopsporingsprocedure is bevestigd door onderzoek van de internationale firmware `4.8.0` tot en met `4.9.6`, zonder tests op een paneel. Eigenaren hebben alleen voor firmware `4.6.0` en `4.7.0` tests van deze procedure op echte panelen gemeld. Loopt het paneel vast, zie dan [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="what-works"></a>
 

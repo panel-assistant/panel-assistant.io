@@ -36,7 +36,7 @@ Tarkista paneelin laiteohjelmistoversio ennen kuin aloitat. Nämä ohjeet testat
 2. [Vaihda WebView](#webview-update-this-first) eli selainmoottori, joka näyttää kojelaudan. Alkuperäinen versio on liian vanha nykyiselle Home Assistant -kojelaudalle.
 3. [Asenna paneelisovellus](/fi/install/installing-ha-paneld/).
 
-Laiteohjelmistossa `3.6.023` WebView on riittävän uusi etkä tarvitse root-oikeuksia, mutta paneeli hylkää ADB:n kautta lähetetyt sovellukset. [Asenna sovellus paneelin Tiedostot-sovelluksella](#install-on-firmware-36023).
+Laiteohjelmistossa `3.6.023` WebView on riittävän uusi etkä tarvitse root-oikeuksia, mutta paneeli estää sovellusten asentamisen ADB:n kautta. [Asenna sovellus paneelin Tiedostot-sovelluksella](#install-on-firmware-36023).
 
 Jos käytössäsi on jokin muu versio, lue ensin [Laiteohjelmisto ja root-oikeudet](#firmware-and-root-access). Root-oikeuksia ei välttämättä ole, ja WebView-ohjeiden noudattaminen vaatii niitä.
 
@@ -220,7 +220,7 @@ Erään toimittajan mukaan TPA10-M2E ja TPA10-M2U ovat [yhteensopivia rakennuste
 
 ### Asennus laiteohjelmistoon 3.6.023
 
-Tämä laiteohjelmisto hylkää kaikki ADB:n kautta lähetetyt sovellukset virheellä `SHELL Not Allowed`. Paneelin omalla Tiedostot-sovelluksella asennus onnistuu silti ilman root-oikeuksia. spsneo löysi tämän asennustavan ja Jonnyboyraver asensi sillä Panel Assistantin version 1.0.11, kumpikin omalla TPA10-M2E-paneelillaan ([android #249](https://github.com/panel-assistant/android/issues/249)). Emme ole itse testanneet tätä tapaa.
+Tämä laiteohjelmisto estää kaikki sovellusasennukset ADB:n kautta virheellä `SHELL Not Allowed`. Paneelin omalla Tiedostot-sovelluksella asennus onnistuu silti ilman root-oikeuksia. spsneo löysi tämän asennustavan ja Jonnyboyraver asensi sillä Panel Assistantin version 1.0.11, kumpikin omalla TPA10-M2E-paneelillaan ([android #249](https://github.com/panel-assistant/android/issues/249)). Emme ole itse testanneet tätä tapaa.
 
 Tarvitset tietokoneen, johon on asennettu [`adb`](/fi/hardware/tools/), ja USB-kaapelin. [spsneon oppaassa](https://diy.spsneo.com/tpa10-home-assistant/) kerrotaan, miten ADB otetaan käyttöön tässä laiteohjelmistossa. Oppaassa on myös ADB:n salasana.
 
