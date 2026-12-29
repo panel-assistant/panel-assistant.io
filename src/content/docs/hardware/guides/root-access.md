@@ -24,7 +24,7 @@ Get adb working reliably before you disable any vendor home screen (launcher), s
 ## Routes by panel
 
 - **[Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access)**: No adb password; the `userdebug` build allows `adb root`. Developer mode access varies with eWeLink firmware.
-- **[Tuya TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is password-protected. On the tested `2.6.8-beta.33` build, use the panel's own diagnostics app over USB; root (`su`) is already present. Owners report no `su` on `2.9.604` and `3.0.605`.
+- **[Tuya TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is password-protected. On the tested `2.6.8-beta.33` build, use the panel's own diagnostics app over USB; root (`su`) is already present. Owners report no `su` on `2.9.604`, `3.0.605` and `3.6.023`.
 - **[Electron WF1589T](/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: The `userdebug` build allows `adb root`. The app drives the LED without root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: The retail production build has no root; the supplier `userdebug` build does.
 - **[SMT156](/hardware/panels/electron/smt156/)**: The reported installation has no `su` that apps can use. USB `adb root`, vendor engineering mode and persistent unlock are untested.

@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10.1 in, 1920 × 1200
 support: Full
-root: 'Firmware-dependent. Full hardware control was verified with the root helper on 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 on the tested 2.6.8-beta.33 build'
+root: 'Firmware-dependent. Full hardware control was verified with the root helper on 2.6.8-beta.33. Owners report no root on 3.6.023, where the app runs without it.'
+webview_ships_with: 'Chromium 83 on the tested 2.6.8-beta.33 build; 141.0.7390.111 on 3.6.023 (owner report)'
 webview_can_reach: 'Chromium 156.0.8078.47 verified on 2.6.8-beta.33 after a root swap and a same-signer update. No final ceiling established.'
 released: '2023-08 (est.)'
 sold_as:
@@ -35,7 +35,9 @@ Check the panel's firmware version before you start. These steps were tested on 
 2. [Replace the WebView](#webview-update-this-first), the browser engine that draws your dashboard. The stock one is too old for a current Home Assistant dashboard.
 3. [Install the panel app](/install/installing-ha-paneld/).
 
-On any other build, read [Firmware and root access](#firmware-and-root-access) first. Newer builds may have no root, and the WebView steps need it.
+On firmware `3.6.023`, the WebView is new enough and you do not need root, but the panel refuses apps sent over ADB. [Install the app from the panel's Files app](#install-on-firmware-36023) instead.
+
+On any other build, read [Firmware and root access](#firmware-and-root-access) first. It may have no root, and the WebView steps need it.
 
 Not planning to root it? Check [what works without root](#using-panel-assistant-without-root) before you buy or install.
 
@@ -99,7 +101,7 @@ If ADB still works, you can [turn a disabled package back on](/hardware/guides/r
 
 ## WebView: update this first
 
-The stock WebView on `2.6.8-beta.33` is **Chrome 83**. These steps replace it with **LineageOS System WebView 150** and need root. No replacement without root has been verified, and Panel Assistant cannot make this first swap for you.
+The stock WebView on `2.6.8-beta.33` is **Chrome 83**. These steps replace it with **LineageOS System WebView 150** and need root. No replacement without root has been verified, and Panel Assistant cannot make this first swap for you. Firmware `3.6.023` does not need them: owners report that it ships WebView 141.
 
 A plain `adb install -r` fails the first time with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. A `com.google.android.webview` build installs but is never selected.
 
@@ -199,6 +201,7 @@ No vendor firmware release notes were found for this panel. Except for `2.6.8-be
 | `2.9.604`       | [The vendor update](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) removed `su`, disabled `adb root` and restored the older stock WebView. Magisk results are mixed: [root restored](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [root lost on the second boot](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`       | [A TPA10-M3 owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) reports no `su`, rejected `adb disable-verity` and a WebView signature mismatch.                                                                                                                                                                                                                                          |
 | Other `3.x`     | [A TPA10-M2A owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) reports that the ADB password worked but gave no root.                                                                                                                                                                                                                                                                   |
+| `3.6.023`       | [Two TPA10-M2E owners](https://github.com/panel-assistant/android/issues/249) report no root, WebView 141.0.7390.111, and that ADB installs fail with `SHELL Not Allowed`. The app [installs from the Files app](#install-on-firmware-36023).                                                                                                                                                                                   |
 
 If you rely on root or a replacement WebView, [skip the vendor update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) unless you can confirm it keeps them.
 
@@ -206,22 +209,61 @@ Before you change firmware, read the [TPA10 backup and recovery notes](/hardware
 
 A supplier lists the TPA10-M2E and TPA10-M2U as [compatible with building intercoms](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). An owner reports that the video intercom bundled with their panel [stops working after a firmware change or reset](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+### Install on firmware 3.6.023
+
+This firmware refuses every app sent over ADB, with the error `SHELL Not Allowed`. The panel's own Files app can still install one, without root. spsneo found this route and Jonnyboyraver installed Panel Assistant 1.0.11 with it, each on their own TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We have not tested it ourselves.
+
+You need a computer with [`adb`](/hardware/tools/) and a USB cable. [spsneo's guide](https://diy.spsneo.com/tpa10-home-assistant/) shows how to turn on ADB on this firmware, including its password.
+
+1. Download the panel app's `.apk` from the [latest release](https://github.com/panel-assistant/android/releases/latest) and rename it `panel-assistant.apk`.
+2. Wake the panel, then copy the file to it, let the Files app install apps, and open that app:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. On the panel, tap **☰**, **TPA10**, **Download**, then the file, then **Install**, then **Open**. Do not use the **Downloads** shortcut: nothing happens when you tap the file there. If **TPA10** is missing, tap **⋮**, then **Show internal storage**.
+4. Allow what the app needs, including installing its own updates:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. In the panel's Android settings, allow the app **Display over other apps**, so the screen can go fully black. Turn on its accessibility service for the side buttons.
+6. To tidy up, delete the copy and take the Files app's permission back. This step is ours, not from the owners' reports:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Add the panel](/install/installing-ha-paneld/#over-the-network) in Home Assistant.
+
+Updates should then need one tap on the panel. Nobody has reported one on this firmware yet, so please [tell us how yours goes](https://github.com/panel-assistant/android/issues/249).
+
+Jonnyboyraver reports that these work: screen on, off and brightness, the four side buttons, proximity, light level and camera snapshots. The app cannot control the LED or the button backlight there. Tuya's firmware also still changes the brightness and volume when you press a side button. The dashboard came back by itself after a full power-off.
+
 ### Using Panel Assistant without root
 
-The firmware must allow app installation.
+The firmware must allow app installation, or let the Files app do it, as on [`3.6.023`](#install-on-firmware-36023).
 
-**The dashboard:** the tested stock WebView is [too old for a current dashboard](/hardware/guides/home-assistant-frontend-floor/), and no replacement without root has been verified. The table covers everything else. Newer builds may not offer every sensor or permission below.
+**The dashboard:** the stock WebView on `2.6.8-beta.33` is [too old for a current dashboard](/hardware/guides/home-assistant-frontend-floor/), and no replacement without root has been verified. Owners report that the one on `3.6.023` is new enough. The table covers everything else. Newer builds may not offer every sensor or permission below.
 
-| Feature                                                | Without root                                    |
-| ------------------------------------------------------ | ----------------------------------------------- |
-| Proximity and ambient light                            | Works                                           |
-| Room temperature and humidity                          | Works from panel app 1.1                        |
-| Screen brightness                                      | Needs the **Modify system settings** permission |
-| Four side buttons and Back                             | Need Accessibility turned on                    |
-| Camera and microphones                                 | Need Android permissions                        |
-| Turning the screen fully off                           | Dims only                                       |
-| RGB LED and button backlight                           | Need the root helper                            |
-| Orange switch event (`KEYCODE_MUTE`) in Home Assistant | Needs the root helper                           |
+| Feature                                                | Without root                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Proximity and ambient light                            | Works                                                                                 |
+| Room temperature and humidity                          | Works from panel app 1.1                                                              |
+| Screen brightness                                      | Needs the **Modify system settings** permission                                       |
+| Four side buttons and Back                             | Need Accessibility turned on                                                          |
+| Camera and microphones                                 | Need Android permissions                                                              |
+| Turning the screen fully off                           | Needs **Display over other apps** (owner report on `3.6.023`); otherwise it only dims |
+| RGB LED and button backlight                           | Need the root helper                                                                  |
+| Orange switch event (`KEYCODE_MUTE`) in Home Assistant | Needs the root helper                                                                 |
 
 The root helper is [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), a small service that runs as root.
 

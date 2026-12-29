@@ -8,8 +8,8 @@ android: '11'
 screen: 3.95 in, 480 × 480
 support: Owner report only
 root: Yes, userdebug build with su (owner report)
-webview_ships_with: '131.0.6778.200 on two owner units; whether that is stock is not established'
-webview_can_reach: 'Not established for this model'
+webview_ships_with: '131.0.6778.200 on firmware 4.10.0 (one owner report)'
+webview_can_reach: '155.0.8059.39 with adb install (one owner report)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -91,6 +91,8 @@ fxsml reported these facts from two units in [android #227](https://github.com/p
 | Light and proximity                                    | `2-0048`: `ls_stk3acx` and `ps_stk3acx` (Sensortek)                                                 |
 | Touch                                                  | `1-002e`: `chsc_cap_touch`                                                                          |
 | Proximity signal                                       | binary 0 or 1 through Android's sensor; a ranged raw value in `/sys/class/st_psensor/psensor_value` |
-| [System WebView](/hardware/guides/update-the-webview/) | 131.0.6778.200 installed; whether that is stock or updated is not established                       |
+| [System WebView](/hardware/guides/update-the-webview/) | 131.0.6778.200 installed                                                                            |
 
 The resting proximity value differs between units, so only the change from rest matters.
+
+Another owner, pete1, [reports on the eWeLink forum](https://forum.ewelink.cc/t/209666) that firmware `4.10.0` comes with WebView 131.0.6778.200. They replaced it with 155.0.8059.39 using `adb install`, and the Home Assistant app stopped crashing.
