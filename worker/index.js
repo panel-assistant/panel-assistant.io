@@ -19,7 +19,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/downloads/webview/')) return handleWebView(request, env);
-    if (pathname === '/tour.mp4') return handleTour(request, env);
+    if (pathname.endsWith('.mp4')) return handleTour(request, env);
     if (pathname === '/comments/count') {
       return handleCommentCount(request, env, commentConfig);
     }

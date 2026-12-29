@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { matchesGlob } from 'node:path';
 import worker from './index.js';
 
 const film = '0123456789';
@@ -12,8 +14,28 @@ const env = {
       }),
   },
 };
-const ask = (headers) =>
-  worker.fetch(new Request('https://panel-assistant.io/tour.mp4', { headers }), env);
+const ask = (headers, path = '/tour.mp4') =>
+  worker.fetch(new Request(`https://panel-assistant.io${path}`, { headers }), env);
+
+test('every film on the site answers byte ranges, not only the tour', async () => {
+  const { assets } = JSON.parse(
+    (await readFile(new URL('./wrangler.jsonc', import.meta.url), 'utf8'))
+      .replace(/^\s*\/\/.*$/gm, '')
+      .replace(/,(\s*[}\]])/g, '$1'),
+  );
+  const publicDir = new URL('../public/', import.meta.url);
+  const films = (await readdir(publicDir, { recursive: true })).filter((f) => f.endsWith('.mp4'));
+  assert.ok(films.length > 0);
+  for (const name of films) {
+    const path = `/${name}`;
+    // Without a matching pattern Cloudflare serves the file itself and the Worker never sees it.
+    assert.ok(
+      assets.run_worker_first.some((p) => matchesGlob(path, p)),
+      `${path} does not reach the Worker`,
+    );
+    assert.equal((await ask({ range: 'bytes=0-1' }, path)).status, 206, path);
+  }
+});
 
 test('the tour answers the byte ranges Safari asks for', async () => {
   for (const [range, body, contentRange] of [
