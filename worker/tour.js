@@ -1,4 +1,4 @@
-// Serves /tour.mp4 with byte ranges. Static assets answer every Range request with the whole file,
+// Serves the site's films, /tour.mp4 among them, with byte ranges. Static assets answer every Range request with the whole file,
 // and Apple's media player then refuses to play it ("server incorrectly configured", -11850).
 export async function handleTour(request, env) {
   const asset = await env.ASSETS.fetch(request);
