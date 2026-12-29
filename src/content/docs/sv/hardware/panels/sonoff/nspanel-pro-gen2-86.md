@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 tum, 480 × 480
 support: Endast ägarrapport
 root: Ja, userdebug-version med su (ägarrapport)
-webview_ships_with: '131.0.6778.200 på två enheter i en ägarrapport. Det är inte fastställt om den är förinstallerad.'
-webview_can_reach: 'Inte fastställt för den här modellen'
+webview_ships_with: '131.0.6778.200 på firmware 4.10.0 (enligt en ägare)'
+webview_can_reach: '155.0.8059.39 med adb install (enligt en ägare)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Säljs som NSPanel Pro Gen2 för europeiska väggdosor på 86 mm i svart (NSPane
 
 I [android #227](https://github.com/panel-assistant/android/issues/227) rapporterade fxsml följande uppgifter om två enheter.
 
-|                                                              | Gen2 86 (båda enheterna)                                                                                                           |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                     | `ns_relay_4.6.0` på den ena, `ns_relay_4.7.0` på den andra                                                                         |
-| Produkt                                                      | `PX30_Android11`                                                                                                                   |
-| Ljus och närhet                                              | `2-0048`: `ls_stk3acx` och `ps_stk3acx` (Sensortek)                                                                                |
-| Pekskärm                                                     | `1-002e`: `chsc_cap_touch`                                                                                                         |
-| Närhetssignal                                                | Binärt värde 0 eller 1 via Androids sensor och ett råvärde som varierar inom ett intervall i `/sys/class/st_psensor/psensor_value` |
-| [Systemets WebView](/sv/hardware/guides/update-the-webview/) | 131.0.6778.200 är installerad. Det är inte fastställt om den är förinstallerad eller har uppdaterats                               |
+|                                                           | Gen2 86 (båda enheterna)                                                                                                           |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                  | `ns_relay_4.6.0` på den ena, `ns_relay_4.7.0` på den andra                                                                         |
+| Produkt                                                   | `PX30_Android11`                                                                                                                   |
+| Ljus och närhet                                           | `2-0048`: `ls_stk3acx` och `ps_stk3acx` (Sensortek)                                                                                |
+| Pekskärm                                                  | `1-002e`: `chsc_cap_touch`                                                                                                         |
+| Närhetssignal                                             | Binärt värde 0 eller 1 via Androids sensor och ett råvärde som varierar inom ett intervall i `/sys/class/st_psensor/psensor_value` |
+| [System WebView](/sv/hardware/guides/update-the-webview/) | 131.0.6778.200 installerad                                                                                                         |
 
 Närhetssensorns vilovärde skiljer sig mellan enheterna. Därför är det bara förändringen från vilovärdet som spelar roll.
+
+En annan ägare, pete1, [rapporterar på eWeLink-forumet](https://forum.ewelink.cc/t/209666) att firmware `4.10.0` levereras med WebView 131.0.6778.200. Ägaren bytte till 155.0.8059.39 med `adb install`, och Home Assistant-appen slutade krascha.

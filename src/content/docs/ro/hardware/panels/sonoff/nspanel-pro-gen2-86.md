@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 inchi, 480 × 480
 support: Doar raportul unui proprietar
 root: Da, versiune userdebug cu su (raportul unui proprietar)
-webview_ships_with: '131.0.6778.200 pe două unități ale unui proprietar. Nu s-a stabilit dacă aceasta este versiunea din fabrică.'
-webview_can_reach: 'Nu s-a stabilit pentru acest model'
+webview_ships_with: '131.0.6778.200 pe firmware-ul 4.10.0 (potrivit unui proprietar)'
+webview_can_reach: '155.0.8059.39 cu adb install (potrivit unui proprietar)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Se vinde sub denumirea NSPanel Pro Gen2 pentru doza de perete europeană de 86 m
 
 fxsml a raportat aceste date de pe două unități în [android #227](https://github.com/panel-assistant/android/issues/227).
 
-|                                                              | Gen2 86 (ambele unități)                                                                                                                                |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                     | `ns_relay_4.6.0` pe o unitate, `ns_relay_4.7.0` pe cealaltă                                                                                             |
-| Produs                                                       | `PX30_Android11`                                                                                                                                        |
-| Lumină și proximitate                                        | `2-0048`: `ls_stk3acx` și `ps_stk3acx` (Sensortek)                                                                                                      |
-| Tactil                                                       | `1-002e`: `chsc_cap_touch`                                                                                                                              |
-| Semnal de proximitate                                        | Senzorul Android furnizează valoarea binară 0 sau 1. În `/sys/class/st_psensor/psensor_value` se găsește o valoare brută care variază într-un interval. |
-| [WebView de sistem](/ro/hardware/guides/update-the-webview/) | Versiunea instalată este 131.0.6778.200. Nu s-a stabilit dacă este cea din fabrică sau rezultatul unei actualizări.                                     |
+|                                                           | Gen2 86 (ambele unități)                                                                                                                                |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                  | `ns_relay_4.6.0` pe o unitate, `ns_relay_4.7.0` pe cealaltă                                                                                             |
+| Produs                                                    | `PX30_Android11`                                                                                                                                        |
+| Lumină și proximitate                                     | `2-0048`: `ls_stk3acx` și `ps_stk3acx` (Sensortek)                                                                                                      |
+| Tactil                                                    | `1-002e`: `chsc_cap_touch`                                                                                                                              |
+| Semnal de proximitate                                     | Senzorul Android furnizează valoarea binară 0 sau 1. În `/sys/class/st_psensor/psensor_value` se găsește o valoare brută care variază într-un interval. |
+| [System WebView](/ro/hardware/guides/update-the-webview/) | 131.0.6778.200 instalat                                                                                                                                 |
 
 Valoarea de repaus a senzorului de proximitate diferă între unități, așa că doar abaterea față de valoarea de repaus contează.
+
+Un alt proprietar, pete1, [spune pe forumul eWeLink](https://forum.ewelink.cc/t/209666) că firmware-ul `4.10.0` vine cu WebView 131.0.6778.200. A înlocuit această versiune cu 155.0.8059.39 folosind `adb install`, iar aplicația Home Assistant nu s-a mai închis neașteptat.

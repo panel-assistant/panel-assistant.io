@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 pol., 1920 × 1200
 support: Total
-root: 'Depende do firmware. O controlo total do hardware foi confirmado com o serviço auxiliar de root na versão 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 na versão 2.6.8-beta.33 testada'
+root: 'Depende do firmware. O controlo total do hardware foi verificado com o auxiliar de root na versão 2.6.8-beta.33. Segundo os proprietários, a versão 3.6.023 não tem root e a aplicação funciona sem ele.'
+webview_ships_with: 'Chromium 83 na versão 2.6.8-beta.33 testada e 141.0.7390.111 na versão 3.6.023 (relato de um proprietário)'
 webview_can_reach: 'Chromium 156.0.8078.47 confirmado na versão 2.6.8-beta.33 após uma substituição com acesso root e uma atualização assinada pelo mesmo signatário. Ainda não se determinou a versão máxima.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Verifique a versão do firmware do painel antes de começar. Estes passos foram testados numa unidade Android 11 [com acesso root](/pt-pt/hardware/guides/root-access/) e firmware `2.6.8-beta.33`.
@@ -36,7 +36,9 @@ Verifique a versão do firmware do painel antes de começar. Estes passos foram 
 2. [Substitua o WebView](#webview-update-this-first), o motor do navegador que apresenta o seu painel de controlo. A versão de origem é demasiado antiga para um painel de controlo atual do Home Assistant.
 3. [Instale a aplicação do painel](/pt-pt/install/installing-ha-paneld/).
 
-Se tiver outra versão, leia primeiro [Firmware e acesso root](#firmware-and-root-access). As versões mais recentes podem não permitir o acesso root, necessário para os passos de substituição do WebView.
+No firmware `3.6.023`, o WebView é suficientemente recente e não precisa de root, mas o painel rejeita aplicações enviadas por ADB. [Instale a aplicação a partir da aplicação Ficheiros do painel](#install-on-firmware-36023).
+
+Para qualquer outra versão, leia primeiro [Firmware e acesso root](#firmware-and-root-access). A versão pode não ter root, que é necessário para os passos relativos ao WebView.
 
 Não tenciona obter acesso root? Veja [o que funciona sem root](#using-panel-assistant-without-root) antes de comprar ou instalar.
 
@@ -104,7 +106,7 @@ Se o ADB ainda funcionar, pode [reativar um pacote desativado](/pt-pt/hardware/g
 
 ## WebView: atualize-o primeiro
 
-O WebView de origem da versão `2.6.8-beta.33` é o **Chrome 83**. Estes passos substituem-no pelo **LineageOS System WebView 150** e requerem acesso root. Não se confirmou nenhum método de substituição sem root e o Panel Assistant não pode fazer esta primeira substituição por si.
+O WebView de origem na versão `2.6.8-beta.33` é o **Chrome 83**. Estes passos substituem-no pelo **LineageOS System WebView 150** e requerem root. Não foi verificado nenhum método de substituição sem root e o Panel Assistant não pode fazer esta primeira substituição por si. O firmware `3.6.023` dispensa estes passos. Segundo os proprietários, inclui o WebView 141.
 
 Na primeira tentativa, um simples `adb install -r` falha com o erro `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Uma versão de `com.google.android.webview` instala-se, mas nunca é selecionada.
 
@@ -206,6 +208,7 @@ Não foram encontradas notas de lançamento do fabricante para o firmware deste 
 | `2.9.604`            | [A atualização do fabricante](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) removeu o `su`, desativou o `adb root` e repôs a versão antiga do WebView de origem. Os resultados com o Magisk variam entre [recuperação do acesso root](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346) e [perda do acesso root no segundo arranque](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`            | [Um proprietário de um TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) relata que não há `su`, que o comando `adb disable-verity` foi rejeitado e que a assinatura do WebView não correspondia à esperada.                                                                                                                                                                                                                                        |
 | Outras versões `3.x` | [Um proprietário de um TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) relata que a palavra-passe de ADB funcionou, mas não deu acesso root.                                                                                                                                                                                                                                                                                                     |
+| `3.6.023`            | [Dois proprietários do TPA10-M2E](https://github.com/panel-assistant/android/issues/249) indicam que não há root, que o WebView é o 141.0.7390.111 e que as instalações por ADB falham com o erro `SHELL Not Allowed`. A aplicação [pode ser instalada a partir da aplicação Ficheiros](#install-on-firmware-36023).                                                                                                                                                                           |
 
 Se depende do acesso root ou de um WebView de substituição, [não instale a atualização do fabricante](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) a menos que consiga confirmar que a atualização os mantém.
 
@@ -213,24 +216,65 @@ Antes de mudar o firmware, leia as [notas sobre cópias de segurança e recupera
 
 Um fornecedor indica que o TPA10-M2E e o TPA10-M2U são [compatíveis com sistemas de intercomunicação de edifícios](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Um proprietário relata que o videoporteiro incluído com o painel [deixa de funcionar após uma mudança de firmware ou uma reposição](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Instalar no firmware 3.6.023
+
+Este firmware rejeita todas as aplicações enviadas por ADB com o erro `SHELL Not Allowed`. A aplicação Ficheiros do próprio painel permite instalá-las sem root. spsneo descobriu este método e Jonnyboyraver usou-o para instalar o Panel Assistant 1.0.11, cada um no seu TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Não testámos este método diretamente.
+
+Precisa de um computador com [`adb`](/pt-pt/hardware/tools/) e de um cabo USB. O [guia de spsneo](https://diy.spsneo.com/tpa10-home-assistant/) mostra como ativar o ADB neste firmware e inclui a palavra-passe.
+
+1. Descarregue o ficheiro `.apk` da aplicação do painel a partir da [versão mais recente](https://github.com/panel-assistant/android/releases/latest) e mude o nome para `panel-assistant.apk`.
+2. Ative o ecrã do painel, copie o ficheiro para o painel, dê à aplicação Ficheiros permissão para instalar aplicações e abra-a:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. No painel, toque em **☰**, em **TPA10**, na pasta **Download**, no ficheiro, em **Instalar** e depois em **Abrir**. Não use o atalho **Downloads**, pois nada acontece quando toca no ficheiro através desse atalho. Se **TPA10** não aparecer, toque em **⋮** e depois em **Mostrar armazenamento interno**.
+4. Conceda as permissões necessárias à aplicação, incluindo a de instalar as próprias atualizações:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. Nas definições do Android do painel, conceda à aplicação a permissão **Apresentar sobre outras aplicações** para que o ecrã possa ficar totalmente preto. Ative o serviço de acessibilidade da aplicação para os botões laterais.
+6. Para concluir, elimine a cópia e revogue a permissão da aplicação Ficheiros. Este passo é uma sugestão nossa e não consta dos relatos dos proprietários:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Adicione o painel](/pt-pt/install/installing-ha-paneld/#over-the-network) ao Home Assistant.
+
+A partir daí, deverá bastar um toque no painel para instalar cada atualização. Ainda ninguém relatou ter feito uma atualização neste firmware, por isso [conte-nos como correu a sua](https://github.com/panel-assistant/android/issues/249).
+
+Segundo Jonnyboyraver, é possível ligar e desligar o ecrã e ajustar o brilho. Também funcionam os quatro botões laterais, a deteção de proximidade, a medição da luminosidade e a captura de imagens da câmara. Neste firmware, a aplicação não consegue controlar o LED nem a retroiluminação dos botões. O firmware da Tuya continua também a alterar o brilho e o volume quando se prime um botão lateral. O painel de controlo voltou a aparecer automaticamente após um corte total da alimentação.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Usar o Panel Assistant sem root
 
-O firmware tem de permitir a instalação de aplicações.
+O firmware tem de permitir a instalação de aplicações ou deixar que a aplicação Ficheiros as instale, como na versão [`3.6.023`](#install-on-firmware-36023).
 
-**Painel de controlo:** o WebView de origem testado é [demasiado antigo para um painel de controlo atual](/pt-pt/hardware/guides/home-assistant-frontend-floor/) e não se confirmou nenhum método de substituição sem root. A tabela abrange as restantes funcionalidades. As versões mais recentes podem não disponibilizar todos os sensores ou permissões indicados abaixo.
+**O painel de controlo:** o WebView de origem na versão `2.6.8-beta.33` é [demasiado antigo para um painel de controlo atual](/pt-pt/hardware/guides/home-assistant-frontend-floor/) e não foi verificado nenhum método de substituição sem root. Segundo os proprietários, o WebView da versão `3.6.023` é suficientemente recente. A tabela cobre os restantes aspetos. As versões mais recentes podem não disponibilizar todos os sensores ou permissões indicados abaixo.
 
-| Funcionalidade                                                   | Sem root                                                |
-| ---------------------------------------------------------------- | ------------------------------------------------------- |
-| Proximidade e luz ambiente                                       | Funcionam                                               |
-| Temperatura e humidade da divisão                                | Funcionam a partir da versão 1.1 da aplicação do painel |
-| Brilho do ecrã                                                   | Requer a permissão **Modificar definições do sistema**  |
-| Quatro botões laterais e Voltar                                  | Requerem a ativação da Acessibilidade                   |
-| Câmara e microfones                                              | Requerem permissões do Android                          |
-| Desligar completamente o ecrã                                    | Apenas reduz o brilho                                   |
-| LED RGB e retroiluminação dos botões                             | Requerem o serviço auxiliar de root                     |
-| Evento do interruptor laranja (`KEYCODE_MUTE`) no Home Assistant | Requer o serviço auxiliar de root                       |
+| Funcionalidade                                                   | Sem root                                                                                                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proximidade e luz ambiente                                       | Funcionam                                                                                                                                      |
+| Temperatura e humidade da divisão                                | Funcionam a partir da versão 1.1 da aplicação do painel                                                                                        |
+| Brilho do ecrã                                                   | Requer a permissão **Modificar definições do sistema**                                                                                         |
+| Quatro botões laterais e Voltar                                  | Requerem a ativação da Acessibilidade                                                                                                          |
+| Câmara e microfones                                              | Requerem permissões do Android                                                                                                                 |
+| Desligar totalmente o ecrã                                       | Requer a permissão **Apresentar sobre outras aplicações** (relato de um proprietário sobre a versão `3.6.023`). Sem ela, apenas reduz o brilho |
+| LED RGB e retroiluminação dos botões                             | Requerem o serviço auxiliar de root                                                                                                            |
+| Evento do interruptor laranja (`KEYCODE_MUTE`) no Home Assistant | Requer o serviço auxiliar de root                                                                                                              |
 
 O serviço auxiliar de root é o [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), um pequeno serviço que é executado como root.
 

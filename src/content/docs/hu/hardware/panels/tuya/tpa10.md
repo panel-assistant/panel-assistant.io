@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 hüvelyk, 1920 × 1200
 support: Teljes
-root: 'A firmware-től függ. A 2.6.8-beta.33 verzión a root segédszolgáltatással igazoltan működik a hardver teljes körű vezérlése.'
-webview_ships_with: 'Chromium 83 a tesztelt 2.6.8-beta.33 verzión'
+root: 'Firmware-függő. A teljes hardvervezérlést a 2.6.8-beta.33 verzión ellenőriztük a root segédprogrammal. A tulajdonosok szerint a 3.6.023 verzión nincs rootjog, de az alkalmazás enélkül is fut.'
+webview_ships_with: 'Chromium 83 a tesztelt 2.6.8-beta.33 verzión, 141.0.7390.111 a 3.6.023 verzión (tulajdonosi beszámoló)'
 webview_can_reach: 'A 2.6.8-beta.33 verzión a Chromium 156.0.8078.47 igazoltan működik a rootjoggal végzett csere és az ugyanattól az aláírótól származó frissítés után. A legmagasabb elérhető verzió még nem ismert.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Mielőtt elkezded, ellenőrizd a panel firmware-verzióját. A lépéseket egy [rootolt](/hu/hardware/guides/root-access/), Android 11-et futtató készüléken teszteltük, amelyen a `2.6.8-beta.33` firmware volt.
@@ -36,7 +36,9 @@ Mielőtt elkezded, ellenőrizd a panel firmware-verzióját. A lépéseket egy [
 2. [Cseréld le a WebView-t](#webview-update-this-first), az irányítópultot megjelenítő böngészőmotort. A gyári verzió túl régi a Home Assistant jelenlegi irányítópultjához.
 3. [Telepítsd a panelalkalmazást](/hu/install/installing-ha-paneld/).
 
-Más verzió esetén először olvasd el a [Firmware és roothozzáférés](#firmware-and-root-access) részt. Az újabb verziókon előfordulhat, hogy nincs roothozzáférés, pedig a WebView cseréjéhez szükség van rá.
+A `3.6.023` firmware-en a WebView elég új, és nincs szükség rootjogra, de a panel elutasítja az ADB-n keresztül küldött alkalmazásokat. [Telepítsd az alkalmazást a panel Fájlok alkalmazásából](#install-on-firmware-36023).
+
+Más verziók esetén először olvasd el a [Firmware és rootjog](#firmware-and-root-access) részt. Előfordulhat, hogy nincs rootjog, pedig a WebView frissítéséhez szükség van rá.
 
 Nem tervezed a rootolást? Vásárlás vagy telepítés előtt nézd meg, [mi működik rootjog nélkül](#using-panel-assistant-without-root).
 
@@ -104,7 +106,7 @@ Ha az ADB még működik, a `pm enable` paranccsal [újra engedélyezheted a let
 
 ## WebView: ezt frissítsd először
 
-A `2.6.8-beta.33` gyári WebView-ja a **Chrome 83**. Az alábbi lépésekkel a **LineageOS System WebView 150** verzióra cserélheted. Ehhez rootjog szükséges. Rootjog nélkül még nem sikerült igazolni a csere működését, és a Panel Assistant nem tudja elvégezni helyetted ezt az első cserét.
+A `2.6.8-beta.33` gyári WebView-ja a **Chrome 83**. Az alábbi lépésekkel a **LineageOS System WebView 150** váltja fel. Ehhez rootjog kell. Rootjog nélküli cserét még nem sikerült igazolni, és ezt az első cserét a Panel Assistant nem tudja elvégezni helyetted. A `3.6.023` firmware-en ezekre a lépésekre nincs szükség, mert a tulajdonosok szerint gyárilag a WebView 141 jár hozzá.
 
 A sima `adb install -r` parancs első alkalommal `INSTALL_FAILED_UPDATE_INCOMPATIBLE` hibát ad. A `com.google.android.webview` változat települ, de a rendszer soha nem választja ki.
 
@@ -206,6 +208,7 @@ Ehhez a panelhez nem találtunk a gyártótól firmware-kiadási megjegyzéseket
 | `2.9.604`       | [A gyártó frissítése](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) eltávolította az `su` parancsot, letiltotta az `adb root` használatát, és visszaállította a régebbi gyári WebView-t. A Magisk használatával vegyesek a tapasztalatok: [sikerült visszaállítani a rootjogot](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [a második rendszerindításkor elveszett a rootjog](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`       | [Egy TPA10-M3 tulajdonosa](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) szerint nincs `su`, a rendszer elutasítja az `adb disable-verity` parancsot, és a WebView aláírása nem egyezik.                                                                                                                                                                                                                                                                                                                   |
 | Egyéb `3.x`     | [Egy TPA10-M2A tulajdonosa](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) szerint az ADB-jelszó működött, de nem adott rootjogot.                                                                                                                                                                                                                                                                                                                                                                          |
+| `3.6.023`       | [Két TPA10-M2E-tulajdonos](https://github.com/panel-assistant/android/issues/249) szerint nincs rootjog, a WebView verziója 141.0.7390.111, és az ADB-s telepítés `SHELL Not Allowed` hibával meghiúsul. Az alkalmazás [a Fájlok alkalmazásból telepíthető](#install-on-firmware-36023).                                                                                                                                                                                                                                                        |
 
 Ha szükséged van a rootjogra vagy a gyári helyett telepített WebView-ra, [hagyd ki a gyártó frissítését](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540), hacsak nem tudod megerősíteni, hogy a frissítés után is megmaradnak.
 
@@ -213,24 +216,65 @@ Firmware-csere előtt olvasd el a [TPA10 biztonsági mentésére és helyreáll�
 
 Egy beszállító szerint a TPA10-M2E és a TPA10-M2U [kompatibilis az épületek kaputelefon-rendszereivel](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Egy tulajdonos arról számolt be, hogy a panelhez mellékelt videós kaputelefon [firmware-csere vagy visszaállítás után nem működik tovább](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Telepítés a 3.6.023 firmware-en
+
+Ez a firmware minden ADB-n keresztül küldött alkalmazást elutasít a `SHELL Not Allowed` hibával. A panel saját Fájlok alkalmazásával viszont rootjog nélkül is telepíthetsz alkalmazásokat. A módszert spsneo fedezte fel, Jonnyboyraver pedig így telepítette a Panel Assistant 1.0.11 verzióját. Mindketten a saját TPA10-M2E készüléküket használták ([android #249](https://github.com/panel-assistant/android/issues/249)). Mi magunk még nem teszteltük.
+
+Egy számítógépre lesz szükséged, amelyen elérhető az [`adb`](/hu/hardware/tools/), valamint egy USB-kábelre. [spsneo útmutatója](https://diy.spsneo.com/tpa10-home-assistant/) bemutatja, hogyan kapcsolhatod be az ADB-t ezen a firmware-en, és a jelszót is megadja.
+
+1. Töltsd le a panelalkalmazás `.apk` fájlját a [legújabb kiadásból](https://github.com/panel-assistant/android/releases/latest), és nevezd át `panel-assistant.apk` névre.
+2. Ébreszd fel a panelt, majd másold rá a fájlt, engedélyezd a Fájlok alkalmazásnak az alkalmazások telepítését, és nyisd meg a Fájlok alkalmazást:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. A panelen koppints sorban a **☰** ikonra, a **TPA10** elemre, a **Download** mappára, a fájlra, majd a **Telepítés** és a **Megnyitás** gombra. Ne használd a **Downloads** parancsikont, mert ott hiába koppintasz a fájlra. Ha nem látod a **TPA10** elemet, koppints a **⋮** ikonra, majd a **Belső tárhely megjelenítése** menüpontra.
+4. Add meg az alkalmazásnak a szükséges engedélyeket, köztük a saját frissítéseinek telepítésére vonatkozót is:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. A panel Android-beállításaiban engedélyezd az alkalmazásnak a **Megjelenítés más alkalmazások felett** lehetőséget, hogy a képernyő teljesen elsötétülhessen. Az oldalsó gombok használatához kapcsold be az alkalmazás kisegítő szolgáltatását.
+6. Végül töröld a másolatot, és vond vissza a Fájlok alkalmazás telepítési engedélyét. Ezt a lépést mi javasoljuk, a tulajdonosok beszámolóiban nem szerepel:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Add hozzá a panelt](/hu/install/installing-ha-paneld/#over-the-network) a Home Assistantban.
+
+Ezután a frissítésekhez várhatóan elég lesz egy koppintás a panelen. Ezen a firmware-en még senki sem számolt be frissítésről, ezért kérjük, [írd meg, nálad hogyan sikerült](https://github.com/panel-assistant/android/issues/249).
+
+Jonnyboyraver szerint működik a képernyő be- és kikapcsolása, a fényerő szabályozása, a négy oldalsó gomb, a közelségérzékelés, a fényerősség mérése és a kamerás pillanatképek készítése. Az alkalmazás ezen a verzión nem tudja vezérelni a LED-et és a gombok háttérvilágítását. A Tuya firmware-e továbbra is módosítja a fényerőt és a hangerőt az oldalsó gombok megnyomásakor. Teljes áramtalanítás után az irányítópult magától újra megjelent.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### A Panel Assistant használata rootjog nélkül
 
-A firmware-nek engedélyeznie kell az alkalmazások telepítését.
+A firmware-nek engedélyeznie kell az alkalmazások telepítését, vagy lehetővé kell tennie, hogy a Fájlok alkalmazás telepítse őket, ahogy a [`3.6.023`](#install-on-firmware-36023) verzión is.
 
-**Az irányítópult:** a tesztelt gyári WebView [túl régi a jelenlegi irányítópulthoz](/hu/hardware/guides/home-assistant-frontend-floor/), és a rootjog nélküli csere működését még nem sikerült igazolni. A táblázat a többi funkciót foglalja össze. Az újabb verziókon előfordulhat, hogy az alábbi érzékelők vagy engedélyek közül nem mindegyik érhető el.
+**Az irányítópult:** a `2.6.8-beta.33` gyári WebView-ja [túl régi a mai irányítópultokhoz](/hu/hardware/guides/home-assistant-frontend-floor/), és rootjog nélküli cserét még nem sikerült igazolni. A tulajdonosok szerint a `3.6.023` WebView-ja elég új. A táblázat minden másra kitér. Az újabb verziókon előfordulhat, hogy az alábbi érzékelők vagy engedélyek közül nem mindegyik érhető el.
 
-| Funkció                                                               | Rootjog nélkül                                          |
-| --------------------------------------------------------------------- | ------------------------------------------------------- |
-| Közelség és környezeti fény                                           | Működik                                                 |
-| Szobahőmérséklet és páratartalom                                      | A panelalkalmazás 1.1-es verziójától működik            |
-| Képernyő fényereje                                                    | A **Rendszerbeállítások módosítása** engedély szükséges |
-| Négy oldalsó gomb és a Vissza gomb                                    | Be kell kapcsolni az akadálymentesítést                 |
-| Kamera és mikrofonok                                                  | Android-engedélyek szükségesek                          |
-| A képernyő teljes kikapcsolása                                        | Csak a fényerő csökken                                  |
-| RGB LED és a gombok háttérvilágítása                                  | A root segédszolgáltatás szükséges                      |
-| A narancssárga kapcsoló eseménye (`KEYCODE_MUTE`) a Home Assistantban | A root segédszolgáltatás szükséges                      |
+| Funkció                                                               | Rootjog nélkül                                                                                                                                     |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Közelség és környezeti fény                                           | Működik                                                                                                                                            |
+| Szobahőmérséklet és páratartalom                                      | A panelalkalmazás 1.1-es verziójától működik                                                                                                       |
+| Képernyő fényereje                                                    | A **Rendszerbeállítások módosítása** engedély szükséges                                                                                            |
+| Négy oldalsó gomb és a Vissza gomb                                    | Be kell kapcsolni az akadálymentesítést                                                                                                            |
+| Kamera és mikrofonok                                                  | Android-engedélyek szükségesek                                                                                                                     |
+| A képernyő teljes kikapcsolása                                        | A **Megjelenítés más alkalmazások felett** engedély szükséges hozzá (tulajdonosi beszámoló a `3.6.023` verzióról), különben csak a fényerő csökken |
+| RGB LED és a gombok háttérvilágítása                                  | A root segédszolgáltatás szükséges                                                                                                                 |
+| A narancssárga kapcsoló eseménye (`KEYCODE_MUTE`) a Home Assistantban | A root segédszolgáltatás szükséges                                                                                                                 |
 
 A root segédszolgáltatás a [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), egy kis méretű, rootjoggal futó szolgáltatás.
 

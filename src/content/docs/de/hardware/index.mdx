@@ -4,7 +4,7 @@ description: Hardwaredaten, Besitzerberichte und Installationsgrenzen für jedes
 sidebar:
   label: Übersicht
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Öffne die Seite deines Panels über die [Tabelle unten](#panels). Prüfe vor der Installation die Firmwareanforderungen.
 
 - **Sonoff NSPanel Pro:** Manche Firmwareversionen blenden den Schalter für Android-Debugging aus, den du für die Installation brauchst. [Debugging aktivieren](/de/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** Bei der getesteten Firmware `2.6.8-beta.33` ist das mitgelieferte WebView (die Browser-Engine von Android) zu alt für ein aktuelles Dashboard. [WebView manuell aktualisieren](/de/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** Auf der getesteten Firmware `2.6.8-beta.33` ist die vorinstallierte WebView (die Browser-Engine von Android) zu alt für ein aktuelles Dashboard. [Aktualisiere sie manuell](/de/hardware/panels/tuya/tpa10/#webview-update-this-first). Firmware `3.6.023` hat eine neuere WebView, aber [die App muss direkt auf dem Panel installiert werden](/de/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (Besitzerberichte).
 - **Dein Panel fehlt in der Tabelle?** Es wird trotzdem unterstützt, wenn es [die Anforderungen erfüllt](/de/install/supported-panels/#every-other-android-panel).
 
 ## Panels

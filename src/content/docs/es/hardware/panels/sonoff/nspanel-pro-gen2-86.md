@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 pulgadas, 480 × 480
 support: Solo informe de un propietario
 root: Sí, compilación userdebug con su (según un propietario)
-webview_ships_with: '131.0.6778.200 en dos unidades de un propietario; no se ha establecido si viene de fábrica'
-webview_can_reach: 'Sin determinar para este modelo'
+webview_ships_with: '131.0.6778.200 en el firmware 4.10.0 (según un propietario)'
+webview_can_reach: '155.0.8059.39 con adb install (según un propietario)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -100,6 +100,8 @@ En [android #227](https://github.com/panel-assistant/android/issues/227), fxsml 
 | Luz y proximidad                                               | `2-0048`: `ls_stk3acx` y `ps_stk3acx` (Sensortek)                                                                 |
 | Táctil                                                         | `1-002e`: `chsc_cap_touch`                                                                                        |
 | Señal de proximidad                                            | Valor binario 0 o 1 a través del sensor de Android. Valor bruto variable en `/sys/class/st_psensor/psensor_value` |
-| [WebView del sistema](/es/hardware/guides/update-the-webview/) | Versión 131.0.6778.200 instalada. No se ha establecido si viene de fábrica o se instaló como actualización        |
+| [WebView del sistema](/es/hardware/guides/update-the-webview/) | Versión 131.0.6778.200 instalada                                                                                  |
 
 El valor de proximidad en reposo difiere entre las unidades, así que solo importa la variación respecto al valor en reposo.
+
+Otro propietario, pete1, [indica en el foro de eWeLink](https://forum.ewelink.cc/t/209666) que el firmware `4.10.0` incluye WebView 131.0.6778.200. Lo sustituyó por la versión 155.0.8059.39 mediante `adb install` y la aplicación Home Assistant dejó de cerrarse inesperadamente.

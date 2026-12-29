@@ -4,7 +4,7 @@ description: Fakta om maskinvare, eierrapporter og installasjonsbegrensninger fo
 sidebar:
   label: Oversikt
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Åpne siden for panelet ditt fra [tabellen nedenfor](#panels). Sjekk fastvarekravene før du installerer.
 
 - **Sonoff NSPanel Pro:** Noen fastvareversjoner skjuler bryteren for Android-feilsøking, som må være slått på for å installere. [Slå på feilsøking](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** Med den testede fastvaren `2.6.8-beta.33` er den medfølgende versjonen av WebView (nettlesermotoren i Android) for gammel for et moderne dashbord. [Oppdater den manuelt](/nb/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** På den testede fastvaren `2.6.8-beta.33` er den medfølgende WebView (nettlesermotoren i Android) for gammel for et moderne dashbord. [Oppdater den manuelt](/nb/hardware/panels/tuya/tpa10/#webview-update-this-first). Fastvare `3.6.023` har en nyere versjon, men [appen må installeres på selve panelet](/nb/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (ifølge eiere).
 - **Står ikke panelet i tabellen?** Det støttes likevel hvis det [oppfyller kravene](/nb/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

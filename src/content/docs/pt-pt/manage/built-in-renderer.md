@@ -1,7 +1,7 @@
 ---
 title: O renderizador integrado
 description: Configure o renderizador da aplicação do painel, filtre as entidades do painel de controlo e saiba como recuperar de falhas.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 A própria aplicação do painel apresenta o painel de controlo do Home Assistant, pelo que não precisa de outra aplicação de painel de controlo. A configuração guiada escolhe este renderizador integrado por si.
@@ -27,6 +27,21 @@ Num painel já configurado:
 Se o painel de controlo não tiver o tamanho certo, altere **Zoom (%)**, uma definição avançada com o valor inicial de 100%, ou consulte [Tamanho dos elementos no ecrã](/pt-pt/manage/display-sizing/).
 
 Para voltar ao painel de controlo principal quando ninguém toca no painel, defina **Regresso ao início após inatividade (min)** no cartão **Renderizador integrado**. O valor `0` desativa esta função. A opção **Painel de controlo inicial**, no cartão **Painel de controlo**, determina para onde regressa.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Mostrar uma página criada por si
+
+O painel pode mostrar uma página Web criada por si num painel de controlo normal do Home Assistant. Basta usar o cartão **Página Web** do próprio Home Assistant, sem instalar mais nada.
+
+1. Coloque a página na pasta `www` da configuração do Home Assistant, por exemplo, como `www/hallway.html`. Se tiver de criar a pasta, reinicie o Home Assistant.
+2. No Home Assistant, adicione uma vista a um painel de controlo e defina o **Esquema** como **Painel (cartão único)**.
+3. Adicione à vista um cartão **Página Web** com o endereço `/local/hallway.html`.
+4. Na página Configurar do painel, selecione esse painel de controlo em **Painel de controlo inicial**.
+
+A página ocupa todo o painel de controlo abaixo da barra superior do Home Assistant e as [notificações do painel](/pt-pt/manage/notifications/) continuam a aparecer sobre a página.
+
+Qualquer pessoa com acesso ao seu Home Assistant pode abrir ficheiros em `www` sem iniciar sessão, por isso não inclua palavras-passe nem tokens de acesso na página. Se a página consultar entidades do Home Assistant através do painel de controlo e o [filtro de entidades](#entity-filter) estiver ativo, fixe essas entidades.
 
 <a id="entity-filter"></a>
 

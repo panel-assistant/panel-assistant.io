@@ -4,7 +4,7 @@ description: Come ottenere l'accesso adb e root su ciascun pannello a parete doc
 sidebar:
   label: Accesso adb e root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 L'app del pannello si installa e funziona senza root, il controllo completo di Android di cui le app ordinarie non dispongono. Per le [funzioni aggiuntive che richiedono il root](#what-root-is-for), esegui i controlli qui sotto, poi segui le istruzioni nella [pagina del tuo pannello](#routes-by-panel).
@@ -29,7 +29,7 @@ Assicurati che adb funzioni in modo affidabile prima di disabilitare la schermat
 ## Procedure per ciascun pannello
 
 - **[Sonoff NSPanel Pro](/it/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Nessuna password adb. La build `userdebug` consente `adb root`. L'accesso alla modalità sviluppatore varia in base al firmware eWeLink.
-- **[Tuya TPA10](/it/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb è protetto da password. Sulla build `2.6.8-beta.33` testata, usa l'app di diagnostica del pannello tramite USB. Il root (`su`) è già presente. I proprietari segnalano che `su` è assente su `2.9.604` e `3.0.605`.
+- **[Tuya TPA10](/it/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb è protetto da password. Sulla build `2.6.8-beta.33` testata, usa l'app di diagnostica del pannello tramite USB. L'accesso root (`su`) è già disponibile. I proprietari segnalano che `su` manca su `2.9.604`, `3.0.605` e `3.6.023`.
 - **[Electron WF1589T](/it/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: La build `userdebug` consente `adb root`. L'app controlla il LED senza root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/it/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: La build di produzione venduta al pubblico non ha root. La build `userdebug` del fornitore ha root.
 - **[SMT156](/it/hardware/panels/electron/smt156/)**: Nell'installazione segnalata, le app non hanno accesso a `su`. Non sono stati testati `adb root` tramite USB, la modalità ingegneria del produttore e lo sblocco persistente.

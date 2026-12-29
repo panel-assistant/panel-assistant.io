@@ -4,7 +4,7 @@ description: 本文件涵蓋的各款壁掛面板取得 adb 和 root 權限的�
 sidebar:
   label: adb 和 root 權限
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 面板應用程式不需要 root 權限就能安裝及執行。root 權限可讓你完全控制 Android，一般應用程式並沒有這項權限。若要使用[需要 root 權限的額外功能](#what-root-is-for)，請先確認下列事項，再按照[你的面板專頁](#routes-by-panel)上的說明操作。
@@ -29,7 +29,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ## 各款面板取得權限的方法
 
 - **[Sonoff NSPanel Pro](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)**：adb 不需要密碼，`userdebug` 版本允許執行 `adb root`。進入開發人員模式的方式因 eWeLink 韌體版本而異。
-- **[Tuya TPA10](/zh-hant/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**：adb 有密碼保護。在已測試的 `2.6.8-beta.33` 版本上，請透過 USB 使用面板內建的診斷應用程式。此版本已具備 root 權限（`su`）。有使用者回報 `2.9.604` 和 `3.0.605` 沒有 `su`。
+- **[Tuya TPA10](/zh-hant/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**：adb 有密碼保護。在經測試的 `2.6.8-beta.33` 版本上，請透過 USB 使用面板內建的診斷應用程式，該版本已有 root 權限（`su`）。據使用者回報，`2.9.604`、`3.0.605` 和 `3.6.023` 均無 `su`。
 - **[Electron WF1589T](/zh-hant/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**：`userdebug` 版本允許執行 `adb root`。應用程式不需要 root 權限就能控制 LED。
 - **[Electron WF2489T (ZHICAI SMT1019)](/zh-hant/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**：市售量產版沒有 root 權限，供應商提供的 `userdebug` 版本則有。
 - **[SMT156](/zh-hant/hardware/panels/electron/smt156/)**：據回報，該裝置沒有可供應用程式使用的 `su`。尚未測試透過 USB 執行 `adb root`、原廠工程模式及永久解鎖。

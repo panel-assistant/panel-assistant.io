@@ -1,7 +1,7 @@
 ---
 title: Den inbyggda renderaren
 description: Konfigurera hur panelappen visar kontrollpanelen, filtrera entiteter och åtgärda fel.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Panelappen visar själv din Home Assistant-kontrollpanel, så du behöver ingen separat app för kontrollpanelen. Den guidade konfigurationen väljer den inbyggda renderaren åt dig.
@@ -27,6 +27,21 @@ På en panel som redan är konfigurerad:
 Om kontrollpanelen visas i fel storlek ändrar du **Zoom (%)**, en avancerad inställning med standardvärdet 100 %, eller läser om [visningsstorlek](/sv/manage/display-sizing/).
 
 Om du vill att panelen ska återgå till huvudkontrollpanelen när ingen rör vid skärmen ställer du in **Återgå till start vid inaktivitet (min)** på kortet **Inbyggd renderare**. `0` stänger av funktionen. Med **Startkontrollpanel** på kortet **Kontrollpanel** väljer du vilken kontrollpanel den ska återgå till.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Visa en sida du har byggt själv
+
+Panelen kan visa din egen webbsida i en vanlig Home Assistant-instrumentpanel. Det gör du med Home Assistants inbyggda kort **Webbsida** utan att installera något extra.
+
+1. Lägg sidan i mappen `www` i din Home Assistant-konfiguration, till exempel som `www/hallway.html`. Om du behövde skapa mappen startar du om Home Assistant.
+2. Lägg till en vy på en instrumentpanel i Home Assistant och ställ in **Layout** på **Panel (ett enda kort)**.
+3. Lägg till ett kort av typen **Webbsida** i vyn med adressen `/local/hallway.html`.
+4. På panelens konfigurationssida väljer du den instrumentpanelen under **Heminstrumentpanel**.
+
+Sidan fyller instrumentpanelen under Home Assistants översta fält, och [panelaviseringar](/sv/manage/notifications/) visas fortfarande ovanpå sidan.
+
+Alla som kan nå din Home Assistant-instans kan öppna filer i `www` utan att logga in. Lägg därför inte in lösenord eller åtkomsttoken på sidan. Om sidan läser Home Assistant-entiteter via instrumentpanelen och [entitetsfiltret](#entity-filter) är aktiverat ska du fästa de entiteterna.
 
 <a id="entity-filter"></a>
 

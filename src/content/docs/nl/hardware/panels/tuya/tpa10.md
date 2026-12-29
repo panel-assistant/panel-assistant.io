@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 inch, 1920 × 1200
 support: Volledig
-root: 'Afhankelijk van de firmware. Volledige hardwarebediening is geverifieerd met de root-helper op 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 op de geteste build 2.6.8-beta.33'
+root: 'Afhankelijk van de firmware. Volledige hardwarebesturing is geverifieerd met de roothelper op 2.6.8-beta.33. Eigenaren melden dat 3.6.023 geen roottoegang biedt en dat de app zonder root werkt.'
+webview_ships_with: 'Chromium 83 op de geteste build 2.6.8-beta.33; 141.0.7390.111 op 3.6.023 (volgens een eigenaar)'
 webview_can_reach: 'Chromium 156.0.8078.47 geverifieerd op 2.6.8-beta.33 na vervanging met root en een update van dezelfde ondertekenaar. De bovengrens is nog niet vastgesteld.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Controleer de firmwareversie van het paneel voordat je begint. Deze stappen zijn getest op een [geroot](/nl/hardware/guides/root-access/) Android 11-paneel met `2.6.8-beta.33`.
@@ -36,7 +36,9 @@ Controleer de firmwareversie van het paneel voordat je begint. Deze stappen zijn
 2. [Vervang de WebView](#webview-update-this-first), de browserengine die je dashboard weergeeft. De standaardversie is te oud voor een actueel Home Assistant-dashboard.
 3. [Installeer de paneelapp](/nl/install/installing-ha-paneld/).
 
-Heb je een andere build? Lees dan eerst [Firmware en roottoegang](#firmware-and-root-access). Nieuwere builds bieden mogelijk geen roottoegang en die heb je nodig voor de WebView-stappen.
+Op firmware `3.6.023` is de WebView nieuw genoeg en heb je geen roottoegang nodig, maar het paneel weigert apps die via ADB worden verstuurd. [Installeer de app via de app Bestanden op het paneel](#install-on-firmware-36023).
+
+Lees bij andere builds eerst [Firmware en roottoegang](#firmware-and-root-access). Mogelijk ontbreekt de roottoegang die nodig is voor de WebView-stappen.
 
 Wil je het paneel niet rooten? Bekijk dan vóór aankoop of installatie [wat er zonder root werkt](#using-panel-assistant-without-root).
 
@@ -104,7 +106,7 @@ Als ADB nog werkt, kun je met `pm enable` [een uitgeschakeld pakket weer inschak
 
 ## WebView: werk deze eerst bij
 
-De standaard-WebView op `2.6.8-beta.33` is **Chrome 83**. Met deze stappen vervang je die door **LineageOS System WebView 150**. Hiervoor heb je root nodig. Er is geen methode geverifieerd om de WebView zonder root te vervangen. Panel Assistant kan deze eerste vervanging niet voor je uitvoeren.
+De standaard-WebView op `2.6.8-beta.33` is **Chrome 83**. Met deze stappen vervang je die door **LineageOS System WebView 150**. Hiervoor heb je roottoegang nodig. Vervanging zonder roottoegang is niet geverifieerd en Panel Assistant kan deze eerste vervanging niet voor je uitvoeren. Op firmware `3.6.023` zijn deze stappen niet nodig. Volgens eigenaren wordt die geleverd met WebView 141.
 
 Een gewone `adb install -r` mislukt de eerste keer met `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Een build van `com.google.android.webview` wordt wel geïnstalleerd, maar nooit geselecteerd.
 
@@ -206,6 +208,7 @@ Er zijn geen toelichtingen van de fabrikant bij de firmwareversies voor dit pane
 | `2.9.604`             | [De update van de fabrikant](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) verwijderde `su`, schakelde `adb root` uit en zette de oudere standaard-WebView terug. De resultaten met Magisk wisselen. [Roottoegang hersteld](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [roottoegang verloren bij de tweede keer opstarten](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`             | [Een eigenaar van een TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) meldt dat `su` ontbreekt, `adb disable-verity` wordt geweigerd en de WebView-handtekeningen niet overeenkomen.                                                                                                                                                                                                                                                            |
 | Overige `3.x`-versies | [Een eigenaar van een TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) meldt dat het ADB-wachtwoord werkte, maar geen roottoegang gaf.                                                                                                                                                                                                                                                                                                          |
+| `3.6.023`             | [Twee TPA10-M2E-eigenaren](https://github.com/panel-assistant/android/issues/249) melden dat roottoegang ontbreekt, dat WebView 141.0.7390.111 aanwezig is en dat ADB-installaties mislukken met de foutmelding `SHELL Not Allowed`. De app [kan via de app Bestanden worden geïnstalleerd](#install-on-firmware-36023).                                                                                                                                                                     |
 
 Ben je afhankelijk van roottoegang of een vervangende WebView? [Sla de update van de fabrikant dan over](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540), tenzij je kunt bevestigen dat deze behouden blijven.
 
@@ -213,24 +216,65 @@ Lees voordat je de firmware wijzigt de [aanwijzingen voor back-up en herstel van
 
 Volgens een leverancier zijn de TPA10-M2E en TPA10-M2U [compatibel met intercomsystemen in gebouwen](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Een eigenaar meldt dat de meegeleverde video-intercom [na een firmwarewijziging of reset niet meer werkt](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Installeren op firmware 3.6.023
+
+Deze firmware weigert elke app die via ADB wordt verstuurd met de foutmelding `SHELL Not Allowed`. Via de ingebouwde app Bestanden kun je wel apps installeren zonder roottoegang. spsneo ontdekte deze methode en Jonnyboyraver installeerde er Panel Assistant 1.0.11 mee, elk op hun eigen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We hebben dit zelf niet getest.
+
+Je hebt een computer met [`adb`](/nl/hardware/tools/) en een USB-kabel nodig. [De handleiding van spsneo](https://diy.spsneo.com/tpa10-home-assistant/) laat zien hoe je ADB op deze firmware inschakelt en vermeldt ook het wachtwoord.
+
+1. Download het `.apk`-bestand van de paneelapp uit de [nieuwste release](https://github.com/panel-assistant/android/releases/latest) en hernoem het naar `panel-assistant.apk`.
+2. Haal het paneel uit de slaapstand, kopieer het bestand ernaartoe, geef de app Bestanden toestemming om apps te installeren en open die app:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. Tik op het paneel achtereenvolgens op **☰**, **TPA10**, **Download**, het bestand, **Installeren** en **Openen**. Gebruik de snelkoppeling **Downloads** niet. Als je daar op het bestand tikt, gebeurt er niets. Ontbreekt **TPA10**? Tik dan op **⋮** en vervolgens op **Interne opslag tonen**.
+4. Geef de app de benodigde rechten, waaronder toestemming om eigen updates te installeren:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. Geef de app in de Android-instellingen van het paneel toestemming voor **Weergeven over andere apps**, zodat het scherm helemaal zwart kan worden. Schakel de toegankelijkheidsservice van de app in voor de zijknoppen.
+6. Verwijder de kopie en trek de installatietoestemming van de app Bestanden weer in om alles op te ruimen. Deze stap hebben we zelf toegevoegd en komt niet uit de meldingen van eigenaren:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Voeg het paneel toe](/nl/install/installing-ha-paneld/#over-the-network) in Home Assistant.
+
+Voor updates zou je daarna maar één keer op het paneel hoeven te tikken. Nog niemand heeft een update op deze firmware gemeld. [Laat ons weten hoe die van jou verloopt](https://github.com/panel-assistant/android/issues/249).
+
+Volgens Jonnyboyraver werken het in- en uitschakelen van het scherm, de helderheidsregeling, de vier zijknoppen, de nabijheidssensor, de lichtmeting en camerafoto's. De app kan op deze firmware de led en de knopverlichting niet bedienen. De firmware van Tuya wijzigt ook nog steeds de helderheid en het volume als je op een zijknop drukt. Nadat de stroom volledig was uitgeschakeld, verscheen het dashboard vanzelf weer bij het inschakelen.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Panel Assistant gebruiken zonder root
 
-De firmware moet de installatie van apps toestaan.
+De firmware moet de installatie van apps toestaan of dit via de app Bestanden mogelijk maken, zoals op [`3.6.023`](#install-on-firmware-36023).
 
-**Het dashboard:** de geteste standaard-WebView is [te oud voor een actueel dashboard](/nl/hardware/guides/home-assistant-frontend-floor/). Er is geen methode geverifieerd om de WebView zonder root te vervangen. De tabel beschrijft alle overige functies. Nieuwere builds bieden mogelijk niet alle onderstaande sensoren of rechten.
+**Het dashboard:** de standaard-WebView op `2.6.8-beta.33` is [te oud voor een modern dashboard](/nl/hardware/guides/home-assistant-frontend-floor/) en vervanging zonder roottoegang is niet geverifieerd. Volgens eigenaren is de WebView op `3.6.023` nieuw genoeg. De tabel behandelt de overige functies. Nieuwere builds bieden mogelijk niet alle onderstaande sensoren of rechten.
 
-| Functie                                                                 | Zonder root                                        |
-| ----------------------------------------------------------------------- | -------------------------------------------------- |
-| Nabijheid en omgevingslicht                                             | Werkt                                              |
-| Kamertemperatuur en luchtvochtigheid                                    | Werkt vanaf versie 1.1 van de paneelapp            |
-| Schermhelderheid                                                        | Vereist het recht **Systeeminstellingen wijzigen** |
-| Vier zijknoppen en Terug                                                | Vereisen dat Toegankelijkheid is ingeschakeld      |
-| Camera en microfoons                                                    | Vereisen Android-rechten                           |
-| Scherm volledig uitschakelen                                            | Alleen dimmen mogelijk                             |
-| RGB-led en knopverlichting                                              | Vereisen de root-helper                            |
-| Gebeurtenis van de oranje schakelaar (`KEYCODE_MUTE`) in Home Assistant | Vereist de root-helper                             |
+| Functie                                                                 | Zonder root                                                                                                |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Nabijheid en omgevingslicht                                             | Werkt                                                                                                      |
+| Kamertemperatuur en luchtvochtigheid                                    | Werkt vanaf versie 1.1 van de paneelapp                                                                    |
+| Schermhelderheid                                                        | Vereist het recht **Systeeminstellingen wijzigen**                                                         |
+| Vier zijknoppen en Terug                                                | Vereisen dat Toegankelijkheid is ingeschakeld                                                              |
+| Camera en microfoons                                                    | Vereisen Android-rechten                                                                                   |
+| Het scherm volledig uitschakelen                                        | Vereist **Weergeven over andere apps** (volgens een eigenaar met `3.6.023`); anders dimt het scherm alleen |
+| RGB-led en knopverlichting                                              | Vereisen de root-helper                                                                                    |
+| Gebeurtenis van de oranje schakelaar (`KEYCODE_MUTE`) in Home Assistant | Vereist de root-helper                                                                                     |
 
 De root-helper is [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), een kleine service die als root draait.
 

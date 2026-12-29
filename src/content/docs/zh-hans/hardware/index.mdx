@@ -4,7 +4,7 @@ description: 各款 Android 面板的硬件资料、用户报告和安装限制�
 sidebar:
   label: 概览
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 从[下表](#panels)打开你的面板页面。安装前，请先查看固件要求。
 
 - **Sonoff NSPanel Pro：** 部分固件隐藏了安装所需的 Android 调试开关。[开启调试](/zh-hans/hardware/panels/sonoff/#gaining-adb-and-root-access)。
-- **Tuya TPA10：** 在实测的 `2.6.8-beta.33` 固件中，原厂 WebView（Android 的浏览器引擎）版本过旧，无法运行当前的仪表盘。[手动更新 WebView](/zh-hans/hardware/panels/tuya/tpa10/#webview-update-this-first)。
+- **Tuya TPA10：** 经测试，固件 `2.6.8-beta.33` 自带的 WebView（Android 的浏览器引擎）版本过旧，无法运行当前版本的仪表盘。请[手动更新 WebView](/zh-hans/hardware/panels/tuya/tpa10/#webview-update-this-first)。固件 `3.6.023` 自带较新的 WebView，但[必须在面板上直接安装应用](/zh-hans/hardware/panels/tuya/tpa10/#install-on-firmware-36023)（设备用户反馈）。
 - **表中没有你的面板？** 只要[符合要求](/zh-hans/install/supported-panels/#every-other-android-panel)，就仍然受支持。
 
 <a id="panels"></a>

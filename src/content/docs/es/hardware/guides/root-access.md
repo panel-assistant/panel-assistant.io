@@ -4,7 +4,7 @@ description: Cómo acceder a adb y root en cada panel de pared documentado y par
 sidebar:
   label: Acceso adb y root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 La aplicación del panel se instala y funciona sin root, que da un control total de Android del que carecen las aplicaciones normales. Para usar las [funciones adicionales que necesitan root](#what-root-is-for), lee las siguientes indicaciones y sigue las instrucciones de [la página de tu panel](#routes-by-panel).
@@ -29,7 +29,7 @@ Asegúrate de que adb funcione de forma fiable antes de desactivar la pantalla d
 ## Vías según el panel
 
 - **[Sonoff NSPanel Pro](/es/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb no tiene contraseña. La compilación `userdebug` permite usar `adb root`. El acceso al modo de desarrollador varía según el firmware de eWeLink.
-- **[Tuya TPA10](/es/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb está protegido con contraseña. En la compilación probada `2.6.8-beta.33`, usa la aplicación de diagnóstico del propio panel por USB. El acceso root (`su`) ya está disponible. Según los propietarios, `2.9.604` y `3.0.605` no incluyen `su`.
+- **[Tuya TPA10](/es/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb está protegido con contraseña. En la versión probada `2.6.8-beta.33`, usa la aplicación de diagnóstico del propio panel por USB. El acceso root (`su`) ya está disponible. Los propietarios indican que `2.9.604`, `3.0.605` y `3.6.023` no incluyen `su`.
 - **[Electron WF1589T](/es/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: La compilación `userdebug` permite usar `adb root`. La aplicación controla el LED sin root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/es/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: La compilación de producción que se vende al público no tiene root. La compilación `userdebug` del proveedor sí lo tiene.
 - **[SMT156](/es/hardware/panels/electron/smt156/)**: En la instalación descrita no hay un `su` que puedan usar las aplicaciones. No se han probado `adb root` por USB, el modo de ingeniería del fabricante ni el desbloqueo persistente.

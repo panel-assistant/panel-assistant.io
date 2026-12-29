@@ -4,7 +4,7 @@ description: Hoe je op elk gedocumenteerd wandpaneel adb- en roottoegang krijgt 
 sidebar:
   label: adb- en roottoegang
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Je kunt de paneel-app zonder root installeren en gebruiken. Met root heb je de volledige controle over Android die gewone apps missen. Wil je de [extra functies die root vereisen](#what-root-is-for) gebruiken? Loop dan eerst de controles hieronder door en volg daarna de instructies op [de pagina van je paneel](#routes-by-panel).
@@ -29,7 +29,7 @@ Zorg dat adb betrouwbaar werkt voordat je het startscherm (de launcher), de inst
 ## Routes per paneel
 
 - **[Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Geen adb-wachtwoord. De `userdebug`-build staat `adb root` toe. De toegang tot de ontwikkelaarsmodus hangt af van de eWeLink-firmware.
-- **[Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is met een wachtwoord beveiligd. Gebruik op de geteste build `2.6.8-beta.33` de eigen diagnoseapp van het paneel via USB. Root (`su`) is al aanwezig. Volgens eigenaars ontbreekt `su` op `2.9.604` en `3.0.605`.
+- **[Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is beveiligd met een wachtwoord. Gebruik op de geteste build `2.6.8-beta.33` de ingebouwde diagnose-app van het paneel via USB; root (`su`) is al aanwezig. Eigenaren melden dat `su` ontbreekt op `2.9.604`, `3.0.605` en `3.6.023`.
 - **[Electron WF1589T](/nl/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: De `userdebug`-build staat `adb root` toe. De app bedient de led zonder root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/nl/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: De productiebuild uit de winkel heeft geen root. De `userdebug`-build van de leverancier wel.
 - **[SMT156](/nl/hardware/panels/electron/smt156/)**: De gemelde installatie heeft geen `su` die apps kunnen gebruiken. `adb root` via USB, de engineeringmodus van de fabrikant en blijvende ontgrendeling zijn niet getest.

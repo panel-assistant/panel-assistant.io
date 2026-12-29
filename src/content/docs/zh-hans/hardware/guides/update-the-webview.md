@@ -1,5 +1,5 @@
 ---
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 title: 更新系统 WebView
 description: 更新过旧的 Android System WebView，让墙面板能显示 Home Assistant 仪表盘。
 sidebar:
@@ -14,7 +14,7 @@ sidebar:
 ## 从 Home Assistant 更新
 
 1. 打开**设置 → 系统 → 更新**，选择面板的更新。如果版本号后显示 **+ WebView**，则只会更新 WebView。
-2. 安装更新。NSPanel Pro 86P 或 120P 的更新可能包含 WebView，TPA10 则需要先用 root 权限替换 WebView。
+2. 安装更新。对于 NSPanel Pro 86P 或 120P，更新可包含 WebView；运行 `2.6.8-beta.33` 的 TPA10 需要先使用 root 权限替换 WebView。
 3. 如果更新未完成，请打开**设置 → 系统 → 修复**。在面板更新的[修复项](/zh-hans/home-assistant/repairs/)中选择**重试**。
 
 如果面板带有 **Google Play**，请从 Play 商店更新 _Android System WebView_。
@@ -37,7 +37,7 @@ sidebar:
 | Lenovo ThinkSmart View（LineageOS 15.1）                | **仅 armeabi-v7a**      | Android 8.1 上的 `com.android.webview`                                                                 | **侧载** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk)（尚未确认）                                                                                                                                                                                         |
 | Aqara Panel Hub S1 Plus（R818）                         | **仅 armeabi-v7a**      | Chromium **74.0.3729.186**（过旧）                                                                     | 仅当面板已运行您自行安装的 Android 时，才可**侧载** [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk)（尚未确认）                                                                                                                                          |
 | Amazon Echo Show 5/8 第 1 代和第 2 代（LineageOS 18.1） | **仅 armeabi-v7a**      | Android 11 上的 `com.android.webview`                                                                  | **侧载** [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk)，注意仅有 1 GB 内存（尚未确认）                                                                                                                                                                 |
-| Tuya TPA10 (rk3566)                                     | armeabi-v7a             | **Chrome 83**（过旧）                                                                                  | [使用 root 权限进行一次性替换](/zh-hans/hardware/panels/tuya/tpa10/#webview-update-this-first)，将 WebView 换成 [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk)。普通侧载会被拒绝。之后已通过相同签名的更新包升级到 156.0.8078.47                        |
+| Tuya TPA10 (rk3566)                                     | armeabi-v7a             | 2.6.8-beta.33 自带 **Chrome 83**（版本过旧）；3.6.023 自带 **141.0.7390.111**（一位设备用户反馈）      | 在 2.6.8-beta.33 上，需[使用 root 权限进行一次替换](/zh-hans/hardware/panels/tuya/tpa10/#webview-update-this-first)，换成 [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk)，直接侧载会被拒绝。之后已通过相同签名的更新包升级至 156.0.8078.47              |
 | Electron WF1589T (rk3576)                               | arm64-v8a               | Google Play WebView                                                                                    | **Google Play**                                                                                                                                                                                                                                                                                                                                         |
 | ZHICAI SMT1019 / WF2489T (rk3576)                       | arm64-v8a               | Android 14 上的 `com.google.android.webview` **124.0.6367.179**                                        | **Google Play**。请勿侧载 `com.android.webview`，面板可能不会选用它                                                                                                                                                                                                                                                                                     |
 | ZX-SMT156 (RK3566_T)                                    | arm64-v8a               | Google WebView **149.0.7827.164**（据机主反馈）                                                        | **Google Play**                                                                                                                                                                                                                                                                                                                                         |

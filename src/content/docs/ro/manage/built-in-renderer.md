@@ -1,7 +1,7 @@
 ---
 title: Motorul de randare integrat
 description: Configurează afișarea tabloului de bord în aplicația panoului, filtrează entitățile și restabilește afișarea după o eroare.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Aplicația panoului afișează singură tabloul de bord Home Assistant, așa că nu ai nevoie de o aplicație separată pentru tabloul de bord. Configurarea ghidată selectează acest motor de randare integrat.
@@ -27,6 +27,21 @@ Pe un panou deja configurat:
 Dacă dimensiunea tabloului de bord este nepotrivită, modifică **Zoom (%)**, o setare avansată cu valoarea inițială de 100%, sau consultă [dimensionarea afișajului](/ro/manage/display-sizing/).
 
 Pentru ca panoul să revină la tabloul de bord principal când nu îl atinge nimeni, setează **Revenire la tabloul principal după inactivitate (min)** în cardul **Motor de randare integrat**. Valoarea `0` dezactivează revenirea. Opțiunea **Tablou de bord principal** din cardul **Tablou de bord** stabilește unde revine panoul.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Afișează o pagină creată de tine
+
+Panoul poate afișa propria ta pagină web într-un tablou de bord Home Assistant obișnuit. Folosește cardul **Pagină web** inclus în Home Assistant, fără să instalezi nimic în plus.
+
+1. Pune pagina în dosarul `www` din directorul de configurare Home Assistant, de exemplu ca `www/hallway.html`. Dacă a trebuit să creezi dosarul, repornește Home Assistant.
+2. În Home Assistant, adaugă o vizualizare într-un tablou de bord și setează **Aspect** la **Panou (un singur card)**.
+3. Adaugă în vizualizare un card **Pagină web** cu adresa `/local/hallway.html`.
+4. Pe pagina de configurare a panoului, alege acel tablou de bord la **Tablou de bord principal**.
+
+Pagina ocupă întregul tablou de bord sub bara de sus din Home Assistant, iar [notificările panoului](/ro/manage/notifications/) apar în continuare peste ea.
+
+Oricine are acces la instanța ta Home Assistant poate deschide fișierele din `www` fără autentificare, așa că nu include în pagină parole sau tokenuri de acces. Dacă pagina citește entități Home Assistant prin tabloul de bord și [filtrul de entități](#entity-filter) este activ, fixează acele entități.
 
 <a id="entity-filter"></a>
 

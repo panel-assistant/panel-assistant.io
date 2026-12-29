@@ -4,7 +4,7 @@ description: Miten saat adb-yhteyden ja root-oikeudet kuhunkin dokumentoituun se
 sidebar:
   label: adb-yhteys ja root-oikeudet
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Paneelisovellus asentuu ja toimii ilman root-oikeuksia. Ne antavat Androidin täyden hallinnan, jota tavallisilla sovelluksilla ei ole. Jos haluat käyttää [root-oikeuksia vaativia lisätoimintoja](#what-root-is-for), käy ensin läpi alla oleva tarkistuslista ja noudata sitten [oman paneelisi ohjeita](#routes-by-panel).
@@ -29,7 +29,7 @@ Varmista, että adb-yhteys toimii luotettavasti, ennen kuin poistat käytöstä 
 ## Paneelikohtaiset menetelmät
 
 - **[Sonoff NSPanel Pro](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb ei vaadi salasanaa. `userdebug`-koontiversio sallii komennon `adb root`. Kehittäjätilaan pääsy riippuu eWeLink-laiteohjelmistosta.
-- **[Tuya TPA10](/fi/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb on suojattu salasanalla. Käytä testatussa koontiversiossa `2.6.8-beta.33` paneelin omaa diagnostiikkasovellusta USB-yhteyden kautta. Root-oikeudet (`su`) ovat jo käytettävissä. Omistajien mukaan versioissa `2.9.604` ja `3.0.605` ei ole `su`-komentoa.
+- **[Tuya TPA10](/fi/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb on suojattu salasanalla. Käytä testatussa versiossa `2.6.8-beta.33` paneelin omaa diagnostiikkasovellusta USB-yhteyden kautta. Root-oikeudet (`su`) ovat jo käytettävissä. Omistajien mukaan `su` puuttuu versioista `2.9.604`, `3.0.605` ja `3.6.023`.
 - **[Electron WF1589T](/fi/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: `userdebug`-koontiversio sallii komennon `adb root`. Sovellus ohjaa LED-valoa ilman root-oikeuksia.
 - **[Electron WF2489T (ZHICAI SMT1019)](/fi/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Vähittäismyyntiin tarkoitetussa tuotantoversiossa ei ole root-oikeuksia. Toimittajan `userdebug`-koontiversiossa ne ovat käytettävissä.
 - **[SMT156](/fi/hardware/panels/electron/smt156/)**: Raportoidussa asennuksessa ei ole sovellusten käytettävissä olevaa `su`-komentoa. Komentoa `adb root` USB-yhteyden kautta, valmistajan teknistä tilaa ja lukituksen pysyvää avaamista ei ole testattu.

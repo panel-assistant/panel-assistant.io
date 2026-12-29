@@ -1,7 +1,7 @@
 ---
 title: Le moteur de rendu intégré
 description: Configurez l’affichage du tableau de bord dans l’application du panneau, filtrez ses entités et rétablissez l’affichage en cas de panne.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 L’application du panneau affiche elle-même votre tableau de bord Home Assistant. Vous n’avez donc pas besoin d’une application de tableau de bord distincte. La configuration guidée choisit ce moteur de rendu intégré pour vous.
@@ -27,6 +27,21 @@ Sur un panneau déjà configuré :
 Si le tableau de bord n’a pas la bonne taille, modifiez **Zoom (%)**, un paramètre avancé réglé par défaut sur 100 %, ou consultez [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
 
 Pour revenir au tableau de bord principal lorsque personne ne touche le panneau, réglez **Retour à l’accueil après inactivité (min)** dans la carte **Moteur de rendu intégré**. La valeur `0` désactive ce retour. **Tableau de bord d’accueil**, dans la carte **Tableau de bord**, définit la destination du retour.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Afficher une page que vous avez créée
+
+Un panneau peut afficher votre propre page web dans un tableau de bord Home Assistant classique. La carte **Page web** intégrée à Home Assistant suffit, sans installation supplémentaire.
+
+1. Placez la page dans le dossier `www` de votre configuration Home Assistant, par exemple sous le nom `www/hallway.html`. Si vous avez dû créer le dossier, redémarrez Home Assistant.
+2. Dans Home Assistant, ajoutez une vue à un tableau de bord et réglez sa **Disposition** sur **Panneau (carte unique)**.
+3. Ajoutez-y une carte **Page web** avec l’adresse `/local/hallway.html`.
+4. Sur la page de configuration du panneau, sélectionnez ce tableau de bord sous **Tableau de bord d’accueil**.
+
+La page occupe tout le tableau de bord sous la barre supérieure de Home Assistant et les [notifications du panneau](/fr/manage/notifications/) continuent de s’afficher par-dessus.
+
+Toute personne pouvant accéder à votre instance Home Assistant peut ouvrir les fichiers de `www` sans s’authentifier. N’incluez donc aucun mot de passe ni jeton d’accès dans la page. Si la page lit des entités Home Assistant via le tableau de bord et que le [filtre d’entités](#entity-filter) est activé, épinglez ces entités.
 
 <a id="entity-filter"></a>
 

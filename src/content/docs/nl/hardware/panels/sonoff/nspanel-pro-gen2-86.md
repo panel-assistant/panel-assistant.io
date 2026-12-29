@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 inch, 480 × 480
 support: Alleen gemeld door een eigenaar
 root: Ja, userdebug-build met su (melding van een eigenaar)
-webview_ships_with: '131.0.6778.200 op twee apparaten van een eigenaar. Of deze versie af fabriek is geïnstalleerd, is niet vastgesteld.'
-webview_can_reach: 'Niet vastgesteld voor dit model'
+webview_ships_with: '131.0.6778.200 op firmware 4.10.0 (volgens één eigenaar)'
+webview_can_reach: '155.0.8059.39 via adb install (volgens één eigenaar)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Sonoff verkoopt dit paneel voor een Europese inbouwdoos van 86 mm als NSPanel Pr
 
 In [android #227](https://github.com/panel-assistant/android/issues/227) meldde fxsml de volgende gegevens van twee apparaten.
 
-|                                                            | Gen2 86 (beide apparaten)                                                                                                    |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                   | `ns_relay_4.6.0` op het ene apparaat, `ns_relay_4.7.0` op het andere                                                         |
-| Product                                                    | `PX30_Android11`                                                                                                             |
-| Licht en nabijheid                                         | `2-0048`: `ls_stk3acx` en `ps_stk3acx` (Sensortek)                                                                           |
-| Aanraakbediening                                           | `1-002e`: `chsc_cap_touch`                                                                                                   |
-| Nabijheidssignaal                                          | Via de Android-sensor alleen 0 of 1. In `/sys/class/st_psensor/psensor_value` kan de ruwe waarde een reeks waarden aannemen. |
-| [Systeem-WebView](/nl/hardware/guides/update-the-webview/) | 131.0.6778.200 geïnstalleerd. Of deze versie af fabriek aanwezig was of later is bijgewerkt, is niet vastgesteld.            |
+|                                                           | Gen2 86 (beide apparaten)                                                                                                    |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                  | `ns_relay_4.6.0` op het ene apparaat, `ns_relay_4.7.0` op het andere                                                         |
+| Product                                                   | `PX30_Android11`                                                                                                             |
+| Licht en nabijheid                                        | `2-0048`: `ls_stk3acx` en `ps_stk3acx` (Sensortek)                                                                           |
+| Aanraakbediening                                          | `1-002e`: `chsc_cap_touch`                                                                                                   |
+| Nabijheidssignaal                                         | Via de Android-sensor alleen 0 of 1. In `/sys/class/st_psensor/psensor_value` kan de ruwe waarde een reeks waarden aannemen. |
+| [System WebView](/nl/hardware/guides/update-the-webview/) | 131.0.6778.200 geïnstalleerd                                                                                                 |
 
 De rustwaarde van de nabijheidssensor verschilt per apparaat. Daarom telt alleen de verandering ten opzichte van de rustwaarde.
+
+Een andere eigenaar, pete1, [meldt op het eWeLink-forum](https://forum.ewelink.cc/t/209666) dat firmware `4.10.0` wordt geleverd met WebView 131.0.6778.200. Na vervanging door 155.0.8059.39 via `adb install` crashte de Home Assistant-app niet meer.

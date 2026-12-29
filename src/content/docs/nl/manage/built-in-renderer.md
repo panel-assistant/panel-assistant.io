@@ -1,7 +1,7 @@
 ---
 title: De ingebouwde renderer
 description: Stel de dashboardweergave van de paneel-app in, filter entiteiten en herstel de weergave bij problemen.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 De paneel-app tekent je Home Assistant-dashboard zelf, dus je hebt geen afzonderlijke dashboardapp nodig. De begeleide installatie kiest deze ingebouwde renderer voor je.
@@ -27,6 +27,21 @@ Op een paneel dat al is ingesteld:
 Heeft het dashboard de verkeerde grootte, pas dan **Zoom (%)** aan, een geavanceerde instelling die standaard op 100% staat, of zie [Beeldschermgrootte](/nl/manage/display-sizing/).
 
 Wil je dat het paneel terugkeert naar het hoofddashboard als niemand het aanraakt, stel dan **Terug naar startdashboard bij inactiviteit (min)** in op de kaart **Ingebouwde renderer**. Met `0` schakel je dit uit. Met **Startdashboard** op de kaart **Dashboard** kies je waarnaar het paneel terugkeert.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Een zelfgemaakte pagina weergeven
+
+Een paneel kan je eigen webpagina weergeven in een gewoon Home Assistant-dashboard. Hiervoor gebruik je de ingebouwde kaart **Webpagina** van Home Assistant. Je hoeft niets extra's te installeren.
+
+1. Plaats de pagina in de map `www` van je Home Assistant-configuratie, bijvoorbeeld als `www/hallway.html`. Als je de map moest aanmaken, start je Home Assistant opnieuw op.
+2. Voeg in Home Assistant een weergave toe aan een dashboard en stel de **Indeling** in op **Paneel (één kaart)**.
+3. Voeg hieraan een kaart **Webpagina** toe met het adres `/local/hallway.html`.
+4. Kies op de configuratiepagina van het paneel dat dashboard onder **Startdashboard**.
+
+De pagina vult het dashboard onder de bovenbalk van Home Assistant en [paneelmeldingen](/nl/manage/notifications/) verschijnen er nog steeds overheen.
+
+Iedereen die je Home Assistant kan bereiken, kan bestanden in `www` openen zonder in te loggen. Zet dus geen wachtwoorden of toegangstokens op de pagina. Als de pagina via het dashboard Home Assistant-entiteiten uitleest en het [entiteitsfilter](#entity-filter) is ingeschakeld, zet die entiteiten dan vast.
 
 <a id="entity-filter"></a>
 

@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10.1 吋，1920 × 1200
 support: 完整支援
-root: '視韌體而定。已在 2.6.8-beta.33 上驗證，使用 root 輔助程式可完整控制硬體。'
-webview_ships_with: '受測的 2.6.8-beta.33 版本內建 Chromium 83'
+root: '視韌體而定。已在 2.6.8-beta.33 上驗證可透過 root 輔助程式完整控制硬體。據使用者回報，3.6.023 沒有 root 權限，應用程式仍可執行。'
+webview_ships_with: '經測試的 2.6.8-beta.33 搭載 Chromium 83，3.6.023 則搭載 141.0.7390.111（使用者回報）'
 webview_can_reach: '已在 2.6.8-beta.33 上使用 root 權限替換 WebView，再以相同簽署者的版本更新，確認可使用 Chromium 156.0.8078.47。尚未確定版本上限。'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 開始前，請先查看面板的韌體版本。以下步驟已在執行 `2.6.8-beta.33` 且[已取得 root 權限](/zh-hant/hardware/guides/root-access/)的 Android 11 裝置上測試過。
@@ -36,7 +36,9 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 2. [替換 WebView](#webview-update-this-first)。這是用來顯示儀表板的瀏覽器引擎。原廠版本太舊，無法顯示目前的 Home Assistant 儀表板。
 3. [安裝面板應用程式](/zh-hant/install/installing-ha-paneld/)。
 
-如果是其他版本，請先閱讀[韌體與 root 權限](#firmware-and-root-access)。較新的版本可能無法取得 root 權限，而替換 WebView 需要此權限。
+韌體 `3.6.023` 的 WebView 版本夠新，無需 root 權限，但面板會拒絕透過 ADB 傳送的應用程式。請改用[面板的「檔案」應用程式安裝](#install-on-firmware-36023)。
+
+若使用其他版本，請先閱讀[韌體與 root 權限](#firmware-and-root-access)。該版本可能沒有 root 權限，而更新 WebView 的步驟需要此權限。
 
 不打算取得 root 權限嗎？購買或安裝前，請先查看[沒有 root 權限時可用的功能](#using-panel-assistant-without-root)。
 
@@ -104,7 +106,7 @@ adb push persist-adb.sh /data/local/tmp/ && adb shell su 0 sh /data/local/tmp/pe
 
 ## WebView：請先更新
 
-`2.6.8-beta.33` 原廠內建的 WebView 是 **Chrome 83**。以下步驟會將它替換為 **LineageOS System WebView 150**，需要 root 權限。目前尚未驗證任何不需要 root 權限的替換方法，Panel Assistant 也無法代你完成首次替換。
+`2.6.8-beta.33` 內建的 WebView 是 **Chrome 83**。以下步驟會將其替換為 **LineageOS System WebView 150**，需要 root 權限。目前尚未驗證任何無需 root 權限的替換方式，Panel Assistant 也無法代您完成首次替換。韌體 `3.6.023` 無需執行這些步驟，據使用者回報，該版本內建 WebView 141。
 
 第一次直接執行 `adb install -r` 會失敗，並顯示 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`。`com.google.android.webview` 版本雖可安裝，但系統始終不會選用它。
 
@@ -206,6 +208,7 @@ adb -s $IP reboot
 | `2.9.604`       | [原廠更新](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222)移除了 `su`、停用了 `adb root`，並還原為較舊的原廠 WebView。使用 Magisk 的結果不一，有人[恢復了 root 權限](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346)，也有人[在第二次開機時失去 root 權限](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250)。 |
 | `3.0.605`       | [一位 TPA10-M3 使用者](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355)回報，系統沒有 `su`，拒絕執行 `adb disable-verity`，且 WebView 簽章不符。                                                                                                                                                                                                                                    |
 | 其他 `3.x` 版本 | [一位 TPA10-M2A 使用者](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464)回報，ADB 密碼有效，但無法取得 root 權限。                                                                                                                                                                                                                                                                  |
+| `3.6.023`       | [兩位 TPA10-M2E 使用者](https://github.com/panel-assistant/android/issues/249)回報，該版本沒有 root 權限，搭載 WebView 141.0.7390.111，透過 ADB 安裝時會出現 `SHELL Not Allowed` 錯誤。可[透過「檔案」應用程式安裝](#install-on-firmware-36023)。                                                                                                                                                                     |
 
 如果你需要 root 權限或替換後的 WebView，除非能確認更新後仍會保留，否則請[略過原廠更新](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540)。
 
@@ -213,24 +216,65 @@ adb -s $IP reboot
 
 一家供應商將 TPA10-M2E 和 TPA10-M2U 列為[相容於大樓對講系統](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007)。一位使用者回報，面板隨附的視訊對講機[在更換韌體或重設後便無法使用](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695)。
 
+<a id="install-on-firmware-36023"></a>
+
+### 在韌體 3.6.023 上安裝
+
+此韌體會拒絕所有透過 ADB 傳送的應用程式，並顯示 `SHELL Not Allowed` 錯誤。仍可透過面板內建的「檔案」應用程式安裝，無需 root 權限。spsneo 發現了這個方法，Jonnyboyraver 則用此方法安裝了 Panel Assistant 1.0.11，兩人各自使用自己的 TPA10-M2E（[android #249](https://github.com/panel-assistant/android/issues/249)）。我們尚未親自測試。
+
+您需要一台已安裝 [`adb`](/zh-hant/hardware/tools/) 的電腦和一條 USB 傳輸線。[spsneo 的指南](https://diy.spsneo.com/tpa10-home-assistant/)說明如何在此韌體上啟用 ADB，並提供所需密碼。
+
+1. 從[最新版本](https://github.com/panel-assistant/android/releases/latest)下載面板應用程式的 `.apk` 檔，並重新命名為 `panel-assistant.apk`。
+2. 喚醒面板，將檔案複製到面板，允許「檔案」應用程式安裝應用程式，然後開啟「檔案」：
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. 在面板上依序輕觸 **☰**、**TPA10**、**Download** 資料夾、該檔案、**安裝**，最後輕觸**開啟**。請勿使用 **Downloads** 捷徑，在該處輕觸檔案不會有反應。若找不到 **TPA10**，請輕觸 **⋮**，再輕觸**顯示內部儲存空間**。
+4. 授予應用程式所需的權限，包括自行安裝更新：
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. 在面板的 Android 設定中，允許應用程式**顯示在其他應用程式上層**，讓螢幕能完全變黑。啟用其無障礙服務，以便使用側邊按鈕。
+6. 最後，刪除複製的檔案，並撤銷「檔案」應用程式的安裝權限。此步驟由我們補充，並非來自使用者回報：
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. 在 Home Assistant 中[新增面板](/zh-hant/install/installing-ha-paneld/#over-the-network)。
+
+之後更新時，應該只需在面板上輕觸一次。目前尚無人在此韌體上回報更新經驗，請[告訴我們您的更新情況](https://github.com/panel-assistant/android/issues/249)。
+
+據 Jonnyboyraver 回報，螢幕開關與亮度調整、四個側邊按鈕、接近感測、光照強度感測及相機快照均可正常使用。應用程式無法在此韌體上控制 LED 或按鈕背光。按下側邊按鈕時，Tuya 韌體仍會變更亮度和音量。完全斷電後重新開機，儀表板會自動恢復顯示。
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### 在沒有 root 權限的情況下使用 Panel Assistant
 
-韌體必須允許安裝應用程式。
+韌體必須允許安裝應用程式，或像 [`3.6.023`](#install-on-firmware-36023) 一樣，允許透過「檔案」應用程式安裝。
 
-**儀表板：** 受測的原廠 WebView [版本太舊，無法顯示目前的儀表板](/zh-hant/hardware/guides/home-assistant-frontend-floor/)，且尚未驗證任何不需要 root 權限的替換方法。下表列出其他功能。較新的韌體版本可能無法提供下列所有感測器或權限。
+**儀表板：**`2.6.8-beta.33` 內建的 WebView [版本太舊，無法支援目前的儀表板](/zh-hant/hardware/guides/home-assistant-frontend-floor/)，目前尚未驗證任何無需 root 權限的替換方式。據使用者回報，`3.6.023` 內建的版本夠新。其餘功能詳見下表。較新的韌體版本可能無法提供下列所有感測器或權限。
 
-| 功能                                              | 沒有 root 權限時         |
-| ------------------------------------------------- | ------------------------ |
-| 距離感測與環境光                                  | 可用                     |
-| 室溫與濕度                                        | 面板應用程式 1.1 起可用  |
-| 螢幕亮度                                          | 需要**修改系統設定**權限 |
-| 四個側邊按鈕與返回功能                            | 需要開啟無障礙功能       |
-| 攝影機與麥克風                                    | 需要 Android 權限        |
-| 完全關閉螢幕                                      | 只能調暗                 |
-| RGB LED 與按鈕背光                                | 需要 root 輔助程式       |
-| Home Assistant 中的橘色開關事件（`KEYCODE_MUTE`） | 需要 root 輔助程式       |
+| 功能                                              | 沒有 root 權限時                                                             |
+| ------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 距離感測與環境光                                  | 可用                                                                         |
+| 室溫與濕度                                        | 面板應用程式 1.1 起可用                                                      |
+| 螢幕亮度                                          | 需要**修改系統設定**權限                                                     |
+| 四個側邊按鈕與返回功能                            | 需要開啟無障礙功能                                                           |
+| 攝影機與麥克風                                    | 需要 Android 權限                                                            |
+| 完全關閉螢幕                                      | 需要**顯示在其他應用程式上層**權限（`3.6.023` 使用者回報），否則只能調暗螢幕 |
+| RGB LED 與按鈕背光                                | 需要 root 輔助程式                                                           |
+| Home Assistant 中的橘色開關事件（`KEYCODE_MUTE`） | 需要 root 輔助程式                                                           |
 
 root 輔助程式是 [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md)，一個以 root 權限執行的小型服務。
 

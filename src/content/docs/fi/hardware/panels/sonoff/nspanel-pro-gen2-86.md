@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 tuumaa, 480 × 480
 support: Vain omistajan raportti
 root: Kyllä, userdebug-koontiversio, jossa on su (omistajan raportti)
-webview_ships_with: '131.0.6778.200 omistajan kahdessa laitteessa. Ei ole varmistettu, onko tämä tehdasversio.'
-webview_can_reach: 'Tämän mallin osalta ei ole varmistettu'
+webview_ships_with: '131.0.6778.200 laiteohjelmistossa 4.10.0 (yhden omistajan ilmoitus)'
+webview_can_reach: '155.0.8059.39 adb install -komennolla asennettuna (yhden omistajan ilmoitus)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ EU:n 86 mm:n seinärasiaan tarkoitettua mallia myydään nimellä NSPanel Pro Ge
 
 fxsml raportoi [android-tiketissä #227](https://github.com/panel-assistant/android/issues/227) seuraavat tiedot kahdesta laitteesta.
 
-|                                                                 | Gen2 86 (molemmat laitteet)                                                                                               |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Laiteohjelmisto                                                 | Toisessa `ns_relay_4.6.0`, toisessa `ns_relay_4.7.0`                                                                      |
-| Tuote                                                           | `PX30_Android11`                                                                                                          |
-| Valo ja lähestymistunnistus                                     | `2-0048`: `ls_stk3acx` ja `ps_stk3acx` (Sensortek)                                                                        |
-| Kosketus                                                        | `1-002e`: `chsc_cap_touch`                                                                                                |
-| Lähestymissignaali                                              | Androidin anturista binääriarvo 0 tai 1, tiedostosta `/sys/class/st_psensor/psensor_value` useita arvoja saava raaka-arvo |
-| [Järjestelmän WebView](/fi/hardware/guides/update-the-webview/) | 131.0.6778.200 asennettuna. Ei ole varmistettu, oliko versio esiasennettu vai päivitetty                                  |
+|                                                           | Gen2 86 (molemmat laitteet)                                                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Laiteohjelmisto                                           | Toisessa `ns_relay_4.6.0`, toisessa `ns_relay_4.7.0`                                                                      |
+| Tuote                                                     | `PX30_Android11`                                                                                                          |
+| Valo ja lähestymistunnistus                               | `2-0048`: `ls_stk3acx` ja `ps_stk3acx` (Sensortek)                                                                        |
+| Kosketus                                                  | `1-002e`: `chsc_cap_touch`                                                                                                |
+| Lähestymissignaali                                        | Androidin anturista binääriarvo 0 tai 1, tiedostosta `/sys/class/st_psensor/psensor_value` useita arvoja saava raaka-arvo |
+| [System WebView](/fi/hardware/guides/update-the-webview/) | 131.0.6778.200 asennettuna                                                                                                |
 
 Lähestymisanturin lepoarvo vaihtelee laitteiden välillä, joten vain muutos lepoarvosta on olennainen.
+
+Toinen omistaja, pete1, [kertoo eWeLink-foorumilla](https://forum.ewelink.cc/t/209666), että laiteohjelmistossa `4.10.0` on valmiina WebView 131.0.6778.200. Hän korvasi sen versiolla 155.0.8059.39 komennolla `adb install`, minkä jälkeen Home Assistant -sovellus lakkasi kaatumasta.

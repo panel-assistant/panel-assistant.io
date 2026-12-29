@@ -4,7 +4,7 @@ description: Caractéristiques techniques, rapports de propriétaires et limites
 sidebar:
   label: Vue d’ensemble
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Ouvrez la fiche de votre panneau dans le [tableau ci-dessous](#panels). Vérifiez les exigences relatives à son micrologiciel avant l’installation.
 
 - **Sonoff NSPanel Pro :** certains micrologiciels masquent le réglage de débogage Android nécessaire à l’installation. [Activer le débogage](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10 :** avec le micrologiciel `2.6.8-beta.33` testé, le WebView d’origine (le moteur de navigation d’Android) est trop ancien pour un tableau de bord actuel. [Le mettre à jour manuellement](/fr/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10 :** sur le firmware `2.6.8-beta.33` testé, la WebView d’origine (le moteur de navigation d’Android) est trop ancienne pour un tableau de bord actuel. [Mettez-la à jour manuellement](/fr/hardware/panels/tuya/tpa10/#webview-update-this-first). Le firmware `3.6.023` en intègre une plus récente, mais [l’application doit être installée directement sur le panneau](/fr/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (selon des propriétaires).
 - **Votre panneau ne figure pas dans le tableau ?** Il reste pris en charge s’il [remplit les conditions requises](/fr/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

@@ -1,5 +1,5 @@
 ---
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 title: Sonoff NSPanel Pro Gen2 86
 description: Sonoff NSPanel Pro Gen2 86 的硬件资料。这款配有两个继电器的 NSPanel Pro 与 86P 使用相同的 Rockchip 平台和固件系列。
 vendor: Sonoff
@@ -8,8 +8,8 @@ soc: Rockchip RK3326-S
 android: '11'
 screen: 3.95 英寸，480 × 480
 support: 仅有设备所有者报告
-root: 有，带 su 的 userdebug 构建（设备所有者报告）
-webview_ships_with: '一位设备所有者的两台设备安装的是 131.0.6778.200，尚未确认是否为出厂版本'
+root: '固件 4.10.0 上的版本为 131.0.6778.200（一位设备用户反馈）'
+webview_ships_with: '使用 adb install 安装后的版本为 155.0.8059.39（一位设备用户反馈）'
 webview_can_reach: '本型号尚未确认'
 evidence: [firmware, documented, platform]
 ownerReports:
@@ -93,13 +93,15 @@ sidebar:
 
 fxsml 在 [android #227](https://github.com/panel-assistant/android/issues/227) 中报告了两台设备的以下情况。
 
-|                                                              | Gen2 86（两台设备）                                                                           |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| 固件                                                         | 一台为 `ns_relay_4.6.0`，另一台为 `ns_relay_4.7.0`                                            |
-| 产品标识                                                     | `PX30_Android11`                                                                              |
-| 光照和接近感应                                               | `2-0048`：`ls_stk3acx` 和 `ps_stk3acx`（Sensortek）                                           |
-| 触控                                                         | `1-002e`：`chsc_cap_touch`                                                                    |
-| 接近信号                                                     | Android 传感器仅返回 0 或 1，`/sys/class/st_psensor/psensor_value` 中的原始值在一定范围内变化 |
-| [系统 WebView](/zh-hans/hardware/guides/update-the-webview/) | 已安装 131.0.6778.200，尚未确认是出厂版本还是更新后的版本                                     |
+|                                                                | Gen2 86（两台设备）                                                                           |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 固件                                                           | 一台为 `ns_relay_4.6.0`，另一台为 `ns_relay_4.7.0`                                            |
+| 产品标识                                                       | `PX30_Android11`                                                                              |
+| 光照和接近感应                                                 | `2-0048`：`ls_stk3acx` 和 `ps_stk3acx`（Sensortek）                                           |
+| 触控                                                           | `1-002e`：`chsc_cap_touch`                                                                    |
+| 接近信号                                                       | Android 传感器仅返回 0 或 1，`/sys/class/st_psensor/psensor_value` 中的原始值在一定范围内变化 |
+| [System WebView](/zh-hans/hardware/guides/update-the-webview/) | 已安装 131.0.6778.200                                                                         |
 
 两台设备的接近感应静止基线不同，因此只需关注相对于静止基线的变化。
+
+另一位设备用户 pete1 [在 eWeLink 论坛上反馈](https://forum.ewelink.cc/t/209666)，固件 `4.10.0` 自带 WebView 131.0.6778.200。使用 `adb install` 将其替换为 155.0.8059.39 后，Home Assistant 应用不再崩溃。

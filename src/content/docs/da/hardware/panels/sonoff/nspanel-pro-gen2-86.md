@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 tommer, 480 × 480
 support: Kun ejerrapport
 root: Ja, userdebug-build med su (ejerrapport)
-webview_ships_with: '131.0.6778.200 på to enheder hos en ejer. Det er ikke fastslået, om versionen var fabriksinstalleret.'
-webview_can_reach: 'Ikke fastslået for denne model'
+webview_ships_with: '131.0.6778.200 på firmware 4.10.0 (ifølge én ejer)'
+webview_can_reach: '155.0.8059.39 med adb install (ifølge én ejer)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Sælges til EU-vægdåser på 86 mm som NSPanel Pro Gen2 i sort (NSPanel86PB-Rel
 
 I [android #227](https://github.com/panel-assistant/android/issues/227) rapporterede fxsml disse oplysninger fra to enheder.
 
-|                                                              | Gen2 86 (begge enheder)                                                                                           |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                     | `ns_relay_4.6.0` på den ene, `ns_relay_4.7.0` på den anden                                                        |
-| Produkt                                                      | `PX30_Android11`                                                                                                  |
-| Lys og nærhed                                                | `2-0048`: `ls_stk3acx` og `ps_stk3acx` (Sensortek)                                                                |
-| Berøring                                                     | `1-002e`: `chsc_cap_touch`                                                                                        |
-| Nærhedssignal                                                | Binært 0 eller 1 via Android-sensoren. Råværdi med flere niveauer i `/sys/class/st_psensor/psensor_value`         |
-| [Systemets WebView](/da/hardware/guides/update-the-webview/) | 131.0.6778.200 er installeret. Det er ikke fastslået, om versionen var fabriksinstalleret eller er en opdatering. |
+|                                                           | Gen2 86 (begge enheder)                                                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Firmware                                                  | `ns_relay_4.6.0` på den ene, `ns_relay_4.7.0` på den anden                                                |
+| Produkt                                                   | `PX30_Android11`                                                                                          |
+| Lys og nærhed                                             | `2-0048`: `ls_stk3acx` og `ps_stk3acx` (Sensortek)                                                        |
+| Berøring                                                  | `1-002e`: `chsc_cap_touch`                                                                                |
+| Nærhedssignal                                             | Binært 0 eller 1 via Android-sensoren. Råværdi med flere niveauer i `/sys/class/st_psensor/psensor_value` |
+| [System WebView](/da/hardware/guides/update-the-webview/) | 131.0.6778.200 installeret                                                                                |
 
 Nærhedssensorens hvileværdi varierer fra enhed til enhed. Derfor er det kun ændringen fra hvileværdien, der betyder noget.
+
+En anden ejer, pete1, [oplyser på eWeLink-forummet](https://forum.ewelink.cc/t/209666), at firmware `4.10.0` leveres med WebView 131.0.6778.200. Ejeren erstattede den med 155.0.8059.39 via `adb install`, hvorefter Home Assistant-appen holdt op med at gå ned.

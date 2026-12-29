@@ -4,7 +4,7 @@ description: Sådan får du adgang til adb og root på hvert af de dokumenterede
 sidebar:
   label: Adgang til adb og root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Du kan installere og køre panelappen uden root. Med root får du fuld kontrol over Android, hvilket almindelige apps ikke har. Hvis du vil bruge [ekstrafunktioner, der kræver root](#what-root-is-for), skal du gennemgå tjeklisten nedenfor og derefter følge vejledningen på [siden for dit panel](#routes-by-panel).
@@ -29,7 +29,7 @@ Sørg for, at adb fungerer stabilt, før du deaktiverer producentens startskærm
 ## Metoder for hvert panel
 
 - **[Sonoff NSPanel Pro](/da/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Ingen adgangskode til adb. `userdebug`-versionen tillader `adb root`. Adgangen til udviklertilstand afhænger af eWeLink-firmwaren.
-- **[Tuya TPA10](/da/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb er beskyttet med en adgangskode. På den testede version `2.6.8-beta.33` skal du bruge panelets egen diagnoseapp via USB. Root (`su`) findes allerede. Ejere rapporterer, at `su` mangler i `2.9.604` og `3.0.605`.
+- **[Tuya TPA10](/da/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb er beskyttet med adgangskode. På den testede version `2.6.8-beta.33` skal du bruge panelets egen diagnoseapp via USB. Root (`su`) findes allerede. Ifølge ejere mangler `su` på `2.9.604`, `3.0.605` og `3.6.023`.
 - **[Electron WF1589T](/da/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: `userdebug`-versionen tillader `adb root`. Appen styrer LED'en uden root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/da/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Produktionsversionen til detailsalg har ikke root. Leverandørens `userdebug`-version har root.
 - **[SMT156](/da/hardware/panels/electron/smt156/)**: Den rapporterede installation har ingen `su`, som apps kan bruge. `adb root` via USB, producentens teknikertilstand og permanent oplåsning er ikke testet.

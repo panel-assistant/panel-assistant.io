@@ -4,7 +4,7 @@ description: Hardwarespecificaties, eigenaarsrapporten en installatiebeperkingen
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Open de pagina van je paneel via de [onderstaande tabel](#panels). Controleer vóór de installatie welke firmwarevereisten er gelden.
 
 - **Sonoff NSPanel Pro:** sommige firmwareversies verbergen de schakelaar voor Android-foutopsporing. Foutopsporing is nodig voor de installatie. [Schakel foutopsporing in](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** op de geteste firmwareversie `2.6.8-beta.33` is de meegeleverde WebView (de browserengine van Android) te oud voor een actueel dashboard. [Werk WebView handmatig bij](/nl/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** op de geteste firmware `2.6.8-beta.33` is de standaard-WebView (de browserengine van Android) te oud voor een modern dashboard. [Werk de WebView handmatig bij](/nl/hardware/panels/tuya/tpa10/#webview-update-this-first). Firmware `3.6.023` heeft een nieuwere WebView, maar [de app moet op het paneel zelf worden geïnstalleerd](/nl/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (volgens eigenaren).
 - **Staat je paneel niet in de tabel?** Het wordt toch ondersteund als het [aan de vereisten voldoet](/nl/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

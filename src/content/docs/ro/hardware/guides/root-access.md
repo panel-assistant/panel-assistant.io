@@ -4,7 +4,7 @@ description: Cum obții acces adb și root pe fiecare panou de perete documentat
 sidebar:
   label: Acces adb și root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Aplicația panoului se instalează și rulează fără acces root, adică fără controlul deplin asupra sistemului Android pe care aplicațiile obișnuite nu îl au. Pentru [funcțiile suplimentare care necesită acces root](#what-root-is-for), parcurge verificările de mai jos, apoi urmează instrucțiunile de pe [pagina panoului tău](#routes-by-panel).
@@ -29,7 +29,7 @@ Asigură-te că adb funcționează stabil înainte de a dezactiva ecranul de por
 ## Metode pentru fiecare panou
 
 - **[Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb nu necesită parolă. Versiunea `userdebug` permite `adb root`. Accesul la modul pentru dezvoltatori depinde de firmware-ul eWeLink.
-- **[Tuya TPA10](/ro/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb este protejat prin parolă. Pe versiunea testată `2.6.8-beta.33`, folosește aplicația de diagnosticare a panoului prin USB. Accesul root (`su`) este deja disponibil. Proprietarii raportează că `su` lipsește din versiunile `2.9.604` și `3.0.605`.
+- **[Tuya TPA10](/ro/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb este protejat prin parolă. Pe versiunea testată `2.6.8-beta.33`, folosește aplicația de diagnosticare a panoului prin USB. Accesul root (`su`) este deja disponibil. Proprietarii spun că `su` lipsește pe `2.9.604`, `3.0.605` și `3.6.023`.
 - **[Electron WF1589T](/ro/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: Versiunea `userdebug` permite `adb root`. Aplicația controlează LED-ul fără acces root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/ro/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Versiunea de producție comercializată nu oferă acces root. Versiunea `userdebug` a furnizorului îl oferă.
 - **[SMT156](/ro/hardware/panels/electron/smt156/)**: În instalarea raportată, aplicațiile nu au la dispoziție `su`. Nu s-au testat `adb root` prin USB, modul de inginerie al producătorului și deblocarea persistentă.

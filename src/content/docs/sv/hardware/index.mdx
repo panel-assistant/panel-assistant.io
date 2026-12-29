@@ -4,7 +4,7 @@ description: Hårdvarufakta, ägarrapporter och installationsbegränsningar för
 sidebar:
   label: Översikt
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Öppna sidan för din panel via [tabellen nedan](#panels). Kontrollera firmwarekraven före installationen.
 
 - **Sonoff NSPanel Pro:** vissa firmwareversioner döljer reglaget för Android-felsökning, som behövs för installationen. [Aktivera felsökning](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** i den testade firmwareversionen `2.6.8-beta.33` är den medföljande versionen av WebView (Androids webbläsarmotor) för gammal för en aktuell kontrollpanel. [Uppdatera den manuellt](/sv/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** På den testade firmwareversionen `2.6.8-beta.33` är den förinstallerade WebView-versionen (Androids webbläsarmotor) för gammal för en modern instrumentpanel. [Uppdatera WebView manuellt](/sv/hardware/panels/tuya/tpa10/#webview-update-this-first). Firmware `3.6.023` har en nyare version, men [appen måste installeras direkt på panelen](/sv/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (enligt ägare).
 - **Saknas din panel i tabellen?** Den stöds ändå om den [uppfyller kraven](/sv/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

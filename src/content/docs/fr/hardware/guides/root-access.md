@@ -4,7 +4,7 @@ description: Comment obtenir l’accès adb et root sur chaque panneau mural doc
 sidebar:
   label: Accès adb et root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 L’application du panneau s’installe et fonctionne sans accès root. Cet accès donne un contrôle total sur Android, contrairement aux droits des applications ordinaires. Pour les [fonctions supplémentaires qui nécessitent root](#what-root-is-for), effectuez les vérifications ci-dessous, puis suivez les instructions de la [page de votre panneau](#routes-by-panel).
@@ -29,7 +29,7 @@ Assurez-vous qu’adb fonctionne de façon fiable avant de désactiver l’écra
 ## Méthodes par panneau
 
 - **[Sonoff NSPanel Pro](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access)** : pas de mot de passe adb. La version `userdebug` permet d’utiliser `adb root`. L’accès au mode développeur varie selon le micrologiciel eWeLink.
-- **[Tuya TPA10](/fr/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)** : adb est protégé par un mot de passe. Sur la version `2.6.8-beta.33` testée, utilisez l’application de diagnostic du panneau via USB. L’accès root (`su`) est déjà présent. Des propriétaires signalent l’absence de `su` sur les versions `2.9.604` et `3.0.605`.
+- **[Tuya TPA10](/fr/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)** : adb est protégé par mot de passe. Sur la version `2.6.8-beta.33` testée, utilisez l’application de diagnostic du panneau via USB. L’accès root (`su`) est déjà disponible. Des propriétaires signalent l’absence de `su` sur `2.9.604`, `3.0.605` et `3.6.023`.
 - **[Electron WF1589T](/fr/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)** : la version `userdebug` permet d’utiliser `adb root`. L’application commande la LED sans root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/fr/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)** : la version de production commercialisée ne permet pas l’accès root. La version `userdebug` du fournisseur le permet.
 - **[SMT156](/fr/hardware/panels/electron/smt156/)** : aucun `su` accessible aux applications sur l’installation signalée. `adb root` par USB, le mode d’ingénierie du fabricant et le déverrouillage persistant n’ont pas été testés.

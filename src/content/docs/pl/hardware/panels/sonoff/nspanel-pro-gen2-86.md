@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 cala, 480 × 480
 support: Tylko zgłoszenie właściciela
 root: Tak, kompilacja userdebug z su (zgłoszenie właściciela)
-webview_ships_with: '131.0.6778.200 na dwóch egzemplarzach właściciela; nie ustalono, czy jest to wersja fabryczna'
-webview_can_reach: 'Nie ustalono dla tego modelu'
+webview_ships_with: '131.0.6778.200 w wersji oprogramowania 4.10.0 (według relacji jednego właściciela)'
+webview_can_reach: '155.0.8059.39 po instalacji przez adb install (według relacji jednego właściciela)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Panel do europejskiej puszki ściennej 86 mm jest sprzedawany jako NSPanel Pro G
 
 W [zgłoszeniu android #227](https://github.com/panel-assistant/android/issues/227) fxsml podał poniższe dane z dwóch egzemplarzy.
 
-|                                                              | Gen2 86 (oba egzemplarze)                                                                                               |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Oprogramowanie układowe                                      | `ns_relay_4.6.0` na jednym, `ns_relay_4.7.0` na drugim                                                                  |
-| Produkt                                                      | `PX30_Android11`                                                                                                        |
-| Światło i zbliżenie                                          | `2-0048`: `ls_stk3acx` i `ps_stk3acx` (Sensortek)                                                                       |
-| Dotyk                                                        | `1-002e`: `chsc_cap_touch`                                                                                              |
-| Sygnał zbliżenia                                             | Binarna wartość 0 lub 1 z czujnika Androida. Surowa wartość o szerszym zakresie w `/sys/class/st_psensor/psensor_value` |
-| [Systemowy WebView](/pl/hardware/guides/update-the-webview/) | Zainstalowano 131.0.6778.200. Nie ustalono, czy to wersja fabryczna, czy wynik aktualizacji                             |
+|                                                           | Gen2 86 (oba egzemplarze)                                                                                               |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Oprogramowanie układowe                                   | `ns_relay_4.6.0` na jednym, `ns_relay_4.7.0` na drugim                                                                  |
+| Produkt                                                   | `PX30_Android11`                                                                                                        |
+| Światło i zbliżenie                                       | `2-0048`: `ls_stk3acx` i `ps_stk3acx` (Sensortek)                                                                       |
+| Dotyk                                                     | `1-002e`: `chsc_cap_touch`                                                                                              |
+| Sygnał zbliżenia                                          | Binarna wartość 0 lub 1 z czujnika Androida. Surowa wartość o szerszym zakresie w `/sys/class/st_psensor/psensor_value` |
+| [System WebView](/pl/hardware/guides/update-the-webview/) | Zainstalowana wersja 131.0.6778.200                                                                                     |
 
 Wartość spoczynkowa czujnika zbliżenia różni się między egzemplarzami, więc liczy się tylko zmiana względem wartości spoczynkowej.
+
+Inny właściciel, pete1, [podaje na forum eWeLink](https://forum.ewelink.cc/t/209666), że oprogramowanie `4.10.0` zawiera WebView 131.0.6778.200. Po zastąpieniu go wersją 155.0.8059.39 za pomocą `adb install` aplikacja Home Assistant przestała się nieoczekiwanie zamykać.

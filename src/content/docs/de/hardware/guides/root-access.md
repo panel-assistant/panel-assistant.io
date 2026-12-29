@@ -4,7 +4,7 @@ description: Wie du auf jedem dokumentierten Wandpanel adb- und Root-Zugriff erh
 sidebar:
   label: adb- und Root-Zugriff
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Die Panel-App lässt sich ohne Root installieren und verwenden. Root gibt dir die volle Kontrolle über Android, die gewöhnlichen Apps fehlt. Für die [Zusatzfunktionen, die Root benötigen](#what-root-is-for), prüfe zuerst die folgenden Punkte und folge dann der [Anleitung für dein Panel](#routes-by-panel).
@@ -29,7 +29,7 @@ Sorge dafür, dass adb zuverlässig funktioniert, bevor du den Startbildschirm (
 ## Zugangswege je nach Panel
 
 - **[Sonoff NSPanel Pro](/de/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Kein adb-Passwort. Der `userdebug`-Build erlaubt `adb root`. Der Zugang zum Entwicklermodus variiert je nach eWeLink-Firmware.
-- **[Tuya TPA10](/de/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb ist passwortgeschützt. Nutze beim getesteten Build `2.6.8-beta.33` die integrierte Diagnose-App des Panels über USB. Root (`su`) ist bereits vorhanden. Laut Besitzerberichten fehlt `su` bei `2.9.604` und `3.0.605`.
+- **[Tuya TPA10](/de/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb ist passwortgeschützt. Verwende auf dem getesteten Build `2.6.8-beta.33` die Diagnose-App des Panels über USB. Root (`su`) ist bereits vorhanden. Laut Besitzern fehlt `su` auf `2.9.604`, `3.0.605` und `3.6.023`.
 - **[Electron WF1589T](/de/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: Der `userdebug`-Build erlaubt `adb root`. Die App steuert die LED ohne Root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/de/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Der Produktionsbuild für den Handel bietet keinen Root-Zugriff, der `userdebug`-Build des Lieferanten dagegen schon.
 - **[SMT156](/de/hardware/panels/electron/smt156/)**: Bei der beschriebenen Installation steht Apps kein `su` zur Verfügung. `adb root` über USB, der Engineering-Modus des Herstellers und die dauerhafte Entsperrung wurden nicht getestet.

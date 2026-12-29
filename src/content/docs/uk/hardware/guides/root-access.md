@@ -1,7 +1,7 @@
 ---
 title: Отримання доступу через adb і прав root
 description: Як отримати доступ через adb і права root на кожній із задокументованих настінних панелей і для чого застосунок панелі використовує root.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 sidebar:
   label: Доступ через adb і права root
   order: 1
@@ -29,7 +29,7 @@ sidebar:
 ## Способи для різних панелей
 
 - **[Sonoff NSPanel Pro](/uk/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Пароля adb немає. Збірка `userdebug` дозволяє виконати `adb root`. Доступ до режиму розробника залежить від прошивки eWeLink.
-- **[Tuya TPA10](/uk/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb захищено паролем. На перевіреній збірці `2.6.8-beta.33` скористайтеся вбудованим діагностичним застосунком панелі через USB. Права root (`su`) уже доступні. Власники повідомляють, що на `2.9.604` і `3.0.605` немає `su`.
+- **[Tuya TPA10](/uk/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb захищено паролем. На перевіреній збірці `2.6.8-beta.33` скористайтеся вбудованим діагностичним застосунком панелі через USB. Права root (`su`) уже доступні. За повідомленнями власників, у `2.9.604`, `3.0.605` і `3.6.023` немає `su`.
 - **[Electron WF1589T](/uk/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: Збірка `userdebug` дозволяє виконати `adb root`. Застосунок керує світлодіодом без root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/uk/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: У серійній збірці для роздрібного продажу немає root, а в збірці `userdebug` від постачальника він є.
 - **[SMT156](/uk/hardware/panels/electron/smt156/)**: За наявними даними, в описаній інсталяції немає `su`, яким могли б скористатися застосунки. Команду `adb root` через USB, інженерний режим виробника та постійне розблокування не перевірено.

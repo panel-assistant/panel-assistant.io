@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 Zoll, 1920 × 1200
 support: Vollständig
-root: 'Firmwareabhängig. Die vollständige Hardwaresteuerung mit dem Root-Hilfsdaemon wurde unter 2.6.8-beta.33 bestätigt.'
-webview_ships_with: 'Chromium 83 im getesteten Build 2.6.8-beta.33'
+root: 'Firmwareabhängig. Die vollständige Hardwaresteuerung wurde mit dem Root-Helfer auf 2.6.8-beta.33 bestätigt. Laut Besitzern gibt es auf 3.6.023 keinen Root-Zugriff. Die App läuft dort auch ohne ihn.'
+webview_ships_with: 'Chromium 83 auf dem getesteten Build 2.6.8-beta.33, 141.0.7390.111 auf 3.6.023 (Besitzerbericht)'
 webview_can_reach: 'Chromium 156.0.8078.47 unter 2.6.8-beta.33 nach einem Austausch mit Root und einem Update mit demselben Signaturschlüssel bestätigt. Eine endgültige Obergrenze ist nicht bekannt.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Prüfe zuerst die Firmwareversion des Panels. Diese Schritte wurden auf einem [gerooteten](/de/hardware/guides/root-access/) Gerät mit Android 11 und `2.6.8-beta.33` getestet.
@@ -36,7 +36,9 @@ Prüfe zuerst die Firmwareversion des Panels. Diese Schritte wurden auf einem [g
 2. [Ersetze WebView](#webview-update-this-first), die Browser-Engine, die dein Dashboard darstellt. Die vorinstallierte Version ist zu alt für ein aktuelles Home Assistant-Dashboard.
 3. [Installiere die Panel-App](/de/install/installing-ha-paneld/).
 
-Lies bei allen anderen Builds zuerst [Firmware und Root-Zugriff](#firmware-and-root-access). Neuere Builds bieten möglicherweise keinen Root-Zugriff. Für die WebView-Schritte brauchst du ihn.
+Auf Firmware `3.6.023` ist die WebView aktuell genug und du brauchst keinen Root-Zugriff. Das Panel lehnt jedoch über ADB übertragene Apps ab. [Installiere die App stattdessen über die Dateien-App des Panels](#install-on-firmware-36023).
+
+Lies bei allen anderen Builds zuerst [Firmware und Root-Zugriff](#firmware-and-root-access). Möglicherweise fehlt der Root-Zugriff, den du für die WebView-Schritte brauchst.
 
 Du möchtest das Panel nicht rooten? Prüfe vor dem Kauf oder der Installation, [was ohne Root funktioniert](#using-panel-assistant-without-root).
 
@@ -104,7 +106,7 @@ Wenn ADB noch funktioniert, kannst du mit `pm enable` [ein deaktiviertes Paket w
 
 ## WebView: zuerst aktualisieren
 
-Das vorinstallierte WebView unter `2.6.8-beta.33` ist **Chrome 83**. Die folgenden Schritte ersetzen es durch **LineageOS System WebView 150** und erfordern Root. Ein Austausch ohne Root wurde bisher nicht bestätigt. Panel Assistant kann diesen ersten Austausch nicht für dich vornehmen.
+Die vorinstallierte WebView auf `2.6.8-beta.33` ist **Chrome 83**. Mit diesen Schritten ersetzt du sie durch **LineageOS System WebView 150**. Dafür brauchst du Root-Zugriff. Ein Austausch ohne Root-Zugriff wurde bisher nicht bestätigt. Panel Assistant kann diesen ersten Austausch nicht für dich übernehmen. Auf Firmware `3.6.023` entfallen diese Schritte. Laut Besitzern ist dort WebView 141 vorinstalliert.
 
 Ein einfaches `adb install -r` scheitert beim ersten Mal mit `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Ein Build von `com.google.android.webview` lässt sich installieren, wird aber nie ausgewählt.
 
@@ -206,6 +208,7 @@ Für dieses Panel wurden keine Firmware-Versionshinweise des Herstellers gefunde
 | `2.9.604`       | [Das Hersteller-Update](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) entfernte `su`, deaktivierte `adb root` und stellte das ältere, vorinstallierte WebView wieder her. Die Ergebnisse mit Magisk fallen unterschiedlich aus. [Root wiederhergestellt](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [Root beim zweiten Start verloren](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`       | [Ein Besitzer eines TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) berichtet, dass `su` fehlt, `adb disable-verity` abgelehnt wird und die WebView-Signaturen nicht übereinstimmen.                                                                                                                                                                                                                                                                        |
 | Andere `3.x`    | [Ein Besitzer eines TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) berichtet, dass das ADB-Passwort funktionierte, aber keinen Root-Zugriff ermöglichte.                                                                                                                                                                                                                                                                                                  |
+| `3.6.023`       | [Zwei Besitzer eines TPA10-M2E](https://github.com/panel-assistant/android/issues/249) berichten, dass es keinen Root-Zugriff gibt, WebView 141.0.7390.111 installiert ist und ADB-Installationen mit `SHELL Not Allowed` fehlschlagen. Die App [lässt sich über die Dateien-App installieren](#install-on-firmware-36023).                                                                                                                                                                              |
 
 Wenn du auf Root oder ein ausgetauschtes WebView angewiesen bist, [überspringe das Hersteller-Update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540), sofern du nicht bestätigen kannst, dass beides erhalten bleibt.
 
@@ -213,24 +216,65 @@ Lies vor einem Firmwarewechsel die [Hinweise zur Sicherung und Wiederherstellung
 
 Ein Anbieter führt das TPA10-M2E und das TPA10-M2U als [kompatibel mit Gebäudesprechanlagen](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Ein Besitzer berichtet, dass die mit seinem Panel gelieferte Videosprechanlage [nach einem Firmwarewechsel oder Zurücksetzen nicht mehr funktioniert](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Installation auf Firmware 3.6.023
+
+Diese Firmware lehnt jede über ADB übertragene App mit der Fehlermeldung `SHELL Not Allowed` ab. Über die Dateien-App des Panels lassen sich Apps trotzdem ohne Root-Zugriff installieren. spsneo hat diesen Weg entdeckt und Jonnyboyraver hat damit Panel Assistant 1.0.11 installiert, jeweils auf dem eigenen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Wir haben das selbst noch nicht getestet.
+
+Du brauchst einen Computer mit [`adb`](/de/hardware/tools/) und ein USB-Kabel. [Die Anleitung von spsneo](https://diy.spsneo.com/tpa10-home-assistant/) zeigt, wie du ADB auf dieser Firmware aktivierst, und nennt auch das Passwort.
+
+1. Lade die `.apk` der Panel-App aus der [neuesten Version](https://github.com/panel-assistant/android/releases/latest) herunter und benenne sie in `panel-assistant.apk` um.
+2. Wecke das Panel auf, kopiere die Datei darauf, erlaube der Dateien-App die Installation von Apps und öffne dann die Dateien-App:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. Tippe auf dem Panel auf **☰**, **TPA10**, **Download**, dann auf die Datei, auf **Installieren** und schließlich auf **Öffnen**. Verwende nicht die Verknüpfung **Downloads**. Dort passiert nichts, wenn du auf die Datei tippst. Falls **TPA10** fehlt, tippe auf **⋮** und dann auf **Internen Speicher anzeigen**.
+4. Erteile der App die nötigen Berechtigungen, auch für die Installation eigener Updates:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. Erteile der App in den Android-Einstellungen des Panels die Berechtigung **Über anderen Apps einblenden**, damit der Bildschirm vollständig schwarz werden kann. Aktiviere für die Seitentasten den Bedienungshilfedienst der App.
+6. Lösche zum Aufräumen die Kopie und entziehe der Dateien-App die Berechtigung wieder. Diesen Schritt haben wir selbst ergänzt. Er stammt nicht aus den Berichten der Besitzer:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Füge das Panel](/de/install/installing-ha-paneld/#over-the-network) in Home Assistant hinzu.
+
+Für Updates sollte dann ein Tippen auf dem Panel genügen. Bisher hat noch niemand über ein Update auf dieser Firmware berichtet. Bitte [teile uns mit, wie es bei dir läuft](https://github.com/panel-assistant/android/issues/249).
+
+Laut Jonnyboyraver funktionieren das Ein- und Ausschalten des Bildschirms, die Helligkeitsregelung, die vier Seitentasten, die Näherungserkennung, die Lichtmessung und Kamera-Schnappschüsse. Die App kann dort weder die LED noch die Tastenbeleuchtung steuern. Die Tuya-Firmware ändert beim Drücken einer Seitentaste weiterhin Helligkeit und Lautstärke. Nach einer vollständigen Trennung vom Stromnetz erschien das Dashboard von selbst wieder.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Panel Assistant ohne Root verwenden
 
-Die Firmware muss die Installation von Apps erlauben.
+Die Firmware muss die Installation von Apps erlauben oder sie wie bei [`3.6.023`](#install-on-firmware-36023) über die Dateien-App zulassen.
 
-**Das Dashboard:** Das getestete, vorinstallierte WebView ist [zu alt für ein aktuelles Dashboard](/de/hardware/guides/home-assistant-frontend-floor/). Ein Austausch ohne Root wurde bisher nicht bestätigt. Die Tabelle zeigt alle übrigen Funktionen. Bei neueren Builds sind möglicherweise nicht alle unten aufgeführten Sensoren oder Berechtigungen verfügbar.
+**Das Dashboard:** Die vorinstallierte WebView auf `2.6.8-beta.33` ist [zu alt für ein aktuelles Dashboard](/de/hardware/guides/home-assistant-frontend-floor/). Ein Austausch ohne Root-Zugriff wurde bisher nicht bestätigt. Laut Besitzern ist die WebView auf `3.6.023` aktuell genug. Die Tabelle deckt alles Weitere ab. Auf neueren Builds sind möglicherweise nicht alle unten aufgeführten Sensoren oder Berechtigungen verfügbar.
 
-| Funktion                                                                 | Ohne Root                                                 |
-| ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Näherung und Umgebungslicht                                              | Funktioniert                                              |
-| Raumtemperatur und Raumluftfeuchtigkeit                                  | Funktioniert ab Version 1.1 der Panel-App                 |
-| Bildschirmhelligkeit                                                     | Erfordert die Berechtigung **Systemeinstellungen ändern** |
-| Vier seitliche Tasten und Zurück                                         | Bedienungshilfen müssen aktiviert sein                    |
-| Kamera und Mikrofone                                                     | Erfordern Android-Berechtigungen                          |
-| Bildschirm vollständig ausschalten                                       | Nur Dimmen möglich                                        |
-| RGB-LED und Tastenbeleuchtung                                            | Erfordern den Root-Hilfsdaemon                            |
-| Ereignis des orangefarbenen Schalters (`KEYCODE_MUTE`) in Home Assistant | Erfordert den Root-Hilfsdaemon                            |
+| Funktion                                                                 | Ohne Root                                                                                                        |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Näherung und Umgebungslicht                                              | Funktioniert                                                                                                     |
+| Raumtemperatur und Raumluftfeuchtigkeit                                  | Funktioniert ab Version 1.1 der Panel-App                                                                        |
+| Bildschirmhelligkeit                                                     | Erfordert die Berechtigung **Systemeinstellungen ändern**                                                        |
+| Vier seitliche Tasten und Zurück                                         | Bedienungshilfen müssen aktiviert sein                                                                           |
+| Kamera und Mikrofone                                                     | Erfordern Android-Berechtigungen                                                                                 |
+| Bildschirm vollständig ausschalten                                       | Erfordert **Über anderen Apps einblenden** (Besitzerbericht zu `3.6.023`), sonst wird der Bildschirm nur gedimmt |
+| RGB-LED und Tastenbeleuchtung                                            | Erfordern den Root-Hilfsdaemon                                                                                   |
+| Ereignis des orangefarbenen Schalters (`KEYCODE_MUTE`) in Home Assistant | Erfordert den Root-Hilfsdaemon                                                                                   |
 
 Der Root-Hilfsdaemon ist [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), ein kleiner Dienst, der als Root läuft.
 

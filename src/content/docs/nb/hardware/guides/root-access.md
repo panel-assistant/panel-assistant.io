@@ -4,7 +4,7 @@ description: Se hvordan du får tilgang til adb og root på hvert av de dokument
 sidebar:
   label: Tilgang til adb og root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Panelappen kan installeres og kjøres uten root, som gir full kontroll over Android. Vanlige apper har ikke slik kontroll. Hvis du vil bruke [ekstrafunksjonene som krever root](#what-root-is-for), går du gjennom sjekklisten nedenfor og følger deretter veiledningen på [siden for panelet ditt](#routes-by-panel).
@@ -29,7 +29,7 @@ Sørg for at adb fungerer stabilt før du deaktiverer produsentens startskjerm (
 ## Fremgangsmåte for hvert panel
 
 - **[Sonoff NSPanel Pro](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb krever ikke passord. `userdebug`-versjonen tillater `adb root`. Tilgangen til utviklermodus varierer med fastvaren fra eWeLink.
-- **[Tuya TPA10](/nb/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb er passordbeskyttet. På den testede versjonen `2.6.8-beta.33` bruker du panelets egen diagnostikkapp via USB. Root (`su`) finnes allerede. Eiere melder at `su` mangler på `2.9.604` og `3.0.605`.
+- **[Tuya TPA10](/nb/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb er passordbeskyttet. På den testede versjonen `2.6.8-beta.33` bruker du panelets egen diagnostikkapp via USB. Root (`su`) er allerede tilgjengelig. Eiere melder at `su` mangler på `2.9.604`, `3.0.605` og `3.6.023`.
 - **[Electron WF1589T](/nb/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: `userdebug`-versjonen tillater `adb root`. Appen styrer LED-lyset uten root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/nb/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Produksjonsversjonen som selges i butikk, har ikke root. Leverandørens `userdebug`-versjon har det.
 - **[SMT156](/nb/hardware/panels/electron/smt156/)**: Den rapporterte installasjonen har ingen `su` som apper kan bruke. `adb root` via USB, produsentens tekniske modus og permanent opplåsing er ikke testet.

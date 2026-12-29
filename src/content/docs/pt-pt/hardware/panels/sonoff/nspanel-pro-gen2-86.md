@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 pol., 480 × 480
 support: Apenas relato de um proprietário
 root: Sim, compilação userdebug com su (relato de um proprietário)
-webview_ships_with: '131.0.6778.200 em duas unidades de um proprietário. Não se confirmou se era a versão de fábrica.'
-webview_can_reach: 'Não estabelecido para este modelo'
+webview_ships_with: '131.0.6778.200 no firmware 4.10.0 (relato de um proprietário)'
+webview_can_reach: '155.0.8059.39 com adb install (relato de um proprietário)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Vendido para caixas de parede europeias de 86 mm como NSPanel Pro Gen2, em preto
 
 No [android #227](https://github.com/panel-assistant/android/issues/227), fxsml comunicou os seguintes dados de duas unidades.
 
-|                                                                  | Gen2 86 (ambas as unidades)                                                                                    |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                         | `ns_relay_4.6.0` numa unidade e `ns_relay_4.7.0` na outra                                                      |
-| Produto                                                          | `PX30_Android11`                                                                                               |
-| Luz e proximidade                                                | `2-0048` com `ls_stk3acx` e `ps_stk3acx` (Sensortek)                                                           |
-| Toque                                                            | `1-002e` com `chsc_cap_touch`                                                                                  |
-| Sinal de proximidade                                             | O sensor do Android devolve 0 ou 1. O valor bruto em `/sys/class/st_psensor/psensor_value` varia num intervalo |
-| [WebView do sistema](/pt-pt/hardware/guides/update-the-webview/) | 131.0.6778.200 instalado. Não se determinou se era a versão de fábrica ou se tinha sido atualizado             |
+|                                                              | Gen2 86 (ambas as unidades)                                                                                    |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                     | `ns_relay_4.6.0` numa unidade e `ns_relay_4.7.0` na outra                                                      |
+| Produto                                                      | `PX30_Android11`                                                                                               |
+| Luz e proximidade                                            | `2-0048` com `ls_stk3acx` e `ps_stk3acx` (Sensortek)                                                           |
+| Toque                                                        | `1-002e` com `chsc_cap_touch`                                                                                  |
+| Sinal de proximidade                                         | O sensor do Android devolve 0 ou 1. O valor bruto em `/sys/class/st_psensor/psensor_value` varia num intervalo |
+| [System WebView](/pt-pt/hardware/guides/update-the-webview/) | Versão 131.0.6778.200 instalada                                                                                |
 
 O valor de proximidade em repouso difere entre as unidades, pelo que só interessa a variação em relação a esse valor.
+
+Outro proprietário, pete1, [relata no fórum da eWeLink](https://forum.ewelink.cc/t/209666) que o firmware `4.10.0` inclui o WebView 131.0.6778.200. Substituiu-o pela versão 155.0.8059.39 com `adb install` e a aplicação Home Assistant deixou de encerrar inesperadamente.

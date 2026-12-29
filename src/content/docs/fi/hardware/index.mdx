@@ -4,7 +4,7 @@ description: Android-paneelien laitteistotiedot, omistajien raportit ja asennusr
 sidebar:
   label: Yleiskatsaus
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Avaa paneelisi sivu [alla olevasta taulukosta](#panels). Tarkista laiteohjelmistovaatimukset ennen asennusta.
 
 - **Sonoff NSPanel Pro:** jotkin laiteohjelmistoversiot piilottavat asennuksessa tarvittavan Androidin virheenkorjauskytkimen. [Ota virheenkorjaus käyttöön](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** testatussa laiteohjelmistoversiossa `2.6.8-beta.33` mukana toimitettu WebView (Androidin selainmoottori) on liian vanha nykyiselle kojelaudalle. [Päivitä se käsin](/fi/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** testatussa laiteohjelmistossa `2.6.8-beta.33` alkuperäinen WebView (Androidin selainmoottori) on liian vanha nykyiselle koontinäytölle. [Päivitä se käsin](/fi/hardware/panels/tuya/tpa10/#webview-update-this-first). Laiteohjelmistossa `3.6.023` on uudempi WebView, mutta [sovellus on asennettava itse paneelissa](/fi/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (omistajien ilmoitukset).
 - **Puuttuuko paneelisi taulukosta?** Sitä tuetaan silti, jos se [täyttää vaatimukset](/fi/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

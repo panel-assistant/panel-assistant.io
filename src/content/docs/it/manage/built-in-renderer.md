@@ -1,7 +1,7 @@
 ---
 title: Il renderer integrato
 description: Configura la visualizzazione della plancia nell'app del pannello, filtra le entità e risolvi i problemi di visualizzazione.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 L'app del pannello disegna direttamente la plancia di Home Assistant, quindi non serve un'app separata per la plancia. La configurazione guidata sceglie per te il renderer integrato.
@@ -27,6 +27,21 @@ Su un pannello già configurato:
 Se la plancia ha le dimensioni sbagliate, modifica **Zoom (%)**, un'impostazione avanzata con valore iniziale del 100%, oppure consulta [dimensioni dello schermo](/it/manage/display-sizing/).
 
 Per tornare alla plancia principale quando nessuno tocca il pannello, imposta **Ritorno alla plancia iniziale dopo inattività (min)** nella scheda **Renderer integrato**. Il valore `0` disattiva la funzione. **Plancia iniziale**, nella scheda **Plancia**, determina a quale plancia tornare.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Mostra una pagina creata da te
+
+Il pannello può mostrare una tua pagina web all'interno di una normale dashboard di Home Assistant. Basta la scheda **Pagina web** integrata in Home Assistant, senza installare altro.
+
+1. Salva la pagina nella cartella `www` della configurazione di Home Assistant, ad esempio come `www/hallway.html`. Se hai dovuto creare la cartella, riavvia Home Assistant.
+2. In Home Assistant, aggiungi una vista a una dashboard e impostane il **Layout** su **Pannello (scheda singola)**.
+3. Aggiungi alla vista una scheda **Pagina web** con l'indirizzo `/local/hallway.html`.
+4. Nella pagina Configura del pannello, seleziona quella dashboard in **Dashboard principale**.
+
+La pagina occupa tutta la dashboard sotto la barra superiore di Home Assistant e le [notifiche del pannello](/it/manage/notifications/) continuano a comparire in sovrimpressione.
+
+Chiunque possa raggiungere la tua istanza di Home Assistant può aprire i file in `www` senza autenticarsi, quindi non inserire nella pagina password o token di accesso. Se la pagina legge le entità di Home Assistant tramite la dashboard e il [filtro delle entità](#entity-filter) è attivo, fissa quelle entità.
 
 <a id="entity-filter"></a>
 

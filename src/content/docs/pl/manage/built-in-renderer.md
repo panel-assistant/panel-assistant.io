@@ -1,7 +1,7 @@
 ---
 title: Wbudowany renderer
 description: Skonfiguruj wyświetlanie pulpitu w aplikacji panelu, włącz filtrowanie encji i przywróć działanie pulpitu po awarii.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Aplikacja panelu sama wyświetla pulpit Home Assistant, więc nie potrzebujesz osobnej aplikacji pulpitu. Konfiguracja z przewodnikiem wybiera dla Ciebie wbudowany renderer.
@@ -27,6 +27,21 @@ Na już skonfigurowanym panelu:
 Jeśli pulpit ma niewłaściwy rozmiar, zmień ustawienie zaawansowane **Powiększenie (%)**, którego domyślna wartość to 100%, lub zobacz [rozmiar wyświetlania](/pl/manage/display-sizing/).
 
 Aby panel wracał do pulpitu głównego, gdy nikt go nie dotyka, ustaw **Powrót do pulpitu głównego po bezczynności (min)** na karcie **Wbudowany renderer**. Wartość `0` wyłącza tę funkcję. Opcja **Pulpit główny** na karcie **Pulpit** określa, dokąd wraca panel.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Wyświetl własną stronę internetową
+
+Panel może wyświetlać Twoją stronę internetową na zwykłym pulpicie Home Assistant. Wystarczy wbudowana karta **Strona internetowa** w Home Assistant. Nie musisz niczego dodatkowo instalować.
+
+1. Umieść stronę w folderze `www` w katalogu konfiguracji Home Assistant, na przykład jako `www/hallway.html`. Jeśli trzeba było utworzyć folder, uruchom ponownie Home Assistant.
+2. W Home Assistant dodaj widok do pulpitu i ustaw jego **Układ** na **Panel (jedna karta)**.
+3. Dodaj do niego kartę **Strona internetowa** z adresem `/local/hallway.html`.
+4. Na stronie konfiguracji panelu wybierz ten pulpit w sekcji **Pulpit główny**.
+
+Strona wypełnia pulpit poniżej górnego paska Home Assistant, a [powiadomienia panelu](/pl/manage/notifications/) nadal pojawiają się nad nią.
+
+Każdy, kto może połączyć się z Twoim Home Assistant, może otwierać pliki w `www` bez logowania, więc nie umieszczaj na stronie haseł ani tokenów dostępu. Jeśli strona odczytuje encje Home Assistant za pośrednictwem pulpitu i [filtr encji](#entity-filter) jest włączony, przypnij te encje.
 
 <a id="entity-filter"></a>
 

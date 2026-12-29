@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 tommer, 1920 × 1200
 support: Full
-root: 'Avhenger av fastvaren. Full kontroll over maskinvaren er bekreftet med root-hjelperen på 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 på den testede versjonen 2.6.8-beta.33'
+root: 'Avhenger av fastvaren. Full maskinvarekontroll ble bekreftet med root-hjelperen på 2.6.8-beta.33. Eiere melder at 3.6.023 mangler root-tilgang, og at appen kjører uten.'
+webview_ships_with: 'Chromium 83 på den testede versjonen 2.6.8-beta.33, 141.0.7390.111 på 3.6.023 (ifølge en eier)'
 webview_can_reach: 'Chromium 156.0.8078.47 er bekreftet på 2.6.8-beta.33 etter utskifting med root-tilgang og en oppdatering signert av samme utgiver. Ingen øvre grense er fastslått.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Sjekk fastvareversjonen på panelet før du begynner. Disse trinnene ble testet på en Android 11-enhet med [root-tilgang](/nb/hardware/guides/root-access/) og fastvare `2.6.8-beta.33`.
@@ -36,7 +36,9 @@ Sjekk fastvareversjonen på panelet før du begynner. Disse trinnene ble testet 
 2. [Bytt ut WebView](#webview-update-this-first), nettlesermotoren som viser dashbordet. Den medfølgende versjonen er for gammel for dagens Home Assistant-dashbord.
 3. [Installer panelappen](/nb/install/installing-ha-paneld/).
 
-Har du en annen versjon, må du først lese [Fastvare og root-tilgang](#firmware-and-root-access). Nyere versjoner kan mangle root-tilgang, og du trenger den for å følge trinnene for WebView.
+På fastvare `3.6.023` er WebView ny nok, og du trenger ikke root-tilgang, men panelet avviser apper som sendes via ADB. [Installer appen fra Filer-appen på panelet](#install-on-firmware-36023) i stedet.
+
+Har du en annen versjon, bør du først lese [Fastvare og root-tilgang](#firmware-and-root-access). Versjonen kan mangle root-tilgang, som kreves for WebView-trinnene.
 
 Har du ikke tenkt å skaffe deg root-tilgang? Sjekk [hva som fungerer uten root-tilgang](#using-panel-assistant-without-root) før du kjøper eller installerer.
 
@@ -104,7 +106,7 @@ Hvis ADB fortsatt fungerer, kan du [aktivere en deaktivert pakke igjen](/nb/hard
 
 ## WebView – oppdater denne først
 
-WebView-versjonen som følger med `2.6.8-beta.33`, er **Chrome 83**. Trinnene nedenfor erstatter den med **LineageOS System WebView 150** og krever root-tilgang. Ingen har bekreftet at det går an å bytte ut WebView uten root-tilgang, og Panel Assistant kan ikke gjøre denne første utskiftingen for deg.
+Den medfølgende WebView på `2.6.8-beta.33` er **Chrome 83**. Disse trinnene erstatter den med **LineageOS System WebView 150** og krever root-tilgang. Ingen har bekreftet at det er mulig å bytte uten root-tilgang, og Panel Assistant kan ikke gjøre dette første byttet for deg. På fastvare `3.6.023` er trinnene unødvendige. Eiere melder at den leveres med WebView 141.
 
 En vanlig `adb install -r` mislykkes første gang med `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. En versjon av `com.google.android.webview` lar seg installere, men blir aldri valgt.
 
@@ -206,6 +208,7 @@ Det ble ikke funnet noen versjonsmerknader fra produsenten for fastvaren til det
 | `2.9.604`       | [Oppdateringen fra produsenten](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) fjernet `su`, deaktiverte `adb root` og gjenopprettet den eldre WebView-versjonen som fulgte med panelet. Resultatene med Magisk varierer. [Root-tilgangen ble gjenopprettet](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [men gikk tapt ved andre oppstart](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`       | [En eier av TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) oppgir at `su` mangler, at `adb disable-verity` ble avvist, og at WebView-signaturene ikke samsvarte.                                                                                                                                                                                                                                                                                              |
 | Andre `3.x`     | [En eier av TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) oppgir at ADB-passordet fungerte, men ikke ga root-tilgang.                                                                                                                                                                                                                                                                                                                                       |
+| `3.6.023`       | [To TPA10-M2E-eiere](https://github.com/panel-assistant/android/issues/249) melder at root-tilgang mangler, at WebView-versjonen er 141.0.7390.111, og at ADB-installasjoner mislykkes med `SHELL Not Allowed`. Appen [kan installeres fra Filer-appen](#install-on-firmware-36023).                                                                                                                                                                                                                        |
 
 Hvis du er avhengig av root-tilgang eller en annen WebView-versjon enn den medfølgende, skal du [hoppe over oppdateringen fra produsenten](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) med mindre du kan bekrefte at du beholder dem.
 
@@ -213,24 +216,65 @@ Les [merknadene om sikkerhetskopiering og gjenoppretting av TPA10](/nb/hardware/
 
 En leverandør oppgir at TPA10-M2E og TPA10-M2U er [kompatible med porttelefonanlegg](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). En eier oppgir at videoporttelefonen som fulgte med panelet, [slutter å fungere etter bytte av fastvare eller tilbakestilling](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Installer på fastvare 3.6.023
+
+Denne fastvaren avviser alle apper som sendes via ADB, med feilmeldingen `SHELL Not Allowed`. Panelets egen Filer-app kan likevel installere apper uten root-tilgang. spsneo fant denne metoden, og Jonnyboyraver brukte den til å installere Panel Assistant 1.0.11, begge på hver sin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har ikke testet metoden selv.
+
+Du trenger en datamaskin med [`adb`](/nb/hardware/tools/) og en USB-kabel. [Veiledningen til spsneo](https://diy.spsneo.com/tpa10-home-assistant/) viser hvordan du aktiverer ADB på denne fastvaren, og oppgir passordet.
+
+1. Last ned panelappens `.apk` fra [den nyeste utgivelsen](https://github.com/panel-assistant/android/releases/latest) og gi filen navnet `panel-assistant.apk`.
+2. Vekk panelet, kopier filen til det, gi Filer-appen tillatelse til å installere apper og åpne Filer-appen:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. Trykk på **☰**, **TPA10**, **Download**, filen, **Installer** og til slutt **Åpne** på panelet. Ikke bruk snarveien **Downloads**. Det skjer ingenting når du trykker på filen der. Hvis **TPA10** mangler, trykker du på **⋮** og deretter **Vis intern lagring**.
+4. Gi appen tillatelsene den trenger, blant annet til å installere egne oppdateringer:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. Gi appen tillatelsen **Vis over andre apper** i Android-innstillingene på panelet, slik at skjermen kan bli helt svart. Aktiver appens tilgjengelighetstjeneste for sideknappene.
+6. Rydd opp ved å slette kopien og trekke tilbake tillatelsen til Filer-appen. Vi har lagt til dette trinnet selv. Det kommer ikke fra eiernes rapporter:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Legg til panelet](/nb/install/installing-ha-paneld/#over-the-network) i Home Assistant.
+
+Deretter bør ett trykk på panelet være nok til å oppdatere appen. Ingen har ennå rapportert om en oppdatering på denne fastvaren, så [fortell oss gjerne hvordan det går](https://github.com/panel-assistant/android/issues/249).
+
+Jonnyboyraver melder at det fungerer å slå skjermen av og på og justere lysstyrken. De fire sideknappene, nærhetsregistrering, lysmåling og øyeblikksbilder fra kameraet fungerer også. Appen kan ikke styre LED-en eller bakgrunnsbelysningen på knappene på denne fastvaren. Tuyas fastvare endrer fortsatt lysstyrken og volumet når du trykker på en sideknapp. Dashbordet kom tilbake av seg selv etter at strømmen hadde vært helt frakoblet.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Bruke Panel Assistant uten root-tilgang
 
-Fastvaren må tillate installasjon av apper.
+Fastvaren må tillate installasjon av apper eller la Filer-appen installere dem, slik som på [`3.6.023`](#install-on-firmware-36023).
 
-**Dashbordet:** Den medfølgende WebView-versjonen som ble testet, er [for gammel for dagens dashbord](/nb/hardware/guides/home-assistant-frontend-floor/), og ingen har bekreftet at den kan byttes ut uten root-tilgang. Tabellen dekker resten. På nyere fastvareversjoner kan enkelte av sensorene eller tillatelsene nedenfor være utilgjengelige.
+**Dashbordet:** Den medfølgende WebView på `2.6.8-beta.33` er [for gammel for et moderne dashbord](/nb/hardware/guides/home-assistant-frontend-floor/), og ingen har bekreftet at den kan byttes ut uten root-tilgang. Eiere melder at versjonen på `3.6.023` er ny nok. Tabellen dekker resten. Nyere versjoner har kanskje ikke alle sensorene eller tillatelsene nedenfor.
 
-| Funksjon                                                            | Uten root-tilgang                                |
-| ------------------------------------------------------------------- | ------------------------------------------------ |
-| Nærhet og omgivelseslys                                             | Fungerer                                         |
-| Romtemperatur og luftfuktighet                                      | Fungerer fra versjon 1.1 av panelappen           |
-| Lysstyrke på skjermen                                               | Krever tillatelsen **Endre systeminnstillinger** |
-| Fire sideknapper og Tilbake                                         | Krever at tilgjengelighet er slått på            |
-| Kamera og mikrofoner                                                | Krever Android-tillatelser                       |
-| Slå skjermen helt av                                                | Skjermen kan bare dimmes                         |
-| RGB-LED og knappebelysning                                          | Krever root-hjelperen                            |
-| Hendelse fra den oransje bryteren (`KEYCODE_MUTE`) i Home Assistant | Krever root-hjelperen                            |
+| Funksjon                                                            | Uten root-tilgang                                                                             |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Nærhet og omgivelseslys                                             | Fungerer                                                                                      |
+| Romtemperatur og luftfuktighet                                      | Fungerer fra versjon 1.1 av panelappen                                                        |
+| Lysstyrke på skjermen                                               | Krever tillatelsen **Endre systeminnstillinger**                                              |
+| Fire sideknapper og Tilbake                                         | Krever at tilgjengelighet er slått på                                                         |
+| Kamera og mikrofoner                                                | Krever Android-tillatelser                                                                    |
+| Slå skjermen helt av                                                | Krever **Vis over andre apper** (ifølge en eier med `3.6.023`), ellers dempes bare lysstyrken |
+| RGB-LED og knappebelysning                                          | Krever root-hjelperen                                                                         |
+| Hendelse fra den oransje bryteren (`KEYCODE_MUTE`) i Home Assistant | Krever root-hjelperen                                                                         |
 
 Root-hjelperen er [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), en liten tjeneste som kjører som root.
 

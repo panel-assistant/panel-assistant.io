@@ -1,7 +1,7 @@
 ---
 title: Der integrierte Renderer
 description: Richte die Dashboard-Anzeige der Panel-App ein, filtere ihre Entitäten und behebe Fehler.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Die Panel-App zeichnet dein Home Assistant-Dashboard selbst. Du brauchst also keine separate Dashboard-App. Die geführte Einrichtung wählt den integrierten Renderer für dich aus.
@@ -27,6 +27,21 @@ Auf einem bereits eingerichteten Panel:
 Hat das Dashboard die falsche Größe, ändere die erweiterte Einstellung **Zoomstufe (%)** mit dem Standardwert 100 % oder lies den Abschnitt [Anzeigegröße](/de/manage/display-sizing/).
 
 Damit das Panel zum Hauptdashboard zurückkehrt, wenn es niemand berührt, stelle auf der Karte **Integrierter Renderer** die **Rückkehr zum Start-Dashboard bei Inaktivität (Min.)** ein. `0` schaltet die Funktion aus. Unter **Start-Dashboard** auf der Karte **Dashboard** legst du fest, wohin das Panel zurückkehrt.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Eine selbst erstellte Seite anzeigen
+
+Ein Panel kann deine eigene Webseite in einem normalen Home Assistant-Dashboard anzeigen. Dafür reicht die integrierte Karte **Webseite** von Home Assistant. Du musst nichts zusätzlich installieren.
+
+1. Lege die Seite im Ordner `www` deiner Home Assistant-Konfiguration ab, zum Beispiel als `www/hallway.html`. Falls du den Ordner erst erstellen musstest, starte Home Assistant neu.
+2. Füge in Home Assistant einem Dashboard eine Ansicht hinzu und stelle ihr **Layout** auf **Panel (einzelne Karte)** ein.
+3. Füge der Ansicht eine Karte vom Typ **Webseite** mit der Adresse `/local/hallway.html` hinzu.
+4. Wähle auf der Konfigurationsseite des Panels unter **Start-Dashboard** dieses Dashboard aus.
+
+Die Seite füllt das Dashboard unterhalb der oberen Leiste von Home Assistant aus. [Panel-Benachrichtigungen](/de/manage/notifications/) erscheinen weiterhin darüber.
+
+Alle, die deine Home Assistant-Instanz erreichen können, können Dateien in `www` ohne Anmeldung öffnen. Speichere deshalb keine Passwörter oder Zugriffstoken auf der Seite. Wenn die Seite über das Dashboard Home Assistant-Entitäten ausliest und der [Entitätsfilter](#entity-filter) aktiviert ist, hefte diese Entitäten an.
 
 <a id="entity-filter"></a>
 

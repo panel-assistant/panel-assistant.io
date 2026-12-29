@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 tuumaa, 1920 × 1200
 support: Täysi
-root: 'Riippuu laiteohjelmistosta. Laitteiston täysi hallinta vahvistettiin root-apupalvelulla versiossa 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 testatussa versiossa 2.6.8-beta.33'
+root: 'Riippuu laiteohjelmistosta. Laitteiston täysi hallinta varmistettiin root-apuohjelmalla versiossa 2.6.8-beta.33. Omistajien mukaan versiossa 3.6.023 ei ole root-oikeuksia, ja sovellus toimii ilman niitä.'
+webview_ships_with: 'Chromium 83 testatussa versiossa 2.6.8-beta.33, 141.0.7390.111 versiossa 3.6.023 (omistajan ilmoitus)'
 webview_can_reach: 'Chromium 156.0.8078.47 vahvistettiin versiossa 2.6.8-beta.33, kun WebView oli vaihdettu root-oikeuksin ja päivitetty saman allekirjoittajan versiolla. Ylintä mahdollista versiota ei ole selvitetty.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Tarkista paneelin laiteohjelmistoversio ennen kuin aloitat. Nämä ohjeet testattiin Android 11 -laitteella, jossa oli [root-oikeudet](/fi/hardware/guides/root-access/) ja laiteohjelmistoversio `2.6.8-beta.33`.
@@ -36,7 +36,9 @@ Tarkista paneelin laiteohjelmistoversio ennen kuin aloitat. Nämä ohjeet testat
 2. [Vaihda WebView](#webview-update-this-first) eli selainmoottori, joka näyttää kojelaudan. Alkuperäinen versio on liian vanha nykyiselle Home Assistant -kojelaudalle.
 3. [Asenna paneelisovellus](/fi/install/installing-ha-paneld/).
 
-Jos käytössäsi on jokin muu versio, lue ensin [Laiteohjelmisto ja root-oikeudet](#firmware-and-root-access). Uudemmissa versioissa root-oikeuksia ei välttämättä saa, ja WebView’n vaihtaminen näillä ohjeilla edellyttää niitä.
+Laiteohjelmistossa `3.6.023` WebView on riittävän uusi etkä tarvitse root-oikeuksia, mutta paneeli hylkää ADB:n kautta lähetetyt sovellukset. [Asenna sovellus paneelin Tiedostot-sovelluksella](#install-on-firmware-36023).
+
+Jos käytössäsi on jokin muu versio, lue ensin [Laiteohjelmisto ja root-oikeudet](#firmware-and-root-access). Root-oikeuksia ei välttämättä ole, ja WebView-ohjeiden noudattaminen vaatii niitä.
 
 Etkö aio hankkia root-oikeuksia? Tarkista ennen ostoa tai asennusta, [mikä toimii ilman root-oikeuksia](#using-panel-assistant-without-root).
 
@@ -104,7 +106,7 @@ Jos ADB toimii edelleen, voit [ottaa käytöstä poistetun paketin uudelleen kä
 
 ## WebView: päivitä tämä ensin
 
-Version `2.6.8-beta.33` alkuperäinen WebView on **Chrome 83**. Näillä ohjeilla vaihdat sen **LineageOS System WebView 150** -versioon. Tarvitset siihen root-oikeudet. Vaihtoa ilman root-oikeuksia ei ole vahvistettu toimivaksi, eikä Panel Assistant voi tehdä tätä ensimmäistä vaihtoa puolestasi.
+Version `2.6.8-beta.33` alkuperäinen WebView on **Chrome 83**. Näillä ohjeilla korvaat sen versiolla **LineageOS System WebView 150**. Tarvitset root-oikeudet. Vaihdon onnistumista ilman root-oikeuksia ei ole varmistettu, eikä Panel Assistant voi tehdä ensimmäistä vaihtoa puolestasi. Laiteohjelmistossa `3.6.023` näitä vaiheita ei tarvita, sillä omistajien mukaan siinä on valmiina WebView 141.
 
 Pelkkä `adb install -r` epäonnistuu ensimmäisellä kerralla ja antaa virheen `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. `com.google.android.webview`-versio asentuu, mutta järjestelmä ei koskaan valitse sitä käyttöön.
 
@@ -206,6 +208,7 @@ Valmistajan julkaisutietoja tämän paneelin laiteohjelmistosta ei löytynyt. Ve
 | `2.9.604`          | [Valmistajan päivitys](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) poisti `su`-komennon, esti `adb root` -komennon käytön ja palautti vanhemman alkuperäisen WebView’n. Magiskin tulokset vaihtelevat. [Root-oikeudet palautuivat](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346) tai [katosivat toisella käynnistyskerralla](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`          | [TPA10-M3:n omistajan](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) mukaan `su` puuttuu, `adb disable-verity` -komento hylätään ja WebView’n allekirjoitukset eivät täsmää.                                                                                                                                                                                                                                                                            |
 | Muut `3.x`-versiot | [TPA10-M2A:n omistajan](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) mukaan ADB-salasana toimi, mutta sillä ei saanut root-oikeuksia.                                                                                                                                                                                                                                                                                                                  |
+| `3.6.023`          | [Kahden TPA10-M2E:n omistajan](https://github.com/panel-assistant/android/issues/249) mukaan root-oikeuksia ei ole, WebView-versio on 141.0.7390.111 ja ADB-asennukset epäonnistuvat virheellä `SHELL Not Allowed`. Sovelluksen [voi asentaa Tiedostot-sovelluksella](#install-on-firmware-36023).                                                                                                                                                                                           |
 
 Jos tarvitset root-oikeuksia tai vaihtamaasi WebView’tä, [jätä valmistajan päivitys väliin](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540), ellet voi varmistaa, että ne säilyvät päivityksessä.
 
@@ -213,24 +216,65 @@ Lue ennen laiteohjelmiston vaihtamista [TPA10:n varmuuskopiointi- ja palautusohj
 
 Erään toimittajan mukaan TPA10-M2E ja TPA10-M2U ovat [yhteensopivia rakennusten ovipuhelinjärjestelmien kanssa](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Erään omistajan mukaan paneelin mukana toimitettu video-ovipuhelin [lakkaa toimimasta laiteohjelmiston vaihdon tai asetusten palautuksen jälkeen](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Asennus laiteohjelmistoon 3.6.023
+
+Tämä laiteohjelmisto hylkää kaikki ADB:n kautta lähetetyt sovellukset virheellä `SHELL Not Allowed`. Paneelin omalla Tiedostot-sovelluksella asennus onnistuu silti ilman root-oikeuksia. spsneo löysi tämän asennustavan ja Jonnyboyraver asensi sillä Panel Assistantin version 1.0.11, kumpikin omalla TPA10-M2E-paneelillaan ([android #249](https://github.com/panel-assistant/android/issues/249)). Emme ole itse testanneet tätä tapaa.
+
+Tarvitset tietokoneen, johon on asennettu [`adb`](/fi/hardware/tools/), ja USB-kaapelin. [spsneon oppaassa](https://diy.spsneo.com/tpa10-home-assistant/) kerrotaan, miten ADB otetaan käyttöön tässä laiteohjelmistossa. Oppaassa on myös ADB:n salasana.
+
+1. Lataa paneelisovelluksen `.apk`-tiedosto [uusimmasta julkaisusta](https://github.com/panel-assistant/android/releases/latest) ja nimeä se uudelleen nimellä `panel-assistant.apk`.
+2. Herätä paneeli, kopioi tiedosto paneeliin, anna Tiedostot-sovellukselle lupa asentaa sovelluksia ja avaa Tiedostot-sovellus:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. Napauta paneelissa järjestyksessä **☰**, **TPA10**, **Download**, tiedostoa, **Asenna** ja **Avaa**. Älä käytä **Downloads**-pikakuvaketta, sillä tiedoston napauttaminen siellä ei tee mitään. Jos **TPA10** puuttuu, napauta **⋮** ja sitten **Näytä sisäinen tallennustila**.
+4. Anna sovellukselle sen tarvitsemat oikeudet, myös lupa asentaa omat päivityksensä:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. Anna sovellukselle paneelin Android-asetuksissa lupa **Näyttää muiden sovellusten päällä**, jotta näyttö voi pimentyä kokonaan. Ota sovelluksen esteettömyyspalvelu käyttöön sivupainikkeita varten.
+6. Poista lopuksi tiedoston kopio ja peru Tiedostot-sovellukselle antamasi asennuslupa. Lisäsimme tämän vaiheen itse, eikä se sisälly omistajien raportteihin:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Lisää paneeli](/fi/install/installing-ha-paneld/#over-the-network) Home Assistantiin.
+
+Tämän jälkeen päivitysten pitäisi onnistua yhdellä napautuksella paneelissa. Kukaan ei ole vielä raportoinut päivityksestä tällä laiteohjelmistolla, joten [kerro meille, miten päivityksesi sujuu](https://github.com/panel-assistant/android/issues/249).
+
+Jonnyboyraverin mukaan näytön käynnistys, sammutus ja kirkkauden säätö, neljä sivupainiketta, läheisyyden tunnistus, valotason mittaus ja kameran tilannekuvat toimivat. Sovellus ei pysty ohjaamaan LED-valoa eikä painikkeiden taustavaloa tässä versiossa. Tuyan laiteohjelmisto muuttaa edelleen myös kirkkautta ja äänenvoimakkuutta, kun painat sivupainiketta. Koontinäyttö palautui itsestään, kun virta oli katkaistu kokonaan ja kytketty takaisin.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Panel Assistantin käyttö ilman root-oikeuksia
 
-Laiteohjelmiston on sallittava sovellusten asentaminen.
+Laiteohjelmiston on sallittava sovellusten asentaminen joko suoraan tai Tiedostot-sovelluksen kautta kuten versiossa [`3.6.023`](#install-on-firmware-36023).
 
-**Kojelauta:** testattu alkuperäinen WebView on [liian vanha nykyiselle kojelaudalle](/fi/hardware/guides/home-assistant-frontend-floor/), eikä vaihtoa ilman root-oikeuksia ole vahvistettu toimivaksi. Taulukko kattaa muut toiminnot. Uudemmissa versioissa kaikki alla mainitut anturit tai käyttöoikeudet eivät välttämättä ole käytettävissä.
+**Koontinäyttö:** version `2.6.8-beta.33` alkuperäinen WebView on [liian vanha nykyiselle koontinäytölle](/fi/hardware/guides/home-assistant-frontend-floor/), eikä sen vaihtamisen onnistumista ilman root-oikeuksia ole varmistettu. Omistajien mukaan version `3.6.023` WebView on riittävän uusi. Taulukko kattaa muut toiminnot. Uudemmissa versioissa kaikki alla luetellut anturit ja oikeudet eivät välttämättä ole käytettävissä.
 
-| Toiminto                                                        | Ilman root-oikeuksia                             |
-| --------------------------------------------------------------- | ------------------------------------------------ |
-| Läheisyys ja ympäristön valo                                    | Toimivat                                         |
-| Huoneen lämpötila ja ilmankosteus                               | Toimivat paneelisovelluksen versiosta 1.1 alkaen |
-| Näytön kirkkaus                                                 | Vaatii **Muokkaa järjestelmäasetuksia** -luvan   |
-| Neljä sivupainiketta ja Takaisin-toiminto                       | Esteettömyystoimintojen on oltava käytössä       |
-| Kamera ja mikrofonit                                            | Vaativat Androidin käyttöoikeudet                |
-| Näytön sammuttaminen kokonaan                                   | Näyttö vain himmenee                             |
-| RGB-LED ja painikkeiden taustavalo                              | Vaativat root-apupalvelun                        |
-| Oranssin kytkimen tapahtuma (`KEYCODE_MUTE`) Home Assistantissa | Vaatii root-apupalvelun                          |
+| Toiminto                                                        | Ilman root-oikeuksia                                                                                                        |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Läheisyys ja ympäristön valo                                    | Toimivat                                                                                                                    |
+| Huoneen lämpötila ja ilmankosteus                               | Toimivat paneelisovelluksen versiosta 1.1 alkaen                                                                            |
+| Näytön kirkkaus                                                 | Vaatii **Muokkaa järjestelmäasetuksia** -luvan                                                                              |
+| Neljä sivupainiketta ja Takaisin-toiminto                       | Esteettömyystoimintojen on oltava käytössä                                                                                  |
+| Kamera ja mikrofonit                                            | Vaativat Androidin käyttöoikeudet                                                                                           |
+| Näytön sammuttaminen kokonaan                                   | Vaatii oikeuden **Näyttää muiden sovellusten päällä** (omistajan ilmoitus versiosta `3.6.023`). Muuten näyttö vain himmenee |
+| RGB-LED ja painikkeiden taustavalo                              | Vaativat root-apupalvelun                                                                                                   |
+| Oranssin kytkimen tapahtuma (`KEYCODE_MUTE`) Home Assistantissa | Vaatii root-apupalvelun                                                                                                     |
 
 Root-apupalvelu on [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), pieni root-oikeuksin toimiva palvelu.
 

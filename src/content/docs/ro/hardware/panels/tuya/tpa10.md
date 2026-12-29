@@ -7,8 +7,8 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10,1 inchi, 1920 × 1200
 support: Complet
-root: 'Depinde de firmware. Controlul complet al componentelor hardware a fost verificat cu serviciul auxiliar root pe 2.6.8-beta.33.'
-webview_ships_with: 'Chromium 83 pe versiunea testată 2.6.8-beta.33'
+root: 'Depinde de firmware. Controlul complet al hardware-ului a fost verificat cu utilitarul root pe 2.6.8-beta.33. Proprietarii spun că pe 3.6.023 nu există acces root, iar aplicația funcționează fără el.'
+webview_ships_with: 'Chromium 83 pe versiunea testată 2.6.8-beta.33, 141.0.7390.111 pe 3.6.023 (potrivit unui proprietar)'
 webview_can_reach: 'Chromium 156.0.8078.47 verificat pe 2.6.8-beta.33 după înlocuirea WebView cu acces root și o actualizare cu aceeași semnătură. Nu s-a stabilit o limită maximă definitivă.'
 released: '2023-08 (est.)'
 sold_as:
@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Verifică versiunea de firmware a panoului înainte de a începe. Acești pași au fost testați pe un dispozitiv cu Android 11 și [acces root](/ro/hardware/guides/root-access/), cu versiunea `2.6.8-beta.33`.
@@ -36,7 +36,9 @@ Verifică versiunea de firmware a panoului înainte de a începe. Acești pași 
 2. [Înlocuiește WebView](#webview-update-this-first), motorul de browser care afișează tabloul de bord. Versiunea preinstalată este prea veche pentru un tablou de bord Home Assistant actual.
 3. [Instalează aplicația pentru panou](/ro/install/installing-ha-paneld/).
 
-Pentru orice altă versiune, citește mai întâi [Firmware și acces root](#firmware-and-root-access). Versiunile mai noi pot să nu ofere acces root, iar pașii pentru WebView necesită acest acces.
+Pe firmware-ul `3.6.023`, WebView este suficient de nou și nu ai nevoie de acces root, dar panoul refuză aplicațiile trimise prin ADB. [Instalează în schimb aplicația din aplicația Fișiere a panoului](#install-on-firmware-36023).
+
+Pentru orice altă versiune, citește mai întâi [Firmware și acces root](#firmware-and-root-access). Este posibil să nu ai acces root, iar pașii pentru WebView îl necesită.
 
 Nu intenționezi să obții acces root? Verifică [ce funcționează fără acces root](#using-panel-assistant-without-root) înainte de a cumpăra panoul sau de a instala aplicația.
 
@@ -104,7 +106,7 @@ Dacă ADB încă funcționează, poți [reactiva un pachet dezactivat](/ro/hardw
 
 ## WebView: actualizează-l mai întâi
 
-Versiunea WebView preinstalată pe `2.6.8-beta.33` este **Chrome 83**. Pașii de mai jos o înlocuiesc cu **LineageOS System WebView 150** și necesită acces root. Nu s-a verificat nicio metodă de înlocuire fără acces root, iar Panel Assistant nu poate face această primă înlocuire în locul tău.
+Versiunea WebView preinstalată pe `2.6.8-beta.33` este **Chrome 83**. Acești pași o înlocuiesc cu **LineageOS System WebView 150** și necesită acces root. Nu s-a verificat nicio metodă de înlocuire fără acces root, iar Panel Assistant nu poate face această primă înlocuire pentru tine. Pe firmware-ul `3.6.023`, acești pași nu sunt necesari. Proprietarii spun că vine cu WebView 141.
 
 La prima încercare, o simplă comandă `adb install -r` eșuează cu eroarea `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. O versiune `com.google.android.webview` se instalează, dar nu este selectată niciodată.
 
@@ -206,6 +208,7 @@ Nu s-au găsit note de lansare ale producătorului pentru versiunile de firmware
 | `2.9.604`           | [Actualizarea producătorului](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) a eliminat `su`, a dezactivat `adb root` și a restaurat versiunea mai veche de WebView preinstalată. Rezultatele cu Magisk diferă: [acces root restabilit](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [acces root pierdut la a doua pornire](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
 | `3.0.605`           | [Un proprietar de TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) semnalează că `su` lipsește, comanda `adb disable-verity` este respinsă și semnătura WebView nu corespunde.                                                                                                                                                                                                                                                                 |
 | Alte versiuni `3.x` | [Un proprietar de TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) spune că parola ADB a funcționat, dar nu i-a oferit acces root.                                                                                                                                                                                                                                                                                                            |
+| `3.6.023`           | [Doi proprietari de TPA10-M2E](https://github.com/panel-assistant/android/issues/249) spun că nu au acces root, că versiunea WebView este 141.0.7390.111 și că instalările prin ADB eșuează cu eroarea `SHELL Not Allowed`. Aplicația [se instalează din aplicația Fișiere](#install-on-firmware-36023).                                                                                                                                                                                   |
 
 Dacă depinzi de accesul root sau de o versiune WebView instalată în locul celei originale, [evită actualizarea producătorului](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) dacă nu poți confirma că le păstrează.
 
@@ -213,24 +216,65 @@ Dacă depinzi de accesul root sau de o versiune WebView instalată în locul cel
 
 Un furnizor indică modelele TPA10-M2E și TPA10-M2U drept [compatibile cu interfoanele de bloc](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Un proprietar spune că videointerfonul livrat împreună cu panoul [nu mai funcționează după schimbarea firmware-ului sau după resetare](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
+<a id="install-on-firmware-36023"></a>
+
+### Instalare pe firmware-ul 3.6.023
+
+Acest firmware refuză orice aplicație trimisă prin ADB și afișează eroarea `SHELL Not Allowed`. Aplicația Fișiere a panoului poate totuși instala aplicații fără acces root. spsneo a descoperit metoda, iar Jonnyboyraver a folosit-o pentru a instala Panel Assistant 1.0.11, fiecare pe propriul TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Noi nu am testat metoda.
+
+Ai nevoie de un computer cu [`adb`](/ro/hardware/tools/) și de un cablu USB. [Ghidul lui spsneo](https://diy.spsneo.com/tpa10-home-assistant/) arată cum să activezi ADB pe acest firmware și include parola necesară.
+
+1. Descarcă fișierul `.apk` al aplicației pentru panou din [cea mai recentă versiune](https://github.com/panel-assistant/android/releases/latest) și redenumește-l `panel-assistant.apk`.
+2. Activează ecranul panoului, apoi copiază fișierul pe panou, permite aplicației Fișiere să instaleze aplicații și deschide-o:
+
+   ```bash
+   adb push panel-assistant.apk /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES allow
+   adb shell am start -n com.android.documentsui/.files.FilesActivity
+   ```
+
+3. Pe panou, atinge **☰**, **TPA10**, **Download**, apoi fișierul, apoi **Instalează** și **Deschide**. Nu folosi comanda rapidă **Downloads**. Dacă atingi fișierul acolo, nu se întâmplă nimic. Dacă **TPA10** nu apare, atinge **⋮**, apoi **Afișează stocarea internă**.
+4. Acordă aplicației permisiunile necesare, inclusiv cea de a-și instala propriile actualizări:
+
+   ```bash
+   adb shell appops set io.panelassistant.android WRITE_SETTINGS allow
+   adb shell appops set io.panelassistant.android REQUEST_INSTALL_PACKAGES allow
+   adb shell cmd deviceidle whitelist +io.panelassistant.android
+   adb shell pm grant io.panelassistant.android android.permission.CAMERA
+   ```
+
+5. În setările Android ale panoului, acordă aplicației permisiunea **Afișare peste alte aplicații**, pentru ca ecranul să poată deveni complet negru. Activează serviciul de accesibilitate al aplicației pentru butoanele laterale.
+6. La final, șterge copia și retrage permisiunea acordată aplicației Fișiere. Acest pas este recomandarea noastră și nu apare în relatările proprietarilor:
+
+   ```bash
+   adb shell rm /sdcard/Download/panel-assistant.apk
+   adb shell appops set com.android.documentsui REQUEST_INSTALL_PACKAGES default
+   ```
+
+7. [Adaugă panoul](/ro/install/installing-ha-paneld/#over-the-network) în Home Assistant.
+
+Pentru actualizări ar trebui apoi să fie suficientă o singură atingere pe panou. Nimeni nu a raportat încă o actualizare pe acest firmware, așa că te rugăm să [ne spui cum a decurs a ta](https://github.com/panel-assistant/android/issues/249).
+
+Jonnyboyraver spune că funcționează pornirea și oprirea ecranului, reglarea luminozității, cele patru butoane laterale, detectarea proximității, măsurarea luminii ambientale și capturile foto de la cameră. Pe acest firmware, aplicația nu poate controla LED-ul sau iluminarea butoanelor. Firmware-ul Tuya continuă să modifice luminozitatea și volumul când apeși un buton lateral. Tabloul de bord a reapărut automat după întreruperea completă a alimentării.
+
 <a id="using-panel-assistant-without-root"></a>
 
 ### Utilizarea Panel Assistant fără acces root
 
-Firmware-ul trebuie să permită instalarea aplicațiilor.
+Firmware-ul trebuie să permită instalarea aplicațiilor sau să permită aplicației Fișiere să le instaleze, ca pe [`3.6.023`](#install-on-firmware-36023).
 
-**Tabloul de bord:** versiunea preinstalată de WebView pe care am testat-o este [prea veche pentru un tablou de bord actual](/ro/hardware/guides/home-assistant-frontend-floor/) și nu s-a verificat nicio metodă de înlocuire fără acces root. Tabelul prezintă celelalte funcții. Este posibil ca versiunile mai noi să nu ofere toți senzorii sau toate permisiunile de mai jos.
+**Tabloul de bord:** versiunea WebView preinstalată pe `2.6.8-beta.33` este [prea veche pentru un tablou de bord actual](/ro/hardware/guides/home-assistant-frontend-floor/) și nu s-a verificat nicio metodă de înlocuire fără acces root. Proprietarii spun că versiunea de pe `3.6.023` este suficient de nouă. Tabelul acoperă celelalte funcții. Este posibil ca versiunile mai noi să nu ofere toți senzorii sau toate permisiunile de mai jos.
 
-| Funcție                                                                 | Fără acces root                                                  |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Proximitate și lumină ambientală                                        | Funcționează                                                     |
-| Temperatura și umiditatea din cameră                                    | Funcționează începând cu versiunea 1.1 a aplicației pentru panou |
-| Luminozitatea ecranului                                                 | Necesită permisiunea **Modificarea setărilor sistemului**        |
-| Cele patru butoane laterale și Înapoi                                   | Necesită activarea funcției Accesibilitate                       |
-| Camera și microfoanele                                                  | Necesită permisiuni Android                                      |
-| Oprirea completă a ecranului                                            | Se reduce doar luminozitatea                                     |
-| LED-ul RGB și iluminarea butoanelor                                     | Necesită serviciul auxiliar root                                 |
-| Evenimentul comutatorului portocaliu (`KEYCODE_MUTE`) în Home Assistant | Necesită serviciul auxiliar root                                 |
+| Funcție                                                                 | Fără acces root                                                                                                                                 |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proximitate și lumină ambientală                                        | Funcționează                                                                                                                                    |
+| Temperatura și umiditatea din cameră                                    | Funcționează începând cu versiunea 1.1 a aplicației pentru panou                                                                                |
+| Luminozitatea ecranului                                                 | Necesită permisiunea **Modificarea setărilor sistemului**                                                                                       |
+| Cele patru butoane laterale și Înapoi                                   | Necesită activarea funcției Accesibilitate                                                                                                      |
+| Camera și microfoanele                                                  | Necesită permisiuni Android                                                                                                                     |
+| Oprirea completă a ecranului                                            | Necesită permisiunea **Afișare peste alte aplicații** (potrivit unui proprietar care folosește `3.6.023`). Altfel, doar se reduce luminozitatea |
+| LED-ul RGB și iluminarea butoanelor                                     | Necesită serviciul auxiliar root                                                                                                                |
+| Evenimentul comutatorului portocaliu (`KEYCODE_MUTE`) în Home Assistant | Necesită serviciul auxiliar root                                                                                                                |
 
 Serviciul auxiliar root este [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), un mic serviciu care rulează cu drepturi root.
 

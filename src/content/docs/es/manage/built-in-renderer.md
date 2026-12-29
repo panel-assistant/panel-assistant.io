@@ -1,7 +1,7 @@
 ---
 title: El renderizador integrado
 description: Configura la visualización del panel de control en la propia app del panel, filtra sus entidades y aprende a recuperarlo si falla.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 La propia app del panel dibuja tu panel de control de Home Assistant, así que no necesitas otra app para mostrarlo. La configuración guiada elige por ti este renderizador integrado.
@@ -27,6 +27,21 @@ En un panel ya configurado:
 Si el tamaño del panel de control no es el adecuado, cambia **Nivel de zoom (%)**, un ajuste avanzado cuyo valor inicial es del 100 %, o consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
 
 Para volver al panel de control principal cuando nadie toque el panel, configura **Volver al inicio tras inactividad (min)** en la tarjeta **Renderizador integrado**. El valor `0` desactiva esta función. **Panel de control de inicio**, en la tarjeta **Panel de control**, determina adónde vuelve.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Mostrar una página que has creado
+
+El panel puede mostrar tu propia página web dentro de un panel de control normal de Home Assistant. Basta con usar la tarjeta **Página web** de Home Assistant, sin instalar nada más.
+
+1. Guarda la página en la carpeta `www` de la configuración de Home Assistant, por ejemplo como `www/hallway.html`. Si has tenido que crear la carpeta, reinicia Home Assistant.
+2. En Home Assistant, añade una vista a un panel de control y selecciona **Panel (una sola tarjeta)** en **Diseño**.
+3. Añade a la vista una tarjeta **Página web** con la dirección `/local/hallway.html`.
+4. En la página Configurar del panel, selecciona ese panel de control en **Panel de control de inicio**.
+
+La página ocupa todo el panel de control bajo la barra superior de Home Assistant y las [notificaciones del panel](/es/manage/notifications/) siguen apareciendo sobre ella.
+
+Cualquiera que pueda conectarse a tu instancia de Home Assistant puede abrir los archivos de `www` sin iniciar sesión, así que no incluyas contraseñas ni tokens de acceso en la página. Si la página lee entidades de Home Assistant a través del panel de control y el [filtro de entidades](#entity-filter) está activado, fija esas entidades.
 
 <a id="entity-filter"></a>
 

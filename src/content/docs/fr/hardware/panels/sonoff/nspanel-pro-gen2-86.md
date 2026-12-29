@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 pouces, 480 × 480
 support: Rapport d’un propriétaire uniquement
 root: Oui, build userdebug avec su (rapport d’un propriétaire)
-webview_ships_with: '131.0.6778.200 sur les deux appareils d’un propriétaire ; version d’origine non confirmée'
-webview_can_reach: 'Non établi pour ce modèle'
+webview_ships_with: '131.0.6778.200 sur le firmware 4.10.0 (selon un propriétaire)'
+webview_can_reach: '155.0.8059.39 avec adb install (selon un propriétaire)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Commercialisé pour les boîtes d’encastrement européennes de 86 mm sous le n
 
 Dans [android #227](https://github.com/panel-assistant/android/issues/227), fxsml a communiqué les observations suivantes sur deux appareils.
 
-|                                                            | Gen2 86 (les deux appareils)                                                                                                   |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Micrologiciel                                              | `ns_relay_4.6.0` sur l’un, `ns_relay_4.7.0` sur l’autre                                                                        |
-| Produit                                                    | `PX30_Android11`                                                                                                               |
-| Luminosité et proximité                                    | `2-0048` : `ls_stk3acx` et `ps_stk3acx` (Sensortek)                                                                            |
-| Tactile                                                    | `1-002e` : `chsc_cap_touch`                                                                                                    |
-| Signal de proximité                                        | Valeur binaire 0 ou 1 via le capteur Android. Valeur brute sur une plage de valeurs dans `/sys/class/st_psensor/psensor_value` |
-| [WebView système](/fr/hardware/guides/update-the-webview/) | Version 131.0.6778.200 installée. On ne sait pas s’il s’agit de la version d’origine ou d’une mise à jour                      |
+|                                                           | Gen2 86 (les deux appareils)                                                                                                   |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Micrologiciel                                             | `ns_relay_4.6.0` sur l’un, `ns_relay_4.7.0` sur l’autre                                                                        |
+| Produit                                                   | `PX30_Android11`                                                                                                               |
+| Luminosité et proximité                                   | `2-0048` : `ls_stk3acx` et `ps_stk3acx` (Sensortek)                                                                            |
+| Tactile                                                   | `1-002e` : `chsc_cap_touch`                                                                                                    |
+| Signal de proximité                                       | Valeur binaire 0 ou 1 via le capteur Android. Valeur brute sur une plage de valeurs dans `/sys/class/st_psensor/psensor_value` |
+| [System WebView](/fr/hardware/guides/update-the-webview/) | 131.0.6778.200 installée                                                                                                       |
 
 La valeur du capteur de proximité au repos diffère d’un appareil à l’autre. Seul compte donc l’écart par rapport à la valeur au repos.
+
+Un autre propriétaire, pete1, [indique sur le forum eWeLink](https://forum.ewelink.cc/t/209666) que le firmware `4.10.0` intègre WebView 131.0.6778.200. Après son remplacement par la version 155.0.8059.39 avec `adb install`, l’application Home Assistant a cessé de planter.

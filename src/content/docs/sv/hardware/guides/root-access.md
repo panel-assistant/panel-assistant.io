@@ -4,7 +4,7 @@ description: Så får du adb- och rootåtkomst på varje dokumenterad väggpanel
 sidebar:
   label: Åtkomst till adb och root
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Panelappen kan installeras och köras utan root. Root ger full kontroll över Android, något som vanliga appar saknar. Om du vill använda [extrafunktioner som kräver root](#what-root-is-for) går du igenom checklistan nedan och följer sedan anvisningarna på [sidan för din panel](#routes-by-panel).
@@ -29,7 +29,7 @@ Se till att adb fungerar tillförlitligt innan du inaktiverar tillverkarens star
 ## Metoder per panel
 
 - **[Sonoff NSPanel Pro](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb kräver inget lösenord. `userdebug`-versionen tillåter `adb root`. Åtkomsten till utvecklarläget varierar beroende på versionen av eWeLinks fasta programvara.
-- **[Tuya TPA10](/sv/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb är lösenordsskyddat. På den testade versionen `2.6.8-beta.33` använder du panelens egen diagnostikapp via USB. Root (`su`) finns redan. Enligt ägare saknas `su` på `2.9.604` och `3.0.605`.
+- **[Tuya TPA10](/sv/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb är lösenordsskyddat. På den testade versionen `2.6.8-beta.33` använder du panelens egen diagnostikapp via USB. Root (`su`) finns redan. Ägare rapporterar att `su` saknas på `2.9.604`, `3.0.605` och `3.6.023`.
 - **[Electron WF1589T](/sv/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: `userdebug`-versionen tillåter `adb root`. Appen styr lysdioden utan root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/sv/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Produktionsversionen som säljs i handeln saknar root. Leverantörens `userdebug`-version har root.
 - **[SMT156](/sv/hardware/panels/electron/smt156/)**: Den rapporterade installationen saknar `su` som appar kan använda. `adb root` via USB, tillverkarens teknikläge och permanent upplåsning har inte testats.

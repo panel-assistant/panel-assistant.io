@@ -1,7 +1,7 @@
 ---
 title: Den indbyggede visningsmotor
 description: Sæt panelappens egen visning af betjeningspanelet op, filtrer entiteterne, og gendan visningen efter fejl.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Panelappen viser selv dit Home Assistant-betjeningspanel, så du behøver ingen separat app til det. Den guidede opsætning vælger den indbyggede visningsmotor for dig.
@@ -27,6 +27,21 @@ På et panel, der allerede er sat op:
 Hvis betjeningspanelet har den forkerte størrelse, kan du ændre **Zoom (%)**, en avanceret indstilling med standardværdien 100 %, eller se [Skalering og tekststørrelse](/da/manage/display-sizing/).
 
 Hvis panelet skal vende tilbage til hovedbetjeningspanelet, når ingen rører skærmen, skal du indstille **Tilbage til startpanelet ved inaktivitet (min)** på kortet **Indbygget visningsmotor**. `0` slår funktionen fra. **Startpanel** på kortet **Betjeningspanel** bestemmer, hvor panelet vender tilbage til.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Vis en side, du selv har lavet
+
+Et panel kan vise din egen webside i et almindeligt Home Assistant-dashboard. Det kan du gøre med Home Assistants indbyggede kort **Webside** uden at installere noget ekstra.
+
+1. Læg siden i mappen `www` i din Home Assistant-konfiguration, f.eks. som `www/hallway.html`. Hvis du måtte oprette mappen, skal du genstarte Home Assistant.
+2. Tilføj en visning til et dashboard i Home Assistant, og indstil dens **Layout** til **Panel (ét kort)**.
+3. Tilføj et **Webside**-kort til visningen med adressen `/local/hallway.html`.
+4. Vælg dette dashboard under **Hjemmedashboard** på panelets konfigurationsside.
+
+Siden fylder dashboardet under Home Assistants topbjælke, og [panelnotifikationer](/da/manage/notifications/) vises stadig oven på siden.
+
+Alle, der kan få forbindelse til din Home Assistant, kan åbne filer i `www` uden at logge ind, så undlad at gemme adgangskoder og adgangstokens på siden. Hvis siden læser Home Assistant-entiteter via dashboardet, og [entitetsfilteret](#entity-filter) er aktiveret, skal du fastgøre disse entiteter.
 
 <a id="entity-filter"></a>
 

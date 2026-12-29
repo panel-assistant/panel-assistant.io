@@ -4,7 +4,7 @@ description: Hardveradatok, tulajdonosi beszámolók és telepítési korlátok 
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
@@ -12,7 +12,7 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 Nyisd meg a paneled oldalát az [alábbi táblázatból](#panels). Telepítés előtt ellenőrizd a firmware-követelményeket.
 
 - **Sonoff NSPanel Pro:** egyes firmware-verziók elrejtik a telepítéshez szükséges Android-hibakeresési kapcsolót. [Kapcsold be a hibakeresést](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access).
-- **Tuya TPA10:** a tesztelt `2.6.8-beta.33` firmware-ben a gyári WebView (az Android böngészőmotorja) túl régi egy mai irányítópulthoz. [Frissítsd kézzel](/hu/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Tuya TPA10:** a tesztelt `2.6.8-beta.33` firmware-en a gyári WebView (az Android böngészőmotorja) túl régi a mai irányítópultokhoz. [Frissítsd kézzel](/hu/hardware/panels/tuya/tpa10/#webview-update-this-first). A `3.6.023` firmware-en újabb verzió van, de [az alkalmazást közvetlenül a panelen kell telepíteni](/hu/hardware/panels/tuya/tpa10/#install-on-firmware-36023) (tulajdonosi beszámolók).
 - **Nem szerepel a táblázatban?** A paneled akkor is támogatott, ha [megfelel a követelményeknek](/hu/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>

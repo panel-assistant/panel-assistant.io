@@ -1,7 +1,7 @@
 ---
 title: Innebygd visning
 description: Sett opp panelappens egen dashbordvisning, filtrer entitetene og gjenopprett visningen ved feil.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Panelappen viser Home Assistant-dashbordet selv, så du trenger ingen separat dashbordapp. Det veiledede oppsettet velger innebygd visning for deg.
@@ -27,6 +27,21 @@ På et panel som allerede er satt opp:
 Hvis dashbordet har feil størrelse, kan du endre den avanserte innstillingen **Zoom (%)**, som har standardverdien 100 %, eller se [skalering og tekststørrelse](/nb/manage/display-sizing/).
 
 Hvis panelet skal gå tilbake til hoveddashbordet når ingen berører det, angir du **Retur til hjemmedashbordet ved inaktivitet (min)** på kortet **Innebygd visning**. `0` slår av funksjonen. **Hjemmedashbord** på kortet **Dashbord** bestemmer hvor panelet går tilbake.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Vis en side du har laget selv
+
+Et panel kan vise din egen nettside i et vanlig Home Assistant-dashbord. Du kan bruke det innebygde kortet **Nettside** i Home Assistant uten å installere noe ekstra.
+
+1. Legg siden i mappen `www` i Home Assistant-konfigurasjonen, for eksempel som `www/hallway.html`. Hvis du måtte opprette mappen, starter du Home Assistant på nytt.
+2. Legg til en visning på et dashbord i Home Assistant, og sett **Oppsett** til **Panel (ett kort)**.
+3. Legg til et **Nettside**-kort i visningen med adressen `/local/hallway.html`.
+4. På panelets konfigurasjonsside velger du dette dashbordet under **Hoveddashbord**.
+
+Siden fyller dashbordet under topplinjen i Home Assistant, og [panelvarsler](/nb/manage/notifications/) vises fortsatt over siden.
+
+Alle som kan nå Home Assistant-instansen din, kan åpne filer i `www` uten å logge inn. Hold derfor passord og tilgangstokener utenfor siden. Hvis siden leser Home Assistant-entiteter via dashbordet og [entitetsfilteret](#entity-filter) er aktivert, må du feste disse entitetene.
 
 <a id="entity-filter"></a>
 

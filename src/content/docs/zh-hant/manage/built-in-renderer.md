@@ -1,7 +1,7 @@
 ---
 title: 內建繪製引擎
 description: 設定面板應用程式的內建儀表板顯示功能、篩選實體，以及在發生故障時復原。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 面板應用程式會自行繪製 Home Assistant 儀表板，無須另外安裝儀表板應用程式。引導式設定會為您選用這個內建繪製引擎。
@@ -27,6 +27,21 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 如果儀表板大小不合適，請調整進階設定中的**縮放（%）**，預設值為 100%。也可以參閱[顯示尺寸](/zh-hant/manage/display-sizing/)。
 
 若要在無人觸碰面板時返回主儀表板，請在**內建繪製引擎**卡片中設定**閒置後返回首頁（分鐘）**。設為 `0` 即可關閉。返回的目的地由**儀表板**卡片中的**首頁儀表板**決定。
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## 顯示您自製的網頁
+
+面板可在一般的 Home Assistant 儀表板中顯示您自製的網頁。使用 Home Assistant 內建的**網頁**卡片即可，無需額外安裝任何元件。
+
+1. 將網頁放入 Home Assistant 設定目錄下的 `www` 資料夾，例如存為 `www/hallway.html`。若您新建了這個資料夾，請重新啟動 Home Assistant。
+2. 在 Home Assistant 的儀表板中新增檢視畫面，並將**版面配置**設為**面板（單張卡片）**。
+3. 在該檢視畫面中新增**網頁**卡片，網址設為 `/local/hallway.html`。
+4. 在面板的設定頁面中，於**首頁儀表板**下選取該儀表板。
+
+網頁會填滿 Home Assistant 頂端列下方的儀表板區域，[面板通知](/zh-hant/manage/notifications/)仍會顯示在網頁上方。
+
+任何能連線到您 Home Assistant 的人，都能在未登入的情況下開啟 `www` 中的檔案，因此請勿在網頁中放入密碼或存取權杖。若網頁透過儀表板讀取 Home Assistant 實體，且已啟用[實體篩選器](#entity-filter)，請固定這些實體。
 
 <a id="entity-filter"></a>
 

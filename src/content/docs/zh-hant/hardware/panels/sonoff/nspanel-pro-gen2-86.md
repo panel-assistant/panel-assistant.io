@@ -8,8 +8,8 @@ android: '11'
 screen: 3.95 吋，480 × 480
 support: 僅有使用者回報
 root: 有。使用者回報採用 userdebug 組建，且可使用 su
-webview_ships_with: '兩部使用者裝置上皆為 131.0.6778.200，未確定是否為出廠版本'
-webview_can_reach: '此型號可安裝的最高版本尚未確認'
+webview_ships_with: '韌體 4.10.0 搭載 131.0.6778.200（一位使用者回報）'
+webview_can_reach: '透過 adb install 安裝 155.0.8059.39（一位使用者回報）'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 
 fxsml 在 [android #227](https://github.com/panel-assistant/android/issues/227) 回報了兩部裝置的以下資訊。
 
-|                                                              | Gen2 86（兩部裝置）                                                                                |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| 韌體                                                         | 一部為 `ns_relay_4.6.0`，另一部為 `ns_relay_4.7.0`                                                 |
-| 產品代號                                                     | `PX30_Android11`                                                                                   |
-| 光線與接近感測器                                             | `2-0048` 的 `ls_stk3acx` 和 `ps_stk3acx`（Sensortek）                                              |
-| 觸控                                                         | `1-002e` 的 `chsc_cap_touch`                                                                       |
-| 接近訊號                                                     | 透過 Android 感測器取得 0 或 1。`/sys/class/st_psensor/psensor_value` 提供一定範圍內變動的原始讀值 |
-| [系統 WebView](/zh-hant/hardware/guides/update-the-webview/) | 已安裝 131.0.6778.200，未確定這是出廠版本或更新後的版本                                            |
+|                                                                | Gen2 86（兩部裝置）                                                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 韌體                                                           | 一部為 `ns_relay_4.6.0`，另一部為 `ns_relay_4.7.0`                                                 |
+| 產品代號                                                       | `PX30_Android11`                                                                                   |
+| 光線與接近感測器                                               | `2-0048` 的 `ls_stk3acx` 和 `ps_stk3acx`（Sensortek）                                              |
+| 觸控                                                           | `1-002e` 的 `chsc_cap_touch`                                                                       |
+| 接近訊號                                                       | 透過 Android 感測器取得 0 或 1。`/sys/class/st_psensor/psensor_value` 提供一定範圍內變動的原始讀值 |
+| [System WebView](/zh-hant/hardware/guides/update-the-webview/) | 已安裝 131.0.6778.200                                                                              |
 
 兩部裝置的接近感測靜止基準值不同，因此只需看讀值相對於靜止基準值的變化量。
+
+另一位使用者 pete1 [在 eWeLink 論壇回報](https://forum.ewelink.cc/t/209666)，韌體 `4.10.0` 內建 WebView 131.0.6778.200。使用 `adb install` 將其替換為 155.0.8059.39 後，Home Assistant 應用程式就不再閃退。

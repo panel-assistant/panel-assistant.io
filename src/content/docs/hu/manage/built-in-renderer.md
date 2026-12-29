@@ -1,7 +1,7 @@
 ---
 title: A beépített megjelenítő
 description: A panelalkalmazás saját irányítópult-megjelenítőjének beállítása, az entitások szűrése és helyreállítás hiba esetén.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 A panelalkalmazás maga jeleníti meg a Home Assistant-irányítópultot, így nincs szükség külön irányítópult-alkalmazásra. Az irányított beállítás automatikusan ezt a beépített megjelenítőt választja.
@@ -27,6 +27,21 @@ Már beállított panelen:
 Ha az irányítópult mérete nem megfelelő, módosítsa a **Nagyítás (%)** speciális beállítást, amelynek alapértéke 100%, vagy tekintse meg a [kijelző méretezéséről szóló útmutatót](/hu/manage/display-sizing/).
 
 Ha szeretné, hogy a panel visszatérjen a fő irányítópultra, amikor senki sem ér hozzá, a **Beépített megjelenítő** kártyán állítsa be a **Visszatérés a kezdőlapra tétlenség után (perc)** értékét. A `0` kikapcsolja ezt a funkciót. Az **Irányítópult** kártyán a **Kezdő irányítópult** beállítás adja meg, hová térjen vissza a panel.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Saját készítésű oldal megjelenítése
+
+A panel egy szokásos Home Assistant-irányítópulton belül is megjelenítheti a saját weboldaladat. Ehhez elég a Home Assistant beépített **Weboldal** kártyája, semmi mást nem kell telepítened.
+
+1. Helyezd az oldalt a Home Assistant konfigurációs könyvtárának `www` mappájába, például `www/hallway.html` néven. Ha most hoztad létre a mappát, indítsd újra a Home Assistantot.
+2. A Home Assistantban adj hozzá egy nézetet az egyik irányítópulthoz, és az **Elrendezés** beállításnál válaszd a **Panel (egy kártya)** lehetőséget.
+3. Adj hozzá egy **Weboldal** kártyát, és címként add meg a `/local/hallway.html` útvonalat.
+4. A panel konfigurációs oldalán a **Kezdő irányítópult** beállításnál válaszd ki ezt az irányítópultot.
+
+Az oldal kitölti az irányítópultot a Home Assistant felső sávja alatt, és a [panel értesítései](/hu/manage/notifications/) továbbra is megjelennek fölötte.
+
+Bárki, aki eléri a Home Assistantodat, bejelentkezés nélkül megnyithatja a `www` mappában lévő fájlokat, ezért ne tegyél jelszavakat vagy hozzáférési tokeneket az oldalba. Ha az oldal az irányítópulton keresztül olvassa a Home Assistant entitásait, és az [entitásszűrő](#entity-filter) be van kapcsolva, rögzítsd ezeket az entitásokat.
 
 <a id="entity-filter"></a>
 

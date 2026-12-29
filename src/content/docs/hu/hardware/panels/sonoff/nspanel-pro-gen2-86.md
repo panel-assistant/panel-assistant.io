@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 hüvelyk, 480 × 480
 support: Csak tulajdonosi beszámoló
 root: Igen, userdebug build su paranccsal (tulajdonosi beszámoló)
-webview_ships_with: '131.0.6778.200 egy tulajdonos két készülékén. Nem ismert, hogy ez-e a gyári verzió.'
-webview_can_reach: 'Ennél a modellnél nem ismert'
+webview_ships_with: '131.0.6778.200 a 4.10.0 firmware-en (egy tulajdonos beszámolója)'
+webview_can_reach: '155.0.8059.39 az adb install használatával (egy tulajdonos beszámolója)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -93,13 +93,15 @@ Az európai 86 mm-es fali szerelődobozhoz NSPanel Pro Gen2 néven kapható feke
 
 fxsml két készülékről közölte ezeket az adatokat az [android #227](https://github.com/panel-assistant/android/issues/227) bejegyzésben.
 
-|                                                             | Gen2 86 (mindkét készülék)                                                                                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Firmware                                                    | Az egyiken `ns_relay_4.6.0`, a másikon `ns_relay_4.7.0`                                                                                   |
-| Termék                                                      | `PX30_Android11`                                                                                                                          |
-| Fény- és közelségérzékelő                                   | `2-0048`: `ls_stk3acx` és `ps_stk3acx` (Sensortek)                                                                                        |
-| Érintésvezérlő                                              | `1-002e`: `chsc_cap_touch`                                                                                                                |
-| Közelségjel                                                 | Az Android érzékelője bináris értéket ad (0 vagy 1). A `/sys/class/st_psensor/psensor_value` nyers értéke egy tartományon belül változik. |
-| [Rendszer-WebView](/hu/hardware/guides/update-the-webview/) | A telepített verzió 131.0.6778.200. Nem ismert, hogy gyárilag került-e a készülékre, vagy frissítéssel.                                   |
+|                                                           | Gen2 86 (mindkét készülék)                                                                                                                |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                  | Az egyiken `ns_relay_4.6.0`, a másikon `ns_relay_4.7.0`                                                                                   |
+| Termék                                                    | `PX30_Android11`                                                                                                                          |
+| Fény- és közelségérzékelő                                 | `2-0048`: `ls_stk3acx` és `ps_stk3acx` (Sensortek)                                                                                        |
+| Érintésvezérlő                                            | `1-002e`: `chsc_cap_touch`                                                                                                                |
+| Közelségjel                                               | Az Android érzékelője bináris értéket ad (0 vagy 1). A `/sys/class/st_psensor/psensor_value` nyers értéke egy tartományon belül változik. |
+| [System WebView](/hu/hardware/guides/update-the-webview/) | A telepített verzió 131.0.6778.200                                                                                                        |
 
 A közelségérzékelő nyugalmi értéke készülékenként eltér, ezért csak a nyugalmi értékhez képest mért változás számít.
+
+Egy másik tulajdonos, pete1 [az eWeLink fórumán arról számol be](https://forum.ewelink.cc/t/209666), hogy a `4.10.0` firmware gyárilag a WebView 131.0.6778.200 verzióját tartalmazza. Az `adb install` paranccsal lecserélte a 155.0.8059.39 verzióra, és a Home Assistant alkalmazás azóta nem omlik össze.

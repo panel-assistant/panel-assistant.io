@@ -8,8 +8,8 @@ android: '11'
 screen: 3,95 Zoll, 480 × 480
 support: Nur Besitzerbericht
 root: Ja, userdebug-Build mit su (Besitzerbericht)
-webview_ships_with: '131.0.6778.200 auf zwei Geräten eines Besitzers. Ob diese Version ab Werk installiert ist, wurde nicht festgestellt.'
-webview_can_reach: 'Für dieses Modell nicht festgestellt'
+webview_ships_with: '131.0.6778.200 auf Firmware 4.10.0 (Bericht eines Besitzers)'
+webview_can_reach: '155.0.8059.39 mit adb install (Bericht eines Besitzers)'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1
@@ -43,7 +43,7 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 <a id="initial-debugging-access"></a>
@@ -100,6 +100,8 @@ fxsml meldete in [android #227](https://github.com/panel-assistant/android/issue
 | Licht und Näherung                                        | `2-0048`: `ls_stk3acx` und `ps_stk3acx` (Sensortek)                                                      |
 | Touchscreen                                               | `1-002e`: `chsc_cap_touch`                                                                               |
 | Näherungssignal                                           | Binär 0 oder 1 über den Android-Sensor. Abgestufter Rohwert unter `/sys/class/st_psensor/psensor_value`. |
-| [System-WebView](/de/hardware/guides/update-the-webview/) | 131.0.6778.200 installiert. Ob ab Werk oder durch ein Update, wurde nicht festgestellt.                  |
+| [System WebView](/de/hardware/guides/update-the-webview/) | 131.0.6778.200 installiert                                                                               |
 
 Der Ruhewert der Näherungserkennung unterscheidet sich von Gerät zu Gerät. Entscheidend ist daher nur die Abweichung vom Ruhewert.
+
+Ein weiterer Besitzer, pete1, [berichtet im eWeLink-Forum](https://forum.ewelink.cc/t/209666), dass auf Firmware `4.10.0` WebView 131.0.6778.200 vorinstalliert ist. Nach dem Austausch gegen 155.0.8059.39 mit `adb install` stürzte die Home Assistant-App nicht mehr ab.

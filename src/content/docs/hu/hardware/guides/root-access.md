@@ -4,7 +4,7 @@ description: Hogyan szerezhetsz adb- és root-hozzáférést az egyes dokumentá
 sidebar:
   label: adb- és root-hozzáférés
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 A panelalkalmazás root-jogosultság nélkül is telepíthető és futtatható. A root teljes körű vezérlést biztosít az Android felett, amire a hagyományos alkalmazásoknak nincs lehetőségük. A [root-jogosultságot igénylő extra funkciókhoz](#what-root-is-for) nézd át az alábbi ellenőrzőlistát, majd kövesd a [paneled oldalán](#routes-by-panel) található útmutatót.
@@ -29,7 +29,7 @@ Győződj meg arról, hogy az adb megbízhatóan működik, mielőtt letiltod a 
 ## Módszerek panelenként
 
 - **[Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Az adb-hez nem kell jelszó. A `userdebug` build engedélyezi az `adb root` parancsot. A fejlesztői mód elérhetősége az eWeLink firmware-től függ.
-- **[Tuya TPA10](/hu/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: Az adb jelszóval védett. A tesztelt `2.6.8-beta.33` builden használd a panel saját diagnosztikai alkalmazását USB-n keresztül. A root (`su`) már elérhető. A tulajdonosok beszámolói szerint a `2.9.604` és a `3.0.605` verzióban nincs `su`.
+- **[Tuya TPA10](/hu/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: az adb jelszóval védett. A tesztelt `2.6.8-beta.33` verzión USB-n keresztül használd a panel saját diagnosztikai alkalmazását. A rootjog (`su`) már elérhető. A tulajdonosok szerint a `2.9.604`, `3.0.605` és `3.6.023` verziókon nincs `su`.
 - **[Electron WF1589T](/hu/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: A `userdebug` build engedélyezi az `adb root` parancsot. Az alkalmazás root-jogosultság nélkül is vezérli a LED-et.
 - **[Electron WF2489T (ZHICAI SMT1019)](/hu/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: A kereskedelmi forgalomba kerülő gyári buildben nincs root-hozzáférés, a beszállító `userdebug` buildjében viszont van.
 - **[SMT156](/hu/hardware/panels/electron/smt156/)**: A beszámolóban szereplő telepítésen nincs az alkalmazások számára használható `su`. Az USB-n keresztüli `adb root` parancsot, a gyártói mérnöki módot és a tartós feloldást még nem tesztelték.

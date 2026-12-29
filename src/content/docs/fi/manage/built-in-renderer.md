@@ -1,7 +1,7 @@
 ---
 title: Sisäinen renderöintimoottori
 description: Ota käyttöön paneelisovelluksen oma kojelautanäkymä, suodata sen entiteetit ja korjaa toimintahäiriöt.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 ---
 
 Paneelisovellus näyttää Home Assistant -kojelaudan itse, joten et tarvitse erillistä kojelautasovellusta. Ohjattu käyttöönotto valitsee sisäisen renderöintimoottorin puolestasi.
@@ -27,6 +27,21 @@ Jos paneeli on jo otettu käyttöön:
 Jos kojelauta näkyy väärän kokoisena, muuta lisäasetusta **Zoomaus (%)**, jonka oletusarvo on 100 %, tai katso [Näytön mitoitus](/fi/manage/display-sizing/).
 
 Jos haluat paneelin palaavan pääkojelaudalle, kun kukaan ei kosketa sitä, määritä **Sisäinen renderöintimoottori** -kortissa **Paluu aloituskojelaudalle käyttötauon jälkeen (min)**. Arvo `0` poistaa toiminnon käytöstä. **Kojelauta**-kortin **Aloituskojelauta** määrittää, mihin paneeli palaa.
+
+<a id="show-a-page-you-built-yourself"></a>
+
+## Näytä itse tekemäsi sivu
+
+Paneeli voi näyttää oman verkkosivusi tavallisessa Home Assistant -koontinäytössä. Siihen riittää Home Assistantin oma **Verkkosivu**-kortti. Mitään ylimääräistä ei tarvitse asentaa.
+
+1. Tallenna sivu Home Assistantin asetushakemiston `www`-kansioon esimerkiksi nimellä `www/hallway.html`. Jos jouduit luomaan kansion, käynnistä Home Assistant uudelleen.
+2. Lisää Home Assistantissa koontinäyttöön näkymä ja valitse sen **Asettelu**-asetukseksi **Paneeli (yksi kortti)**.
+3. Lisää näkymään **Verkkosivu**-kortti ja anna osoitteeksi `/local/hallway.html`.
+4. Valitse paneelin määrityssivun kohdassa **Aloituskoontinäyttö** kyseinen koontinäyttö.
+
+Sivu täyttää koontinäytön Home Assistantin yläpalkin alapuolella, ja [paneelin ilmoitukset](/fi/manage/notifications/) näkyvät edelleen sivun päällä.
+
+Kuka tahansa, joka saa yhteyden Home Assistantiisi, voi avata `www`-kansion tiedostoja kirjautumatta sisään. Älä siksi sisällytä sivulle salasanoja tai käyttöoikeustunnuksia. Jos sivu lukee Home Assistantin entiteettejä koontinäytön kautta ja [entiteettisuodatin](#entity-filter) on käytössä, kiinnitä kyseiset entiteetit.
 
 <a id="entity-filter"></a>
 
