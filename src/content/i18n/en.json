@@ -52,7 +52,7 @@
   "hero.stage.b": "A panel is found on the network or installed over USB from the browser, then a setup wizard finishes the job.",
   "hero.stage.c": "A wall panel and the Home Assistant window that manages it, in step: added from Home Assistant, answering a touch, sleeping and waking, and answering a voice request.",
   "hero.stage.d": "Five different wall panels showing the same Home Assistant dashboard, lighting, dimming and waking together.",
-  "hero.stage.e": "A wall panel shows a dashboard of controls while it answers a voice request, shows who is at the door, dims and wakes. It then shows graphs, a floor plan, custom cards, security cameras and a page its owner built. The film ends in Home Assistant with an update, backups, entities and logs.",
+  "hero.stage.e": "A wall panel shows a dashboard of controls while it answers a voice request, shows who is at the door, dims and wakes. Live video then shares one page with lights, heating, graphs and music, first on a small panel and then on a large one, followed by a page its owner built. The film ends in Home Assistant with an update, backups, entities and logs.",
   "footer.thanks": "We {heart} {home_assistant} and everything the {open_home_foundation} does.",
   "comments.heading": "Comments",
   "comments.load": "Load comments",
