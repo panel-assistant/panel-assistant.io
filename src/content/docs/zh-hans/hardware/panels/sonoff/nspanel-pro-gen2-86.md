@@ -8,9 +8,9 @@ soc: Rockchip RK3326-S
 android: '11'
 screen: 3.95 英寸，480 × 480
 support: 仅有设备所有者报告
-root: '固件 4.10.0 上的版本为 131.0.6778.200（一位设备用户反馈）'
-webview_ships_with: '使用 adb install 安装后的版本为 155.0.8059.39（一位设备用户反馈）'
-webview_can_reach: '本型号尚未确认'
+root: 有，带 su 的 userdebug 构建（设备所有者报告）
+webview_ships_with: '固件 4.10.0 上的版本为 131.0.6778.200（一位设备用户反馈）'
+webview_can_reach: '使用 adb install 安装后的版本为 155.0.8059.39（一位设备用户反馈）'
 evidence: [firmware, documented, platform]
 ownerReports:
   - schemaVersion: 1

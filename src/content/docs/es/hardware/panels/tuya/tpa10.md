@@ -7,9 +7,9 @@ model: TPA10
 soc: Rockchip RK3566
 android: '11'
 screen: 10,1 pulgadas, 1920 × 1200
-support: 'Depende del firmware. Se verificó el control total del hardware con el asistente de root en 2.6.8-beta.33. Los propietarios indican que 3.6.023 no tiene acceso root y que la aplicación funciona sin él.'
-root: 'Chromium 83 en la versión probada 2.6.8-beta.33 y 141.0.7390.111 en 3.6.023 (según un propietario)'
-webview_ships_with: 'Chromium 83 en la compilación 2.6.8-beta.33 probada'
+support: Completo
+root: 'Depende del firmware. Se verificó el control total del hardware con el asistente de root en 2.6.8-beta.33. Los propietarios indican que 3.6.023 no tiene acceso root y que la aplicación funciona sin él.'
+webview_ships_with: 'Chromium 83 en la versión probada 2.6.8-beta.33 y 141.0.7390.111 en 3.6.023 (según un propietario)'
 webview_can_reach: 'Chromium 156.0.8078.47 verificado en 2.6.8-beta.33 tras una sustitución con root y una actualización del mismo firmante. No se ha determinado la versión máxima.'
 released: '2023-08 (est.)'
 sold_as:
