@@ -46,7 +46,7 @@ Panel Assistant 1.0 and later cannot move the old ha-paneld app automatically. R
 
    If you cannot open Android Settings, or there is no other home app to choose, do not uninstall. Keep using the old app. Do not reset the panel.
 
-4. Remove any entry this panel still has in Panel Assistant. Then [add the panel](/install/installing-ha-paneld/) with the current Panel Assistant to install the current app.
+4. Remove any entry this panel still has in Panel Assistant. Then [add the panel](/install/installing-ha-paneld/) with the current Panel Assistant. When it asks for a version, choose the newest 1.0 version. App version 1.1.0-rc2 and newer cannot import the old app’s settings.
 
    Finish the linked panel setup page, then return to Home Assistant and select **Submit**.
 
@@ -124,7 +124,7 @@ The microphone check received no audio, and the Repair shows the error the panel
 
 This panel has its own model under the same wake word ID, so it is not using the shared one. If you meant that, leave it alone.
 
-To use the shared model, open the panel in Panel Assistant, then **Configure**, **Wake words**. Import the shared model’s matching .json manifest and .tflite file there. This replaces the shared copy and can update other panels.
+To use the shared model, open the panel in Panel Assistant, then **Configure**, **Wake words**. In 1.1, show the **Voice** card’s advanced settings first. Import the shared model’s matching .json manifest and .tflite file there. This replaces the shared copy and can update other panels.
 
 If the panel shows **Change in All panels** instead, follow [replacing a shared wake word](/manage/custom-wake-words/#replacing-a-shared-wake-word). You need both files and a new name for them. Without the files, leave this as it is.
 
@@ -134,7 +134,7 @@ This panel refused the shared wake word. Its other wake words still work.
 
 1. Use the reason in the Repair to correct or retrain the microWakeWord model.
 2. Open this panel in Panel Assistant, then **Configure**, **Wake words**.
-3. Import the matching .json manifest and .tflite file. This replaces the shared copy and can update other panels.
+3. In 1.1, show the **Voice** card’s advanced settings first. Import the matching .json manifest and .tflite file. This replaces the shared copy and can update other panels.
 4. Select the wake word if you want the panel to listen for it.
 
 If the panel shows **Change in All panels** instead, follow [replacing a shared wake word](/manage/custom-wake-words/#replacing-a-shared-wake-word) with the corrected files. Keep the old wake word until the new one works, because removing it takes it off every panel.
@@ -175,7 +175,7 @@ Several panels report the same identity, so Home Assistant cannot tell them apar
 
 ## Installer failure
 
-Open the Repair’s [support report](/home-assistant/support-report/), fix the cause it gives, then choose **Try again**.
+Open the Repair’s [support report](/home-assistant/support-report/#copy-the-report-instead), fix the cause it gives, then choose **Try again**.
 
 Until you know what is installed, do not start a new automatic installation, uninstall or reset. See [installation recovery](/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -292,12 +292,10 @@ Some panels can reopen managed network ADB for certificate recovery after five m
 
 ### Local HTTPS for new panels
 
-If Home Assistant serves plain HTTP, you can add a separate HTTPS address for panels. This needs Panel Assistant 1.1 and a panel app that supports it. Add this to `configuration.yaml`, merging it into any existing `panel_assistant` block, then restart Home Assistant.
+If Home Assistant serves plain HTTP, you can add a separate HTTPS address for new panels. This needs Panel Assistant 1.1.0-rc2 or newer and a panel app that supports it.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. In Home Assistant, open **Settings → Devices & services → Panel Assistant** and choose **Configure** on any panel.
+2. Choose **Local HTTPS**, turn on **Enable local HTTPS for new panels** and select **Submit**.
 
 The address uses TCP port 8124 on Home Assistant’s detected private address. Your current HTTP port, existing clients and configured panels stay as they are.
 

@@ -67,7 +67,7 @@ Before you undo setup, read [Before you remove ha-paneld](/manage/removal-risks/
 
 Then open the panel's **Configure** menu in Home Assistant and choose **Remove from this panel**. It tries to put back the home screen, display and text size, and vendor settings it changed.
 
-Removal does not turn off network debugging, and the updated browser engine stays.
+Removal does not turn off network debugging. From 1.1.0-rc2, it also undoes a browser engine update installed with panel app 1.1.0-rc2 or later. Any other stays.
 
 ### On your network and online
 

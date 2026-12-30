@@ -27,7 +27,7 @@ On a Sonoff NSPanel Pro 120P, USB can erase the panel's apps and settings, so [t
 6. Press **Find my panel** and pick the panel from the list.
 7. If the panel asks to allow USB debugging, tick **Always allow from this computer** and approve it.
 8. Confirm the installation when asked.
-9. If the installer opens the panel's Wi-Fi settings, join your network there. You can skip this and join later, but setup needs it.
+9. If the panel is not on Wi-Fi, choose your network in the installer. If the installer opens the panel's Wi-Fi settings instead, join there. You can skip this and join later, but setup needs it.
 
 When the computer and the panel are on the same network, the installer opens the panel's setup wizard automatically. If the installer stops or says the panel is signed in to another Home Assistant, follow its instructions. If it asks, finish setup on the panel's screen.
 
