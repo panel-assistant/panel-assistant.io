@@ -347,3 +347,11 @@ One busy day, such as an app update, does not usually cause this Repair. It need
 To see sooner whether a change helped, check **Written to storage per day** on the panel’s device page. It covers the last day.
 
 This Repair comes with Panel Assistant 1.1.
+
+## Home screen kept
+
+Android on this panel keeps its own launcher as the home screen. Panel Assistant still runs and setup is finished. Select **Ignore**.
+
+## Root access lost
+
+Restart the panel to get root access back. Home Assistant can restart it from the Repair if it has no screen lock. Otherwise restart it by hand and unlock it.

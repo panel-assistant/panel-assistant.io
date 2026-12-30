@@ -6,10 +6,21 @@ description: Put a new wall panel in a dead one's place and keep your entity IDs
 A new panel can use the old one's entity IDs. Your dashboards, most automations and your history then carry on.
 
 :::caution
-Do steps 1 and 2 before you delete the old panel. In Panel Assistant 1.0, deleting it also deletes its backups.
+Do not delete the old panel yet. In Panel Assistant 1.0, deleting it also deletes its backups.
 :::
 
 Not sure it is dead? Try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) first.
+
+## Let the new panel take over
+
+From Panel Assistant 1.1.0-rc2, a new panel can take over the old one's name, area, entities, history and automations.
+
+1. Turn the old panel off. If it is wired to the mains, switch off the breaker before you swap the panels.
+2. Wait until the old panel shows as unavailable in Home Assistant.
+3. [Add the new panel](/install/installing-ha-paneld/) over the network. At **Is this panel replacing another one?**, choose the old panel and confirm.
+4. In the Panel Assistant sidebar, open **All panels**, **Backups**. On the panel's card, restore a backup from before the swap. [Step 6](#6-restore-the-settings) says when to skip this.
+
+If Home Assistant does not ask that question, or you install over USB, follow the numbered sections below instead.
 
 ## 1. Write down its details
 

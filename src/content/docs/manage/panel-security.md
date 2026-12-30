@@ -8,7 +8,7 @@ To give a panel dashboards without access to Home Assistant settings, sign it in
 ## Change the panel's sign-in
 
 1. In Home Assistant, open **Panel Assistant**, select the panel, then its **Configure** tab.
-2. Under **Browser sign-in**, choose **Reconnect** and **Copy link**.
+2. Under **Home Assistant connection**, choose **Reconnect** and **Copy link**.
 3. Open the link in a private browser window.
 4. Sign in as the existing Home Assistant user the panel should use. Let the browser return to the panel.
 5. If **Settings → System → Repairs** shows **Confirm the Home Assistant user for &lt;panel&gt;**, choose **Review and confirm**. Submit only if it names the user you chose.

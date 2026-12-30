@@ -48,6 +48,7 @@
     "display-sizing": "/manage/display-sizing/",
     "fdroid": "/manage/updates-and-recovery/",
     "firmware-backup-restore": "/hardware/guides/firmware-backup-and-restore/",
+    "hardware/meta-portal": "/hardware/panels/meta/",
     "hardware/nspanel-pro": "/hardware/panels/sonoff/",
     "hardware/nspanel-pro-firmware": "/hardware/firmware/nspanel-pro/",
     "hardware/nspanel-pro-firmware-archive": "/hardware/firmware/builds/",
@@ -124,6 +125,15 @@
     "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged",
     "entity_filter_analysis_unavailable": "/home-assistant/repairs/#entity-filter-analysis-unavailable",
     "panel_storage_writes": "/home-assistant/repairs/#panel-storage-writes",
-    "renderer_below_floor": "/hardware/guides/home-assistant-frontend-floor/#what-the-legacy-build-costs"
+    "renderer_below_floor": "/hardware/guides/home-assistant-frontend-floor/#what-the-legacy-build-costs",
+    "cannot_reach_home_assistant": "/manage/panel-security/#put-the-panel-on-a-separate-network",
+    "home_screen_kept": "/home-assistant/repairs/#home-screen-kept",
+    "managed_user_deleted": "/manage/panel-security/#change-the-panels-sign-in",
+    "not_signed_in": "/manage/panel-security/#change-the-panels-sign-in",
+    "panel_app_too_new": "/home-assistant/custom-integration/#updates",
+    "panel_restore_interrupted": "/manage/updates-and-recovery/#if-a-restore-does-not-complete",
+    "panel_root_lost": "/home-assistant/repairs/#root-access-lost",
+    "permissions_turned_off": "/home-assistant/repairs/#panel-permissions",
+    "sign_in_refused": "/manage/panel-security/#change-the-panels-sign-in"
   }
 }

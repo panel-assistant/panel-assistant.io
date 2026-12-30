@@ -35,7 +35,7 @@ If you have already deleted the entry, add the panel again in Home Assistant, th
 
 Select **Visit** on the panel’s device page in Home Assistant, then open **Dashboard** and look for _Firmware_. On a Sonoff, use that number, such as 4.0.12, not _Product version_.
 
-On a Shelly Wall Display, _Firmware_ is not Shelly’s version number. On an X2i, open **Settings → General → About Device** in Shelly’s own Settings app and read **FW Version**.
+On a Shelly Wall Display, _Firmware_ is Shelly’s version number from panel app 1.1.0-rc2. In older versions it is not: on an X2i, open **Settings → General → About Device** in Shelly’s own Settings app and read **FW Version**.
 
 ## Sonoff NSPanel Pro
 
@@ -110,7 +110,7 @@ If you cannot reach Android Settings this way, do not uninstall ha-paneld by han
 3. It tries to restore the vendor and display settings it changed during installation. If that fails, it can still uninstall ha-paneld.
 4. It checks the home screen again, then uninstalls ha-paneld.
 
-Any browser engine update stays on the panel. The panel’s own firmware may turn network debugging off later, including after a restart.
+From 1.1.0-rc2, removal also undoes a browser engine update installed with panel app 1.1.0-rc2 or later. Any other stays on the panel. The panel’s own firmware may turn network debugging off later, including after a restart.
 
 If removal stops partway through, follow the error’s instructions before trying again.
 

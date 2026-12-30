@@ -34,6 +34,8 @@ The panel detects wake words itself. While the voice assistant waits for one, it
 
 After the wake, it sends audio until your command ends. [**Keep wake clips**](#wake-clips), if on, also sends the 3 seconds before the wake.
 
+From 1.1.0-rc2, **Next-generation voice** in Home Assistant Labs also makes the panel send those 3 seconds. Then say the wake word and the command in one breath: the panel plays no wake sound.
+
 Follow-up questions, conversations an automation starts and the dashboard's Assist button need no wake word. Dashboard recording and camera room audio can also use the microphone.
 
 ## During a conversation
@@ -42,7 +44,9 @@ The panel chimes and shows a ripple when it hears a wake word. The screen edges 
 
 In Panel Assistant 1.1, media players playing in the panel's area are lowered or muted, then put back afterwards. To stop this, open the **Voice** step of the panel's options in Home Assistant. Turn off **Lower other players in this area while the panel listens**.
 
-If two devices report the same wake word within two seconds, Assist ignores the second, even in a different area. To choose which answers, give them different wake words. If they share the **All panels** list, turn **Voice assistant** off on the one that should not answer.
+If two devices report the same wake word within two seconds, only one answers, even in different areas. Among panels in one area with panel app 1.1.0-rc2, that is the one that heard it best.
+
+To choose which answers, give them different wake words. If they share the **All panels** list, turn **Voice assistant** off on the one that should not answer.
 
 ## Announcements and starting a conversation
 
@@ -71,7 +75,7 @@ Panel Assistant 1.1 and the 1.1 panel app add these to the Voice card:
 
 - **Microphone mute:** stops all listening on the panel: the wake word, Assist, the camera's room audio and dashboard pages. It is also a switch on the panel's device in Home Assistant.
 - **Room noise sensor** (off by default): reports a Room noise level sensor, in decibels above the panel's own quiet level. No sound is recorded or sent. The sensor uses the microphone even with the voice assistant off.
-- **Adaptive voice volume** (off by default): speaks replies and announcements more softly in a quiet room. It needs the room noise sensor on. **Adaptive volume in a quiet room (%)** sets how soft, 40% of the panel volume by default.
+- **Adaptive voice volume** (off by default): speaks replies and announcements more softly in a quiet room. It needs the room noise sensor on. **Adaptive volume in a quiet room (%)** sets how soft, 70% of the panel volume by default.
 
 ## Wake clips
 

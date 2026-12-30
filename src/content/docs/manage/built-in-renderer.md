@@ -17,7 +17,7 @@ On a new or reset panel:
 On a panel that is already set up:
 
 1. Select **Visit** on the panel's device page in Home Assistant, then open **Configure**.
-2. Under **Home Assistant connection**, enter the Home Assistant URL and choose **Browser sign-in**. This works without root.
+2. Under **Home Assistant connection**, enter the Home Assistant URL, then sign in. This works without root.
 3. Show the advanced settings in the **Dashboard** card.
 4. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)**.
 

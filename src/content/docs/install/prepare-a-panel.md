@@ -32,7 +32,7 @@ To withdraw it on most panels, open **Developer options** and select **Revoke US
 
 The system WebView draws your dashboard. An old one can leave it blank or partly drawn. The setup wizard warns you if it is too old.
 
-Both the network and USB installers can request a verified compatible update on supported panels. If it does not finish, you can still complete setup, but the dashboard may not display. To retry, open the panel's update Repair under **Settings**, **System**, **Repairs** in Home Assistant and choose **Try again**.
+Both the network and USB installers can request a verified compatible update on supported panels. If it does not finish, you can finish the panel's wizard, but Home Assistant waits until the panel can show your dashboard. To retry, open the panel's update Repair under **Settings**, **System**, **Repairs** in Home Assistant and choose **Try again**.
 
 If the update cannot install, follow [Updating the system WebView](/hardware/guides/update-the-webview/).
 

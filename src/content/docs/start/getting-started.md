@@ -126,4 +126,4 @@ The panel connects as the Home Assistant account you sign in with. If your brows
 </figure>
 </div>
 
-If the wizard warns about the panel's browser engine, follow the [WebView guide](/hardware/guides/update-the-webview/). Setup can finish even when the engine is too old to show your dashboard.
+If the wizard warns about the panel's browser engine, follow the [WebView guide](/hardware/guides/update-the-webview/). You can finish the wizard, but Home Assistant waits until the panel can show your dashboard.
