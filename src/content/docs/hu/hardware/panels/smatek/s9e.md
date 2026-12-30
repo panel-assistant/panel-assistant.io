@@ -10,7 +10,7 @@ support: Közösség által tesztelt
 root: Relék, gomb-LED-ek, közelségérzékelés (egy beszámoló szerint az su működik az alkalmazásból)
 webview_ships_with: 'Chromium 83 a 2024-07 firmware-en; 131 a 2025-12 firmware-en'
 webview_can_reach: 'Nem ismert – a rootjog és a userdebug önmagában nem igazolja, hogy a WebView lecserélhető'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'legkorábban 2021 (becsült, RK3566 SoC)'
 sold_as_note: 'Zigbee (Tuya) változat két hálózati relével, AC 100-240 V'
 sold_as:
   - brand: Smatek

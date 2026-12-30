@@ -10,7 +10,7 @@ support: Non testato
 root: Non accertato su questo modello
 webview_ships_with: 'Non accertato'
 webview_can_reach: 'Non accertato — nessuna procedura verificata per aggiornare il provider su questo modello'
-released: '2026-07 (est.)'
+released: '2026-07 (stima)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

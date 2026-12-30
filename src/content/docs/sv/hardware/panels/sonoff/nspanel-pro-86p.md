@@ -11,7 +11,7 @@ support: Fullt stöd
 root: userdebug, inget adb-lösenord. su krävs för att släcka bakgrundsbelysningen
 webview_ships_with: 'Chromium 107 med firmware 1.5.0 och 3.5.1, Chromium 131 med 4.0.12'
 webview_can_reach: 'Chromium 138. Manuell installation verifierad med öppen userdebug-firmware. Det här är den högsta huvudversionen för Android 8 och 9.'
-released: '2022-09 (est.)'
+released: '2022-09 (uppskattat)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

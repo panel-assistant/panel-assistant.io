@@ -10,7 +10,7 @@ support: Nieprzetestowany
 root: Nie ustalono dla tego modelu
 webview_ships_with: 'Nie ustalono'
 webview_can_reach: 'Nie ustalono — brak potwierdzonego sposobu aktualizacji dostawcy WebView dla tego modelu'
-released: '2026-07 (est.)'
+released: '2026-07 (szac.)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

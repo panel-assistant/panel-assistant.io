@@ -8,17 +8,19 @@ import { soldAs } from '../hardware/catalogue.mjs';
 import { panelIdentity } from '../product-images/gallery.mjs';
 import '../product-images/gallery.css';
 
-const panels = (
-  await getCollection(
-    'docs',
-    (e) => e.id.startsWith('hardware/panels/') && !e.data.panelIndex && !!panelIdentity(e.id),
-  )
-).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const docs = await getCollection('docs');
+// The English catalogue defines the rows and columns. Each panel supplies its own translated cells.
+const panels = docs
+  .filter((e) => e.id.startsWith('hardware/panels/') && !e.data.panelIndex && !!panelIdentity(e.id))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 const fields = collectFields(panels.map((p) => p.data));
 const locale = !Astro.currentLocale || Astro.currentLocale === 'root' ? 'en' : Astro.currentLocale;
 const t = Astro.locals.t;
 const { locale: routeLocale, lang } = Astro.locals.starlightRoute;
 const prefix = routeLocale ? `/${routeLocale}` : '';
+const translations = new Map(
+  docs.filter((e) => e.id.startsWith(`${routeLocale}/hardware/panels/`)).map((e) => [e.id, e.data]),
+);
 const [beforeAliases, afterAliases] = t('hardware.table.also_on_this_page').split('{names}');
 for (const [a, b] of nearDuplicates(fields)) {
   console.warn(
@@ -27,15 +29,20 @@ for (const [a, b] of nearDuplicates(fields)) {
 }
 const rows = panels.map((p) => {
   const data: Record<string, unknown> = p.data;
+  const local = translations.get(`${routeLocale}/${p.id}`);
   return {
     modelId: panelIdentity(p.id)!.id,
     href: `${prefix}/${p.id}/`,
-    title: p.data.title,
+    title: local?.title ?? p.data.title,
+    titleLang: local ? lang : 'en',
     soldAs: soldAs(data)
       .slice(1)
       .map((n) => `${n.brand} ${n.name}`)
       .join(', '),
-    cells: fields.map((f) => cellText(data[f])),
+    cells: fields.map((field) => {
+      const text = cellText(local?.[field]);
+      return { text: text || cellText(data[field]), lang: routeLocale && !text ? 'en' : undefined };
+    }),
   };
 });
 ---
@@ -77,7 +84,7 @@ const rows = panels.map((p) => {
             data-panel-href={r.href}
           />
           <th scope="row">
-            <a href={r.href} lang="en">
+            <a href={r.href} lang={r.titleLang}>
               {r.title}
             </a>
             {r.soldAs && (
@@ -87,7 +94,7 @@ const rows = panels.map((p) => {
             )}
           </th>
           {r.cells.map((c) => (
-            <td lang={routeLocale ? 'en' : undefined}>{c}</td>
+            <td lang={c.lang}>{c.text}</td>
           ))}
         </tr>
       ))}

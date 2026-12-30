@@ -10,7 +10,7 @@ support: 'Under undersøgelse'
 root: 'Ikke fastslået. Grundbuild af typen userdebug, ikke bekræftet'
 webview_ships_with: 'Fabriksversionen er ikke fastslået'
 webview_can_reach: 'Chromium 119.0.6045.194 via Shellys officielle WebView-ZIP. Sidste hovedversion til Android 7'
-released: '2023-09 (est.)'
+released: '2023-09 (anslået)'
 evidence: [firmware, documented]
 sidebar:
   label: 'Wall Display (originalmodellen)'

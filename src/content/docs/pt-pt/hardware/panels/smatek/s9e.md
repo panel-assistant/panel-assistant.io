@@ -10,7 +10,7 @@ support: Testado pela comunidade
 root: Relés, LEDs dos botões, proximidade (há relatos de que su funciona na aplicação)
 webview_ships_with: 'Chromium 83 no firmware 2024-07; 131 no firmware 2025-12'
 webview_can_reach: 'Não determinado — root e userdebug, por si só, não confirmam que a substituição funciona'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'não antes de 2021 (estimativa, SoC RK3566)'
 sold_as_note: 'Versão Zigbee (Tuya) com dois relés de rede elétrica, AC 100-240 V'
 sold_as:
   - brand: Smatek

@@ -10,7 +10,7 @@ support: Getest door de gemeenschap
 root: Relais, knopleds, nabijheid (volgens een eigenaar werkt su vanuit de app)
 webview_ships_with: 'Chromium 83 op firmware 2024-07; 131 op firmware 2025-12'
 webview_can_reach: 'Niet vastgesteld — root en userdebug alleen bewijzen niet dat een vervanging werkt'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'niet vóór 2021 (geschat, RK3566 SoC)'
 sold_as_note: 'Zigbee-versie (Tuya) met twee netspanningsrelais, AC 100-240 V'
 sold_as:
   - brand: Smatek

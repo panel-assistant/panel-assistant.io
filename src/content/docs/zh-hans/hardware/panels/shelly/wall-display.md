@@ -11,7 +11,7 @@ support: 研究阶段
 root: 尚未确认；基础构建为 userdebug，未经实机确认
 webview_ships_with: '出厂版本尚未确认'
 webview_can_reach: '通过 Shelly 官方 WebView ZIP 可升级至 Chromium 119.0.6045.194，119 是 Android 7 支持的最高主版本'
-released: '2023-09 (est.)'
+released: '2023-09（预计）'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display（初代）

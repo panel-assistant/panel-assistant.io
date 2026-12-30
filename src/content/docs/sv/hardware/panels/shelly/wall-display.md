@@ -11,7 +11,7 @@ support: Under utredning
 root: Rootåtkomst är obekräftad. OTA-paketet anger ett basbygge av typen userdebug.
 webview_ships_with: 'Fabriksversionen är obekräftad'
 webview_can_reach: 'Chromium 119.0.6045.194 via Shellys officiella WebView-ZIP. Högsta huvudversionen för Android 7.'
-released: '2023-09 (est.)'
+released: '2023-09 (uppskattat)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (originalmodellen)

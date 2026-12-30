@@ -10,7 +10,7 @@ support: În studiu
 root: Acces neconfirmat. Versiunea de bază este de tip userdebug
 webview_ships_with: 'Versiune din fabrică neconfirmată'
 webview_can_reach: 'Chromium 119.0.6045.194 prin arhiva ZIP oficială pentru WebView de la Shelly. Chromium 119 este ultima versiune majoră pentru Android 7'
-released: '2023-09 (est.)'
+released: '2023-09 (estimare)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (original)

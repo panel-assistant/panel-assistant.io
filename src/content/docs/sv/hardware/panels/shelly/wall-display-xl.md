@@ -11,7 +11,7 @@ support: Otestad
 root: Rootåtkomst har inte bekräftats på den här modellen
 webview_ships_with: 'Google WebView 131.0.6778.105 i den firmwareversion som ägaren rapporterat'
 webview_can_reach: 'Obekräftat. Signeraren för den installerade versionen och uppdateringsvägen är fortfarande obekräftade.'
-released: '2025-09 (est.)'
+released: '2025-09 (uppskattat)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

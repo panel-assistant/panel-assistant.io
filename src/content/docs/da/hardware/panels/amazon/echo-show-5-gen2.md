@@ -2,7 +2,7 @@
 title: Amazon Echo Show 5 (2. generation, kun ejerrapport om LineageOS)
 description: Én ejerrapport om LineageOS 18.1 på Echo Show 5 fra 2021. Panel Assistant har ikke bekræftet det på en enhed, og fabriksudgaven af Fire OS understøttes ikke.
 vendor: Amazon
-model: Echo Show 5 (2nd generation)
+model: Echo Show 5 (2. generation)
 soc: MediaTek MT8163
 screen: 5,5 tommer 960×480
 android: '11'

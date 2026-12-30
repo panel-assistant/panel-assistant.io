@@ -10,7 +10,7 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Nem ismert'
 webview_can_reach: 'Nem ismert. Ezen a modellen nincs igazolt mód a WebView-szolgáltató frissítésére.'
-released: '2025-01 (est.)'
+released: '2025-01 (becsült)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

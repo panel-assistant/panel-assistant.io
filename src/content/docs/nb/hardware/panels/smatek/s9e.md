@@ -10,7 +10,7 @@ support: Testet av fellesskapet
 root: Releer, knappelys, nærhet (su fra appen er rapportert å virke)
 webview_ships_with: 'Chromium 83 på fastvare fra 2024-07; 131 på fastvare fra 2025-12'
 webview_can_reach: 'Ikke fastslått — root og userdebug alene bekrefter ikke at en erstatning fungerer'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'tidligst 2021 (anslått, RK3566 SoC)'
 sold_as_note: 'Zigbee (Tuya)-versjon med to nettreleer, AC 100-240 V'
 sold_as:
   - brand: Smatek

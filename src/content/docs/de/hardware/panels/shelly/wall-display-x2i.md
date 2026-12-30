@@ -10,7 +10,7 @@ support: Vollständig
 root: Für die Einrichtung ist USB-Debugging erforderlich. Ob es sich freischalten lässt, hängt von der Firmware ab. Root ist dafür nicht nötig.
 webview_ships_with: 'Chromium 131.0.6778.200 mit Firmware 2.5.4'
 webview_can_reach: 'Chromium 131. Bei den Tests mit Firmware vor 2.8.5 war nur Shellys WebView verfügbar. Einen neueren von Shelly signierten Anbieter gab es nicht. Mit 2.8.5 kannst du den WebView-Anbieter selbst wählen. Die Anbieter wurden auf diesem X2i nicht verifiziert. Chromium 131 erhält keine Sicherheitskorrekturen aus dem Chromium-Upstream mehr.'
-released: '2025-12 (est.)'
+released: '2025-12 (geschätzt)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

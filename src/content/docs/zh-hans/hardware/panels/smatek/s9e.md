@@ -10,7 +10,7 @@ support: 社区测试
 root: 继电器、按键 LED、接近检测（据报告，应用可使用 su）
 webview_ships_with: '2024-07 固件自带 Chromium 83；2025-12 固件自带 Chromium 131'
 webview_can_reach: '尚未确认；仅有 root 和 userdebug 并不能证明替换方案可用'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: '不早于2021年（预计，RK3566 SoC）'
 sold_as_note: 'Zigbee（Tuya）版本，带两个市电继电器，AC 100-240 V'
 sold_as:
   - brand: Smatek

@@ -11,7 +11,7 @@ support: Otestad
 root: Rootåtkomst har inte bekräftats på den här modellen
 webview_ships_with: 'Obekräftat'
 webview_can_reach: 'Obekräftat. Det finns ingen verifierad väg att uppdatera WebView-implementationen på den här modellen.'
-released: '2025-01 (est.)'
+released: '2025-01 (uppskattat)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

@@ -10,7 +10,7 @@ support: Volledig
 root: 'Afhankelijk van de firmware. Volledige hardwarebesturing is geverifieerd met de roothelper op 2.6.8-beta.33. Eigenaren melden dat 3.6.023 geen roottoegang biedt en dat de app zonder root werkt.'
 webview_ships_with: 'Chromium 83 op de geteste build 2.6.8-beta.33; 141.0.7390.111 op 3.6.023 (volgens een eigenaar)'
 webview_can_reach: 'Chromium 156.0.8078.47 geverifieerd op 2.6.8-beta.33 na vervanging met root en een update van dezelfde ondertekenaar. De bovengrens is nog niet vastgesteld.'
-released: '2023-08 (est.)'
+released: '2023-08 (geschat)'
 sold_as:
   - brand: Tuya
     name: 'TPA10-M2'

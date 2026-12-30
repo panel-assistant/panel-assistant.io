@@ -10,7 +10,7 @@ support: Täysi tuki
 root: userdebug, ei adb-salasanaa. Taustavalon sammuttamiseen tarvitaan su.
 webview_ships_with: 'Chromium 107 laiteohjelmistoversioilla 1.5.0 ja 3.5.1, Chromium 131 versiolla 4.0.12'
 webview_can_reach: 'Chromium 138:n manuaalinen asennus on vahvistettu avoimella userdebug-laiteohjelmistolla. Se on uusin Android 8:n ja 9:n tukema Chromium-pääversio.'
-released: '2022-09 (est.)'
+released: '2022-09 (arvio)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

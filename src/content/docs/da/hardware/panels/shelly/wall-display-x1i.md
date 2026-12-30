@@ -10,7 +10,7 @@ support: 'Ikke testet'
 root: 'Ikke fastslået på denne model'
 webview_ships_with: 'Ikke fastslået'
 webview_can_reach: 'Ikke fastslået. Ingen verificeret metode til at opdatere WebView-implementeringen på denne model'
-released: '2026-07 (est.)'
+released: '2026-07 (anslået)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

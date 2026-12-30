@@ -10,7 +10,7 @@ support: Testaamaton
 root: Tämän mallin tilannetta ei ole selvitetty
 webview_ships_with: 'Ei selvitetty'
 webview_can_reach: 'Ei selvitetty. Mallille ei ole varmennettua tapaa päivittää WebView-toteutusta.'
-released: '2026-07 (est.)'
+released: '2026-07 (arvio)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

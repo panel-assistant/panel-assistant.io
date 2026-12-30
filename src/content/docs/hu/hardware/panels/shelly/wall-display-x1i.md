@@ -10,7 +10,7 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Nem ismert'
 webview_can_reach: 'Nem ismert. Ezen a modellen nincs igazolt mód a WebView-szolgáltató frissítésére.'
-released: '2026-07 (est.)'
+released: '2026-07 (becsült)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

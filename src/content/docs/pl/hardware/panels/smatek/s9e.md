@@ -10,7 +10,7 @@ support: Przetestowany przez społeczność
 root: Przekaźniki, diody LED przycisków, wykrywanie zbliżenia (według właściciela su działa w aplikacji)
 webview_ships_with: 'Chromium 83 w oprogramowaniu 2024-07; 131 w oprogramowaniu 2025-12'
 webview_can_reach: 'Nie ustalono — sam root i userdebug nie potwierdzają działania zamiennika'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'nie wcześniej niż 2021 (szac., SoC RK3566)'
 sold_as_note: 'Wersja Zigbee (Tuya) z dwoma przekaźnikami sieciowymi, AC 100-240 V'
 sold_as:
   - brand: Smatek

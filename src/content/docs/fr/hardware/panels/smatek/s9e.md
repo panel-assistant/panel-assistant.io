@@ -10,7 +10,7 @@ support: Testé par la communauté
 root: Relais, LED des boutons, proximité (su signalé comme fonctionnel depuis l’application)
 webview_ships_with: 'Chromium 83 avec le micrologiciel de 2024-07 et 131 avec celui de 2025-12'
 webview_can_reach: 'Non établi — root et userdebug ne suffisent pas à confirmer un remplacement'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'pas avant 2021 (est., SoC RK3566)'
 sold_as_note: 'Version Zigbee (Tuya) avec deux relais secteur, 100-240 V CA'
 sold_as:
   - brand: Smatek

@@ -10,7 +10,7 @@ support: Completo
 root: userdebug, nessuna password adb; su per spegnere la retroilluminazione
 webview_ships_with: 'Chromium 107 sui firmware 1.5.0 e 3.5.1; 131 sul 4.0.12'
 webview_can_reach: 'Chromium 138 — installazione manuale verificata su firmware userdebug aperto; versione principale massima per Android 8/9'
-released: '2022-09 (est.)'
+released: '2022-09 (stima)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

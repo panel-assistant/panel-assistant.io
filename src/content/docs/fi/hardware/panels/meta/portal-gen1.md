@@ -2,7 +2,7 @@
 title: Meta Portal (1. sukupolvi) ja Portal+ (1. sukupolvi)
 description: Vuoden 2018 Facebook Portal ja Portal+ Android 9:llä, mallien erot ja ohjeet Panel Assistantin kokeiluun.
 vendor: Meta
-model: Portal (1st gen), Portal+ (1st gen)
+model: Portal (1. sukupolvi), Portal+ (1. sukupolvi)
 soc: Qualcomm Snapdragon 835 (MSM8998)
 android: '9'
 screen: 10,1 tuumaa, 1280 × 800; Portal+ 15,6 tuumaa, 1920 × 1080

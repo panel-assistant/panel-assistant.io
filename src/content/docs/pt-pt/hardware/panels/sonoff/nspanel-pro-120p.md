@@ -10,7 +10,7 @@ support: Completo
 root: userdebug, sem palavra-passe para adb; su para desligar a retroiluminação
 webview_ships_with: 'Chromium 129.0.6668.70 no firmware 4.0.12; outras versões de firmware por verificar'
 webview_can_reach: 'Chromium 138 — instalação manual verificada em firmware userdebug aberto; versão principal máxima para Android 8/9'
-released: '2024-08 (est.)'
+released: '2024-08 (estimativa)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

@@ -10,7 +10,7 @@ support: Не перевірено
 root: Наявність прав root на цій моделі не підтверджено
 webview_ships_with: 'Google WebView 131.0.6778.105 у прошивці власника, який надав дані'
 webview_can_reach: 'Не встановлено — хто підписав установлену версію та як її оновити, ще не перевірено'
-released: '2025-09 (est.)'
+released: '2025-09 (орієнтовно)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

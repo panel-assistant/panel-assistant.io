@@ -10,7 +10,7 @@ support: Täysi
 root: 'Root-oikeuksia ei tarvita. Käyttöönotto vaatii USB-virheenkorjauksen, jonka avaaminen riippuu laiteohjelmistosta'
 webview_ships_with: 'Chromium 131.0.6778.200 laiteohjelmistossa 2.5.4'
 webview_can_reach: 'Chromium 131 — ennen laiteohjelmistoversiota 2.8.5 tehdyissä mittauksissa käytettävissä oli vain valmistajan toteutus. Uudempaa Shellyn allekirjoittamaa toteutusta ei ollut saatavilla. Versiossa 2.8.5 omistaja voi valita WebView-toteutuksen. Valittavia toteutuksia ei ole varmennettu tällä X2i:llä. Chromium 131 ei enää saa Chromium-projektin tietoturvakorjauksia'
-released: '2025-12 (est.)'
+released: '2025-12 (arvio)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

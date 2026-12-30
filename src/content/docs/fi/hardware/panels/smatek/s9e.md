@@ -10,7 +10,7 @@ support: Yhteisön testaama
 root: Releet, painikkeiden LEDit, läheisyystunnistus (su toimii tietojen mukaan sovelluksesta käsin)
 webview_ships_with: 'Chromium 83 laiteohjelmistossa 2024-07; 131 laiteohjelmistossa 2025-12'
 webview_can_reach: 'Ei selvitetty — root-oikeudet ja userdebug eivät yksin vahvista korvaavan WebView’n toimivuutta'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'aikaisintaan 2021 (arvio, RK3566 SoC)'
 sold_as_note: 'Zigbee-versio (Tuya), kaksi verkkovirtarelettä, AC 100-240 V'
 sold_as:
   - brand: Smatek

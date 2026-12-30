@@ -10,7 +10,7 @@ support: Testet af fællesskabet
 root: Relæer, knap-LED'er, nærhed (en ejer rapporterer, at su virker fra appen)
 webview_ships_with: 'Chromium 83 i firmware fra 2024-07; 131 i firmware fra 2025-12'
 webview_can_reach: 'Ikke fastslået — root og userdebug alene bekræfter ikke, at en erstatning virker'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'tidligst 2021 (anslået, RK3566 SoC)'
 sold_as_note: 'Zigbee-version (Tuya) med to netspændingsrelæer, AC 100-240 V'
 sold_as:
   - brand: Smatek

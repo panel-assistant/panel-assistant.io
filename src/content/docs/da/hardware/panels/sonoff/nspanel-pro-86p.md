@@ -10,7 +10,7 @@ support: 'Fuld understøttelse'
 root: 'userdebug, ingen adgangskode til adb. su til at slukke bagbelysningen'
 webview_ships_with: 'Chromium 107 på firmware 1.5.0 og 3.5.1, 131 på 4.0.12'
 webview_can_reach: 'Chromium 138, verificeret ved manuel installation på åben userdebug-firmware. Sidste hovedversion til Android 8/9'
-released: '2022-09 (est.)'
+released: '2022-09 (anslået)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

@@ -2,7 +2,7 @@
 title: Meta Portal+（第二代）
 description: Meta Portal+（第二代）的硬件信息和设置指南链接。这款 2021 年推出的 14 英寸 Portal 尚未经过 Panel Assistant 测试。
 vendor: Meta
-model: Portal+ (2nd gen)
+model: Portal+（第2代）
 soc: 未公开
 android: '10'
 screen: 14 英寸，2160 × 1440

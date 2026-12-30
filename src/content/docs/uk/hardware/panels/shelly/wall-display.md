@@ -11,7 +11,7 @@ support: Дослідження
 root: Невідомо; базова збірка userdebug, не підтверджено
 webview_ships_with: 'Заводська версія невідома'
 webview_can_reach: 'Chromium 119.0.6045.194 через офіційний ZIP-архів WebView від Shelly; найвища основна версія для Android 7'
-released: '2023-09 (est.)'
+released: '2023-09 (орієнтовно)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (оригінальний)

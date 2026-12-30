@@ -10,7 +10,7 @@ support: Teljes
 root: 'userdebug, adb-jelszó nélkül. A háttérvilágítás kikapcsolásához su kell.'
 webview_ships_with: 'Chromium 107 az 1.5.0 és 3.5.1 firmware-en, 131 a 4.0.12-n'
 webview_can_reach: 'Chromium 138. Külső telepítés nyitott userdebug firmware-en ellenőrizve. Ez az Android 8/9 által támogatott legmagasabb főverzió.'
-released: '2022-09 (est.)'
+released: '2022-09 (becsült)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

@@ -11,7 +11,7 @@ support: Не перевірено
 root: Для цієї моделі не підтверджено
 webview_ships_with: 'Невідомо'
 webview_can_reach: 'Невідомо — для цієї моделі немає перевіреного способу оновити постачальника WebView'
-released: '2025-01 (est.)'
+released: '2025-01 (орієнтовно)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

@@ -11,7 +11,7 @@ support: Niet getest
 root: Niet vastgesteld voor dit model
 webview_ships_with: 'Niet vastgesteld'
 webview_can_reach: 'Niet vastgesteld — geen geverifieerde manier om de WebView-provider op dit model bij te werken'
-released: '2025-01 (est.)'
+released: '2025-01 (geschat)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

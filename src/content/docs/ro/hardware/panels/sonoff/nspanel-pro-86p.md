@@ -10,7 +10,7 @@ support: Suport complet
 root: userdebug, fără parolă adb. Comanda su permite stingerea iluminării de fundal
 webview_ships_with: 'Chromium 107 pe firmware 1.5.0 și 3.5.1, respectiv 131 pe 4.0.12'
 webview_can_reach: 'Chromium 138, instalat manual și verificat pe firmware userdebug deschis. Este versiunea majoră maximă pentru Android 8/9'
-released: '2022-09 (est.)'
+released: '2022-09 (estimare)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

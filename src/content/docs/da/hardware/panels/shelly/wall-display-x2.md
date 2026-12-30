@@ -10,7 +10,7 @@ support: 'Ikke testet'
 root: 'Ikke fastslået på denne model'
 webview_ships_with: 'Ikke fastslået'
 webview_can_reach: 'Ikke fastslået. Ingen verificeret metode til at opdatere WebView-implementeringen på denne model'
-released: '2025-01 (est.)'
+released: '2025-01 (anslået)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

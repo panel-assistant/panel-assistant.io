@@ -10,7 +10,7 @@ support: Testaamaton
 root: Tämän mallin tilannetta ei ole selvitetty
 webview_ships_with: 'Ei selvitetty'
 webview_can_reach: 'Ei selvitetty. Mallille ei ole varmennettua tapaa päivittää WebView-toteutusta.'
-released: '2025-01 (est.)'
+released: '2025-01 (arvio)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

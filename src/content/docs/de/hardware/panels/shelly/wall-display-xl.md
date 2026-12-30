@@ -10,7 +10,7 @@ support: Ungetestet
 root: Bei diesem Modell nicht nachgewiesen
 webview_ships_with: 'Google WebView 131.0.6778.105 auf der Firmware des meldenden Besitzers'
 webview_can_reach: 'Nicht nachgewiesen – Signaturgeber der installierten Version und Updateverfahren sind noch ungeprüft'
-released: '2025-09 (est.)'
+released: '2025-09 (geschätzt)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

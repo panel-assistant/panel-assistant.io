@@ -10,7 +10,7 @@ support: Vizsgálat alatt
 root: A rootjog nem igazolt. Az alapbuild userdebug típusú, de ezt készüléken még nem ellenőrizték
 webview_ships_with: 'A gyári verzió nem ismert'
 webview_can_reach: 'Chromium 119.0.6045.194 a Shelly hivatalos WebView ZIP-csomagjából. Ez az Android 7 által támogatott legmagasabb főverzió.'
-released: '2023-09 (est.)'
+released: '2023-09 (becsült)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (eredeti)

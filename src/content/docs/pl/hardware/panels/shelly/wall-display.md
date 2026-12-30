@@ -10,7 +10,7 @@ support: Badania
 root: Nie ustalono. Bazowa kompilacja userdebug, dostęp niepotwierdzony
 webview_ships_with: 'Nie ustalono wersji fabrycznej'
 webview_can_reach: 'Chromium 119.0.6045.194 z oficjalnego pliku ZIP WebView od Shelly; najwyższa wersja główna dla Androida 7'
-released: '2023-09 (est.)'
+released: '2023-09 (szac.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (oryginalny)

@@ -10,7 +10,7 @@ support: Selvityksessä
 root: Ei selvitetty. Pohjana on userdebug-koontiversio. Root-oikeuksia ei ole varmennettu.
 webview_ships_with: 'Tehdasversiota ei ole selvitetty'
 webview_can_reach: 'Chromium 119.0.6045.194 Shellyn virallisella WebView-ZIP-paketilla. Uusin Android 7:n tukema Chromium-pääversio.'
-released: '2023-09 (est.)'
+released: '2023-09 (arvio)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (alkuperäinen)

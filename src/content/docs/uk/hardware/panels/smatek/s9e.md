@@ -11,7 +11,7 @@ support: Перевірено спільнотою
 root: Реле, світлодіоди кнопок, наближення (за повідомленням власника, su працює із застосунку)
 webview_ships_with: 'Chromium 83 у прошивці 2024-07; 131 у прошивці 2025-12'
 webview_can_reach: 'Не встановлено — самі root і userdebug не підтверджують можливість заміни'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'не раніше 2021 (орієнтовно, SoC RK3566)'
 sold_as_note: 'Версія Zigbee (Tuya) із двома реле мережевої напруги, AC 100-240 V'
 sold_as:
   - brand: Smatek

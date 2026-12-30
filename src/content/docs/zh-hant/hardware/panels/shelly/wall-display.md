@@ -10,7 +10,7 @@ support: 研究中
 root: 尚未確認。基礎建置版本為 userdebug，未經實機驗證
 webview_ships_with: '原廠版本尚未確認'
 webview_can_reach: '可透過 Shelly 官方 WebView ZIP 使用 Chromium 119.0.6045.194，這是 Android 7 支援的最高主版本'
-released: '2023-09 (est.)'
+released: '2023-09（估計）'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display（初代）

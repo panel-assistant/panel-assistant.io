@@ -10,7 +10,7 @@ support: Under utredning
 root: 'Ikke fastslått. Grunnversjonen er av typen userdebug, men root-tilgang er ikke bekreftet.'
 webview_ships_with: 'Fabrikkversjonen er ikke fastslått'
 webview_can_reach: 'Chromium 119.0.6045.194 via Shellys offisielle WebView-ZIP. 119 er den høyeste hovedversjonen for Android 7.'
-released: '2023-09 (est.)'
+released: '2023-09 (anslått)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (originalmodellen)

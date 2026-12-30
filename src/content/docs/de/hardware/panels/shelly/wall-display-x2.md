@@ -10,7 +10,7 @@ support: Ungetestet
 root: Bei diesem Modell nicht nachgewiesen
 webview_ships_with: 'Nicht nachgewiesen'
 webview_can_reach: 'Nicht nachgewiesen — für dieses Modell ist kein Verfahren zur Aktualisierung des WebView-Anbieters verifiziert'
-released: '2025-01 (est.)'
+released: '2025-01 (geschätzt)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

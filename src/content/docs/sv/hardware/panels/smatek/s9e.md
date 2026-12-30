@@ -10,7 +10,7 @@ support: Testad av användare
 root: Reläer, knapplysdioder, närhet (su från appen rapporteras fungera)
 webview_ships_with: 'Chromium 83 i fast programvara från 2024-07; 131 i versionen från 2025-12'
 webview_can_reach: 'Inte fastställt — root och userdebug verifierar inte i sig ett byte'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'tidigast 2021 (uppskattat, RK3566 SoC)'
 sold_as_note: 'Zigbee-version (Tuya) med två nätspänningsreläer, AC 100–240 V'
 sold_as:
   - brand: Smatek

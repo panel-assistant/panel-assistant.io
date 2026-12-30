@@ -10,7 +10,7 @@ support: 尚未測試
 root: 此型號尚未確認
 webview_ships_with: '尚未確認'
 webview_can_reach: '尚未確認，此型號尚未驗證 WebView 提供者的更新方式'
-released: '2026-07 (est.)'
+released: '2026-07（估計）'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

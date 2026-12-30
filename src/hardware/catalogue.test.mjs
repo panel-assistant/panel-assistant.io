@@ -345,6 +345,25 @@ test('each panel page lists its evidence with every hit and miss marked', () => 
   }
 });
 
+test('the hardware comparison shows the localized facts under the matching headings', () => {
+  for (const [locale, model, label, expected] of [
+    ['es', 'tuya/tpa10', 'Soporte', 'Completo'],
+    ['es', 'tuya/tpa10', 'Acceso root', 'Depende del firmware'],
+    ['zh-hans', 'sonoff/nspanel-pro-gen2-86', 'WebView 出厂版本', '131.0.6778.200'],
+    ['zh-hans', 'sonoff/nspanel-pro-gen2-86', 'WebView 可达到的版本', '155.0.8059.39'],
+  ]) {
+    const table = page(`/${locale}/hardware/`).match(/<table[^>]*>[\s\S]*?<\/table>/)[0];
+    const cells = (row) =>
+      [...row.matchAll(/<t[hd]\b[^>]*>[\s\S]*?<\/t[hd]>/g)].map(([cell]) => cell);
+    const rows = [...table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row);
+    const column = cells(rows[0]).findIndex((cell) => stripTags(cell).trim() === label);
+    const row = rows.find((r) => r.includes(`href="/${locale}/hardware/panels/${model}/"`));
+    const cell = cells(row)[column];
+    assert.ok(stripTags(cell).includes(expected), `${model} ${label}: ${cell}`);
+    assert.doesNotMatch(cell, /lang="en"/);
+  }
+});
+
 test('the hardware overview defines every support label its table shows', () => {
   const html = page('/hardware/');
   const terms = html.match(/column uses ([\s\S]*?)<\/p>/)?.[1] ?? '';

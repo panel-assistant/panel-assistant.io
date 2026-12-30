@@ -10,7 +10,7 @@ support: Не перевірено
 root: Не підтверджено для цієї моделі
 webview_ships_with: 'Невідомо'
 webview_can_reach: 'Невідомо — для цієї моделі немає перевіреного способу оновити постачальника WebView'
-released: '2026-07 (est.)'
+released: '2026-07 (орієнтовно)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

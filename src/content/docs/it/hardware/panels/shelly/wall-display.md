@@ -10,7 +10,7 @@ support: Ricerca
 root: Non accertato; build di base userdebug, non confermato
 webview_ships_with: 'Versione di fabbrica non accertata'
 webview_can_reach: 'Chromium 119.0.6045.194 tramite lo ZIP ufficiale di Shelly per WebView; versione principale massima per Android 7'
-released: '2023-09 (est.)'
+released: '2023-09 (stima)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (originale)

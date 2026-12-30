@@ -10,7 +10,7 @@ support: Full støtte
 root: 'userdebug, uten adb-passord. su for å slå av bakbelysningen'
 webview_ships_with: 'Chromium 129.0.6668.70 på fastvare 4.0.12. Ikke fastslått for annen fastvare.'
 webview_can_reach: 'Chromium 138. Manuell installasjon er verifisert på åpen userdebug-fastvare. Dette er øvre hovedversjon for Android 8/9.'
-released: '2024-08 (est.)'
+released: '2024-08 (anslått)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

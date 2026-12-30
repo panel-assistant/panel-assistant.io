@@ -11,7 +11,7 @@ support: Volledig
 root: userdebug, geen adb-wachtwoord; su om de achtergrondverlichting uit te schakelen
 webview_ships_with: 'Chromium 129.0.6668.70 op firmware 4.0.12; voor andere firmware niet vastgesteld'
 webview_can_reach: 'Chromium 138 — handmatige installatie geverifieerd op open userdebug-firmware; hoogste hoofdversie voor Android 8/9'
-released: '2024-08 (est.)'
+released: '2024-08 (geschat)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

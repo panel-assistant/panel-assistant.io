@@ -10,7 +10,7 @@ support: 完整支援
 root: '視韌體而定。已在 2.6.8-beta.33 上驗證可透過 root 輔助程式完整控制硬體。據使用者回報，3.6.023 沒有 root 權限，應用程式仍可執行。'
 webview_ships_with: '經測試的 2.6.8-beta.33 搭載 Chromium 83，3.6.023 則搭載 141.0.7390.111（使用者回報）'
 webview_can_reach: '已在 2.6.8-beta.33 上使用 root 權限替換 WebView，再以相同簽署者的版本更新，確認可使用 Chromium 156.0.8078.47。尚未確定版本上限。'
-released: '2023-08 (est.)'
+released: '2023-08（估計）'
 sold_as:
   - brand: Tuya
     name: 'TPA10-M2'

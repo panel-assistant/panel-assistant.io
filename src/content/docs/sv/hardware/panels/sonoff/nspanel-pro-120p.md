@@ -11,7 +11,7 @@ support: Fullt stöd
 root: userdebug, inget adb-lösenord. su krävs för att släcka bakgrundsbelysningen
 webview_ships_with: 'Chromium 129.0.6668.70 med firmware 4.0.12. Versionen i övrig firmware är obekräftad.'
 webview_can_reach: 'Chromium 138. Manuell installation verifierad med öppen userdebug-firmware. Det här är den högsta huvudversionen för Android 8 och 9.'
-released: '2024-08 (est.)'
+released: '2024-08 (uppskattat)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

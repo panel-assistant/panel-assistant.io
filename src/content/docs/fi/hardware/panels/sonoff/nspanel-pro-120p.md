@@ -10,7 +10,7 @@ support: Täysi tuki
 root: userdebug, ei adb-salasanaa. Taustavalon sammuttamiseen tarvitaan su.
 webview_ships_with: 'Chromium 129.0.6668.70 laiteohjelmistoversiolla 4.0.12. Muita versioita ei ole selvitetty.'
 webview_can_reach: 'Chromium 138 on varmennettu käsin asennettuna avoimella userdebug-laiteohjelmistolla. Android 8:n ja 9:n ylin pääversio.'
-released: '2024-08 (est.)'
+released: '2024-08 (arvio)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

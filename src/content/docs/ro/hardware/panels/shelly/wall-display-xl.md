@@ -10,7 +10,7 @@ support: Netestat
 root: Acces root neconfirmat pe acest model
 webview_ships_with: 'Google WebView 131.0.6778.105 pe firmware-ul din raportul proprietarului'
 webview_can_reach: 'Neconfirmat. Semnatarul versiunii instalate și metoda de actualizare nu au fost verificate'
-released: '2025-09 (est.)'
+released: '2025-09 (estimare)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

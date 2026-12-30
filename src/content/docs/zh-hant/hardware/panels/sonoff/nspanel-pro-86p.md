@@ -10,7 +10,7 @@ support: 完整支援
 root: userdebug，adb 無需密碼，關閉背光需 su
 webview_ships_with: '韌體 1.5.0 和 3.5.1 搭載 Chromium 107，4.0.12 搭載 Chromium 131'
 webview_can_reach: 'Chromium 138，已在開放的 userdebug 韌體上驗證可手動安裝，也是 Android 8/9 支援的最高主版本'
-released: '2022-09 (est.)'
+released: '2022-09（估計）'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

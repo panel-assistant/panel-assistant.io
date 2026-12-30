@@ -10,7 +10,7 @@ support: Netestat
 root: Acces root neconfirmat pe acest model
 webview_ships_with: 'Neconfirmat'
 webview_can_reach: 'Neconfirmat. Nu a fost verificată nicio metodă de actualizare a furnizorului WebView pe acest model'
-released: '2026-07 (est.)'
+released: '2026-07 (estimare)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

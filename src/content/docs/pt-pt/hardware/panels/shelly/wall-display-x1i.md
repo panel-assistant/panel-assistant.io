@@ -10,7 +10,7 @@ support: Não testado
 root: Por verificar neste modelo
 webview_ships_with: 'Por verificar'
 webview_can_reach: 'Por verificar — nenhuma via verificada para atualizar a aplicação que fornece o WebView neste modelo'
-released: '2026-07 (est.)'
+released: '2026-07 (estimativa)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i

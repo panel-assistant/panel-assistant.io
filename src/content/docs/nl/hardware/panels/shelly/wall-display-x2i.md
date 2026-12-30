@@ -10,7 +10,7 @@ support: Volledig
 root: 'Geen root nodig. Voor het instellen is USB-foutopsporing nodig. Hoe je die ontgrendelt, hangt af van de firmware'
 webview_ships_with: 'Chromium 131.0.6778.200 op firmware 2.5.4'
 webview_can_reach: 'Chromium 131 — bij metingen vóór firmware 2.8.5 was alleen de provider van de fabrikant beschikbaar. Er was geen nieuwere door Shelly ondertekende provider. Vanaf 2.8.5 kan de eigenaar zelf een WebView kiezen. De providers daarvan zijn niet op deze X2i geverifieerd. Chromium 131 krijgt geen beveiligingsupdates meer van het Chromium-project'
-released: '2025-12 (est.)'
+released: '2025-12 (geschat)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

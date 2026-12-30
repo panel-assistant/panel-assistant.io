@@ -10,7 +10,7 @@ support: Vollständig
 root: userdebug, kein adb-Passwort; su zum Ausschalten der Hintergrundbeleuchtung
 webview_ships_with: 'Chromium 107 mit Firmware 1.5.0 und 3.5.1; 131 mit 4.0.12'
 webview_can_reach: 'Chromium 138 — manuelle Installation auf offener userdebug-Firmware bestätigt; höchste unterstützte Hauptversion für Android 8/9'
-released: '2022-09 (est.)'
+released: '2022-09 (geschätzt)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

@@ -10,7 +10,7 @@ support: 尚未測試
 root: 此型號尚未確認
 webview_ships_with: '回報者的韌體搭載 Google WebView 131.0.6778.105'
 webview_can_reach: '尚未確認，已安裝版本的簽署者和更新途徑仍未驗證'
-released: '2025-09 (est.)'
+released: '2025-09（估計）'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

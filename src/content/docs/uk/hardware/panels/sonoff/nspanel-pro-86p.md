@@ -10,7 +10,7 @@ support: Повна
 root: userdebug, без пароля adb; su для вимкнення підсвічування
 webview_ships_with: 'Chromium 107 на прошивках 1.5.0 і 3.5.1; 131 на 4.0.12'
 webview_can_reach: 'Chromium 138 — ручне встановлення перевірено на відкритій прошивці userdebug; найвища основна версія для Android 8/9'
-released: '2022-09 (est.)'
+released: '2022-09 (орієнтовно)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P

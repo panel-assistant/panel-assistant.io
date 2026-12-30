@@ -10,7 +10,7 @@ support: Testat de comunitate
 root: Relee, LED-urile butoanelor, proximitate (s-a raportat că su funcționează din aplicație)
 webview_ships_with: 'Chromium 83 pe firmware-ul din 2024-07; 131 pe firmware-ul din 2025-12'
 webview_can_reach: 'Nestabilit — accesul root și userdebug nu sunt suficiente pentru a confirma că înlocuirea funcționează'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'nu înainte de 2021 (estimare, SoC RK3566)'
 sold_as_note: 'Versiune Zigbee (Tuya) cu două relee pentru tensiunea de rețea, AC 100-240 V'
 sold_as:
   - brand: Smatek

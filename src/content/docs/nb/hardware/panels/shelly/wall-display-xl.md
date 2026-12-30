@@ -10,7 +10,7 @@ support: Ikke testet
 root: Ikke fastslått på denne modellen
 webview_ships_with: 'Google WebView 131.0.6778.105 på fastvaren eieren rapporterte'
 webview_can_reach: 'Ikke fastslått. Det er fortsatt ubekreftet hvem som har signert den installerte WebView-versjonen, og hvordan den kan oppdateres.'
-released: '2025-09 (est.)'
+released: '2025-09 (anslått)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

@@ -10,7 +10,7 @@ support: Von der Community getestet
 root: Relais, Tasten-LEDs, Näherung (su aus der App laut Bericht funktionsfähig)
 webview_ships_with: 'Chromium 83 mit Firmware 2024-07; 131 mit Firmware 2025-12'
 webview_can_reach: 'Nicht festgestellt — Root und userdebug allein belegen keinen funktionierenden Ersatz'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: 'nicht vor 2021 (geschätzt, RK3566 SoC)'
 sold_as_note: 'Zigbee-Version (Tuya) mit zwei Netzspannungsrelais, AC 100-240 V'
 sold_as:
   - brand: Smatek

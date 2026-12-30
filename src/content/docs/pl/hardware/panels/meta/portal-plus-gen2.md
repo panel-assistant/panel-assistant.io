@@ -2,7 +2,7 @@
 title: Meta Portal+ (2. generacja)
 description: Dane sprzętowe i linki do instrukcji konfiguracji Meta Portal+ (2. generacja), 14-calowego modelu z 2021 roku, którego nie przetestowano z Panel Assistant.
 vendor: Meta
-model: Portal+ (2nd gen)
+model: Portal+ (2. gen.)
 soc: Nie opublikowano
 android: '10'
 screen: 14 cali, 2160 × 1440

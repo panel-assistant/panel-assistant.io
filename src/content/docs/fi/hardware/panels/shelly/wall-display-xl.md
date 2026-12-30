@@ -10,7 +10,7 @@ support: Testaamaton
 root: Root-oikeuksien saatavuutta ei ole vahvistettu tässä mallissa
 webview_ships_with: 'Google WebView 131.0.6778.105 ilmoittajan käyttämässä laiteohjelmistossa'
 webview_can_reach: 'Ei selvitetty. Asennetun version allekirjoittajaa ja päivitystapaa ei ole varmennettu.'
-released: '2025-09 (est.)'
+released: '2025-09 (arvio)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

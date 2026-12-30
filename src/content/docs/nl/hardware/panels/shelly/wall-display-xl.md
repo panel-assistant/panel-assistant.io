@@ -11,7 +11,7 @@ support: Niet getest
 root: Niet vastgesteld voor dit model
 webview_ships_with: 'Google WebView 131.0.6778.105 op de firmware van de melder'
 webview_can_reach: 'Niet vastgesteld — de ondertekenaar van de geïnstalleerde versie en de updatemethode zijn nog niet geverifieerd'
-released: '2025-09 (est.)'
+released: '2025-09 (geschat)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

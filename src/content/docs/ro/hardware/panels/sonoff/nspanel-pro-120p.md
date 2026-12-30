@@ -10,7 +10,7 @@ support: Suport complet
 root: userdebug, fără parolă adb. Comanda su permite stingerea iluminării de fundal
 webview_ships_with: 'Chromium 129.0.6668.70 pe firmware 4.0.12. Versiunea Chromium nu a fost confirmată pentru alte versiuni de firmware'
 webview_can_reach: 'Chromium 138, instalat manual și verificat pe firmware userdebug deschis. Este versiunea majoră maximă pentru Android 8/9'
-released: '2024-08 (est.)'
+released: '2024-08 (estimare)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P

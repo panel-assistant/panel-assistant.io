@@ -11,7 +11,7 @@ support: 未测试
 root: 此型号尚未确认
 webview_ships_with: '用户报告的固件内置 Google WebView 131.0.6778.105'
 webview_can_reach: '尚未确认，已安装版本的签名者和更新途径仍未验证'
-released: '2025-09 (est.)'
+released: '2025-09（预计）'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

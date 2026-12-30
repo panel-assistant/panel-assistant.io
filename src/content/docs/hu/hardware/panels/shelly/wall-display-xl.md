@@ -10,7 +10,7 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Google WebView 131.0.6778.105 a beszámolóban szereplő firmware-en'
 webview_can_reach: 'Nem ismert. A telepített WebView aláírója és a frissítés módja nincs ellenőrizve.'
-released: '2025-09 (est.)'
+released: '2025-09 (becsült)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL

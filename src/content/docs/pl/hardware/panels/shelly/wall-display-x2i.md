@@ -10,7 +10,7 @@ support: Pełne
 root: 'Root nie jest potrzebny. Konfiguracja wymaga debugowania USB, którego odblokowanie zależy od firmware'
 webview_ships_with: 'Chromium 131.0.6778.200 na firmware 2.5.4'
 webview_can_reach: 'Chromium 131 — według pomiarów przed firmware 2.8.5 tylko od producenta. Nie był dostępny nowszy dostawca podpisany przez Shelly. Wersja 2.8.5 pozwala właścicielowi wybrać WebView. Dostawców WebView nie zweryfikowano na tym X2i. Chromium 131 nie otrzymuje już poprawek bezpieczeństwa z projektu Chromium'
-released: '2025-12 (est.)'
+released: '2025-12 (szac.)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

@@ -11,7 +11,7 @@ support: Onderzoek
 root: Niet vastgesteld; userdebug-basisbuild, niet bevestigd
 webview_ships_with: 'Fabrieksversie niet vastgesteld'
 webview_can_reach: 'Chromium 119.0.6045.194 via de officiële WebView-ZIP van Shelly; 119 is de hoogste hoofdversie voor Android 7'
-released: '2023-09 (est.)'
+released: '2023-09 (geschat)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (oorspronkelijk)

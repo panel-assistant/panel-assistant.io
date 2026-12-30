@@ -10,7 +10,7 @@ support: 完整支援
 root: '不需要 root；設定需要 USB 偵錯，其解鎖方式依韌體而異'
 webview_ships_with: '韌體 2.5.4 內建 Chromium 131.0.6778.200'
 webview_can_reach: 'Chromium 131：實測在韌體 2.8.5 之前只能使用廠商提供的版本，當時沒有較新的 Shelly 簽署版本。2.8.5 加入了讓擁有者自行選擇 WebView 的功能，但尚未在這台 X2i 上驗證可選的提供者。Chromium 131 已不再接收上游 Chromium 安全性修正'
-released: '2025-12 (est.)'
+released: '2025-12（估計）'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

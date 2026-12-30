@@ -10,7 +10,7 @@ support: 社群已測試
 root: 繼電器、按鍵 LED、接近感測（有使用者回報可從應用程式使用 su）
 webview_ships_with: '2024-07 韌體為 Chromium 83；2025-12 韌體為 131'
 webview_can_reach: '尚未確定：只有 root 與 userdebug 並不能驗證替換版本可用'
-released: 'not before 2021 (est., RK3566 SoC)'
+released: '不早於 2021（估計，RK3566 SoC）'
 sold_as_note: 'Zigbee（Tuya）版本，具備兩個市電繼電器，AC 100-240 V'
 sold_as:
   - brand: Smatek

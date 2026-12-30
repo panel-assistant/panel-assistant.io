@@ -10,7 +10,7 @@ support: Teljes
 root: 'Nem kell rootjog; a beállításhoz USB-hibakeresés szükséges, amelynek feloldása firmware-függő'
 webview_ships_with: 'Chromium 131.0.6778.200 a 2.5.4-es firmware-en'
 webview_can_reach: 'Chromium 131 – a 2.8.5 előtti mérések szerint csak gyártói szolgáltató; újabb Shelly-aláírású szolgáltató nem volt elérhető. A 2.8.5-től a tulajdonos választhat WebView-t, de a szolgáltatókat ezen az X2i-n nem ellenőriztük. A Chromium 131 már nem kap biztonsági javításokat a Chromium fejlesztőitől'
-released: '2025-12 (est.)'
+released: '2025-12 (becsült)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

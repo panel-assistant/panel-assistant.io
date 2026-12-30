@@ -10,7 +10,7 @@ support: Nieprzetestowany
 root: Nie ustalono dla tego modelu
 webview_ships_with: 'Nie ustalono'
 webview_can_reach: 'Nie ustalono — brak potwierdzonego sposobu aktualizacji dostawcy WebView dla tego modelu'
-released: '2025-01 (est.)'
+released: '2025-01 (szac.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2

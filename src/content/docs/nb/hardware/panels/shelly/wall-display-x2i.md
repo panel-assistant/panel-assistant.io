@@ -10,7 +10,7 @@ support: Full
 root: 'Root trengs ikke. Oppsettet krever USB-feilsøking. Hvordan du låser opp denne funksjonen, avhenger av fastvaren'
 webview_ships_with: 'Chromium 131.0.6778.200 på fastvare 2.5.4'
 webview_can_reach: 'Chromium 131 – før fastvare 2.8.5 viste målingene at bare produsentens WebView var tilgjengelig. Det fantes ingen nyere WebView-leverandør signert av Shelly. Fra 2.8.5 kan eieren velge WebView. Leverandørene er ikke verifisert på denne X2i-en. Chromium 131 får ikke lenger sikkerhetsrettelser fra Chromium-prosjektet'
-released: '2025-12 (est.)'
+released: '2025-12 (anslått)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i

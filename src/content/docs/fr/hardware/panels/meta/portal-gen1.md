@@ -2,7 +2,7 @@
 title: Meta Portal (1re génération) et Portal+ (1re génération)
 description: Les Facebook Portal et Portal+ de 2018 sous Android 9, leurs différences et comment essayer Panel Assistant.
 vendor: Meta
-model: Portal (1st gen), Portal+ (1st gen)
+model: Portal (1re gén.), Portal+ (1re gén.)
 soc: Qualcomm Snapdragon 835 (MSM8998)
 android: '9'
 screen: 10,1 pouces, 1280 × 800 ; Portal+ 15,6 pouces, 1920 × 1080
