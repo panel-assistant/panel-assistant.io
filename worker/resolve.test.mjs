@@ -40,6 +40,7 @@ const OLD_DOCS_PAGES = [
   'display-sizing',
   'fdroid',
   'firmware-backup-restore',
+  'hardware/meta-portal',
   'hardware/nspanel-pro',
   'hardware/nspanel-pro-firmware',
   'hardware/nspanel-pro-firmware-archive',
