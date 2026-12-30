@@ -69,7 +69,7 @@ Expand the **Voice** card's advanced settings to see these:
 
 - **Wake sensitivity:** Low, Normal or High. High wakes more readily, but also more often by mistake.
 - **Microphone gain (dB):** raise it if the panel wakes but mishears commands from across the room.
-- **Audio source:** leave it at `voice_recognition` unless you have been told otherwise.
+- **Audio source:** leave it at **Voice recognition** unless you have been told otherwise.
 
 Panel Assistant 1.1 and the 1.1 panel app add these to the Voice card:
 
