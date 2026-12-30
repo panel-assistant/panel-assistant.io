@@ -21,7 +21,7 @@ On a panel that is already set up:
 3. Show the advanced settings in the **Dashboard** card.
 4. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)**.
 
-If the dashboard is the wrong size, change **Zoom (%)**, an advanced setting that starts at 100%, or see [display sizing](/manage/display-sizing/).
+If the dashboard is the wrong size, change **Zoom (%)**, which starts at 100%, or see [display sizing](/manage/display-sizing/).
 
 To return to the main dashboard when nobody touches the panel, set **Idle return to home (min)** in the **Built-in renderer** card. `0` turns it off. **Home dashboard**, in the **Dashboard** card, chooses where it returns.
 
@@ -86,7 +86,7 @@ Pull down from the very top edge of the screen to reload the dashboard. On the 1
 | Sign-in instructions                                                            | Home Assistant rejected the login. Follow the instructions.                                                                                          |
 | **Home Assistant upgrade required**                                             | Upgrade Home Assistant to 2026.4.2 or newer, then select **Retry**.                                                                                  |
 | **This panel’s web viewer is too old**                                          | [Update the WebView](/hardware/guides/update-the-webview/). If the message stays, restart the panel; **Retry** alone does not pick up a new WebView. |
-| The admin launcher instead of the dashboard                                     | The dashboard page kept crashing. See [troubleshooting](/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).        |
+| **Panel launcher** instead of the dashboard                                     | The dashboard page kept crashing. See [troubleshooting](/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).        |
 
 ## Dashboard appearance and the Android lock
 
