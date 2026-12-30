@@ -35,7 +35,7 @@ If you have already deleted the entry, add the panel again in Home Assistant, th
 
 Select **Visit** on the panel’s device page in Home Assistant, then open **Dashboard** and look for _Firmware_. On a Sonoff, use that number, such as 4.0.12, not _Product version_.
 
-On a Shelly Wall Display, _Firmware_ is Shelly’s version number from panel app 1.1.0-rc2. In older versions it is not: on an X2i, open **Settings → General → About Device** in Shelly’s own Settings app and read **FW Version**.
+On a Shelly Wall Display, _Firmware_ is Shelly’s version number from panel app 1.1.0-rc2. In older versions it is not. On an X2i, open **Settings → General → About Device** in Shelly’s own Settings app and read **FW Version**.
 
 ## Sonoff NSPanel Pro
 

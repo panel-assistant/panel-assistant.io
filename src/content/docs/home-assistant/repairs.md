@@ -124,7 +124,9 @@ The microphone check received no audio, and the Repair shows the error the panel
 
 This panel has its own model under the same wake word ID, so it is not using the shared one. If you meant that, leave it alone.
 
-To use the shared model, open the panel in Panel Assistant, then **Configure**, **Wake words**. In 1.1, show the **Voice** card’s advanced settings first. Import the shared model’s matching .json manifest and .tflite file there. This replaces the shared copy and can update other panels.
+To use the shared model, open the panel in Panel Assistant, then **Configure**, **Wake words**. In 1.1, show the **Voice** card’s advanced settings first.
+
+Import the shared model’s matching .json manifest and .tflite file there. This replaces the shared copy and can update other panels.
 
 If the panel shows **Change in All panels** instead, follow [replacing a shared wake word](/manage/custom-wake-words/#replacing-a-shared-wake-word). You need both files and a new name for them. Without the files, leave this as it is.
 
