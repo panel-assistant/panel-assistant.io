@@ -382,6 +382,14 @@ Het adres gebruikt TCP-poort 8124 op het gedetecteerde privé-adres van Home Ass
 
 Rond de aanmelding op een nieuw paneel af zodat het paneel het adres en het certificaat kan gebruiken.
 
+<a id="panel-storage-low"></a>
+
+## Weinig opslagruimte op het paneel
+
+**Wat het betekent:** Het paneel werkt nog, maar mogelijk is er te weinig ruimte voor de volgende app-update. Vanaf 1.1.0-rc2 verstuurt Panel Assistant alleen updates waarvoor het paneel genoeg ruimte heeft. Automatische updates wachten tot er voldoende ruimte is.
+
+**Hoe je dit oplost:** Start het paneel opnieuw op en ontgrendel het als daarom wordt gevraagd. Als de reparatie na tien minuten nog zichtbaar is, verwijder dan ongebruikte apps via de Android-instellingen van het paneel. Behoud Panel Assistant en de appgegevens. Als je de appgegevens wist, verdwijnen de instellingen en de koppeling. De reparatie verdwijnt vanzelf zodra er voldoende ruimte is.
+
 <a id="another-home-assistant"></a>
 
 ## Andere Home Assistant

@@ -380,6 +380,14 @@ O endereço utiliza a porta TCP 8124 no endereço privado detetado para o Home A
 
 Conclua o início de sessão num novo painel para que este possa utilizar o endereço e o certificado.
 
+<a id="panel-storage-low"></a>
+
+## Pouco espaço de armazenamento no painel
+
+**O que significa:** O painel continua a funcionar, mas pode não ter espaço para a próxima atualização da aplicação. A partir da versão 1.1.0-rc2, o Panel Assistant só envia atualizações que caibam no painel. As atualizações automáticas aguardam até haver espaço suficiente.
+
+**Como resolver:** Reinicie o painel e desbloqueie-o se lhe for pedido. Se a Reparação ainda aparecer dez minutos depois, remova as aplicações que não utiliza nas definições do Android do painel. Mantenha o Panel Assistant e os respetivos dados. Limpar os dados da aplicação apaga as definições e o emparelhamento. A Reparação desaparece automaticamente quando há espaço suficiente.
+
 <a id="another-home-assistant"></a>
 
 ## Outra instância do Home Assistant

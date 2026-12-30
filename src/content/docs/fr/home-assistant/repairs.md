@@ -382,6 +382,14 @@ L’adresse utilise le port TCP 8124 sur l’adresse IP privée détectée pour 
 
 Terminez la connexion au compte sur un nouveau panneau pour qu’il puisse utiliser l’adresse et le certificat.
 
+<a id="panel-storage-low"></a>
+
+## Espace de stockage insuffisant sur le panneau
+
+**Signification :** Le panneau fonctionne toujours, mais il risque de manquer de place pour la prochaine mise à jour de l’application. Depuis la version 1.1.0-rc2, Panel Assistant n’envoie une mise à jour que si le panneau dispose de suffisamment d’espace. Les mises à jour automatiques attendent que cet espace soit disponible.
+
+**Solution :** Redémarrez le panneau et déverrouillez-le si vous y êtes invité. Si la réparation est toujours affichée dix minutes plus tard, désinstallez les applications inutilisées dans les paramètres Android du panneau. Conservez Panel Assistant et ses données. Effacer les données de l’application supprime ses réglages et son association. La réparation disparaît automatiquement dès que l’espace suffit.
+
 <a id="another-home-assistant"></a>
 
 ## Autre instance de Home Assistant

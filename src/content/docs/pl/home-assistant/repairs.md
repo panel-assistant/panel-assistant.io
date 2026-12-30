@@ -382,6 +382,14 @@ Adres ten wykorzystuje wykryty prywatny adres IP instancji Home Assistant i port
 
 Dokończ logowanie na nowym panelu, aby mógł korzystać z tego adresu i certyfikatu.
 
+<a id="panel-storage-low"></a>
+
+## Mało miejsca w pamięci panelu
+
+**Co to oznacza:** Panel nadal działa, ale może zabraknąć miejsca na kolejną aktualizację aplikacji. Od wersji 1.1.0-rc2 Panel Assistant wysyła aktualizację tylko wtedy, gdy na panelu jest wystarczająco dużo miejsca. Aktualizacje automatyczne czekają, aż zwolni się odpowiednia ilość miejsca.
+
+**Jak naprawić:** Uruchom ponownie panel i odblokuj go, jeśli pojawi się taka prośba. Jeśli po dziesięciu minutach naprawa nadal jest widoczna, usuń nieużywane aplikacje w ustawieniach Androida na panelu. Zachowaj Panel Assistant i jego dane. Wyczyszczenie danych aplikacji usuwa ustawienia i sparowanie. Naprawa zniknie automatycznie, gdy będzie wystarczająco dużo miejsca.
+
 <a id="another-home-assistant"></a>
 
 ## Inna instancja Home Assistant

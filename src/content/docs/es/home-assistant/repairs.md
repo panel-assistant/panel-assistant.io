@@ -382,6 +382,14 @@ La dirección usa el puerto TCP 8124 en la dirección IP privada detectada para 
 
 Completa el inicio de sesión en un panel nuevo para que pueda usar la dirección y el certificado.
 
+<a id="panel-storage-low"></a>
+
+## Poco espacio de almacenamiento en el panel
+
+**Qué significa:** El panel sigue funcionando, pero puede que no haya espacio para la próxima actualización de la aplicación. Desde la versión 1.1.0-rc2, Panel Assistant solo envía una actualización si hay espacio suficiente en el panel. Las actualizaciones automáticas esperan hasta que lo haya.
+
+**Cómo resolverlo:** Reinicia el panel y desbloquéalo si te lo pide. Si la reparación sigue apareciendo diez minutos después, desinstala las aplicaciones que no uses desde los ajustes de Android del panel. Conserva Panel Assistant y sus datos. Borrar los datos de la aplicación elimina su configuración y su vinculación. La reparación desaparece sola cuando hay espacio suficiente.
+
 <a id="another-home-assistant"></a>
 
 ## Otra instancia de Home Assistant

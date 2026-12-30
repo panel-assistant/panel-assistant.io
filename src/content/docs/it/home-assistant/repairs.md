@@ -382,6 +382,14 @@ Il nuovo indirizzo usa la porta TCP 8124 dell’indirizzo IP privato rilevato pe
 
 Completa l’accesso su un nuovo pannello per consentirgli di usare l’indirizzo e il certificato.
 
+<a id="panel-storage-low"></a>
+
+## Poco spazio sul pannello
+
+**Cosa significa:** Il pannello funziona ancora, ma potrebbe non esserci spazio per il prossimo aggiornamento dell’app. Dalla versione 1.1.0-rc2, Panel Assistant invia l’aggiornamento solo se c’è spazio sufficiente. Gli aggiornamenti automatici attendono che si liberi abbastanza spazio.
+
+**Come risolvere:** Riavvia il pannello e sbloccalo se richiesto. Se la Riparazione è ancora presente dopo dieci minuti, rimuovi le app che non usi dalle impostazioni Android del pannello. Conserva Panel Assistant e i suoi dati. Cancellare i dati dell’app elimina le impostazioni e l’associazione. La Riparazione scompare da sola quando lo spazio è sufficiente.
+
 <a id="another-home-assistant"></a>
 
 ## Un’altra istanza di Home Assistant

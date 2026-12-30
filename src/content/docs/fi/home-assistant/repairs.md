@@ -380,6 +380,14 @@ Osoitteena käytetään Home Assistantin havaittua yksityistä IP-osoitetta ja T
 
 Viimeistele sisäänkirjautuminen uudella paneelilla, jotta se voi käyttää osoitetta ja varmennetta.
 
+<a id="panel-storage-low"></a>
+
+## Paneelissa on vähän tallennustilaa
+
+**Mitä tämä tarkoittaa?** Paneeli toimii edelleen, mutta seuraavalle sovelluspäivitykselle ei ehkä ole riittävästi tilaa. Versiosta 1.1.0-rc2 alkaen Panel Assistant lähettää päivityksen vain, jos se mahtuu paneeliin. Automaattiset päivitykset odottavat, kunnes tilaa on tarpeeksi.
+
+**Miten korjaan ongelman?** Käynnistä paneeli uudelleen ja avaa lukitus pyydettäessä. Jos korjausilmoitus näkyy vielä kymmenen minuutin kuluttua, poista käyttämättömät sovellukset paneelin Android-asetuksista. Säilytä Panel Assistant ja sen tiedot. Sovellustietojen tyhjentäminen poistaa asetukset ja pariliitoksen. Korjausilmoitus poistuu itsestään, kun tilaa on tarpeeksi.
+
 <a id="another-home-assistant"></a>
 
 ## Toinen Home Assistant

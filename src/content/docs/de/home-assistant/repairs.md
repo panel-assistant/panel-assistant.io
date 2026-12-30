@@ -380,6 +380,14 @@ Die Adresse verwendet Port 8124 (TCP) der erkannten privaten IP-Adresse von Home
 
 Schließe die Anmeldung auf einem neuen Panel ab, damit es die Adresse und das Zertifikat verwenden kann.
 
+<a id="panel-storage-low"></a>
+
+## Wenig Speicherplatz auf dem Panel
+
+**Bedeutung:** Das Panel funktioniert weiterhin, aber der Platz für das nächste App-Update reicht möglicherweise nicht aus. Ab 1.1.0-rc2 sendet Panel Assistant ein Update nur, wenn genug Platz dafür vorhanden ist. Automatische Updates warten, bis wieder genügend Platz frei ist.
+
+**So behebst du es:** Starte das Panel neu und entsperre es, falls du dazu aufgefordert wirst. Ist die Reparatur nach zehn Minuten noch da, entferne ungenutzte Apps in den Android-Einstellungen des Panels. Behalte Panel Assistant und seine Daten auf dem Panel. Wenn du die App-Daten löschst, gehen die Einstellungen und die Kopplung verloren. Sobald genug Platz frei ist, verschwindet die Reparatur von selbst.
+
 <a id="another-home-assistant"></a>
 
 ## Andere Home Assistant-Instanz

@@ -380,6 +380,14 @@ Se folosește portul TCP 8124 la adresa IP privată detectată pentru Home Assis
 
 Finalizează autentificarea pe un panou nou pentru ca acesta să poată folosi adresa și certificatul.
 
+<a id="panel-storage-low"></a>
+
+## Spațiu de stocare redus pe panou
+
+**Ce înseamnă:** Panoul funcționează în continuare, dar este posibil să nu aibă loc pentru următoarea actualizare a aplicației. Începând cu versiunea 1.1.0-rc2, Panel Assistant trimite actualizarea doar dacă panoul are suficient spațiu. Actualizările automate așteaptă până când există suficient spațiu.
+
+**Cum rezolvi:** Repornește panoul și deblochează-l dacă ți se cere. Dacă remedierea apare și după zece minute, elimină aplicațiile nefolosite din setările Android ale panoului. Păstrează Panel Assistant și datele sale. Ștergerea datelor aplicației elimină setările și asocierea. Remedierea dispare automat când există suficient spațiu.
+
 <a id="another-home-assistant"></a>
 
 ## O altă instanță Home Assistant

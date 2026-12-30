@@ -380,6 +380,14 @@ Adressen bruger TCP-port 8124 på den private adresse, som Home Assistant har re
 
 Fuldfør login på et nyt panel, så det kan bruge adressen og certifikatet.
 
+<a id="panel-storage-low"></a>
+
+## Lidt ledig lagerplads på panelet
+
+**Hvad det betyder:** Panelet virker stadig, men der er muligvis ikke plads til næste appopdatering. Fra 1.1.0-rc2 sender Panel Assistant kun en opdatering, hvis der er plads på panelet. Automatiske opdateringer venter, til der er plads nok.
+
+**Sådan løser du det:** Genstart panelet, og lås det op, hvis du bliver bedt om det. Hvis reparationen stadig vises efter ti minutter, skal du fjerne ubrugte apps i panelets Android-indstillinger. Behold Panel Assistant og appens data. Sletter du appens data, forsvinder indstillinger og parring. Reparationen forsvinder af sig selv, når der er plads nok.
+
 <a id="another-home-assistant"></a>
 
 ## En anden Home Assistant

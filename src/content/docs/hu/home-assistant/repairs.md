@@ -380,6 +380,14 @@ A cím a Home Assistant észlelt privát IP-címén a 8124-es TCP-portot haszná
 
 Fejezd be a bejelentkezést az új panelen, hogy használni tudja a címet és a tanúsítványt.
 
+<a id="panel-storage-low"></a>
+
+## Kevés a szabad tárhely a panelen
+
+**Mit jelent?** A panel továbbra is működik, de a következő alkalmazásfrissítéshez kevés lehet a hely. Az 1.1.0-rc2 verziótól a Panel Assistant csak akkor küldi el a frissítést, ha az elfér a panelen. Az automatikus frissítések megvárják, amíg lesz elég hely.
+
+**Mit tehetsz?** Indítsd újra a panelt, és kérésre oldd fel a zárolását. Ha tíz perc múlva még látható a javítás, távolítsd el a nem használt alkalmazásokat a panel Android-beállításaiban. Tartsd meg a Panel Assistant alkalmazást és adatait. Az alkalmazásadatok törlése a beállításokat és a párosítást is eltávolítja. A javítás magától eltűnik, ha van elég hely.
+
 <a id="another-home-assistant"></a>
 
 ## Másik Home Assistant-példány
