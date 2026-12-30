@@ -35,7 +35,7 @@ Check the panel's firmware version before you start. These steps were tested on 
 2. [Replace the WebView](#webview-update-this-first), the browser engine that draws your dashboard. The stock one is too old for a current Home Assistant dashboard.
 3. [Install the panel app](/install/installing-ha-paneld/).
 
-On firmware `3.6.023`, the WebView is new enough and you do not need root, but the panel refuses apps sent over ADB. [Install the app from the panel's Files app](#install-on-firmware-36023) instead.
+On firmware `3.6.023`, the WebView is new enough and you do not need root, but the panel refuses apps sent over ADB. From 1.1.0-rc2, Panel Assistant [installs through the panel's Files app](#install-on-firmware-36023) and tells you what to tap.
 
 On any other build, read [Firmware and root access](#firmware-and-root-access) first. It may have no root, and the WebView steps need it.
 
@@ -213,7 +213,9 @@ A supplier lists the TPA10-M2E and TPA10-M2U as [compatible with building interc
 
 This firmware refuses every app sent over ADB, with the error `SHELL Not Allowed`. The panel's own Files app can still install one, without root. spsneo found this route and Jonnyboyraver installed Panel Assistant 1.0.11 with it, each on their own TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We have not tested it ourselves.
 
-You need a computer with [`adb`](/hardware/tools/) and a USB cable. [spsneo's guide](https://diy.spsneo.com/tpa10-home-assistant/) shows how to turn on ADB on this firmware, including its password.
+[spsneo's guide](https://diy.spsneo.com/tpa10-home-assistant/) shows how to turn on ADB on this firmware, including its password. From 1.1.0-rc2, once ADB is on, [install as usual](/install/installing-ha-paneld/) and follow the message about the Files app.
+
+With an earlier version, or if Panel Assistant cannot open the Files app, install by hand. You need a computer with [`adb`](/hardware/tools/) and a USB cable.
 
 1. Download the panel app's `.apk` from the [latest release](https://github.com/panel-assistant/android/releases/latest) and rename it `panel-assistant.apk`.
 2. Wake the panel, then copy the file to it, let the Files app install apps, and open that app:

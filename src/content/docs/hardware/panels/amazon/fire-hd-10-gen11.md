@@ -80,7 +80,7 @@ On the **Configure** page, turn on **App watchdog** in the advanced **Behaviour*
 
 Never sideload `com.android.webview` or `com.google.android.webview`. Android ignores them and Panel Assistant refuses them. Updates come only through Fire OS or the Amazon Appstore.
 
-Fire OS 7.3.3.1 has Chromium 120, which shows Home Assistant dashboards today. It is below the [Chromium 132 floor](/hardware/guides/home-assistant-frontend-floor/) in Home Assistant 2026.12. Unless Amazon ships a newer version, Home Assistant serves the legacy build, which is slower.
+Fire OS 7.3.3.1 has Chromium 120, which shows Home Assistant dashboards today. It is below the [Chromium 132 floor](/hardware/guides/home-assistant-frontend-floor/) in Home Assistant 2026.12. With it, Home Assistant serves the slower legacy build. From 1.1.0-rc2, Panel Assistant installs [its own browser engine](/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) instead, if there is room.
 
 If you use HTTPS with a Let's Encrypt certificate, it must chain to **ISRG Root X1**. Fire OS 7.3.3.1 does not include **ISRG Root X2**.
 

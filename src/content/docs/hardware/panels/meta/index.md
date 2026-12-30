@@ -32,7 +32,7 @@ Portal profiles need version 1.0 or later of the panel app. The 1.1 profiles hav
 
 These steps worked on the 10" (2nd gen) and are unproven on other models. [Meta documents the ADB switch](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) for every model.
 
-In step 3, Panel Assistant tries to turn off Android's package verifier on Portals reporting `omni` or `aloha`. Android then skips Meta's signature check on apps and updates. On other codenames, such as `cipher` and `terry`, app updates may be refused.
+In step 3, Panel Assistant tries to turn off Android's package verifier on Portals reporting `omni` or `aloha`. From 1.1.0-rc2 it also does so on `cipher` and `terry`; before that, those models may refuse app updates. Android then skips Meta's signature check on apps and updates.
 
 **Remove from this panel** tries to restore the setting over network ADB, but removal can continue if that fails.
 

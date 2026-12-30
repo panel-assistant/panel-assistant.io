@@ -20,6 +20,10 @@ To see your version, select **Visit** on the panel's Home Assistant device page.
 
 Aim for a WebView above Home Assistant's [modern frontend floor](/hardware/guides/home-assistant-frontend-floor/). Below it, the dashboard is older and slower, or may not display.
 
+## If the WebView cannot be updated
+
+From 1.1.0-rc2, Panel Assistant can install an app with its own browser engine, GeckoView, on some panels. It does this itself on a Fire HD 10, or when an NSPanel Pro or TPA10 refuses the WebView update. To choose it, set **Renderer for next update** to **GeckoView** on the panel's card in **All panels**, where offered.
+
 ## Stock versions and known-working replacements
 
 If Home Assistant offers no WebView, use the route in this table. We have not confirmed entries marked "unconfirmed" on a panel.

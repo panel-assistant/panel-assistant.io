@@ -28,7 +28,7 @@ See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compat
 1. [Unlock developer mode](#unlocking-developer-mode) and turn on USB debugging. On a desk, the USB cable in step 2 can power the panel, so you do not need mains power.
 2. Connect the panel to your computer with a **USB-A to USB-C** cable that carries data. A USB-C to USB-C cable does not work.
 3. Run the [USB installer](/install/install-over-usb/) from Home Assistant. If the panel asks you to accept a key from the computer, accept it.
-4. Join Wi-Fi when the installer opens Wi-Fi settings on the panel. If you skip this, use **Network settings** on the panel later.
+4. Join Wi-Fi when the installer opens Wi-Fi settings on the panel. If it does not, or you skip this, use **Network settings** on the panel later.
 5. If the panel asks you to choose a home app, follow the instruction on screen.
 6. Make the hand movements that setup asks for. They teach the panel to notice when someone is near.
 
@@ -62,7 +62,7 @@ From Panel Assistant 1.0, the panel app can switch the backlight fully off witho
 - **Approach:** wave or walk up to the panel. This needs the hand movements from setup.
 - **Home Assistant:** turn the screen on yourself or from an automation.
 
-If Shelly's password protection is on, the panel uses Android's screen timeout or screen lock instead. If neither works, it can only dim the screen.
+From 1.1.0-rc2, if Shelly's password protection is on, the panel uses Android's screen timeout or screen lock instead. If neither works, it can only dim the screen.
 
 With a Shelly password set, a simulated tap did not wake our panel. We have not tested a real touch. Home Assistant turned the screen back on after we removed the password.
 
@@ -72,6 +72,7 @@ From panel app 1.0.1, Panel Assistant can switch the relays in the power base wi
 
 - **The relays do not work while the panel runs on USB power.** They need mains power through the power base.
 - A Shelly firmware update can block relay control.
+- From 1.1.0-rc2, a push-button switch on the SW terminal turns Relay 1 on or off, even without Home Assistant. On Shelly firmware 2.8.6 or newer, it works only while the screen is on. You cannot turn this off.
 
 ## What this panel does not have
 

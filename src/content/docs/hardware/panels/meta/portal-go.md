@@ -21,7 +21,7 @@ sidebar:
 
 Two things may differ on the Portal Go:
 
-- **App updates may be refused.** Panel Assistant does not yet turn off Meta's app check, screensaver or swipe-up bar on codename `terry`. Community research reports that codename for this model.
+- **Before 1.1.0-rc2, app updates may be refused.** Earlier versions do not turn off Meta's app check, screensaver or swipe-up bar on codename `terry`. Community research reports that codename for this model.
 - **The factory reset may not work.** It starts by unplugging the power, and this model has a battery. A reset erases everything, and setting up again needs Meta's sign-in.
 
 ## Setup

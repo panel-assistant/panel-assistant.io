@@ -31,7 +31,7 @@ Follow the steps for the tested [Portal 10" (2nd gen)](/hardware/panels/meta/por
 
 The app [picks its profile](/hardware/panels/meta/#how-to-tell-which-model-you-have) by itself. If your Portal+ reports `cipher` or `omni`, it uses the Meta Portal family profile. Otherwise it uses the Generic profile.
 
-Community research reports `cipher` for this model. Panel Assistant does not yet turn off Meta's app check on `cipher`, so app updates may be refused.
+Community research reports `cipher` for this model. Before 1.1.0-rc2, Panel Assistant does not turn off Meta's app check on `cipher`, so app updates may be refused.
 
 As a last resort, the 10" model's [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) is expected to work here too. It erases everything, and setting up again needs Meta's sign-in.
 

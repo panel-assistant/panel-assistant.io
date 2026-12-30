@@ -83,7 +83,7 @@ We tested one retail Portal without root, on firmware `QKQ1.210213.001.305135590
 
 Start the update from Home Assistant. If Android's install prompt stays on the Portal's screen, tap **Install**. From version 1.0, updates work after a restart, without root or network debugging.
 
-If the panel app is not allowed to install updates, Home Assistant shows a Repair after the Portal restarts. To update it:
+If the panel app is not allowed to install updates, Home Assistant shows a Repair after the Portal restarts. From 1.1.0-rc2, a Repair also appears if Android's package verifier refuses an update. In both cases:
 
 1. Turn on [ADB](#enabling-adb) and connect the Portal to your computer by USB.
 2. Start the USB installer from Home Assistant, as in [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). It turns network debugging back on so the update can run.
