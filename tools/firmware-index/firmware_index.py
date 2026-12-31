@@ -694,6 +694,7 @@ def parse_sonoff_notes(html):
 NOTES_CAPTURE_MAX_AGE = datetime.timedelta(days=3)
 NOTES_CAPTURE_POLLS = 6
 NOTES_CAPTURE_POLL_WAIT = 30
+NOTES_REPLAY_TRIES = 3
 
 
 def fetch_notes_html(url):
@@ -728,7 +729,15 @@ def archived_notes_html(url):
     if not stamp:
         return None
     print(f"Sonoff release notes: read from the archive capture of {stamp}")
-    return fetch_notes_html(f"https://web.archive.org/web/{stamp}id_/{url}")
+    # The archive drops connections when it is busy, so one failed read is not an answer.
+    for attempt in range(1, NOTES_REPLAY_TRIES + 1):
+        try:
+            return fetch_notes_html(f"https://web.archive.org/web/{stamp}id_/{url}")
+        except OSError as exc:
+            if attempt == NOTES_REPLAY_TRIES:
+                raise
+            print(f"Archive read failed ({exc}); trying again")
+            time.sleep(NOTES_CAPTURE_POLL_WAIT)
 
 
 def notes_digest(section):

@@ -26,11 +26,13 @@ class VendorNotesTest(unittest.TestCase):
                                          'meta': {'notice': 'No vendor notes found'}}))
         self.args = SimpleNamespace(notes=str(self.path))
 
-    def run_notes(self, live=HTML, replay=HTML, stamp='20261024001234', authenticated=False):
+    def run_notes(self, live=HTML, replay=HTML, stamp='20261024001234', authenticated=False, drops=None):
         stamps = (lambda url: stamp) if isinstance(stamp, str) or stamp is None else stamp
 
         def fetch(url):
             if url.startswith('https://web.archive.org/'):
+                if drops:
+                    raise drops.pop()
                 return replay
             if isinstance(live, Exception):
                 raise live
@@ -99,6 +101,17 @@ class VendorNotesTest(unittest.TestCase):
         data, submit = self.run_notes(live=self.refused(), stamp=lambda url: next(answers, new), authenticated=True)
         self.assertEqual(new, data['sonoff']['versions']['4.6.0']['wayback_ts'])
         submit.assert_called_once_with(firmware.SONOFF_NOTES_URL, freshness='1d')
+
+    def test_refused_page_survives_dropped_archive_connections_but_not_an_outage(self):
+        def drops(count):
+            return [urllib.error.URLError('Connection refused') for _ in range(count)]
+        recent = self.stamp_days_ago(1)
+        data, _ = self.run_notes(live=self.refused(), stamp=recent, drops=drops(2))
+        self.assertEqual({'4.6.0', '4.5.3'}, set(data['sonoff']['versions']))
+        original = self.path.read_bytes()
+        with self.assertRaises(urllib.error.URLError):
+            self.run_notes(live=self.refused(), stamp=recent, drops=drops(9))
+        self.assertEqual(original, self.path.read_bytes())
 
     def test_refusal_without_a_recent_capture_still_fails_and_keeps_the_file(self):
         self.run_notes()
