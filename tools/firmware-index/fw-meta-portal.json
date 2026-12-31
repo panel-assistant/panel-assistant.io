@@ -81,7 +81,12 @@
           "sdk": 29,
           "securityPatch": "2020-08-05",
           "buildDateUtc": "2026-11-04T21:45:28Z",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "archive": {
+            "url": "https://web.archive.org/web/20261231203704/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQOnOrB4pyHWSVuIY6lY16NjAabnMfZvnIHukm_lo5lFudGvNa3zojdV-Jzqr35vp2xFghoN8Xx-8cNt28WLM_OGoI0BmBwa-fXyGZZd0-0UZ3MnGsKshIbQekma_jfFHbSUCfDXktl51rmsNDKV.zip?strext=1&_nc_ht=scontent-lhr11-1.xx.fbcdn.net&_nc_gid=y_GhEJ_tkdJmIZymdmt1ZA&_nc_zt=14&_nc_enc=VBZMCWH6Aq3JTTHJpLgkP45aGIrzTH2neWrs1EL2-djrjRbkWXF2LTDO463mLqx0SLe9AV5HRkFDn4TrZ5US4soLOg&oh=00_AQaMuFBHyATgOPaw4sbJaLD58SeRGERi7GD6EwdmCBwqfw&oe=6B5E146D",
+            "sha1": "V3ZNJWOUPJ6TWFMQLMIONWDWNZUDG756",
+            "checked": "2026-12-31"
+          }
         },
         {
           "version": "3051355900018050",
@@ -112,7 +117,12 @@
           "sdk": 28,
           "securityPatch": "2019-08-01",
           "buildDateUtc": "2026-10-29T22:17:49Z",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "archive": {
+            "url": "https://web.archive.org/web/20261231203730/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQM84WfWTyTHaQCLdLn1PhDWCReK-KuJOlYbR0OS8mlplGXKbP4obFHKr6ANKcxCeAbtW5NYFao3hrULKBl5einMK0CbCmOjdmtcFRZ3Wf2lD9p2DlhC7WHoFXtIXdTtkMfsmHM9d_5Sxaa7UgUV.zip?strext=1&_nc_ht=scontent-lhr11-1.xx.fbcdn.net&_nc_gid=qhyckhKXwOgiByH0p6Ktww&_nc_zt=14&_nc_enc=VPBVhhDpvACm9FEZipYTqIf2QA_KQbLBwvY5BP0McFjUNvuAeCjCIMAM96u0U4yxJe4ICtR06fLZE0LLCpE5xDUQPg&oh=00_AQbmBf1Qbt4UKTrflJ1n-4QvqspeLIL6dMSoIwImBgCIEQ&oe=6B5E19D5",
+            "sha1": "RHFPY77OUWB6RAVWDJI2WHYFAITJWPW6",
+            "checked": "2026-12-31"
+          }
         },
         {
           "version": "2041515800015050",
