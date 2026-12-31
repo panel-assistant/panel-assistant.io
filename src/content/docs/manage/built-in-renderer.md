@@ -148,7 +148,7 @@ Home Assistant can still override the panel's choice, for example with a theme t
 - It shows one Home Assistant server per dashboard.
 - It does not receive the Companion app’s Android push notifications. With the 1.1 panel app and integration, it supports [panel notification cards](/manage/notifications/).
 - It has no file chooser or casting-style playback. Full-screen dashboard video works.
-- HTTPS with a private certificate authority works once you install the authority on the panel.
+- HTTPS with a private certificate authority works. With Panel Assistant 1.1 and the 1.1 panel app, the panel trusts your own Home Assistant's certificate. Otherwise, install the authority on the panel.
 
 [Assist voice control](/manage/voice-assistant/) works with any dashboard app on a panel with a microphone.
 

@@ -189,11 +189,11 @@ The installation stopped before anything on the panel was changed. Add the panel
 
 ## Installer failure: preflight rejected
 
-The app was not installed because the panel did not pass a check. Fix the problem named in the support report. Check that the panel and release are still the ones you want, then choose **Try again**.
+The app was not installed because the panel did not pass a check. Fix the problem named in the [support report](/home-assistant/support-report/#copy-the-report-instead). Check that the panel and release are still the ones you want, then choose **Try again**.
 
 ## Installer failure: artifact rejected
 
-The app was not installed because the release could not be verified or prepared. Fix the problem named in the support report, then retry through the Repair.
+The app was not installed because the release could not be verified or prepared. Fix the problem named in the [support report](/home-assistant/support-report/#copy-the-report-instead), then retry through the Repair.
 
 ## Installer failure: transport failed
 
@@ -201,11 +201,11 @@ Home Assistant could not finish transferring or installing the app. Restore the 
 
 ## Installer failure: install failed
 
-Android rejected the installation. Fix the Android error in the support report, then choose **Try again**.
+Android rejected the installation. Fix the Android error in the [support report](/home-assistant/support-report/#copy-the-report-instead), then choose **Try again**.
 
 ## Installer failure: launch failed
 
-The app is installed but did not start. Open Panel Assistant from the panel’s app list, then choose **Try again**. If it will not open, read the support report.
+The app is installed but did not start. Open Panel Assistant from the panel’s app list, then choose **Try again**. If it will not open, read the [support report](/home-assistant/support-report/#copy-the-report-instead).
 
 ## Installer failure: health check failed
 
@@ -221,7 +221,7 @@ Home Assistant got no answer from the app on TCP port 8888.
 
 Panel Assistant cannot tell whether the failed attempt changed the panel. Do not uninstall, clear app data or reset the panel to clear the message.
 
-Read the Repair’s support report.
+Read the Repair’s [support report](/home-assistant/support-report/#copy-the-report-instead).
 
 If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
@@ -229,7 +229,7 @@ If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [
 
 Panel Assistant must check the panel before it installs anything else.
 
-Do not uninstall, clear app data or reset the panel to clear the message. Read the support report.
+Do not uninstall, clear app data or reset the panel to clear the message. Read the [support report](/home-assistant/support-report/#copy-the-report-instead).
 
 If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
@@ -238,7 +238,7 @@ If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [
 Home Assistant could not confirm that the update completed. The app may already be updated while its browser engine (WebView) is not. Do not uninstall or reset the panel while you are unsure.
 
 1. If the Repair offers **Allow updates**, use it to approve Home Assistant on the panel.
-2. Read the support report and fix the connection or installation problem it gives.
+2. Read the [support report](/home-assistant/support-report/#copy-the-report-instead) and fix the connection or installation problem it gives.
 3. Choose **Try again**. If only the browser engine is left and the app version is confirmed, the app is not reinstalled.
 
 If the browser engine cannot be updated, see the [WebView guide](/hardware/guides/update-the-webview/).
@@ -247,7 +247,7 @@ If the browser engine cannot be updated, see the [WebView guide](/hardware/guide
 
 A safety check or unexpected error paused the retry. Do not reinstall, uninstall or reset while you are unsure what is installed.
 
-Fix the cause given in the support report. Check that the panel and release are still the ones you want, then choose **Try again**.
+Fix the cause given in the [support report](/home-assistant/support-report/#copy-the-report-instead). Check that the panel and release are still the ones you want, then choose **Try again**.
 
 ## Panel address unreachable
 
@@ -318,7 +318,7 @@ This panel is set up for a different Home Assistant. Adding it here does not cha
 
 If it belongs on the other server, leave its settings alone and ignore this Repair. To connect it here instead:
 
-1. Follow the Repair link to **Configure**. If the sidebar cannot reach it, open **Configure** directly on the panel’s network.
+1. On the panel’s own screen, open **Configure**, then **Home Assistant connection**.
 2. Enter this Home Assistant address and save.
 3. Reconnect and sign in as the account you want the panel to use.
 
@@ -326,7 +326,7 @@ If it belongs on the other server, leave its settings alone and ignore this Repa
 
 The panel has not accepted the same entity-filter update for at least 30 minutes. Its dashboard keeps using the previous set of entities. This Repair comes with Panel Assistant 1.1.
 
-Open **Entities** from the Repair. Search for an entity you expected the change to add or remove, to see whether the panel receives it now. The Repair clears when the panel accepts the update.
+If something on the dashboard is missing or out of date, restart the panel. Unlock it if it asks. The Repair clears when the panel accepts the update.
 
 ## Entity filter analysis unavailable
 

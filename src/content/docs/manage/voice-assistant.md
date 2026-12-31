@@ -57,6 +57,8 @@ These actions need **Voice assistant** on:
 
 Without a microphone or the voice assistant, use [text-to-speech](/manage/text-to-speech/#use-a-text-to-speech-voice).
 
+From 1.1.0-rc2, the **Panel Assistant Broadcast** card can broadcast to your panels or call them. A phone or computer must open Home Assistant over HTTPS for this, at home too. A panel's own dashboard needs no HTTPS.
+
 ## The dashboard's own Assist button
 
 From panel app 1.1, Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS. **Voice assistant** must be on and the microphone usable. Otherwise, Home Assistant opens its own Assist dialog. If the microphone is muted, the panel says it can't listen.

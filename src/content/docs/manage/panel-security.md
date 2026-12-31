@@ -13,7 +13,7 @@ To give a panel dashboards without access to Home Assistant settings, sign it in
 4. Sign in as the existing Home Assistant user the panel should use. Let the browser return to the panel.
 5. If **Settings → System → Repairs** shows **Confirm the Home Assistant user for &lt;panel&gt;**, choose **Review and confirm**. Submit only if it names the user you chose.
 
-If your browser cannot reach the panel, join the panel's network. Or open **Configure** on the panel itself and sign in there.
+If your browser cannot reach the panel, join the panel's network. If the panel is not connected to Home Assistant, sign in on its own screen. Open **Configure**, then **Home Assistant connection**.
 
 ## Which account a new panel uses
 

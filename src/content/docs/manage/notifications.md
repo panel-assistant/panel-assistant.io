@@ -110,9 +110,10 @@ The picture must be a JPEG or PNG from your own Home Assistant. It is skipped if
 
 The card shows text as written, without Markdown. Long text may be shortened on the card, but not in the Notifications list.
 
-## Close or dismiss a message
+<a id="close-or-dismiss-a-message"></a>
 
-- **Close** puts the card away and leaves the message in Home Assistant's **Notifications** list. A card with your own buttons has no **Close**.
-- **Dismiss** removes the message from every dashboard. If you added buttons, it also fires the `mobile_app_notification_cleared` event.
+## Dismiss a message
+
+**Dismiss** removes the message from every dashboard. If you added buttons, it also fires the `mobile_app_notification_cleared` event.
 
 The panel may have missed a listed message while offline.

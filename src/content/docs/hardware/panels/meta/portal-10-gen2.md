@@ -77,7 +77,7 @@ We tested one retail Portal without root, on firmware `QKQ1.210213.001.305135590
 - **Leave auto sleep off, as it is by default.** The screen can turn off while you are in front of it, then wake again, over and over.
 - **The first spoken reply may be silent.** Media volume can start at zero. Set it with the panel's **Media player** entity in Home Assistant.
 - **Meta's Settings app hides Android's.** To open Android's, tap **Launcher** in the panel app's navigation, then **Settings**.
-- **The app's on-screen camera indicator cannot be turned off.**
+- **Before panel app 1.1.0-rc2, the app's on-screen camera indicator cannot be turned off.**
 
 ## Updates
 
