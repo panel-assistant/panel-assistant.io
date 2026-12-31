@@ -47,7 +47,7 @@ Opfølgende spørgsmål, samtaler startet af en automatisering og betjeningspane
 
 ## Under en samtale
 
-Når panelet hører et aktiveringsord, afspiller det en kort lyd og viser en bølge på skærmen. Skærmens kanter pulserer i en farve, der viser, hvilken pipeline der bruges. Hvis agenten stiller et opfølgende spørgsmål, lytter panelet igen, uden at du skal gentage aktiveringsordet.
+Når panelet hører et aktiveringsord, afspiller det en kort lyd og viser en bølge på skærmen. Skærmens kanter pulserer i en farve, der viser, hvilken pipeline der bruges. Hvis agenten stiller et opfølgende spørgsmål, lytter panelet igen, uden at du skal gentage aktiveringsordet. Et konstant orange skær langs skærmens kanter betyder, at en fællesbesked afspilles, eller at et opkald ringer.
 
 I Panel Assistant 1.1 bliver lyden på medieafspillere, der spiller i panelets område, dæmpet eller slået fra under samtalen. Bagefter gendannes lyden. Hvis du vil undgå det, skal du åbne trinnet **Stemme** i panelets indstillinger i Home Assistant. Slå **Dæmp andre afspillere i området, mens panelet lytter** fra.
 

@@ -47,7 +47,7 @@ Dodatkowe pytania, rozmowy rozpoczynane przez automatyzację i przycisk Assist n
 
 ## Podczas rozmowy
 
-Gdy panel usłyszy hasło wybudzania, emituje krótki sygnał i wyświetla rozchodzącą się falę. Krawędzie ekranu pulsują w kolorze przypisanym do potoku. Jeśli agent zada dodatkowe pytanie, panel ponownie zacznie nasłuchiwać bez potrzeby powtarzania hasła.
+Gdy panel usłyszy hasło wybudzania, emituje krótki sygnał i wyświetla rozchodzącą się falę. Krawędzie ekranu pulsują w kolorze przypisanym do potoku. Jeśli agent zada dodatkowe pytanie, panel ponownie zacznie nasłuchiwać bez potrzeby powtarzania hasła. Stała pomarańczowa poświata wokół ekranu oznacza, że trwa odtwarzanie komunikatu głosowego lub słychać dzwonek połączenia przychodzącego.
 
 W Panel Assistant 1.1 odtwarzacze multimediów grające w obszarze panelu są ściszane lub wyciszane, a po rozmowie wracają do poprzedniego stanu. Aby temu zapobiec, otwórz krok **Głos** w opcjach panelu w Home Assistant. Wyłącz opcję **Ścisz inne odtwarzacze w tym obszarze, gdy panel nasłuchuje**.
 

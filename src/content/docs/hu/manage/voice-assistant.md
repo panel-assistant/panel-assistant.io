@@ -47,7 +47,7 @@ Nincs szükség ébresztőszóra, ha az asszisztens visszakérdez, ha automatiz�
 
 ## Beszélgetés közben
 
-Rövid jelzőhang és egy hullám jelzi, hogy a panel meghallotta az ébresztőszót. A képernyő széle a folyamatot azonosító színben lüktet. Ha a beszélgetési ügynök visszakérdez, a panel az ébresztőszó nélkül is újra figyelni kezd.
+Rövid jelzőhang és egy hullám jelzi, hogy a panel meghallotta az ébresztőszót. A képernyő széle a folyamatot azonosító színben lüktet. Ha a beszélgetési ügynök visszakérdez, a panel az ébresztőszó nélkül is újra figyelni kezd. Ha a képernyő széle folyamatosan narancssárgán világít, éppen egy közlemény hallható, vagy bejövő hívás miatt csörög a panel.
 
 A Panel Assistant 1.1 a beszélgetés idejére lehalkítja vagy elnémítja a panel területén éppen működő médialejátszókat, majd visszaállítja a korábbi állapotukat. Ha ezt nem szeretnéd, nyisd meg a Home Assistantban a panel beállításainak **Hangvezérlés** lépését. Kapcsold ki **A területen lévő többi lejátszó halkítása, amíg a panel figyel** beállítást.
 

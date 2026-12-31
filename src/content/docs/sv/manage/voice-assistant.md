@@ -47,7 +47,7 @@ Följdfrågor, samtal som startas av en automation och kontrollpanelens Assist-k
 
 ## Under ett samtal
 
-En kort ljudsignal och en ring som breder ut sig visar när panelen hör ett väckningsord. Skärmens kanter pulserar i en färg som visar vilket röstflöde som används. Om agenten ställer en följdfråga börjar panelen lyssna igen utan att du behöver upprepa väckningsordet.
+En kort ljudsignal och en ring som breder ut sig visar när panelen hör ett väckningsord. Skärmens kanter pulserar i en färg som visar vilket röstflöde som används. Om agenten ställer en följdfråga börjar panelen lyssna igen utan att du behöver upprepa väckningsordet. Ett fast orange sken längs skärmens kanter betyder att ett utrop spelas upp eller att det ringer på panelen.
 
 I Panel Assistant 1.1 sänks eller stängs ljudet av på mediespelare som spelar i panelens område under samtalet. Därefter återställs ljudet. Om du vill förhindra detta öppnar du steget **Röst** i panelens inställningar i Home Assistant. Stäng av **Sänk volymen för andra spelare i området medan panelen lyssnar**.
 

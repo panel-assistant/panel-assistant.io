@@ -47,7 +47,7 @@ Jatkokysymykset, automaation aloittamat keskustelut ja kojelaudan Assist-painike
 
 ## Keskustelun aikana
 
-Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunat sykkivät värillä, joka kertoo käytössä olevan putken. Jos keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella ilman herätesanaa.
+Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunat sykkivät värillä, joka kertoo käytössä olevan putken. Jos keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella ilman herätesanaa. Tasainen oranssi valo näytön reunoilla tarkoittaa, että kuulutusta toistetaan tai puhelu hälyttää.
 
 Panel Assistant 1.1:ssä paneelin alueella parhaillaan mediaa toistavien soittimien äänenvoimakkuutta lasketaan tai ne mykistetään keskustelun ajaksi. Sen jälkeen niiden aiempi tila palautetaan. Jos haluat estää tämän, avaa paneelin asetusten **Puhe**-vaihe Home Assistantissa. Poista käytöstä **Hiljennä tämän alueen muut soittimet paneelin kuunnellessa**.
 

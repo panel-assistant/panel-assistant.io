@@ -47,7 +47,7 @@ Voor vervolgvragen, gesprekken die een automatisering start en de Assist-knop va
 
 ## Tijdens een gesprek
 
-Het paneel laat een kort geluid horen en toont een rimpeling als het een activeringswoord hoort. De schermranden pulseren in een kleur die aangeeft welke pipeline actief is. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zonder dat je het activeringswoord hoeft te herhalen.
+Het paneel laat een kort geluid horen en toont een rimpeling als het een activeringswoord hoort. De schermranden pulseren in een kleur die aangeeft welke pipeline actief is. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zonder dat je het activeringswoord hoeft te herhalen. Een constante oranje gloed langs de schermranden betekent dat er een omroepbericht wordt afgespeeld of dat het paneel overgaat.
 
 In Panel Assistant 1.1 worden mediaspelers die iets afspelen in de ruimte van het paneel zachter gezet of gedempt. Daarna wordt het oorspronkelijke volume hersteld. Wil je dit uitschakelen, open dan de stap **Spraak** in de paneelopties in Home Assistant. Zet **Andere mediaspelers in deze ruimte zachter zetten terwijl het paneel luistert** uit.
 

@@ -47,7 +47,7 @@ După activare, panoul trimite sunet până când termini de rostit comanda. Dac
 
 ## În timpul unei conversații
 
-Când aude un cuvânt de activare, panoul emite un semnal sonor și afișează o undă pe ecran. Marginile ecranului pulsează într-o culoare care identifică fluxul. Dacă agentul pune o întrebare suplimentară, panoul reia ascultarea fără să fie nevoie să repeți cuvântul de activare.
+Când aude un cuvânt de activare, panoul emite un semnal sonor și afișează o undă pe ecran. Marginile ecranului pulsează într-o culoare care identifică fluxul. Dacă agentul pune o întrebare suplimentară, panoul reia ascultarea fără să fie nevoie să repeți cuvântul de activare. O lumină portocalie constantă pe marginile ecranului înseamnă că se redă un anunț sau că panoul sună pentru un apel de intrare.
 
 În Panel Assistant 1.1, volumul playerelor media care redau conținut în zona panoului este redus sau oprit, apoi restabilit. Pentru a opri acest comportament, deschide pasul **Voce** din opțiunile panoului în Home Assistant. Dezactivează **Redu volumul celorlalte playere din această zonă cât timp panoul ascultă**.
 

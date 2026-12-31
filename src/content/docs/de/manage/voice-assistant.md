@@ -47,7 +47,7 @@ Für Rückfragen, von einer Automatisierung gestartete Konversationen und die As
 
 ## Während einer Konversation
 
-Wenn das Panel ein Aktivierungswort hört, gibt es einen kurzen Signalton aus und zeigt eine Welle an. Die Bildschirmränder pulsieren in einer Farbe, an der du die Pipeline erkennst. Stellt der Konversationsagent eine Rückfrage, hört das Panel wieder zu, ohne dass du das Aktivierungswort wiederholen musst.
+Wenn das Panel ein Aktivierungswort hört, gibt es einen kurzen Signalton aus und zeigt eine Welle an. Die Bildschirmränder pulsieren in einer Farbe, an der du die Pipeline erkennst. Stellt der Konversationsagent eine Rückfrage, hört das Panel wieder zu, ohne dass du das Aktivierungswort wiederholen musst. Leuchten die Bildschirmränder durchgehend orange, wird gerade eine Durchsage abgespielt oder ein Anruf klingelt.
 
 In Panel Assistant 1.1 werden Mediaplayer, die gerade etwas im Bereich des Panels abspielen, leiser gestellt oder stummgeschaltet. Danach wird der vorherige Zustand wiederhergestellt. Um das zu verhindern, öffne in Home Assistant in den Optionen des Panels den Schritt **Sprache**. Schalte **Andere Mediaplayer in diesem Bereich leiser stellen, während das Panel zuhört** aus.
 

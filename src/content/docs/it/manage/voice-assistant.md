@@ -47,7 +47,7 @@ Le domande successive, le conversazioni avviate da un'automazione e il pulsante 
 
 ## Durante una conversazione
 
-Quando sente una parola di attivazione, il pannello emette un breve suono e mostra un'onda. I bordi dello schermo pulsano con un colore che identifica la pipeline. Se l'agente pone un'altra domanda, il pannello torna in ascolto senza che tu debba ripetere la parola di attivazione.
+Quando sente una parola di attivazione, il pannello emette un breve suono e mostra un'onda. I bordi dello schermo pulsano con un colore che identifica la pipeline. Se l'agente pone un'altra domanda, il pannello torna in ascolto senza che tu debba ripetere la parola di attivazione. Una luce arancione fissa lungo i bordi dello schermo indica che è in corso la riproduzione di un annuncio o che sta squillando una chiamata.
 
 In Panel Assistant 1.1, il volume dei lettori multimediali in riproduzione nell'area del pannello viene abbassato o azzerato, poi ripristinato al termine della conversazione. Per impedirlo, apri il passaggio **Voce** nelle opzioni del pannello in Home Assistant. Disattiva **Abbassa il volume degli altri lettori in quest'area mentre il pannello ascolta**.
 

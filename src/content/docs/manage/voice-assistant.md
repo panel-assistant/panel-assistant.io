@@ -40,7 +40,7 @@ Follow-up questions, conversations an automation starts and the dashboard's Assi
 
 ## During a conversation
 
-The panel chimes and shows a ripple when it hears a wake word. The screen edges pulse in a colour that identifies the pipeline. If the agent asks a follow-up question, the panel listens again without the wake word.
+The panel chimes and shows a ripple when it hears a wake word. The screen edges pulse in a colour that identifies the pipeline. If the agent asks a follow-up question, the panel listens again without the wake word. A steady orange glow around the screen means a Broadcast is playing or a call is ringing.
 
 In Panel Assistant 1.1, media players playing in the panel's area are lowered or muted, then put back afterwards. To stop this, open the **Voice** step of the panel's options in Home Assistant. Turn off **Lower other players in this area while the panel listens**.
 

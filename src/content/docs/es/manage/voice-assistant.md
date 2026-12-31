@@ -47,7 +47,7 @@ Las preguntas de seguimiento, las conversaciones iniciadas por una automatizaci�
 
 ## Durante una conversación
 
-El panel emite un breve tono y muestra una onda cuando oye una palabra de activación. Los bordes de la pantalla emiten pulsos de luz de un color que identifica el flujo. Si el agente hace una pregunta de seguimiento, el panel vuelve a escuchar sin necesidad de repetir la palabra de activación.
+El panel emite un breve tono y muestra una onda cuando oye una palabra de activación. Los bordes de la pantalla emiten pulsos de luz de un color que identifica el flujo. Si el agente hace una pregunta de seguimiento, el panel vuelve a escuchar sin necesidad de repetir la palabra de activación. Una luz naranja fija en los bordes de la pantalla indica que se está reproduciendo un anuncio o que está sonando una llamada.
 
 En Panel Assistant 1.1, los reproductores multimedia que estén reproduciendo contenido en el área del panel bajan de volumen o se silencian y después recuperan su estado anterior. Para evitarlo, abre el paso **Voz** de las opciones del panel en Home Assistant. Desactiva **Bajar el volumen de otros reproductores de esta área mientras el panel escucha**.
 

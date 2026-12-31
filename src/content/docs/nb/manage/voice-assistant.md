@@ -47,7 +47,7 @@ Oppfølgingsspørsmål, samtaler som startes av en automasjon, og Assist-knappen
 
 ## Under en samtale
 
-Panelet spiller av en kort lyd og viser en bølge på skjermen når det hører et aktiveringsord. Skjermkantene pulserer i en farge som viser hvilken Assist-kjede som er i bruk. Hvis samtaleagenten stiller et oppfølgingsspørsmål, lytter panelet igjen uten at du må gjenta aktiveringsordet.
+Panelet spiller av en kort lyd og viser en bølge på skjermen når det hører et aktiveringsord. Skjermkantene pulserer i en farge som viser hvilken Assist-kjede som er i bruk. Hvis samtaleagenten stiller et oppfølgingsspørsmål, lytter panelet igjen uten at du må gjenta aktiveringsordet. Et fast oransje lys langs skjermkantene betyr at en fellesmelding spilles av, eller at det ringer på panelet.
 
 I Panel Assistant 1.1 skrus lyden ned eller helt av på mediespillere som spiller av noe i panelets område. Lyden gjenopprettes etterpå. Hvis du vil slå av denne funksjonen, åpner du trinnet **Stemme** i panelets innstillinger i Home Assistant. Slå av **Senk lyden på andre mediespillere i området mens panelet lytter**.
 

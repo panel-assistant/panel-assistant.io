@@ -47,7 +47,7 @@ As perguntas de seguimento, as conversas iniciadas por uma automatização e o b
 
 ## Durante uma conversa
 
-Quando ouve uma palavra de ativação, o painel emite um breve sinal sonoro e mostra uma animação em forma de onda. As margens do ecrã pulsam com uma cor que identifica o fluxo. Se o agente fizer uma pergunta de seguimento, o painel volta a escutar sem que seja necessário repetir a palavra de ativação.
+Quando ouve uma palavra de ativação, o painel emite um breve sinal sonoro e mostra uma animação em forma de onda. As margens do ecrã pulsam com uma cor que identifica o fluxo. Se o agente fizer uma pergunta de seguimento, o painel volta a escutar sem que seja necessário repetir a palavra de ativação. Uma luz laranja fixa nas margens do ecrã indica que está a decorrer uma transmissão ou que está a tocar uma chamada.
 
 No Panel Assistant 1.1, o volume dos leitores multimédia que estejam a reproduzir na área do painel é reduzido ou silenciado e depois reposto. Para impedir que isto aconteça, abra o passo **Voz** nas opções do painel no Home Assistant. Desative **Baixar o volume de outros leitores nesta área enquanto o painel escuta**.
 

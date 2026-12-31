@@ -47,7 +47,7 @@ Les questions complémentaires, les conversations lancées par une automatisatio
 
 ## Pendant une conversation
 
-Le panneau émet un bref carillon et affiche une ondulation lorsqu’il entend un mot d’activation. Les bords de l’écran pulsent dans une couleur qui identifie le pipeline. Si l’agent pose une question complémentaire, le panneau reprend l’écoute sans que vous ayez à répéter le mot d’activation.
+Le panneau émet un bref carillon et affiche une ondulation lorsqu’il entend un mot d’activation. Les bords de l’écran pulsent dans une couleur qui identifie le pipeline. Si l’agent pose une question complémentaire, le panneau reprend l’écoute sans que vous ayez à répéter le mot d’activation. Une lueur orange fixe autour de l’écran indique qu’une annonce est en cours de diffusion ou qu’un appel sonne.
 
 Dans Panel Assistant 1.1, le volume des lecteurs multimédias en cours de lecture dans la zone du panneau est baissé ou coupé, puis rétabli après l’échange. Pour empêcher ce réglage automatique, ouvrez l’étape **Voix** des options du panneau dans Home Assistant. Désactivez **Baisser le volume des autres lecteurs de cette zone pendant que le panneau écoute**.
 
