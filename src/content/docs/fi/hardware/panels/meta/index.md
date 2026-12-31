@@ -105,7 +105,7 @@ Emme ole testanneet näitä koontiversioita. Menetelmä ei välttämättä toimi
 
 ## Laiteohjelmisto
 
-Koontiversiot, Metan latauslinkit ja Internet Archiven kopiot. Metan linkit voivat vanhentua.
+Koontiversiot, tarkistussummat ja Internet Archiven kopiot.
 
 - [Portal (1. sukupolvi)](/fi/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. sukupolvi)](/fi/hardware/firmware/builds/meta-portal-plus-gen1/).

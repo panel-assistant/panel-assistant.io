@@ -32,7 +32,7 @@ Portal-ondersteuning vereist versie 1.0 of nieuwer van de paneel-app.
 
 Je hebt een computer met Chrome, Edge of een andere op Chromium gebaseerde browser en een USB-C-datakabel nodig.
 
-1. Meld je tijdens het instelproces van Meta aan met Facebook. Weiger de firmwaredownload als dat kan. We hebben nieuwere firmware niet getest en Meta geeft niet aan hoe je naar een eerdere versie kunt terugkeren.
+1. Meld je tijdens het instelproces van Meta aan met Facebook. Weiger de firmwaredownload als dat kan. Meta geeft niet aan hoe je naar een eerdere versie kunt terugkeren.
 2. Open op de Portal **Instellingen › Foutopsporing**.
 3. Tik één keer op **ADB ingeschakeld**. Voer desgevraagd de pincode in van het Meta-account waarmee je je hebt aangemeld.
 4. Verbind de Portal via USB-C met de computer.
@@ -72,7 +72,7 @@ Wil je dat USB-foutopsporing na elke herstart weer aangaat, schakel dan **USB-AD
 
 ## Wat werkt
 
-We hebben één in de winkel gekochte Portal zonder root getest met firmware `QKQ1.210213.001.3051355900018050` (beveiligingspatch 2020-08-05).
+We hebben één in de winkel gekochte Portal zonder root getest met firmware `QKQ1.210213.001.3051355900018050` (beveiligingspatch 2020-08-05). Dit apparaat is sindsdien bijgewerkt naar firmware `3051392000021050` en de app werkt er nog steeds op.
 
 - **Dashboard:** draait soepel.
 - **Camera:** staat standaard uit. Schakel de camera in via de kaart **Camera** in Configureren.

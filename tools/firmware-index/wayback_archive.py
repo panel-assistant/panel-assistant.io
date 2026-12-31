@@ -14,7 +14,8 @@ it to drain, submit the next) rather than fired all at once and bounced. Status
 is confirmed via the **availability API** (the job-status endpoint reports
 pending/gateway-timeout long after the file is actually stored). Firmware URLs are
 immutable, so each is archived once and recorded in the state file; later runs
-only chase stragglers.
+only chase stragglers. A capture is recorded only when the archived copy is as
+large as the index says the file is.
 
 Auth is required: Save Page Now rejects anonymous API calls. Set the WAYBACK_S3
 env var to "accesskey:secret" (free archive.org account, then S3 keys at
@@ -25,10 +26,13 @@ Usage:
                             [--wave-size N] [--drain-wait S] [--workers N]
                             [--urls-json JSON]  # bounded manual public Meta CDN URLs
                             [--shelly-notes-commit SHA]  # one pinned Shelly vendor README
+  python wayback_archive.py --prove-portal fw-meta-portal.json  # read-only, needs no secret
 """
 
 import argparse
+import base64
 import datetime
+import http.client
 import json
 import os
 import re
@@ -40,16 +44,21 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from firmware_index import apk_url, diff_url, full_url, load_devices, vkey
+from firmware_index import all_url_sizes, apk_url, diff_url, full_url, load_devices, vkey
 from secure_urlopen import urlopen
 
 SAVE = "https://web.archive.org/save"
 AVAIL = "https://archive.org/wayback/available"
+REPLAY = "https://web.archive.org/web"
+REPLAY_TIMEOUT = 90          # the first byte of a large capture can take about a minute
 FILE_FRESHNESS = "365d"      # server-side: skip re-capture if archived within a year
 WAVE_SIZE = 8                # submissions per wave (SPN active-capture cap ~12)
 DRAIN_WAIT = 75              # seconds between waves, to let captures finish + free slots
 CONFIRM_WAIT = 120           # seconds before confirming this run's submissions
 CONFIRM_WORKERS = 16
+CDX = "https://web.archive.org/cdx/search/cdx"
+PROOF_PAUSE = 5              # seconds before each proof request
+PROOF_MAX_WAIT = 300         # longest Retry-After the proof waits out
 _lock = threading.Lock()
 
 
@@ -113,6 +122,38 @@ def available(url):
     return timestamp
 
 
+def capture_range(url, timestamp):
+    """Read the first four archived bytes of one capture. Returns (bytes, total size).
+
+    Raises OSError or HTTPException when the archive does not serve that capture.
+    """
+    prefix = f"{REPLAY}/{timestamp}id_/"
+    req = urllib.request.Request(prefix + url, headers={
+        "Range": "bytes=0-3", "User-Agent": "ha-paneld-firmware-archiver"})
+    with urlopen(req, timeout=REPLAY_TIMEOUT) as r:
+        if not r.geturl().startswith(prefix):
+            raise OSError("redirected to a different capture")
+        total = re.fullmatch(r"bytes 0-[0-9]+/([0-9]+)", r.headers.get("Content-Range") or "")
+        if r.status != 206 or not total:
+            raise OSError(f"no byte range in the answer (HTTP {r.status})")
+        return r.read(4), int(total[1])
+
+
+def capture_complete(url, timestamp, size):
+    """Whether a capture may be recorded: its size matches, or no size is known."""
+    if not size:
+        return True
+    try:
+        _, total = capture_range(url, timestamp)
+    except (OSError, http.client.HTTPException) as e:
+        print(f"  size not checked (retry next run): {url} ({e})", file=sys.stderr)
+        return False
+    if total != size:
+        print(f"  WARN: capture {timestamp} not recorded, {total} bytes instead of {size}: {url}",
+              file=sys.stderr)
+    return total == size
+
+
 def load_state(path):
     try:
         with open(path) as fh:
@@ -129,8 +170,8 @@ def save_state(path, s):
             json.dump(s, fh, indent=1, sort_keys=True)
 
 
-def confirm_batch(state, path, urls):
-    """Mark every URL the availability API reports as archived. Returns count."""
+def confirm_batch(state, path, urls, sizes):
+    """Mark every URL with a complete capture as archived. Returns count."""
     files = state["files"]
     hits = 0
 
@@ -139,12 +180,83 @@ def confirm_batch(state, path, urls):
 
     with ThreadPoolExecutor(max_workers=CONFIRM_WORKERS) as ex:
         for u, ts in ex.map(check, urls):
-            if ts:
+            if ts and capture_complete(u, ts, sizes.get(u)):
                 files[u] = {"ts": int(time.time()), "wb": ts}
+                if u in sizes:
+                    files[u]["bytes"] = sizes[u]
                 hits += 1
     if hits:
         save_state(path, state)
     return hits
+
+
+def patiently(read):
+    """Run one archive request, honouring Retry-After. Returns (answer, seconds it took)."""
+    for attempts_left in (2, 1, 0):
+        time.sleep(PROOF_PAUSE)
+        start = time.monotonic()
+        try:
+            return read(), round(time.monotonic() - start, 1)
+        except urllib.error.HTTPError as e:
+            wait = e.headers.get("Retry-After") or "60"
+            if e.code != 429 or not attempts_left or not wait.isdecimal() or int(wait) > PROOF_MAX_WAIT:
+                raise
+            time.sleep(int(wait))
+
+
+def capture_digest(url, timestamp):
+    """Return the base32 SHA-1 the archive's index holds for exactly this capture."""
+    query = urllib.parse.urlencode({
+        "url": url, "from": timestamp, "to": timestamp, "output": "json",
+        "fl": "timestamp,original,mimetype,statuscode,digest"})
+    req = urllib.request.Request(f"{CDX}?{query}", headers={"User-Agent": "ha-paneld-firmware-archiver"})
+    with urlopen(req, timeout=REPLAY_TIMEOUT) as r:
+        rows = [row for row in json.load(r)[1:] if row[:2] == [timestamp, url]]
+    if len(rows) != 1:
+        raise ValueError(f"{len(rows)} index rows for this capture")
+    _, _, mimetype, status, digest = rows[0]
+    if status != "200" or mimetype == "warc/revisit":
+        raise ValueError(f"index row is {mimetype} with status {status}")
+    return digest
+
+
+def prove_portal(path):
+    """Check every listed Portal capture against the archive, one JSON line each. True if all pass."""
+    with open(path) as fh:
+        families = json.load(fh)["families"]
+    results = []
+    blocked = False
+    for name, family in families.items():
+        for build in family.get("builds", [family]):
+            link = (build.get("archive") or {}).get("url") or build.get("archiveUrl")
+            if not link:
+                continue
+            row = {"family": name, "version": build["version"], "digest": None, "digest_matches": None,
+                   "first_byte_seconds": None, "range": None, "total": None, "ok": False}
+            results.append(row)
+            try:
+                if blocked:
+                    raise ValueError("not checked, the archive is refusing requests")
+                parts = re.fullmatch(r"https://web\.archive\.org/web/([0-9]{14})/(https?://.+)", link)
+                if not parts:
+                    raise ValueError("not an archive capture link")
+                timestamp, url = parts.groups()
+                row["digest"], _ = patiently(lambda: capture_digest(url, timestamp))
+                if build.get("sha1"):
+                    original = base64.b32encode(bytes.fromhex(build["sha1"])).decode()
+                    row["digest_matches"] = row["digest"] == original
+                (head, row["total"]), row["first_byte_seconds"] = patiently(
+                    lambda: capture_range(url, timestamp))
+                row["range"] = "zip" if head == b"PK\x03\x04" else "not a zip"
+                row["ok"] = (row["digest_matches"] is not False and row["range"] == "zip"
+                             and row["total"] == build["bytes"])
+            except (OSError, ValueError, http.client.HTTPException) as e:
+                row["error"] = str(e)
+                blocked = blocked or getattr(e, "code", None) == 429
+            print(json.dumps(row), flush=True)
+    if not results:
+        print("no archive links to prove", file=sys.stderr)
+    return bool(results) and all(row["ok"] for row in results)
 
 
 def priority_urls(devices):
@@ -212,7 +324,10 @@ def notes_commit(value):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--state", required=True)
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--state")
+    mode.add_argument("--prove-portal", metavar="FILE",
+                      help="check the Portal captures listed in this file; submits nothing")
     ap.add_argument("--urls-json", type=manual_urls, help="manually capture only these public Meta CDN URLs (JSON array, maximum 10)")
     ap.add_argument("--shelly-notes-commit", type=notes_commit, help="capture only this immutable vendor README and raw file")
     ap.add_argument("--max", type=int, default=0, help="cap captures submitted per run (0 = all)")
@@ -221,6 +336,8 @@ def main():
     ap.add_argument("--drain-wait", type=int, default=DRAIN_WAIT)
     ap.add_argument("--confirm-wait", type=int, default=CONFIRM_WAIT)
     args = ap.parse_args()
+    if args.prove_portal:
+        return 0 if prove_portal(args.prove_portal) else 1
 
     _, authed = auth_header()
     if not authed:
@@ -232,6 +349,7 @@ def main():
 
     state = load_state(args.state)
     files = state["files"]
+    sizes = {}  # only indexed firmware has a known size
     if args.shelly_notes_commit:
         commit = args.shelly_notes_commit
         urls = [f"https://github.com/ShellyGroup/Wall-Display-Changelog/blob/{commit}/README.md",
@@ -239,10 +357,11 @@ def main():
     elif args.urls_json is not None:
         urls = args.urls_json
     else:
-        urls = priority_urls(load_devices())
+        devices = load_devices()
+        urls, sizes = priority_urls(devices), all_url_sizes(devices)
 
     # Pass A — confirm anything already archived (catches prior runs' async completions).
-    got = confirm_batch(state, args.state, [u for u in urls if u not in files])
+    got = confirm_batch(state, args.state, [u for u in urls if u not in files], sizes)
     archived, _remaining = archive_progress(urls, files)
     print(f"confirmed {got} already-archived; {archived}/{len(urls)} done")
 
@@ -274,7 +393,7 @@ def main():
     # Pass C — let them settle, then confirm this run's submissions.
     if submitted:
         time.sleep(args.confirm_wait)
-        got = confirm_batch(state, args.state, submitted)
+        got = confirm_batch(state, args.state, submitted, sizes)
         print(f"confirmed {got}/{len(submitted)} of this run's submissions")
 
     save_state(args.state, state)

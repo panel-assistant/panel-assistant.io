@@ -32,7 +32,7 @@ Il supporto per Portal richiede la versione 1.0 o successiva dell'app del pannel
 
 Servono un computer con Chrome, Edge o un altro browser basato su Chromium e un cavo dati USB-C.
 
-1. Durante la configurazione di Meta, accedi con Facebook. Se possibile, rifiuta il download del firmware. Non abbiamo provato le versioni successive e Meta non indica come tornare a una versione precedente.
+1. Durante la configurazione di Meta, accedi con Facebook. Se possibile, rifiuta il download del firmware. Meta non indica come tornare a una versione precedente.
 2. Sul Portal, apri **Impostazioni › Debug**.
 3. Tocca **ADB attivato** una volta. Quando richiesto, inserisci il PIN dell'account Meta con cui hai effettuato l'accesso.
 4. Collega il Portal al computer tramite USB-C.
@@ -72,7 +72,7 @@ Se vuoi che il debug USB si riattivi dopo ogni riavvio, attiva **Mantieni attivo
 
 ## Cosa funziona
 
-Abbiamo provato un Portal acquistato al dettaglio, senza root, con firmware `QKQ1.210213.001.3051355900018050` (patch di sicurezza 2020-08-05).
+Abbiamo provato un Portal acquistato al dettaglio, senza root, con firmware `QKQ1.210213.001.3051355900018050` (patch di sicurezza 2020-08-05). Da allora si è aggiornato al firmware `3051392000021050` e l’app continua a funzionare.
 
 - **Plancia:** funziona in modo fluido.
 - **Fotocamera:** disattivata per impostazione predefinita. Attivala dalla scheda **Fotocamera** in Configura.

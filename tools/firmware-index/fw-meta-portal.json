@@ -1,7 +1,6 @@
 {
-  "checked": "2026-10-15",
   "source": "https://graph.facebook.com/mobile_release_updates",
-  "note": "Retail model sharing follows the original firmware publisher and package metadata; cross-model installation is untested. Download links point to original vendor packages preserved by Internet Archive.",
+  "note": "Retail model sharing follows the original firmware publisher and package metadata; cross-model installation is untested. Builds are listed newest first. sha1 is the verified vendor package; archive.sha1 is what the Internet Archive index reports for its copy, and a link is published only when the two match.",
   "models": [
     {
       "slug": "meta-portal-10-gen1",
@@ -41,54 +40,169 @@
   ],
   "families": {
     "aloha_prod": {
-      "version": "1041515800015050",
-      "bytes": 1282501712,
-      "sha256": "0287084025af63af4063afe2022e81a9bba52d4bd32f011614a441da5ca4297c",
-      "android": "9",
-      "sdk": 28,
-      "securityPatch": "2019-08-01",
-      "buildDateUtc": "2025-10-14T18:27:50Z",
-      "archiveUrl": "https://web.archive.org/web/20261014195712/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQNDuCr0UR7VRe5vgZTkEIdyKg5GAw-4SD937nG9THeMVIvGQlKzYKVuWeGD3N3Zn_kUvMgFOP1Nbcyl-fuIT9Y0uRqwl2s0bUdrAOjpkClUEumwKu8bla5hz8ee9UjrOjPWrmIss18E2atv8MxW.zip?_nc_gid=Jmg2RHT278JbjcOCbdjzgw&_nc_oc=AdrP8VcZYqr7vBiNAgdyGwY5L0Z6wEDaJq_mzKMzil51v-3vgzqokQXnT23ihmUsmoY&strext=1&ccb=10-5&oh=00_AQPvDl1KrvRAh8DzyLSth9l0auou4teE4GItyKIPOGfxcw&oe=6AF70D34&_nc_sid=a999e8"
+      "builds": [
+        {
+          "version": "1041552900018050",
+          "bytes": 1261988464,
+          "sha256": "283c6d1e296555d267a503625aae9d6c9889736ed534c510bf5850a273fc8e24",
+          "sha1": "c6016432b73fc9433aa292b62b78d3f91a6d12d7",
+          "android": "9",
+          "sdk": 28,
+          "securityPatch": "2019-08-01",
+          "buildDateUtc": "2026-10-29T22:18:34Z",
+          "checked": "2026-12-31"
+        },
+        {
+          "version": "1041515800015050",
+          "bytes": 1282501712,
+          "sha256": "0287084025af63af4063afe2022e81a9bba52d4bd32f011614a441da5ca4297c",
+          "sha1": "a4277aefb50708b9aad56a38356e6545f32a7d1b",
+          "android": "9",
+          "sdk": 28,
+          "securityPatch": "2019-08-01",
+          "buildDateUtc": "2025-10-14T18:27:50Z",
+          "checked": "2026-10-15",
+          "archive": {
+            "url": "https://web.archive.org/web/20261014195712/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQNDuCr0UR7VRe5vgZTkEIdyKg5GAw-4SD937nG9THeMVIvGQlKzYKVuWeGD3N3Zn_kUvMgFOP1Nbcyl-fuIT9Y0uRqwl2s0bUdrAOjpkClUEumwKu8bla5hz8ee9UjrOjPWrmIss18E2atv8MxW.zip?_nc_gid=Jmg2RHT278JbjcOCbdjzgw&_nc_oc=AdrP8VcZYqr7vBiNAgdyGwY5L0Z6wEDaJq_mzKMzil51v-3vgzqokQXnT23ihmUsmoY&strext=1&ccb=10-5&oh=00_AQPvDl1KrvRAh8DzyLSth9l0auou4teE4GItyKIPOGfxcw&oe=6AF70D34&_nc_sid=a999e8",
+            "sha1": "UQTXV35VA4ELTKWVNI4DK3TFIXZSU7I3",
+            "checked": "2026-12-31"
+          }
+        }
+      ]
     },
     "omni_prod": {
-      "version": "3051355900018050",
-      "bytes": 1243273978,
-      "sha256": "25942f7a18216e5881c875168d820b648f972762c57952e6e801bc1def52dfc5",
-      "android": "10",
-      "sdk": 29,
-      "securityPatch": "2020-08-05",
-      "buildDateUtc": "2025-10-14T18:27:46Z",
-      "archiveUrl": "https://web.archive.org/web/20261014195712/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQMt8PxE4T9-u_2AdtzQ1Ok9ooLA-IItHorcm4Y-mL3tgK_ZnWy5N-JX-KxLCTmEya5uhsJMw5qw30AuIuWN8Msw8luxe72Y-WlfhSbL2eSUCvf8fL59b7kDTGyRXoeO_Vi4toc3OR24D48C8q6n.zip?_nc_gid=Ba4BixFhGxYZZoyeBF0IJw&_nc_oc=AdqUjPByT1MOC-pZY2f1NTvHfmQDMaSlkWAzXWezSczsUua8lmuwW3VGMfx-IyIUYTc&strext=1&ccb=10-5&oh=00_AQPHvrJy-9u7wsJTG50KlrFrYKYSgYpmtbtDCbm3-8L7KA&oe=6AF6FDD6&_nc_sid=a999e8"
+      "builds": [
+        {
+          "version": "3051392000021050",
+          "bytes": 1223201619,
+          "sha256": "3090a27c8f0f55766deaaba2b14a3b687b6798c16efc7604b53f4f43b5154c80",
+          "sha1": "aef2d4d9d47a7d3b15905b10e6d8766e68337fbe",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2026-11-04T21:45:28Z",
+          "checked": "2026-12-31",
+          "archive": {
+            "url": "https://web.archive.org/web/20261231203704/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQOnOrB4pyHWSVuIY6lY16NjAabnMfZvnIHukm_lo5lFudGvNa3zojdV-Jzqr35vp2xFghoN8Xx-8cNt28WLM_OGoI0BmBwa-fXyGZZd0-0UZ3MnGsKshIbQekma_jfFHbSUCfDXktl51rmsNDKV.zip?strext=1&_nc_ht=scontent-lhr11-1.xx.fbcdn.net&_nc_gid=y_GhEJ_tkdJmIZymdmt1ZA&_nc_zt=14&_nc_enc=VBZMCWH6Aq3JTTHJpLgkP45aGIrzTH2neWrs1EL2-djrjRbkWXF2LTDO463mLqx0SLe9AV5HRkFDn4TrZ5US4soLOg&oh=00_AQaMuFBHyATgOPaw4sbJaLD58SeRGERi7GD6EwdmCBwqfw&oe=6B5E146D",
+            "sha1": "V3ZNJWOUPJ6TWFMQLMIONWDWNZUDG756",
+            "checked": "2026-12-31"
+          }
+        },
+        {
+          "version": "3051355900018050",
+          "bytes": 1243273978,
+          "sha256": "25942f7a18216e5881c875168d820b648f972762c57952e6e801bc1def52dfc5",
+          "sha1": "140c15e5bfebe56103cfd9f2c7a718a9ca46a2ae",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2025-10-14T18:27:46Z",
+          "checked": "2026-10-15",
+          "archive": {
+            "url": "https://web.archive.org/web/20261014195712/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQMt8PxE4T9-u_2AdtzQ1Ok9ooLA-IItHorcm4Y-mL3tgK_ZnWy5N-JX-KxLCTmEya5uhsJMw5qw30AuIuWN8Msw8luxe72Y-WlfhSbL2eSUCvf8fL59b7kDTGyRXoeO_Vi4toc3OR24D48C8q6n.zip?_nc_gid=Ba4BixFhGxYZZoyeBF0IJw&_nc_oc=AdqUjPByT1MOC-pZY2f1NTvHfmQDMaSlkWAzXWezSczsUua8lmuwW3VGMfx-IyIUYTc&strext=1&ccb=10-5&oh=00_AQPHvrJy-9u7wsJTG50KlrFrYKYSgYpmtbtDCbm3-8L7KA&oe=6AF6FDD6&_nc_sid=a999e8",
+            "sha1": "CQGBLZN75PSWCA6P3HZMPJYYVHFENIVO",
+            "checked": "2026-12-31"
+          }
+        }
+      ]
     },
     "ripley": {
-      "version": "2041515800015050",
-      "bytes": 1296331187,
-      "sha256": "34b4020215b66d78ecc53a3b603f3ab61435557bf6d634b01c2e3f7892be86ae",
-      "android": "9",
-      "sdk": 28,
-      "securityPatch": "2019-08-01",
-      "buildDateUtc": "2025-10-14T18:26:17Z",
-      "archiveUrl": "https://web.archive.org/web/20261015155208/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQOoYQowNKJyJfTweJ60tkaQfLZTIo0KQH-CbQhuaL72FKPCak6nV3alQYnyPjgUwj3v_vuCmBpNXo-UOt_YI8ah6c_9ASCKi3hGCeO2eTM5JTKPhIendi9h57ZzwoSCw4Mr67mDZc-Bl_zHDgZb.zip?_nc_gid=k8xYnyl62bcBJLGba5wTIw&_nc_oc=Adqs6IWYd8CEZ76_hy8Qe5TRrZeK8YK7yat-uLdGGICke64nX2llRIAvaJmsfch60sE&strext=1&ccb=10-5&oh=00_AQMu-14kojJ6kpcyGEIBy54udFv4EnB6PPjhoGEy4LeuPA&oe=6AF7232D&_nc_sid=a999e8"
+      "builds": [
+        {
+          "version": "2041552900018050",
+          "bytes": 1272075848,
+          "sha256": "e3e354df9ff1ba68c8ce9a484b8ef2887647d9979d53eb9a5d23e03d2d33df65",
+          "sha1": "89cafc7feea583e882b61a51ab1f0502269b3ede",
+          "android": "9",
+          "sdk": 28,
+          "securityPatch": "2019-08-01",
+          "buildDateUtc": "2026-10-29T22:17:49Z",
+          "checked": "2026-12-31",
+          "archive": {
+            "url": "https://web.archive.org/web/20261231203730/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t6/AQM84WfWTyTHaQCLdLn1PhDWCReK-KuJOlYbR0OS8mlplGXKbP4obFHKr6ANKcxCeAbtW5NYFao3hrULKBl5einMK0CbCmOjdmtcFRZ3Wf2lD9p2DlhC7WHoFXtIXdTtkMfsmHM9d_5Sxaa7UgUV.zip?strext=1&_nc_ht=scontent-lhr11-1.xx.fbcdn.net&_nc_gid=qhyckhKXwOgiByH0p6Ktww&_nc_zt=14&_nc_enc=VPBVhhDpvACm9FEZipYTqIf2QA_KQbLBwvY5BP0McFjUNvuAeCjCIMAM96u0U4yxJe4ICtR06fLZE0LLCpE5xDUQPg&oh=00_AQbmBf1Qbt4UKTrflJ1n-4QvqspeLIL6dMSoIwImBgCIEQ&oe=6B5E19D5",
+            "sha1": "RHFPY77OUWB6RAVWDJI2WHYFAITJWPW6",
+            "checked": "2026-12-31"
+          }
+        },
+        {
+          "version": "2041515800015050",
+          "bytes": 1296331187,
+          "sha256": "34b4020215b66d78ecc53a3b603f3ab61435557bf6d634b01c2e3f7892be86ae",
+          "sha1": "33692e61b5473c64641cd084ab763465445a3066",
+          "android": "9",
+          "sdk": 28,
+          "securityPatch": "2019-08-01",
+          "buildDateUtc": "2025-10-14T18:26:17Z",
+          "checked": "2026-10-15",
+          "archive": {
+            "url": "https://web.archive.org/web/20261015155208/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQOoYQowNKJyJfTweJ60tkaQfLZTIo0KQH-CbQhuaL72FKPCak6nV3alQYnyPjgUwj3v_vuCmBpNXo-UOt_YI8ah6c_9ASCKi3hGCeO2eTM5JTKPhIendi9h57ZzwoSCw4Mr67mDZc-Bl_zHDgZb.zip?_nc_gid=k8xYnyl62bcBJLGba5wTIw&_nc_oc=Adqs6IWYd8CEZ76_hy8Qe5TRrZeK8YK7yat-uLdGGICke64nX2llRIAvaJmsfch60sE&strext=1&ccb=10-5&oh=00_AQMu-14kojJ6kpcyGEIBy54udFv4EnB6PPjhoGEy4LeuPA&oe=6AF7232D&_nc_sid=a999e8",
+            "sha1": "GNUS4YNVI46GIZA42CCKW5RUMVCFUMDG",
+            "checked": "2026-12-31"
+          }
+        }
+      ]
     },
     "terry_prod": {
-      "version": "5051355900018050",
-      "bytes": 1216232994,
-      "sha256": "5039c12141a913d7801078389490ad1f86e11b328e2b614bf9571102875500ad",
-      "android": "10",
-      "sdk": 29,
-      "securityPatch": "2020-08-05",
-      "buildDateUtc": "2025-10-14T18:29:24Z",
-      "archiveUrl": "https://web.archive.org/web/20261014195714/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQOPJhWCr5R4DGDVffMud1EpNs_DgF5HsY7BsMtEytIz623C02t3fOqq9gUWJAJn1TPHHUg2hibuh_r-sSwMBrpx1-J--GttZtyqwTLk5U-tq1FtB5WbTieex7zsdOwUq9wekYaQRtlKT3e1BGVH.zip?_nc_gid=B40zWC_G6qU06eERfAweDQ&_nc_oc=Adrw4WfoGkCWNlwt02kIDlUoiborEM63ENar2gYQFrqlnVbmSM_mX4ZYLqTBGFGA67Y&strext=1&ccb=10-5&oh=00_AQNiztwSWQ6SiR5Dtq3yg-sOplnCdROxXZy7YdHdd_4mGw&oe=6AF711EE&_nc_sid=a999e8"
+      "builds": [
+        {
+          "version": "5051392000021050",
+          "bytes": 1202468168,
+          "sha256": "4cab1fb8332caa128e121fd7b6080ed0585aea539f8e2d131901c4181422da41",
+          "sha1": "6c0104f412515f45e80e56777a9682c00a5eabdd",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2026-11-04T21:39:23Z",
+          "checked": "2026-12-31"
+        },
+        {
+          "version": "5051355900018050",
+          "bytes": 1216232994,
+          "sha256": "5039c12141a913d7801078389490ad1f86e11b328e2b614bf9571102875500ad",
+          "sha1": "d721976ee27c6934aaa5567fc7108bd919a16a65",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2025-10-14T18:29:24Z",
+          "checked": "2026-10-15",
+          "archive": {
+            "url": "https://web.archive.org/web/20261014195714/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQOPJhWCr5R4DGDVffMud1EpNs_DgF5HsY7BsMtEytIz623C02t3fOqq9gUWJAJn1TPHHUg2hibuh_r-sSwMBrpx1-J--GttZtyqwTLk5U-tq1FtB5WbTieex7zsdOwUq9wekYaQRtlKT3e1BGVH.zip?_nc_gid=B40zWC_G6qU06eERfAweDQ&_nc_oc=Adrw4WfoGkCWNlwt02kIDlUoiborEM63ENar2gYQFrqlnVbmSM_mX4ZYLqTBGFGA67Y&strext=1&ccb=10-5&oh=00_AQNiztwSWQ6SiR5Dtq3yg-sOplnCdROxXZy7YdHdd_4mGw&oe=6AF711EE&_nc_sid=a999e8",
+            "sha1": "24QZO3XCPRUTJKVFKZ74OEEL3EM2C2TF",
+            "checked": "2026-12-31"
+          }
+        }
+      ]
     },
     "cipher_prod": {
-      "version": "4051355900018050",
-      "bytes": 1216856452,
-      "sha256": "2467033331298297376741ee5b9c609f4166610cafa0eafe98792361322823d4",
-      "android": "10",
-      "sdk": 29,
-      "securityPatch": "2020-08-05",
-      "buildDateUtc": "2025-10-14T18:27:28Z",
-      "archiveUrl": "https://web.archive.org/web/20261014195736/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQPIqRnyHF5YMBZTeviIqoFHYrnn4b8T4e0wTAPqzygC6zXjonJXC2j3jtuDRE3f9EAbA54BuRJaUTiMdAZgAE8bMMAuzTWYHM76Fj6gX4rRRpx4j8e121mEuH-50McbBeTLArJMRMmke0jnoovJ.zip?_nc_gid=7f7kZtZuguno7qp7aSCJnQ&_nc_oc=AdocsTTZ0o0EeKLT_xpuptFayu-NsfHgVS3eEOEIlJssSVmNONuKf6RorTURSPefn-A&strext=1&ccb=10-5&oh=00_AQN2fGWNwpYEAfFHh0s-JKBL-QEa3-Nb8EMyn84m6C3C-w&oe=6AF72039&_nc_sid=a999e8"
+      "builds": [
+        {
+          "version": "4051392000021050",
+          "bytes": 1204453698,
+          "sha256": "d373630a6f4c52caf9a3b35e72df0f658dc3d4aad1247ccc5fe86f81003bf2a5",
+          "sha1": "b489e93dd71c99115f8bf036513dddcfb53b6ede",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2026-11-04T21:40:21Z",
+          "checked": "2026-12-31"
+        },
+        {
+          "version": "4051355900018050",
+          "bytes": 1216856452,
+          "sha256": "2467033331298297376741ee5b9c609f4166610cafa0eafe98792361322823d4",
+          "sha1": "3edcf680c2e6b0254fca518784af55647db98e1f",
+          "android": "10",
+          "sdk": 29,
+          "securityPatch": "2020-08-05",
+          "buildDateUtc": "2025-10-14T18:27:28Z",
+          "checked": "2026-10-15",
+          "archive": {
+            "url": "https://web.archive.org/web/20261014195736/https://scontent-lhr11-1.xx.fbcdn.net/m1/v/t0.47927-6/AQPIqRnyHF5YMBZTeviIqoFHYrnn4b8T4e0wTAPqzygC6zXjonJXC2j3jtuDRE3f9EAbA54BuRJaUTiMdAZgAE8bMMAuzTWYHM76Fj6gX4rRRpx4j8e121mEuH-50McbBeTLArJMRMmke0jnoovJ.zip?_nc_gid=7f7kZtZuguno7qp7aSCJnQ&_nc_oc=AdocsTTZ0o0EeKLT_xpuptFayu-NsfHgVS3eEOEIlJssSVmNONuKf6RorTURSPefn-A&strext=1&ccb=10-5&oh=00_AQN2fGWNwpYEAfFHh0s-JKBL-QEa3-Nb8EMyn84m6C3C-w&oe=6AF72039&_nc_sid=a999e8",
+            "sha1": "H3OPNAGC42YCKT6KKGDYJL2VMR63TDQ7",
+            "checked": "2026-12-31"
+          }
+        }
+      ]
     }
   }
 }

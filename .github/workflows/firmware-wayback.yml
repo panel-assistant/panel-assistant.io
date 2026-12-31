@@ -32,16 +32,37 @@ on:
         description: 'Rebuild the site when archive state changes'
         type: boolean
         default: true
+      prove_portal:
+        description: 'Only check the listed Meta Portal captures; submits and changes nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: firmware-wayback
+  group: firmware-wayback${{ inputs.prove_portal && '-proof' || '' }}
   cancel-in-progress: false
 
 jobs:
+  prove:
+    if: inputs.prove_portal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Prove the Portal captures
+        run: python tools/firmware-index/wayback_archive.py --prove-portal tools/firmware-index/fw-meta-portal.json
+
   archive:
+    if: ${{ !inputs.prove_portal }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:

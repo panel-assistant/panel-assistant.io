@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 
+import base64
 import contextlib
+import hashlib
+import http.client
 import io
 import json
 import os
@@ -9,6 +12,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import wayback_archive
@@ -85,6 +89,190 @@ class ManualCaptureTest(unittest.TestCase):
                         wayback_archive.main()
                     self.assertEqual(error.exception.code, 2)
                     submit.assert_not_called()
+
+
+class FakeReply(io.BytesIO):
+    """One archive answer, as urlopen returns it."""
+
+    def __init__(self, body, url="", status=200, total=None):
+        super().__init__(body)
+        self.url, self.status = url, status
+        self.headers = {} if total is None else {"Content-Range": f"bytes 0-3/{total}"}
+
+    def geturl(self):
+        return self.url
+
+
+class CaptureSizeTest(unittest.TestCase):
+    URL = "https://example.test/sonoff.zip"
+    STAMP = "20261014000000"
+
+    def confirm(self, reply, sizes):
+        """Confirm one available capture; reply is the archive's answer to the range request."""
+        self.requests = []
+
+        def urlopen(request, *, timeout):
+            self.requests.append((request.full_url, request.get_header("Range"), timeout))
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        state, self.err = {"files": {}}, io.StringIO()
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.object(wayback_archive, "available", return_value=self.STAMP),
+              patch.object(wayback_archive, "urlopen", side_effect=urlopen),
+              contextlib.redirect_stderr(self.err)):
+            wayback_archive.confirm_batch(state, str(Path(tmp) / "state.json"), [self.URL], sizes)
+        return state["files"]
+
+    def reply(self, total=1000, stamp=STAMP, status=206):
+        return FakeReply(b"PK\x03\x04", f"https://web.archive.org/web/{stamp}id_/{self.URL}", status, total)
+
+    def test_matching_size_is_recorded_with_its_bytes(self):
+        entry = self.confirm(self.reply(), {self.URL: 1000})[self.URL]
+        self.assertEqual((self.STAMP, 1000), (entry["wb"], entry["bytes"]))
+        self.assertEqual(
+            [(f"https://web.archive.org/web/{self.STAMP}id_/{self.URL}", "bytes=0-3", 90)], self.requests)
+
+    def test_different_size_is_not_recorded_and_warns(self):
+        self.assertEqual({}, self.confirm(self.reply(total=999), {self.URL: 1000}))
+        self.assertIn("WARN", self.err.getvalue())
+
+    def test_no_usable_answer_leaves_the_url_pending(self):
+        for reply in (TimeoutError("timed out"),
+                      urllib.error.HTTPError(self.URL, 429, "Too Many Requests", {}, None),
+                      http.client.BadStatusLine(""),
+                      self.reply(status=200),
+                      self.reply(stamp="20250101000000")):
+            with self.subTest(reply=reply):
+                self.assertEqual({}, self.confirm(reply, {self.URL: 1000}))
+                self.assertNotIn("WARN", self.err.getvalue())
+
+    def test_unknown_size_is_recorded_without_a_range_request(self):
+        entry = self.confirm(AssertionError("unexpected request"), {})[self.URL]
+        self.assertEqual(self.STAMP, entry["wb"])
+        self.assertNotIn("bytes", entry)
+        self.assertEqual([], self.requests)
+
+    def test_default_run_checks_indexed_sizes(self):
+        device = {"channel": "fixture", "diffsuffix": "", "apkfmt": "app",
+                  "fulls": [("1.0.0", "1", "fixture.zip", 1000)], "diffs": [], "apks": []}
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}),
+              patch("sys.argv", ["wayback_archive.py", "--state", f"{tmp}/state.json", "--confirm-wait", "0"]),
+              patch.object(wayback_archive, "load_devices", return_value=[device]),
+              patch.object(wayback_archive, "available", return_value=self.STAMP),
+              patch.object(wayback_archive, "submit", return_value=("job", {})),
+              patch.object(wayback_archive, "capture_range", return_value=(b"PK\x03\x04", 999)),
+              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())):
+            self.assertEqual(0, wayback_archive.main())
+            self.assertEqual({}, json.loads(Path(tmp, "state.json").read_text())["files"])
+
+
+class PortalProofTest(unittest.TestCase):
+    ORIGINAL = "https://cdn.fbcdn.net/a.zip?x=1&oh=00_AQ&y=2"
+    STAMP = "20261014195712"
+    BODY = b"PK\x03\x04 firmware"
+    SHA1 = hashlib.sha1(BODY).hexdigest()
+    DIGEST = base64.b32encode(hashlib.sha1(BODY).digest()).decode()
+    HEADER = ["timestamp", "original", "mimetype", "statuscode", "digest"]
+    ROW = [STAMP, ORIGINAL, "application/zip", "200", DIGEST]
+
+    def builds(self, count=1, **changes):
+        link = f"https://web.archive.org/web/{self.STAMP}/{self.ORIGINAL}"
+        return {"aloha_prod": {"builds": [{"version": str(n), "bytes": 1000, "sha1": self.SHA1,
+                                           "archive": {"url": link}, **changes} for n in range(count)]}}
+
+    def prove(self, families, rows=(ROW,), head=b"PK\x03\x04", total=1000, stamp=STAMP, refusals=(), refuse_all=False):
+        """Run the command without a secret; the archive answers with these index rows and this range."""
+        self.requests, self.sleeps = [], []
+        refusals = list(refusals)
+
+        def urlopen(request, *, timeout):
+            url = urllib.parse.urlsplit(request.full_url)
+            self.requests.append(url.path)
+            if refusals or refuse_all:
+                headers = {"Retry-After": "7" if refuse_all else refusals.pop(0)}
+                raise urllib.error.HTTPError(request.full_url, 429, "Too Many Requests", headers, None)
+            if url.path == "/cdx/search/cdx":
+                query = dict(urllib.parse.parse_qsl(url.query))
+                self.assertEqual((self.ORIGINAL, self.STAMP, self.STAMP),
+                                 (query["url"], query["from"], query["to"]))
+                return FakeReply(json.dumps([self.HEADER, *rows] if rows else []).encode())
+            self.assertEqual("bytes=0-3", request.get_header("Range"))
+            return FakeReply(head, f"https://web.archive.org/web/{stamp}id_/{self.ORIGINAL}", 206, total)
+
+        out = io.StringIO()
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.dict(os.environ),
+              patch.object(wayback_archive, "urlopen", side_effect=urlopen),
+              patch.object(wayback_archive, "submit") as submit,
+              patch.object(wayback_archive.time, "sleep", side_effect=self.sleeps.append),
+              contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO())):
+            os.environ.pop("WAYBACK_S3", None)
+            path = Path(tmp) / "portal.json"
+            path.write_text(json.dumps({"families": families}))
+            with patch("sys.argv", ["wayback_archive.py", "--prove-portal", str(path)]):
+                code = wayback_archive.main()
+        submit.assert_not_called()
+        return code, [json.loads(line) for line in out.getvalue().splitlines()]
+
+    def test_matching_capture_passes(self):
+        code, [row] = self.prove(self.builds())
+        self.assertEqual(0, code)
+        self.assertEqual((True, True, "zip", 1000, self.DIGEST),
+                         (row["ok"], row["digest_matches"], row["range"], row["total"], row["digest"]))
+        self.assertIsInstance(row["first_byte_seconds"], float)
+
+    def test_family_without_builds_or_sha1_passes_with_unknown_digest(self):
+        code, [row] = self.prove({"ripley": {
+            "version": "1", "bytes": 1000,
+            "archiveUrl": f"https://web.archive.org/web/{self.STAMP}/{self.ORIGINAL}"}})
+        self.assertEqual((0, True, None), (code, row["ok"], row["digest_matches"]))
+
+    def test_failed_checks_exit_nonzero(self):
+        def changed(index, value):
+            return [[*self.ROW[:index], value, *self.ROW[index + 1:]]]
+
+        cases = {
+            "digest": {"rows": changed(4, "A" * 32)},
+            "no row": {"rows": []},
+            "other timestamp": {"rows": changed(0, "20250101000000")},
+            "other original": {"rows": changed(1, self.ORIGINAL + "3")},
+            "status": {"rows": changed(3, "404")},
+            "revisit": {"rows": changed(2, "warc/revisit")},
+            "size": {"total": 999},
+            "not a zip": {"head": b"<htm"},
+            "redirect": {"stamp": "20250101000000"},
+        }
+        for name, answer in cases.items():
+            with self.subTest(name):
+                code, [row] = self.prove(self.builds(), **answer)
+                self.assertEqual((1, False), (code, row["ok"]))
+                if name == "digest":
+                    self.assertIs(False, row["digest_matches"])
+
+    def test_one_failure_fails_the_run_and_nothing_listed_is_not_a_pass(self):
+        families = self.builds()
+        families["terry_prod"] = self.builds(bytes=5)["aloha_prod"]
+        code, rows = self.prove(families)
+        self.assertEqual((1, [True, False]), (code, [row["ok"] for row in rows]))
+        self.assertEqual((1, []), self.prove({"ripley": {"version": "1", "bytes": 5}}))
+
+    def test_rate_limit_waits_as_told_then_continues(self):
+        code, _ = self.prove(self.builds(), refusals=["42"])
+        self.assertEqual(0, code)
+        self.assertIn(42, self.sleeps)
+
+    def test_lasting_rate_limit_is_reported_and_no_further_builds_are_requested(self):
+        code, rows = self.prove(self.builds(2), refuse_all=True)
+        self.assertEqual((1, 3), (code, len(self.requests)))
+        self.assertIn("429", rows[0]["error"])
+        self.assertIn("not checked", rows[1]["error"])
+
+    def test_long_retry_after_is_not_cut_short(self):
+        code, _ = self.prove(self.builds(), refusals=["86400"])
+        self.assertEqual((1, 1), (code, len(self.requests)))
 
 
 class AvailabilityTest(unittest.TestCase):

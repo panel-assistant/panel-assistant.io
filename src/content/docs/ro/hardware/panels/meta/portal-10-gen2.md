@@ -32,7 +32,7 @@ Pentru Portal este necesară versiunea 1.0 sau mai nouă a aplicației panoului.
 
 Ai nevoie de un computer cu Chrome, Edge sau alt browser bazat pe Chromium și de un cablu USB-C de date.
 
-1. În timpul configurării Meta, autentifică-te cu Facebook. Dacă poți, refuză descărcarea firmware-ului. Nu am testat versiunile mai noi, iar Meta nu publică o metodă de revenire la o versiune anterioară.
+1. În timpul configurării Meta, autentifică-te cu Facebook. Dacă poți, refuză descărcarea firmware-ului. Meta nu publică o metodă de revenire la o versiune anterioară.
 2. Pe Portal, deschide **Setări › Depanare**.
 3. Apasă o singură dată pe **ADB activat**. Când ți se cere, introdu codul PIN al contului Meta cu care te-ai autentificat.
 4. Conectează Portal la computer prin USB-C.
@@ -72,7 +72,7 @@ Dacă vrei ca depanarea USB să se reactiveze după fiecare repornire, activeaz�
 
 ## Ce funcționează
 
-Am testat un singur exemplar Portal din comerț, fără root, cu firmware-ul `QKQ1.210213.001.3051355900018050` (actualizare de securitate 2020-08-05).
+Am testat un singur exemplar Portal din comerț, fără root, cu firmware-ul `QKQ1.210213.001.3051355900018050` (actualizare de securitate 2020-08-05). Între timp s-a actualizat la firmware-ul `3051392000021050`, iar aplicația funcționează în continuare.
 
 - **Tabloul de bord:** funcționează fără întreruperi.
 - **Camera:** este oprită implicit. O pornești din cardul **Cameră** din Configurare.

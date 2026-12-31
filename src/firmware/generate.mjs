@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { metaDownload } from './meta-download.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const data = join(root, 'tools/firmware-index');
@@ -413,44 +414,78 @@ for (const model of models) {
   catalogue.push('');
   write(`${model.slug}/index.md`, modelPage.join('\n') + '\n');
 }
-// Retain the exact vendor URL alongside its archived copy, including signed query fields.
+// Meta's own signed links expire within weeks, so only proven archive copies are linked.
 const meta = JSON.parse(readFileSync(join(data, 'fw-meta-portal.json'), 'utf8'));
+const metaNotice =
+  'Meta’s own download links expire after a few weeks, so they are not listed. The ones shown here before stopped working on 13 November 2026. Every Internet Archive copy linked here has the same checksum as Meta’s original package. **A download from the archive can take a minute or more to start.**';
 for (const model of meta.models) {
-  const artifact = meta.families[model.family];
-  if (
-    !/^meta-[a-z0-9-]+$/.test(model.slug) ||
-    !artifact ||
-    !/^\d{16}$/.test(artifact.version) ||
-    !Number.isSafeInteger(artifact.bytes) ||
-    artifact.bytes <= 0 ||
-    !/^[a-f0-9]{64}$/.test(artifact.sha256) ||
-    !/^\d+$/.test(artifact.android) ||
-    !Number.isInteger(artifact.sdk) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(artifact.securityPatch) ||
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(artifact.buildDateUtc) ||
-    !/^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/[a-z0-9.-]+\.fbcdn\.net\/[^\s#]+\.zip\?[^\s#]+$/.test(
-      artifact.archiveUrl,
-    )
-  )
+  const builds = meta.families[model.family]?.builds;
+  if (!/^meta-[a-z0-9-]+$/.test(model.slug) || !builds?.length)
     throw new Error(`Invalid Meta entry: ${model.slug}`);
-  const version = artifact.version;
-  const originalUrl = artifact.archiveUrl.replace(
-    /^https:\/\/web\.archive\.org\/web\/\d{14}\//,
-    '',
-  );
-  const notice =
-    'Original Meta download URLs are signed CDN links and can expire. Internet Archive preserves copies of the vendor packages.';
-  const original = `[Original vendor URL](${originalUrl})`;
-  const archive = `[Internet Archive](${artifact.archiveUrl})`;
-  const download = `${original} · ${archive}`;
+  const context = `Production OTA family: **${model.family}**. Retail models can share one package; this mapping is not a cross-model installation test.`;
   const summary = [
     '| Version | Download | Size | First seen | Last seen | Release notes |',
     '| --- | --- | ---: | --- | --- | --- |',
-    `| [${version}](${pathFor(model.slug, version)}) | ${download} | ${(artifact.bytes / 1048576).toFixed(1)} MiB | — | — | <span style="display:block;white-space:normal;min-width:16rem;max-width:26rem">${releaseNotes('meta', version)}</span> |`,
-    '',
   ];
-  catalogue.push(`## [${model.name}](${pathFor(model.slug, '')})`, '', notice, '', ...summary);
-  const context = `Production OTA family: **${model.family}**. Retail models can share one package; this mapping is not a cross-model installation test.`;
+  for (const build of builds) {
+    const version = build.version;
+    if (
+      !/^\d{16}$/.test(version) ||
+      !Number.isSafeInteger(build.bytes) ||
+      build.bytes <= 0 ||
+      !/^[a-f0-9]{64}$/.test(build.sha256) ||
+      !/^[a-f0-9]{40}$/.test(build.sha1) ||
+      !/^\d+$/.test(build.android) ||
+      !Number.isInteger(build.sdk) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(build.securityPatch) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(build.checked) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(build.buildDateUtc)
+    )
+      throw new Error(`Invalid Meta build: ${model.slug} ${version}`);
+    const download = metaDownload(build);
+    summary.push(
+      `| [${version}](${pathFor(model.slug, version)}) | ${download} | ${(build.bytes / 1048576).toFixed(1)} MiB | — | — | <span style="display:block;white-space:normal;min-width:16rem;max-width:26rem">${releaseNotes('meta', version)}</span> |`,
+    );
+    write(
+      `${model.slug}/${versionSlug(version)}.md`,
+      [
+        '---',
+        `title: ${model.name} ${version}`,
+        `description: Verified package metadata for ${model.name} firmware ${version}.`,
+        '---',
+        '',
+        `[All ${model.name} versions](${pathFor(model.slug, '')})`,
+        '',
+        context,
+        '',
+        releaseNotes('meta', version),
+        '',
+        metaNotice,
+        '',
+        '## Full OTA package',
+        '',
+        `- Download: ${download}`,
+        `- Build: \`${version}\``,
+        `- Build date (UTC): ${build.buildDateUtc.replace('T', ' ').replace('Z', '')}`,
+        `- Size: ${build.bytes.toLocaleString('en-US')} bytes`,
+        `- SHA-256: \`${build.sha256}\``,
+        `- Android: ${build.android} (SDK ${build.sdk})`,
+        `- Security patch: ${build.securityPatch}`,
+        `- Metadata checked: ${build.checked}`,
+        ...(build.archive ? [`- Archive copy checked: ${build.archive.checked}`] : []),
+        '- Format: full A/B OTA ZIP',
+        '',
+        'Size and SHA-256 were checked against the vendor update response and the complete original ZIP. Android, security patch and build date values come from the package metadata. The build date is the OTA build timestamp; the release date is not established. OEM signature validation and installation were not tested.',
+        '',
+        'These are observed builds, not a complete release history.',
+        '',
+      ].join('\n'),
+    );
+    versionPages++;
+    artifactCount++;
+  }
+  summary.push('');
+  catalogue.push(`## [${model.name}](${pathFor(model.slug, '')})`, '', metaNotice, '', ...summary);
   write(
     `${model.slug}/index.md`,
     [
@@ -461,50 +496,13 @@ for (const model of meta.models) {
       '',
       context,
       '',
-      releaseNotes('meta', version),
+      releaseNotes('meta', builds[0].version),
       '',
-      notice,
+      metaNotice,
       '',
       ...summary,
     ].join('\n'),
   );
-  write(
-    `${model.slug}/${versionSlug(version)}.md`,
-    [
-      '---',
-      `title: ${model.name} ${version}`,
-      `description: Verified package metadata for ${model.name} firmware ${version}.`,
-      '---',
-      '',
-      `[All ${model.name} versions](${pathFor(model.slug, '')})`,
-      '',
-      context,
-      '',
-      releaseNotes('meta', version),
-      '',
-      notice,
-      '',
-      '## Full OTA package',
-      '',
-      `- ${original}`,
-      `- Archive: ${archive}`,
-      `- Build: \`${version}\``,
-      `- Build date (UTC): ${artifact.buildDateUtc.replace('T', ' ').replace('Z', '')}`,
-      `- Size: ${artifact.bytes.toLocaleString('en-US')} bytes`,
-      `- SHA-256: \`${artifact.sha256}\``,
-      `- Android: ${artifact.android} (SDK ${artifact.sdk})`,
-      `- Security patch: ${artifact.securityPatch}`,
-      `- Metadata checked: ${meta.checked}`,
-      '- Format: full A/B OTA ZIP',
-      '',
-      'Size and SHA-256 were checked against the vendor update response and the complete original ZIP. Android, security patch and build date values come from the package metadata. The build date is the OTA build timestamp; the release date is not established. OEM signature validation and installation were not tested.',
-      '',
-      'These are observed builds, not a complete release history.',
-      '',
-    ].join('\n'),
-  );
-  versionPages++;
-  artifactCount++;
 }
 write('index.md', catalogue.join('\n') + '\n');
 console.log(

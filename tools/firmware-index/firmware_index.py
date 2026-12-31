@@ -7,6 +7,7 @@ The site generator reads the canonical data files and preserved history branches
 """
 
 import argparse
+import datetime
 import gzip
 import hashlib
 import http.client
@@ -690,6 +691,12 @@ def parse_sonoff_notes(html):
     return sections
 
 
+NOTES_CAPTURE_MAX_AGE = datetime.timedelta(days=3)
+NOTES_CAPTURE_POLLS = 6
+NOTES_CAPTURE_POLL_WAIT = 30
+NOTES_REPLAY_TRIES = 3
+
+
 def fetch_notes_html(url):
     from secure_urlopen import urlopen
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"})
@@ -700,6 +707,37 @@ def fetch_notes_html(url):
         if response.headers.get("Content-Encoding") == "gzip":
             data = gzip.decompress(data)
     return data.decode("utf-8")
+
+
+def archived_notes_html(url):
+    """The vendor page from a recent public archive capture, or None when there is none."""
+    from wayback_archive import available, auth_header, submit
+
+    def recent():
+        oldest = datetime.datetime.now(datetime.timezone.utc) - NOTES_CAPTURE_MAX_AGE
+        stamp = available(url)
+        return stamp if stamp and stamp >= oldest.strftime("%Y%m%d%H%M%S") else None
+
+    stamp = recent()
+    if not stamp and auth_header()[1]:
+        submit(url, freshness="1d")
+        for _ in range(NOTES_CAPTURE_POLLS):
+            time.sleep(NOTES_CAPTURE_POLL_WAIT)
+            stamp = recent()
+            if stamp:
+                break
+    if not stamp:
+        return None
+    print(f"Sonoff release notes: read from the archive capture of {stamp}")
+    # The archive drops connections when it is busy, so one failed read is not an answer.
+    for attempt in range(1, NOTES_REPLAY_TRIES + 1):
+        try:
+            return fetch_notes_html(f"https://web.archive.org/web/{stamp}id_/{url}")
+        except OSError as exc:
+            if attempt == NOTES_REPLAY_TRIES:
+                raise
+            print(f"Archive read failed ({exc}); trying again")
+            time.sleep(NOTES_CAPTURE_POLL_WAIT)
 
 
 def notes_digest(section):
@@ -718,7 +756,18 @@ def cmd_notes(args):
         raise ValueError("unexpected Sonoff notes source")
     # Fetch and parse before changing any stored metadata. Refused access or a changed
     # vendor format fails visibly and retains the last verified sources and captures.
-    sections = parse_sonoff_notes(fetch_notes_html(source["url"]))
+    try:
+        html = fetch_notes_html(source["url"])
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (403, 429):
+            raise
+        # The shop's host turns some hosted runners away. An old capture would hide
+        # new notes, so only a recent one stands in for the page.
+        print(f"Sonoff release notes: the vendor page answered HTTP {exc.code}")
+        html = archived_notes_html(source["url"])
+        if html is None:
+            raise
+    sections = parse_sonoff_notes(html)
     for version, section in sections.items():
         old = source["versions"].get(version)
         if old and old.get("wayback_ts"):

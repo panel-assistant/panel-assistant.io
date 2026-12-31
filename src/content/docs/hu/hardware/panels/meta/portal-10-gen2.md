@@ -32,7 +32,7 @@ A Portal támogatásához a panelalkalmazás 1.0-s vagy újabb verziója kell.
 
 Egy Chrome, Edge vagy más Chromium-alapú böngészőt futtató számítógépre és egy USB-C adatkábelre lesz szükséged.
 
-1. A Meta beállítása során jelentkezz be a Facebookkal. Ha lehet, utasítsd el a firmware letöltését. Az újabb firmware-verziókat nem teszteltük, és a Meta nem tett közzé módszert a korábbi verzió visszaállítására.
+1. A Meta beállítása során jelentkezz be a Facebookkal. Ha lehet, utasítsd el a firmware letöltését. A Meta nem tett közzé módszert a korábbi verzió visszaállítására.
 2. A Portalon nyisd meg a **Beállítások › Hibakeresés** menüt.
 3. Koppints egyszer az **ADB engedélyezve** elemre. Ha a rendszer kéri, add meg annak a Meta-fióknak a PIN-kódját, amellyel bejelentkeztél.
 4. Csatlakoztasd a Portalt USB-C-n a számítógéphez.
@@ -72,7 +72,7 @@ Ha azt szeretnéd, hogy az USB-hibakeresés minden újraindítás után újra be
 
 ## Mi működik?
 
-Egy kereskedelmi forgalomban kapható Portalt teszteltünk rootjog nélkül, a `QKQ1.210213.001.3051355900018050` firmware-rel (2020-08-05-i biztonsági javítás).
+Egy kereskedelmi forgalomban kapható Portalt teszteltünk rootjog nélkül, a `QKQ1.210213.001.3051355900018050` firmware-rel (2020-08-05-i biztonsági javítás). Az eszköz azóta a `3051392000021050` firmware-re frissült, és az alkalmazás azon is működik.
 
 - **Irányítópult:** gördülékenyen fut.
 - **Kamera:** alapértelmezés szerint ki van kapcsolva. A Beállítás lap **Kamera** kártyáján kapcsolhatod be.

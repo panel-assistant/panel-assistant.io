@@ -32,7 +32,7 @@ Portal-støtte krever versjon 1.0 eller nyere av panelappen.
 
 Du trenger en datamaskin med Chrome, Edge eller en annen Chromium-basert nettleser og en USB-C-datakabel.
 
-1. Logg på med Facebook under Metas oppsett. Avslå nedlasting av fastvare hvis du kan. Vi har ikke testet nyere fastvare, og Meta har ikke publisert noen måte å gå tilbake til en eldre versjon på.
+1. Logg på med Facebook under Metas oppsett. Avslå nedlasting av fastvare hvis du kan. Meta har ikke publisert noen måte å gå tilbake til en eldre versjon på.
 2. Åpne **Innstillinger › Feilsøking** på Portal.
 3. Trykk én gang på **ADB aktivert**. Oppgi PIN-koden til Meta-kontoen du logget på med, når du blir bedt om det.
 4. Koble Portal til datamaskinen via USB-C.
@@ -72,7 +72,7 @@ Hvis du vil at USB-feilsøking skal slås på igjen etter hver omstart, slår du
 
 ## Hva som fungerer
 
-Vi testet én butikkjøpt Portal uten root med fastvare `QKQ1.210213.001.3051355900018050` (sikkerhetsoppdatering 2020-08-05).
+Vi testet én butikkjøpt Portal uten root med fastvare `QKQ1.210213.001.3051355900018050` (sikkerhetsoppdatering 2020-08-05). Den er siden oppdatert til fastvare `3051392000021050`, og appen fungerer fortsatt på den.
 
 - **Dashbord:** fungerer uten hakking.
 - **Kamera:** av som standard. Slå det på fra kortet **Kamera** under Konfigurer.

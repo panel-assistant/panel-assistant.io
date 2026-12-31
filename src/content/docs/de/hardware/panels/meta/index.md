@@ -103,7 +103,7 @@ Wir haben diese Builds nicht getestet. Bei anderen Builds funktioniert die Metho
 
 ## Firmware
 
-Builds, Downloads von Meta und Kopien im Internet Archive. Die Links von Meta können ablaufen.
+Builds, Prüfsummen und Kopien im Internet Archive.
 
 - [Portal (1. Generation)](/de/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. Generation)](/de/hardware/firmware/builds/meta-portal-plus-gen1/).

@@ -32,7 +32,7 @@ La prise en charge du Portal exige la version 1.0 ou ultérieure de l’applicat
 
 Il vous faut un ordinateur équipé de Chrome, d’Edge ou d’un autre navigateur basé sur Chromium, ainsi qu’un câble USB-C de données.
 
-1. Lors de la configuration de Meta, connectez-vous avec Facebook. Refusez si possible le téléchargement du micrologiciel. Nous n’avons pas testé les versions ultérieures et Meta ne publie aucune procédure pour revenir en arrière.
+1. Lors de la configuration de Meta, connectez-vous avec Facebook. Refusez si possible le téléchargement du micrologiciel. Meta ne publie aucune procédure pour revenir en arrière.
 2. Sur le Portal, ouvrez **Paramètres › Débogage**.
 3. Touchez **ADB activé** une seule fois. Lorsque vous y êtes invité, saisissez le code PIN du compte Meta avec lequel vous vous êtes connecté.
 4. Connectez le Portal à l’ordinateur par USB-C.
@@ -72,7 +72,7 @@ Pour que le débogage USB se réactive après chaque redémarrage, activez **Mai
 
 ## Ce qui fonctionne
 
-Nous avons testé un Portal du commerce sans root, sous le micrologiciel `QKQ1.210213.001.3051355900018050` (correctif de sécurité du 2020-08-05).
+Nous avons testé un Portal du commerce sans root, sous le micrologiciel `QKQ1.210213.001.3051355900018050` (correctif de sécurité du 2020-08-05). Il est depuis passé au micrologiciel `3051392000021050`, et l’application y fonctionne toujours.
 
 - **Tableau de bord :** l’affichage est fluide.
 - **Caméra :** désactivée par défaut. Activez-la depuis la carte **Caméra** de la page Configurer.

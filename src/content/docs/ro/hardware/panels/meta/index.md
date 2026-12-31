@@ -103,7 +103,7 @@ Nu am testat aceste versiuni. Este posibil ca metoda să nu funcționeze pe alte
 
 ## Firmware
 
-Versiuni de firmware, descărcări de la Meta și copii din Internet Archive. Linkurile Meta pot expira.
+Versiuni de firmware, sume de control și copii din Internet Archive.
 
 - [Portal (prima generație)](/ro/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (prima generație)](/ro/hardware/firmware/builds/meta-portal-plus-gen1/).

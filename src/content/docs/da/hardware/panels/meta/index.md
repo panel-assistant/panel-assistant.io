@@ -103,7 +103,7 @@ Vi har ikke testet disse builds. Metoden virker muligvis ikke på andre builds.
 
 ## Firmware
 
-Builds, downloads fra Meta og kopier i Internet Archive. Linkene til Meta kan udløbe.
+Builds, kontrolsummer og kopier i Internet Archive.
 
 - [Portal (1. generation)](/da/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. generation)](/da/hardware/firmware/builds/meta-portal-plus-gen1/).

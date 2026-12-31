@@ -32,7 +32,7 @@ Für die Unterstützung des Portals brauchst du die Panel-App ab Version 1.0.
 
 Du brauchst einen Computer mit Chrome, Edge oder einem anderen Chromium-basierten Browser und ein USB-C-Datenkabel.
 
-1. Melde dich während der Einrichtung durch Meta mit Facebook an. Lehne den Firmware-Download nach Möglichkeit ab. Wir haben neuere Firmware nicht getestet und Meta bietet keinen öffentlichen Weg zurück zur vorherigen Version an.
+1. Melde dich während der Einrichtung durch Meta mit Facebook an. Lehne den Firmware-Download nach Möglichkeit ab. Meta bietet keinen öffentlichen Weg zurück zur vorherigen Version an.
 2. Öffne auf dem Portal **Einstellungen › Debugging**.
 3. Tippe einmal auf **ADB aktiviert**. Gib auf Nachfrage die PIN des Meta-Kontos ein, mit dem du dich angemeldet hast.
 4. Verbinde das Portal über USB-C mit dem Computer.
@@ -72,7 +72,7 @@ Wenn sich USB-Debugging nach jedem Neustart wieder einschalten soll, aktiviere *
 
 ## Was funktioniert
 
-Wir haben ein im Handel gekauftes Portal ohne Root mit der Firmware `QKQ1.210213.001.3051355900018050` (Sicherheitspatch 2020-08-05) getestet.
+Wir haben ein im Handel gekauftes Portal ohne Root mit der Firmware `QKQ1.210213.001.3051355900018050` (Sicherheitspatch 2020-08-05) getestet. Es wurde inzwischen auf Firmware `3051392000021050` aktualisiert, und die App funktioniert darauf weiterhin.
 
 - **Dashboard:** Läuft flüssig.
 - **Kamera:** Standardmäßig ausgeschaltet. Schalte sie unter „Konfigurieren“ auf der Karte **Kamera** ein.

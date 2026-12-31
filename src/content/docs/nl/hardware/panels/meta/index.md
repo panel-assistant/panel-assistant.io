@@ -103,7 +103,7 @@ We hebben deze builds niet getest. Op andere builds werkt de methode mogelijk ni
 
 ## Firmware
 
-Hier vind je builds, downloads van Meta en kopieën in het Internet Archive. De links van Meta kunnen verlopen.
+Hier vind je builds, controlesommen en kopieën in het Internet Archive.
 
 - [Portal (1e generatie)](/nl/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1e generatie)](/nl/hardware/firmware/builds/meta-portal-plus-gen1/).

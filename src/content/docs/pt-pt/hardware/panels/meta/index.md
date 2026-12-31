@@ -103,7 +103,7 @@ Não testámos estas compilações. O método pode não funcionar noutras compil
 
 ## Firmware
 
-Compilações, transferências da Meta e cópias no Internet Archive. As ligações da Meta podem expirar.
+Compilações, somas de verificação e cópias no Internet Archive.
 
 - [Portal (1.ª geração)](/pt-pt/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1.ª geração)](/pt-pt/hardware/firmware/builds/meta-portal-plus-gen1/).

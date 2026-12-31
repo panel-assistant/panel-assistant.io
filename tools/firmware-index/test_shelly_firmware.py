@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 import shelly_firmware as shelly
+import wayback_archive
 
 
 class ShellyTlsTrustTest(unittest.TestCase):
@@ -366,6 +367,7 @@ class ShellyArchiveConfirmationTest(unittest.TestCase):
                     with mock.patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}), \
                             mock.patch.object(shelly, "urlopen", side_effect=replies), \
                             mock.patch.object(shelly, "spn_submit", return_value=("accepted-job", {})) as submit, \
+                            mock.patch.object(wayback_archive, "capture_range", return_value=(b"PK\x03\x04", 123)), \
                             mock.patch.object(shelly.time, "sleep"):
                         self.assertEqual(0, shelly.cmd_archive(SimpleNamespace(dat=str(dat))))
                     stored = {e["version"]: e["wayback_ts"] for e in shelly.load_dat(dat)}
@@ -375,6 +377,27 @@ class ShellyArchiveConfirmationTest(unittest.TestCase):
                         submit.assert_not_called()
                     else:
                         submit.assert_called_once_with(entry["cdn_url"], "LOW fixture:fixture")
+
+    def test_timestamp_is_written_only_when_the_archived_size_matches(self):
+        stamp = "20261014000000"
+        for total, expected in ((123, stamp), (99, ""), (TimeoutError("no answer"), "")):
+            for after_submit in (False, True):
+                with self.subTest(total=total, after_submit=after_submit), tempfile.TemporaryDirectory() as tmp:
+                    dat = pathlib.Path(tmp) / "firmware.dat"
+                    shelly.save_dat(dat, [{
+                        "track": "WallDisplay", "version": "2.8.0", "build_id": "build", "bytes": 123,
+                        "discovered": "2026-10-14", "wayback_ts": "",
+                        "cdn_url": "https://fwcdn.shelly.cloud/gen2-ntest/WallDisplay/fixture"}])
+                    answer = {"side_effect": total} if isinstance(total, Exception) else {
+                        "return_value": (b"PK\x03\x04", total)}
+                    with mock.patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}), \
+                            mock.patch.object(shelly, "spn_available",
+                                              side_effect=[None if after_submit else stamp, stamp]), \
+                            mock.patch.object(shelly, "spn_submit", return_value=("job", {})), \
+                            mock.patch.object(wayback_archive, "capture_range", **answer), \
+                            mock.patch.object(shelly.time, "sleep"):
+                        self.assertEqual(0, shelly.cmd_archive(SimpleNamespace(dat=str(dat))))
+                    self.assertEqual(expected, shelly.load_dat(dat)[0]["wayback_ts"])
 
 
 if __name__ == "__main__":

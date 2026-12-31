@@ -103,7 +103,7 @@ Non abbiamo provato queste build. La procedura potrebbe non funzionare su altre 
 
 ## Firmware
 
-Build, download di Meta e copie di Internet Archive. I link di Meta possono scadere.
+Build, checksum e copie di Internet Archive.
 
 - [Portal (1ª gen.)](/it/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1ª gen.)](/it/hardware/firmware/builds/meta-portal-plus-gen1/).
