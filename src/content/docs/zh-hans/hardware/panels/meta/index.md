@@ -105,7 +105,7 @@ Panel Assistant 无需也不会使用这种方法。尝试使用可能导致设�
 
 ## 固件
 
-以下目录列出了固件构建、Meta 下载链接和 Internet Archive 存档副本。Meta 的链接可能失效。
+以下目录列出了固件构建、校验和与 Internet Archive 存档副本。
 
 - [Portal（第一代）](/zh-hans/hardware/firmware/builds/meta-portal-10-gen1/)。
 - [Portal+（第一代）](/zh-hans/hardware/firmware/builds/meta-portal-plus-gen1/)。

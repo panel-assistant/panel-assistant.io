@@ -103,7 +103,7 @@ Ezeket mi nem teszteltük. Más buildeken előfordulhat, hogy a módszer nem mű
 
 ## Firmware
 
-Buildek, letöltések a Metától és az Internet Archive másolatai. A Meta hivatkozásai lejárhatnak.
+Buildek, ellenőrzőösszegek és az Internet Archive másolatai.
 
 - [Portal (1. generáció)](/hu/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. generáció)](/hu/hardware/firmware/builds/meta-portal-plus-gen1/).

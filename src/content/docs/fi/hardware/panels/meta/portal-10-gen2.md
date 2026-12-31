@@ -32,7 +32,7 @@ Portal-tuki vaatii paneelisovelluksen version 1.0 tai uudemman.
 
 Tarvitset tietokoneen, jossa on Chrome, Edge tai muu Chromium-pohjainen selain, sekä USB-C-tiedonsiirtokaapelin.
 
-1. Kirjaudu Metan käyttöönoton aikana sisään Facebookilla. Kieltäydy laiteohjelmiston lataamisesta, jos voit. Emme ole testanneet uudempia laiteohjelmistoja, eikä Meta ole julkaissut tapaa palata aiempaan versioon.
+1. Kirjaudu Metan käyttöönoton aikana sisään Facebookilla. Kieltäydy laiteohjelmiston lataamisesta, jos voit. Meta ei ole julkaissut tapaa palata aiempaan versioon.
 2. Avaa Portalissa **Asetukset › Virheenkorjaus**.
 3. Napauta **ADB käytössä** kerran. Anna pyydettäessä sen Meta-tilin PIN-koodi, jolla kirjauduit sisään.
 4. Liitä Portal tietokoneeseen USB-C-kaapelilla.
@@ -72,7 +72,7 @@ Jos haluat USB-virheenkorjauksen palaavan käyttöön jokaisen uudelleenkäynnis
 
 ## Toimivat ominaisuudet
 
-Testasimme yhtä vähittäismyynnistä ostettua Portalia ilman root-oikeuksia. Laitteessa oli laiteohjelmisto `QKQ1.210213.001.3051355900018050` (tietoturvakorjaus 2020-08-05).
+Testasimme yhtä vähittäismyynnistä ostettua Portalia ilman root-oikeuksia. Laitteessa oli laiteohjelmisto `QKQ1.210213.001.3051355900018050` (tietoturvakorjaus 2020-08-05). Laite on sittemmin päivittynyt laiteohjelmistoon `3051392000021050`, ja sovellus toimii siinä edelleen.
 
 - **Kojelauta:** toimii sujuvasti.
 - **Kamera:** oletuksena pois käytöstä. Ota se käyttöön Määritä-sivun **Kamera**-kortista.

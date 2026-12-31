@@ -92,7 +92,7 @@ We have not tested these. Other builds may not work.
 
 ## Firmware
 
-Builds, Meta downloads and Internet Archive copies. The Meta links can expire.
+Builds, checksums and Internet Archive copies.
 
 - [Portal (1st gen)](/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1st gen)](/hardware/firmware/builds/meta-portal-plus-gen1/).

@@ -105,7 +105,7 @@ Panel Assistant 不需要也不使用這種方式。嘗試使用可能會讓裝�
 
 ## 韌體
 
-以下提供建置版本、Meta 下載連結及 Internet Archive 的存檔。Meta 的連結可能到期失效。
+以下提供建置版本、校驗碼及 Internet Archive 的存檔。
 
 - [Portal（第 1 代）](/zh-hant/hardware/firmware/builds/meta-portal-10-gen1/)。
 - [Portal+（第 1 代）](/zh-hant/hardware/firmware/builds/meta-portal-plus-gen1/)。

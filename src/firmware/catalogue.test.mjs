@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { metaDownload } from './meta-download.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
 const source = join(root, 'tools/firmware-index');
@@ -99,7 +100,12 @@ test('built catalogue compares download sizes and observed availability dates', 
       sum + [...versions.values()].reduce((count, value) => count + Math.max(1, value), 0),
     0,
   );
-  assert.equal((catalogue.match(/<tr>/g) ?? []).length, downloads + models.length + 20);
+  const meta = JSON.parse(read(join(source, 'fw-meta-portal.json')));
+  const metaRows = meta.models.reduce(
+    (sum, model) => sum + meta.families[model.family].builds.length,
+    0,
+  );
+  assert.equal((catalogue.match(/<tr>/g) ?? []).length, downloads + models.length + metaRows + 13);
   assert.match(catalogue, /<th[^>]*>Size<\/th>/);
   assert.match(catalogue, /<th[^>]*>First seen<\/th>/);
   assert.match(catalogue, /<th[^>]*>Last seen<\/th>/);
@@ -130,60 +136,50 @@ test('built catalogue presents Shelly models before the longer Sonoff histories'
   ]);
 });
 
-test('Meta retail models expose build metadata, original vendor URLs and archive copies', () => {
+test('Meta retail models list every build, and link only archive copies proven by checksum', () => {
   const catalogue = read(join(dist, 'index.html'));
   const metadata = JSON.parse(read(join(source, 'fw-meta-portal.json')));
-  const expected = [
-    ['meta-portal-10-gen1', '1041515800015050', '1,282,501,712', '9', 28],
-    ['meta-portal-plus-gen1', '1041515800015050', '1,282,501,712', '9', 28],
-    ['meta-portal-10-gen2', '3051355900018050', '1,243,273,978', '10', 29],
-    ['meta-portal-mini-8', '3051355900018050', '1,243,273,978', '10', 29],
-    ['meta-portal-tv', '2041515800015050', '1,296,331,187', '9', 28],
-    ['meta-portal-go', '5051355900018050', '1,216,232,994', '10', 29],
-    ['meta-portal-plus-gen2', '4051355900018050', '1,216,856,452', '10', 29],
-  ];
   assert.match(catalogue, /Meta Portal package metadata is checked manually/);
-  const buildTimes = {
-    1041515800015050: '18:27:50',
-    3051355900018050: '18:27:46',
-    2041515800015050: '18:26:17',
-    5051355900018050: '18:29:24',
-    4051355900018050: '18:27:28',
-  };
-  for (const [model, version, bytes, android, sdk] of expected) {
-    assert.ok(catalogue.includes(`/hardware/firmware/builds/${model}/`));
+  for (const { slug: model, family } of metadata.models) {
     const modelPage = read(join(dist, model, 'index.html'));
-    assert.ok(modelPage.includes(`/hardware/firmware/builds/${model}/${slug(version)}/`));
-    const page = read(join(dist, model, slug(version), 'index.html'));
-    assert.ok(page.includes(`Build date (UTC): 2025-10-14 ${buildTimes[version]}`));
-    assert.match(page, /the release date is not established/);
-    assert.ok(page.includes(`${bytes} bytes`));
-    assert.ok(page.includes(`Android: ${android} (SDK ${sdk})`));
-    assert.match(page, /SHA-256: <code[^>]*>[a-f0-9]{64}<\/code>/);
-    const family = metadata.models.find((item) => item.slug === model).family;
-    const archive = metadata.families[family].archiveUrl;
-    const href = `href="${archive.replaceAll('&', '&amp;')}"`;
-    assert.ok(page.includes(href), `${model} build lost its archive download`);
-    assert.ok(modelPage.includes(href), `${model} index lost its archive download`);
-    assert.ok(catalogue.includes(href), `${model} catalogue lost its archive download`);
-    const original = archive.slice(archive.indexOf('https://', 1));
-    const originalHref = `href="${original.replaceAll('&', '&amp;')}"`;
-    for (const [surface, html] of [
-      ['build', page],
-      ['index', modelPage],
-      ['catalogue', catalogue],
-    ]) {
-      assert.ok(html.includes(originalHref), `${model} ${surface} lost its original vendor URL`);
-      assert.ok(
-        html.indexOf(originalHref) < html.indexOf(href),
-        `${model} ${surface} must show the vendor before its archive`,
-      );
+    const { builds } = metadata.families[family];
+    assert.ok(builds.length >= 2, `${model} lost a build`);
+    for (const build of builds) {
+      const link = `/hardware/firmware/builds/${model}/${slug(build.version)}/`;
+      const page = read(join(dist, model, slug(build.version), 'index.html'));
+      assert.ok(catalogue.includes(link) && modelPage.includes(link));
+      assert.ok(page.includes(`Build date (UTC): ${build.buildDateUtc.slice(0, 10)}`));
+      assert.match(page, /the release date is not established/);
+      assert.ok(page.includes(`${build.bytes.toLocaleString('en-US')} bytes`));
+      assert.ok(page.includes(`Android: ${build.android} (SDK ${build.sdk})`));
+      assert.ok(page.includes(build.sha256));
+      assert.match(page, /not a cross-model installation test/);
+      assert.doesNotMatch(page, /drive\.google|gdrive:|access_token/);
+      if (build.archive) {
+        const href = `href="${build.archive.url.replaceAll('&', '&amp;')}"`;
+        for (const html of [page, modelPage, catalogue]) assert.ok(html.includes(href), model);
+      } else {
+        assert.match(page, /No checked archive copy yet/);
+        assert.doesNotMatch(page, /href="https:\/\/web\.archive\.org/);
+      }
     }
-    assert.match(page, /Original Meta download URLs are signed CDN links and can expire/);
-    assert.doesNotMatch(page, /No public download URL or confirmed Internet Archive capture/);
-    assert.match(page, /not a cross-model installation test/);
-    assert.doesNotMatch(page, /drive\.google|gdrive:|access_token/);
+    for (const html of [modelPage, catalogue]) {
+      assert.doesNotMatch(html, /href="https:\/\/[^"/]*fbcdn\.net/, 'signed vendor link expires');
+      assert.match(html, /can take a minute or more to start/);
+    }
   }
+});
+
+test('a Meta archive link needs a recorded checksum equal to the original package', () => {
+  const { families } = JSON.parse(read(join(source, 'fw-meta-portal.json')));
+  const [tv, other] = ['ripley', 'cipher_prod'].map((name) =>
+    families[name].builds.find((build) => build.archive),
+  );
+  const withArchive = (change) => ({ ...tv, archive: { ...tv.archive, ...change } });
+  assert.ok(metaDownload(tv).includes(tv.archive.url));
+  for (const sha1 of [other.archive.sha1, undefined])
+    assert.throws(() => metaDownload(withArchive({ sha1 })), /no matching checksum/);
+  assert.throws(() => metaDownload(withArchive({ url: 'https://example.com/a.zip' })), /Invalid/);
 });
 
 test('every Shelly release displays its original summary and pinned vendor and confirmed archive links', () => {
@@ -242,7 +238,7 @@ test('every firmware family exposes vendor notes or an explicit search outcome',
   }
   const metadata = JSON.parse(read(join(source, 'fw-meta-portal.json')));
   for (const model of metadata.models) {
-    const version = metadata.families[model.family].version;
+    const version = metadata.families[model.family].builds[0].version;
     for (const html of [
       catalogue,
       read(join(dist, model.slug, 'index.html')),

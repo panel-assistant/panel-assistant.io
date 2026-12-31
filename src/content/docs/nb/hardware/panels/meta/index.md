@@ -105,7 +105,7 @@ Vi har ikke testet disse byggene. Det er ikke sikkert at metoden fungerer på an
 
 ## Fastvare
 
-Her finner du fastvarebygg, nedlastinger fra Meta og kopier i Internet Archive. Lenkene til Meta kan utløpe.
+Her finner du fastvarebygg, kontrollsummer og kopier i Internet Archive.
 
 - [Portal (1. generasjon)](/nb/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. generasjon)](/nb/hardware/firmware/builds/meta-portal-plus-gen1/).

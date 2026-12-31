@@ -105,7 +105,7 @@ Nous n’avons pas testé ces builds. La méthode pourrait ne pas fonctionner su
 
 ## Micrologiciels
 
-Builds, téléchargements de Meta et copies conservées sur Internet Archive. Les liens de Meta peuvent expirer.
+Builds, sommes de contrôle et copies conservées sur Internet Archive.
 
 - [Portal (1re génération)](/fr/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1re génération)](/fr/hardware/firmware/builds/meta-portal-plus-gen1/).

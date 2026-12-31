@@ -32,7 +32,7 @@ Obsługa urządzenia Portal wymaga aplikacji panelu w wersji 1.0 lub nowszej.
 
 Potrzebujesz komputera z przeglądarką Chrome, Edge lub inną opartą na Chromium oraz kabla USB-C do przesyłania danych.
 
-1. Podczas konfiguracji urządzenia Meta zaloguj się przez Facebooka. Jeśli możesz, odmów pobrania oprogramowania układowego. Nie testowaliśmy nowszych wersji, a Meta nie udostępnia sposobu powrotu do poprzedniej.
+1. Podczas konfiguracji urządzenia Meta zaloguj się przez Facebooka. Jeśli możesz, odmów pobrania oprogramowania układowego. Meta nie udostępnia sposobu powrotu do poprzedniej.
 2. Na urządzeniu Portal otwórz **Ustawienia › Debugowanie**.
 3. Dotknij raz opcji **ADB włączone**. Gdy pojawi się prośba, wpisz PIN konta Meta użytego do logowania.
 4. Podłącz Portal do komputera przez USB-C.
@@ -72,7 +72,7 @@ Jeśli chcesz, aby debugowanie USB włączało się ponownie po każdym restarci
 
 ## Co działa
 
-Przetestowaliśmy jeden egzemplarz urządzenia Portal z dystrybucji detalicznej, bez uprawnień roota, z oprogramowaniem układowym `QKQ1.210213.001.3051355900018050` (poprawka bezpieczeństwa 2020-08-05).
+Przetestowaliśmy jeden egzemplarz urządzenia Portal z dystrybucji detalicznej, bez uprawnień roota, z oprogramowaniem układowym `QKQ1.210213.001.3051355900018050` (poprawka bezpieczeństwa 2020-08-05). Od tego czasu zaktualizowało się ono do oprogramowania układowego `3051392000021050`, a aplikacja nadal na nim działa.
 
 - **Pulpit:** działa płynnie.
 - **Kamera:** domyślnie wyłączona. Włącz ją na karcie **Kamera** na stronie Konfiguruj.

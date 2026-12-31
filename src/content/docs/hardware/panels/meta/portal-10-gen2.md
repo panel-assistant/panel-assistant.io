@@ -29,7 +29,7 @@ Portal support needs version 1.0 or later of the panel app.
 
 You need a computer with Chrome, Edge or another Chromium-based browser, and a USB-C data cable.
 
-1. During Meta's setup, sign in with Facebook. Decline the firmware download if you can: we have not tested later firmware, and Meta publishes no way back.
+1. During Meta's setup, sign in with Facebook. Decline the firmware download if you can, because Meta publishes no way back.
 2. On the Portal, open **Settings › Debug**.
 3. Tap **ADB Enabled** once. When asked, enter the PIN of the Meta account you signed in with.
 4. Connect the Portal to the computer over USB-C.
@@ -63,7 +63,7 @@ If you want USB debugging to come back after each restart, turn on **Keep USB AD
 
 ## What works
 
-We tested one retail Portal without root, on firmware `QKQ1.210213.001.3051355900018050` (security patch 2020-08-05).
+We tested one retail Portal without root, on firmware `QKQ1.210213.001.3051355900018050` (security patch 2020-08-05). It has since updated to firmware `3051392000021050`, and the app still works on it.
 
 - **Dashboard:** runs smoothly.
 - **Camera:** off by default. Turn it on from the **Camera** card in Configure.

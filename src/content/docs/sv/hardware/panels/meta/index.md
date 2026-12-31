@@ -103,7 +103,7 @@ Vi har inte testat dessa byggen. Metoden kanske inte fungerar på andra byggen.
 
 ## Firmware
 
-Byggen, nedladdningar från Meta och kopior hos Internet Archive. Metas länkar kan upphöra att gälla.
+Byggen, kontrollsummor och kopior hos Internet Archive.
 
 - [Portal (1:a gen.)](/sv/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1:a gen.)](/sv/hardware/firmware/builds/meta-portal-plus-gen1/).

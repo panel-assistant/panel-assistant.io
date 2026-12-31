@@ -32,7 +32,7 @@ O suporte ao Portal requer a versão 1.0 ou posterior da aplicação do painel.
 
 Precisa de um computador com o Chrome, o Edge ou outro navegador baseado no Chromium e de um cabo de dados USB-C.
 
-1. Durante a configuração da Meta, inicie sessão com o Facebook. Se possível, recuse a transferência de firmware. Não testámos versões posteriores do firmware e a Meta não publica nenhum método para voltar à versão anterior.
+1. Durante a configuração da Meta, inicie sessão com o Facebook. Se possível, recuse a transferência de firmware. A Meta não publica nenhum método para voltar à versão anterior.
 2. No Portal, abra **Definições › Depuração**.
 3. Toque uma vez em **ADB ativado**. Quando lhe for pedido, introduza o PIN da conta Meta com que iniciou sessão.
 4. Ligue o Portal ao computador por USB-C.
@@ -72,7 +72,7 @@ Se quiser que a depuração USB volte a ficar ativa após cada reinício, ative 
 
 ## O que funciona
 
-Testámos uma unidade comercial do Portal sem acesso root, com o firmware `QKQ1.210213.001.3051355900018050` (correção de segurança de 2020-08-05).
+Testámos uma unidade comercial do Portal sem acesso root, com o firmware `QKQ1.210213.001.3051355900018050` (correção de segurança de 2020-08-05). Desde então, foi atualizada para o firmware `3051392000021050` e a aplicação continua a funcionar.
 
 - **Painel de controlo:** funciona com fluidez.
 - **Câmara:** está desligada por predefinição. Ative-a no cartão **Câmara** em Configurar.

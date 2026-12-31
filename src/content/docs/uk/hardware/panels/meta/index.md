@@ -105,7 +105,7 @@ Panel Assistant не потребує цього способу й не вико
 
 ## Прошивки
 
-Збірки, посилання на завантаження від Meta й копії в Internet Archive. Термін дії посилань Meta може закінчитися.
+Збірки, контрольні суми й копії в Internet Archive.
 
 - [Portal (1-ше покоління)](/uk/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1-ше покоління)](/uk/hardware/firmware/builds/meta-portal-plus-gen1/).

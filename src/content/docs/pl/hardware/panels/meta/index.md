@@ -105,7 +105,7 @@ Nie przetestowaliśmy tych kompilacji. Na innych kompilacjach ta metoda może ni
 
 ## Oprogramowanie układowe
 
-Kompilacje, pliki do pobrania z serwerów Meta i kopie w Internet Archive. Linki do serwerów Meta mogą wygasnąć.
+Kompilacje, sumy kontrolne i kopie w Internet Archive.
 
 - [Portal (1. generacja)](/pl/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. generacja)](/pl/hardware/firmware/builds/meta-portal-plus-gen1/).
