@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import contextlib
+import http.client
 import io
 import json
 import os
@@ -85,6 +86,84 @@ class ManualCaptureTest(unittest.TestCase):
                         wayback_archive.main()
                     self.assertEqual(error.exception.code, 2)
                     submit.assert_not_called()
+
+
+class FakeReply(io.BytesIO):
+    """One archive answer, as urlopen returns it."""
+
+    def __init__(self, body, url="", status=200, total=None):
+        super().__init__(body)
+        self.url, self.status = url, status
+        self.headers = {} if total is None else {"Content-Range": f"bytes 0-3/{total}"}
+
+    def geturl(self):
+        return self.url
+
+
+class CaptureSizeTest(unittest.TestCase):
+    URL = "https://example.test/sonoff.zip"
+    STAMP = "20261014000000"
+
+    def confirm(self, reply, sizes):
+        """Confirm one available capture; reply is the archive's answer to the range request."""
+        self.requests = []
+
+        def urlopen(request, *, timeout):
+            self.requests.append((request.full_url, request.get_header("Range"), timeout))
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        state, self.err = {"files": {}}, io.StringIO()
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.object(wayback_archive, "available", return_value=self.STAMP),
+              patch.object(wayback_archive, "urlopen", side_effect=urlopen),
+              contextlib.redirect_stderr(self.err)):
+            wayback_archive.confirm_batch(state, str(Path(tmp) / "state.json"), [self.URL], sizes)
+        return state["files"]
+
+    def reply(self, total=1000, stamp=STAMP, status=206):
+        return FakeReply(b"PK\x03\x04", f"https://web.archive.org/web/{stamp}id_/{self.URL}", status, total)
+
+    def test_matching_size_is_recorded_with_its_bytes(self):
+        entry = self.confirm(self.reply(), {self.URL: 1000})[self.URL]
+        self.assertEqual((self.STAMP, 1000), (entry["wb"], entry["bytes"]))
+        self.assertEqual(
+            [(f"https://web.archive.org/web/{self.STAMP}id_/{self.URL}", "bytes=0-3", 90)], self.requests)
+
+    def test_different_size_is_not_recorded_and_warns(self):
+        self.assertEqual({}, self.confirm(self.reply(total=999), {self.URL: 1000}))
+        self.assertIn("WARN", self.err.getvalue())
+
+    def test_no_usable_answer_leaves_the_url_pending(self):
+        for reply in (TimeoutError("timed out"),
+                      urllib.error.HTTPError(self.URL, 429, "Too Many Requests", {}, None),
+                      http.client.BadStatusLine(""),
+                      self.reply(status=200),
+                      self.reply(stamp="20250101000000")):
+            with self.subTest(reply=reply):
+                self.assertEqual({}, self.confirm(reply, {self.URL: 1000}))
+                self.assertNotIn("WARN", self.err.getvalue())
+
+    def test_unknown_size_is_recorded_without_a_range_request(self):
+        entry = self.confirm(AssertionError("unexpected request"), {})[self.URL]
+        self.assertEqual(self.STAMP, entry["wb"])
+        self.assertNotIn("bytes", entry)
+        self.assertEqual([], self.requests)
+
+    def test_default_run_checks_indexed_sizes(self):
+        device = {"channel": "fixture", "diffsuffix": "", "apkfmt": "app",
+                  "fulls": [("1.0.0", "1", "fixture.zip", 1000)], "diffs": [], "apks": []}
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}),
+              patch("sys.argv", ["wayback_archive.py", "--state", f"{tmp}/state.json", "--confirm-wait", "0"]),
+              patch.object(wayback_archive, "load_devices", return_value=[device]),
+              patch.object(wayback_archive, "available", return_value=self.STAMP),
+              patch.object(wayback_archive, "submit", return_value=("job", {})),
+              patch.object(wayback_archive, "capture_range", return_value=(b"PK\x03\x04", 999)),
+              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())):
+            self.assertEqual(0, wayback_archive.main())
+            self.assertEqual({}, json.loads(Path(tmp, "state.json").read_text())["files"])
 
 
 class AvailabilityTest(unittest.TestCase):

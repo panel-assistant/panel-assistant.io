@@ -16,7 +16,8 @@ Data file (fw-shelly-walldisplay.dat):
 Commands:
     verify  strictly validate every current manifest and CDN object without writes
     probe   poll manifests, append new versions to .dat, set GITHUB_OUTPUT flags
-    archive submit unarchived CDN URLs to Wayback Machine, fill wayback_ts
+    archive submit unarchived CDN URLs to Wayback Machine, fill wayback_ts once
+            the archived size matches the row's bytes
 """
 
 import argparse
@@ -371,6 +372,8 @@ def spn_available(url):
 
 
 def cmd_archive(args):
+    from wayback_archive import capture_complete
+
     auth, authed = _wayback_auth()
     if not authed:
         print("WAYBACK_S3 not set — skipping archival. Set the secret to enable automatic "
@@ -391,7 +394,7 @@ def cmd_archive(args):
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         for entry, ts in ex.map(_check, pending):
-            if ts:
+            if ts and capture_complete(entry["cdn_url"], ts, entry["bytes"]):
                 entry["wayback_ts"] = ts
                 print(f"  pre-confirmed: {entry['track']} {entry['version']} ({ts})")
 
@@ -419,7 +422,7 @@ def cmd_archive(args):
         time.sleep(CONFIRM_WAIT)
         for entry in submitted:
             ts = spn_available(entry["cdn_url"])
-            if ts:
+            if ts and capture_complete(entry["cdn_url"], ts, entry["bytes"]):
                 entry["wayback_ts"] = ts
                 print(f"  confirmed:  {entry['track']} {entry['version']} ({ts})")
             else:

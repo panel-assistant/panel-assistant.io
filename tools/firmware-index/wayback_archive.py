@@ -14,7 +14,8 @@ it to drain, submit the next) rather than fired all at once and bounced. Status
 is confirmed via the **availability API** (the job-status endpoint reports
 pending/gateway-timeout long after the file is actually stored). Firmware URLs are
 immutable, so each is archived once and recorded in the state file; later runs
-only chase stragglers.
+only chase stragglers. A capture is recorded only when the archived copy is as
+large as the index says the file is.
 
 Auth is required: Save Page Now rejects anonymous API calls. Set the WAYBACK_S3
 env var to "accesskey:secret" (free archive.org account, then S3 keys at
@@ -29,6 +30,7 @@ Usage:
 
 import argparse
 import datetime
+import http.client
 import json
 import os
 import re
@@ -40,11 +42,13 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from firmware_index import apk_url, diff_url, full_url, load_devices, vkey
+from firmware_index import all_url_sizes, apk_url, diff_url, full_url, load_devices, vkey
 from secure_urlopen import urlopen
 
 SAVE = "https://web.archive.org/save"
 AVAIL = "https://archive.org/wayback/available"
+REPLAY = "https://web.archive.org/web"
+REPLAY_TIMEOUT = 90          # the first byte of a large capture can take about a minute
 FILE_FRESHNESS = "365d"      # server-side: skip re-capture if archived within a year
 WAVE_SIZE = 8                # submissions per wave (SPN active-capture cap ~12)
 DRAIN_WAIT = 75              # seconds between waves, to let captures finish + free slots
@@ -113,6 +117,38 @@ def available(url):
     return timestamp
 
 
+def capture_range(url, timestamp):
+    """Read the first four archived bytes of one capture. Returns (bytes, total size).
+
+    Raises OSError or HTTPException when the archive does not serve that capture.
+    """
+    prefix = f"{REPLAY}/{timestamp}id_/"
+    req = urllib.request.Request(prefix + url, headers={
+        "Range": "bytes=0-3", "User-Agent": "ha-paneld-firmware-archiver"})
+    with urlopen(req, timeout=REPLAY_TIMEOUT) as r:
+        if not r.geturl().startswith(prefix):
+            raise OSError("redirected to a different capture")
+        total = re.fullmatch(r"bytes 0-[0-9]+/([0-9]+)", r.headers.get("Content-Range") or "")
+        if r.status != 206 or not total:
+            raise OSError(f"no byte range in the answer (HTTP {r.status})")
+        return r.read(4), int(total[1])
+
+
+def capture_complete(url, timestamp, size):
+    """Whether a capture may be recorded: its size matches, or no size is known."""
+    if not size:
+        return True
+    try:
+        _, total = capture_range(url, timestamp)
+    except (OSError, http.client.HTTPException) as e:
+        print(f"  size not checked (retry next run): {url} ({e})", file=sys.stderr)
+        return False
+    if total != size:
+        print(f"  WARN: capture {timestamp} not recorded, {total} bytes instead of {size}: {url}",
+              file=sys.stderr)
+    return total == size
+
+
 def load_state(path):
     try:
         with open(path) as fh:
@@ -129,8 +165,8 @@ def save_state(path, s):
             json.dump(s, fh, indent=1, sort_keys=True)
 
 
-def confirm_batch(state, path, urls):
-    """Mark every URL the availability API reports as archived. Returns count."""
+def confirm_batch(state, path, urls, sizes):
+    """Mark every URL with a complete capture as archived. Returns count."""
     files = state["files"]
     hits = 0
 
@@ -139,8 +175,10 @@ def confirm_batch(state, path, urls):
 
     with ThreadPoolExecutor(max_workers=CONFIRM_WORKERS) as ex:
         for u, ts in ex.map(check, urls):
-            if ts:
+            if ts and capture_complete(u, ts, sizes.get(u)):
                 files[u] = {"ts": int(time.time()), "wb": ts}
+                if u in sizes:
+                    files[u]["bytes"] = sizes[u]
                 hits += 1
     if hits:
         save_state(path, state)
@@ -232,6 +270,7 @@ def main():
 
     state = load_state(args.state)
     files = state["files"]
+    sizes = {}  # only indexed firmware has a known size
     if args.shelly_notes_commit:
         commit = args.shelly_notes_commit
         urls = [f"https://github.com/ShellyGroup/Wall-Display-Changelog/blob/{commit}/README.md",
@@ -239,10 +278,11 @@ def main():
     elif args.urls_json is not None:
         urls = args.urls_json
     else:
-        urls = priority_urls(load_devices())
+        devices = load_devices()
+        urls, sizes = priority_urls(devices), all_url_sizes(devices)
 
     # Pass A — confirm anything already archived (catches prior runs' async completions).
-    got = confirm_batch(state, args.state, [u for u in urls if u not in files])
+    got = confirm_batch(state, args.state, [u for u in urls if u not in files], sizes)
     archived, _remaining = archive_progress(urls, files)
     print(f"confirmed {got} already-archived; {archived}/{len(urls)} done")
 
@@ -274,7 +314,7 @@ def main():
     # Pass C — let them settle, then confirm this run's submissions.
     if submitted:
         time.sleep(args.confirm_wait)
-        got = confirm_batch(state, args.state, submitted)
+        got = confirm_batch(state, args.state, submitted, sizes)
         print(f"confirmed {got}/{len(submitted)} of this run's submissions")
 
     save_state(args.state, state)
