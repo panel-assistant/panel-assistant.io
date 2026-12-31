@@ -1,7 +1,7 @@
 ---
 title: Sisäinen renderöintimoottori
 description: Ota käyttöön paneelisovelluksen oma kojelautanäkymä, suodata sen entiteetit ja korjaa toimintahäiriöt.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Paneelisovellus näyttää Home Assistant -kojelaudan itse, joten et tarvitse erillistä kojelautasovellusta. Ohjattu käyttöönotto valitsee sisäisen renderöintimoottorin puolestasi.
@@ -20,11 +20,11 @@ Uudessa tai nollatussa paneelissa:
 Jos paneeli on jo otettu käyttöön:
 
 1. Valitse Home Assistantissa paneelin laitesivulta **Vieraile** ja avaa sitten **Määritä**.
-2. Anna **Home Assistant -yhteys** -kohdassa Home Assistantin URL-osoite ja valitse **Selaimessa kirjautuminen**. Tämä toimii ilman root-oikeuksia.
+2. Anna kohdassa **Home Assistant -yhteys** Home Assistantin URL-osoite ja kirjaudu sitten sisään. Tämä toimii ilman root-oikeuksia.
 3. Tuo **Kojelauta**-kortin lisäasetukset näkyviin.
 4. Valitse **Kojelautasovellus**-kohdassa **Sisäinen renderöintimoottori (Panel Assistant)**.
 
-Jos kojelauta näkyy väärän kokoisena, muuta lisäasetusta **Zoomaus (%)**, jonka oletusarvo on 100 %, tai katso [Näytön mitoitus](/fi/manage/display-sizing/).
+Jos kojelauta näkyy väärän kokoisena, muuta asetusta **Zoomaus (%)**, jonka oletusarvo on 100 %, tai katso [Näytön mitoitus](/fi/manage/display-sizing/).
 
 Jos haluat paneelin palaavan kotikojelaudalle, kun kukaan ei kosketa sitä, määritä **Sisäinen renderöintimoottori** -kortissa **Paluu kotikojelaudalle käyttötauon jälkeen (min)**. Arvo `0` poistaa toiminnon käytöstä. **Kojelauta**-kortin **Kotikojelauta** määrittää, mihin paneeli palaa.
 
@@ -103,7 +103,7 @@ Lataa kojelauta uudelleen sipaisemalla alas näytön aivan yläreunasta. Paneeli
 | Kirjautumisohjeet                                                                                                         | Home Assistant hylkäsi kirjautumisen. Noudata ohjeita.                                                                                                                        |
 | **Home Assistant on päivitettävä**                                                                                        | Päivitä Home Assistant versioon 2026.4.2 tai uudempaan ja valitse sitten **Yritä uudelleen**.                                                                                 |
 | **Tämän paneelin verkkokatselin on liian vanha**                                                                          | [Päivitä WebView](/fi/hardware/guides/update-the-webview/). Jos ilmoitus ei poistu, käynnistä paneeli uudelleen. Pelkkä **Yritä uudelleen** ei ota uutta WebView’ta käyttöön. |
-| Ylläpitäjän aloitusnäkymä kojelaudan sijaan                                                                               | Kojelautasivu kaatui toistuvasti. Katso [vianmääritys](/fi/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                               |
+| **Paneelin aloitusnäkymä** kojelaudan sijaan                                                                              | Kojelautasivu kaatui toistuvasti. Katso [vianmääritys](/fi/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                               |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Lataa kojelauta uudelleen sipaisemalla alas näytön aivan yläreunasta. Paneeli
 
 Nämä asetukset ovat Määritä-sivun lisäasetuksissa:
 
-| Asetus                                                                 | Mitä se tekee                                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Piilota Home Assistantin oma navigointi** (oletuksena pois käytöstä) | Pyytää Home Assistantia piilottamaan navigointinsa. Vain sisäiselle renderöintimoottorille. Ei lukitse Androidia.                                                                                                                                                                                                                                                                                 |
-| **Piilota Androidin järjestelmäpalkit** (oletuksena käytössä)          | Piilottaa Androidin tila- ja navigointipalkit. Tuo palkit näkyviin sipaisemalla reunasta. Vain sisäiselle renderöintimoottorille. Ei estä poistumasta sovelluksesta.                                                                                                                                                                                                                              |
-| **Lukitse Android kojelautaan** (oletuksena pois käytöstä)             | Piilottaa Androidin järjestelmäpalkit ja palaa kojelaudalle noin kolmessa sekunnissa, jos joku avaa toisen sovelluksen tai viimeksi käytettyjen sovellusten näkymän. Vaatii [root-oikeudet ja verkkovirheenkorjauksen](/fi/hardware/guides/root-access/). Ei toimi ilman root-oikeuksia. Vaikeuttaa sovelluksesta poistumista kokeilumielessä, mutta ei suojaa tarkoitukselliselta ohittamiselta. |
+| Asetus                                                                 | Mitä se tekee                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Piilota Home Assistantin oma navigointi** (oletuksena pois käytöstä) | Pyytää Home Assistantia piilottamaan navigointinsa. Vain sisäiselle renderöintimoottorille. Ei lukitse Androidia.                                                                                                                                                                                                                                              |
+| **Piilota Androidin järjestelmäpalkit** (oletuksena käytössä)          | Piilottaa Androidin tila- ja navigointipalkit. Tuo palkit näkyviin sipaisemalla reunasta. Vain sisäiselle renderöintimoottorille. Ei estä poistumasta sovelluksesta.                                                                                                                                                                                           |
+| **Lukitse Android kojelautaan** (oletuksena pois käytöstä)             | Piilottaa Androidin järjestelmäpalkit ja palaa kojelaudalle noin kolmessa sekunnissa, jos joku avaa toisen sovelluksen tai viimeksi käytettyjen sovellusten näkymän. Vaatii [root-oikeudet](/fi/hardware/guides/root-access/) eikä toimi ilman niitä. Vaikeuttaa sovelluksesta poistumista kokeilumielessä, mutta ei suojaa tarkoitukselliselta ohittamiselta. |
 
 Ota **Piilota Home Assistantin oma navigointi** käyttöön vasta, kun kukaan ei enää tarvitse kyseistä navigointia paneelissa.
 
@@ -173,7 +173,7 @@ Home Assistant voi silti ohittaa paneelin valinnan esimerkiksi silloin, kun teem
 - Näyttää yhden Home Assistant -palvelimen kojelautaa kohden.
 - Ei vastaanota Companion-sovelluksen Android-push-ilmoituksia. Paneelisovelluksen ja integraation versiossa 1.1 se tukee [paneelin ilmoituskortteja](/fi/manage/notifications/).
 - Ei tiedostonvalitsinta eikä casting-toistoa. Kojelaudan videon toisto koko näytöllä toimii.
-- HTTPS toimii yksityisen varmentajan kanssa, kun olet asentanut varmentajan varmenteen paneeliin.
+- HTTPS toimii yksityisen varmentajan kanssa. Kun käytössä ovat Panel Assistant 1.1 ja paneelisovelluksen versio 1.1, paneeli luottaa oman Home Assistantisi varmenteeseen. Muussa tapauksessa asenna varmentajan varmenne paneeliin.
 
 [Assist-puheohjaus](/fi/manage/voice-assistant/) toimii minkä tahansa kojelautasovelluksen kanssa, jos paneelissa on mikrofoni.
 

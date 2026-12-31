@@ -1,7 +1,7 @@
 ---
 title: 疑難排解
 description: 壁掛面板的常見問題，以及遇到問題時該從哪裡查起。
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 如果下方各節都不符合你遇到的問題，請開啟面板本身的報告：
@@ -18,6 +18,7 @@ sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 
 1. 檢查負責繪製儀表板的系統 WebView。WebView 過舊是最常見的原因。請參閱[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)，確認你的面板適用哪種更新方式。
 2. 在面板的裝置頁面按下 **重新載入儀表板**。
+3. 在 Panel Assistant 1.1 中，如果內建儀表板一直卡住，請[啟用並按下**重新啟動儀表板應用程式**](/zh-hant/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app)。只有支援此功能的面板才有這個按鈕。
 
 如果 WebView 已是最新版本，請參閱[啟動與復原](/zh-hant/manage/built-in-renderer/#startup-and-recovery)。
 
@@ -81,7 +82,7 @@ Home Assistant 可能會顯示面板上已有不同的建置版本。若是如�
 
 ### 安裝可能已變更面板
 
-訊息表示安裝可能已變更面板、安裝未完成，或無法確認或驗證安裝結果。也可能顯示安裝程式「已停止並回報無法辨識的結果」，或 Home Assistant 無法確認是否能安全繼續。
+訊息表示安裝中途停止、可能尚未完成，或無法確認是否已完成。在舊版中，訊息會表示安裝程式「已停止並回報無法辨識的結果」，或安裝程式無法確認是否能安全繼續。
 
 請先不要重試自動安裝。務必先檢查面板和[支援報告](/zh-hant/home-assistant/support-report/)，再於修復項目中選擇**再試一次**。請查看面板：
 

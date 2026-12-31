@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Teszteletlen:** a Panel Assistant még egyetlen Portal Go készüléken sem futott. Az alábbi hivatkozások az általunk tesztelt [10 hüvelykes Portal (2. generáció)](/hu/hardware/panels/meta/portal-10-gen2/) útmutatójára mutatnak. Az utasítások többsége várhatóan itt is érvényes, mivel mindkét modellen ugyanaz a Meta-szoftver fut Android 10 alatt.
 
 A Portal Go két dologban térhet el:
 
-- **A készülék elutasíthatja az alkalmazásfrissítéseket.** A Panel Assistant a `terry` kódnevű készülékeken még nem kapcsolja ki a Meta alkalmazásellenőrzését, képernyővédőjét és a felfelé húzható sávot. A közösségi kutatás szerint ez a modell kódneve.
+- **Az 1.1.0-rc2 előtti verziók használatakor a készülék elutasíthatja az alkalmazásfrissítéseket.** A korábbi verziók a `terry` kódnevű készülékeken nem kapcsolják ki a Meta alkalmazásellenőrzését, képernyővédőjét és a felfelé húzható sávot. A közösségi kutatás szerint ez a modell kódneve.
 - **Előfordulhat, hogy a gyári visszaállítás nem működik.** Az első lépés a tápkábel kihúzása, de ebben a modellben akkumulátor is van. A visszaállítás mindent töröl, és az újbóli beállításhoz be kell jelentkezned a Meta-fiókodba.
 
 <a id="setup"></a>

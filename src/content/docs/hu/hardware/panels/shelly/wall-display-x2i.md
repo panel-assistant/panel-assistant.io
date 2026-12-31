@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
@@ -31,7 +31,7 @@ Lásd a [firmware-rel kapcsolatos figyelmeztetést](/hu/hardware/panels/shelly/#
 1. [Oldd fel a fejlesztői módot](#unlocking-developer-mode), és kapcsold be az USB-hibakeresést. Ha asztalon állítod be a panelt, a 2. lépésben használt USB-kábel biztosíthatja a tápellátást, így nincs szükség hálózati áramra.
 2. Csatlakoztasd a panelt a számítógéphez adatátvitelre alkalmas **USB-A–USB-C** kábellel. Az USB-C–USB-C kábel nem működik.
 3. Indítsd el az [USB-s telepítőt](/hu/install/install-over-usb/) a Home Assistantból. Ha a panel a számítógép kulcsának elfogadását kéri, fogadd el.
-4. Csatlakozz a Wi-Fi-hez a panel Beállítások alkalmazásában, vagy telepítés után a képernyőn megjelenő **Hálózati beállítások** menüpontban.
+4. Csatlakozz a Wi-Fi-hez, amikor a telepítő megnyitja a panelen a Wi-Fi-beállításokat. Ha nem nyitja meg őket, vagy kihagyod ezt a lépést, később használd a panelen a **Hálózati beállítások** menüpontot.
 5. Ha a panel kezdőalkalmazás kiválasztását kéri, kövesd a képernyőn megjelenő utasítást.
 6. Végezd el a beállítás során kért kézmozdulatokat. Ezekből tanulja meg a panel felismerni, ha valaki a közelében van.
 
@@ -69,7 +69,7 @@ A Panel Assistant 1.0-s verziójától a panelalkalmazás rootjog nélkül is te
 - **Közeledés:** legyints a panel előtt, vagy lépj közelebb hozzá. Ehhez el kell végezned a beállítás során kért kézmozdulatokat.
 - **Home Assistant:** kapcsold be a képernyőt kézzel vagy automatizálással.
 
-A Shelly jelszóvédelme megakadályozhatja, hogy a panelalkalmazás kikapcsolja a képernyőt.
+Az 1.1.0-rc2 verziótól, ha a Shelly jelszóvédelme be van kapcsolva, a panel ehelyett az Android képernyő-kikapcsolási időkorlátját vagy képernyőzárát használja. Ha egyik sem működik, csak a képernyő fényerejét tudja csökkenteni.
 
 Beállított Shelly-jelszó mellett a szimulált érintés nem ébresztette fel a panelünket. Valódi érintéssel nem teszteltük. A jelszó eltávolítása után a Home Assistant visszakapcsolta a képernyőt.
 
@@ -81,6 +81,7 @@ A panelalkalmazás 1.0.1-es verziójától a Panel Assistant rootjog nélkül is
 
 - **USB-táplálás mellett a panel reléi nem működnek.** Az alapegységen keresztül hálózati áramot kell kapniuk.
 - A Shelly firmware-ének frissítése letilthatja a relévezérlést.
+- Az 1.1.0-rc2 verziótól az SW kapocsra kötött nyomógomb a Home Assistant nélkül is be- vagy kikapcsolja az 1. relét. A Shelly 2.8.6-os vagy újabb firmware-ével ez csak bekapcsolt képernyő mellett működik. Ezt a funkciót nem lehet kikapcsolni.
 
 <a id="what-this-panel-does-not-have"></a>
 

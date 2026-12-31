@@ -1,7 +1,7 @@
 ---
 title: Przygotowanie panelu
 description: Zanim dodasz panel, włącz debugowanie i sprawdź, czy WebView może wyświetlić pulpit nawigacyjny.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Najpierw zajrzyj na [stronę sprzętową panelu](/pl/hardware/). Kroki zależą od modelu i wersji oprogramowania układowego.
@@ -39,7 +39,7 @@ Aby ją cofnąć, na większości paneli otwórz **Opcje programisty** i wybierz
 
 Systemowy WebView wyświetla pulpit nawigacyjny. W starszej wersji WebView pulpit może być pusty lub wyświetlać się tylko częściowo. Kreator konfiguracji ostrzeże cię, jeśli wersja WebView jest zbyt stara.
 
-Zarówno instalator sieciowy, jak i instalator USB mogą na obsługiwanych panelach poprosić o aktualizację, której zgodność zweryfikowano. Jeśli aktualizacja się nie zakończy, nadal możesz ukończyć konfigurację, ale pulpit może się nie wyświetlać. Aby ponowić próbę, w Home Assistant wybierz kolejno **Ustawienia**, **System**, **Naprawy**, otwórz naprawę dotyczącą aktualizacji panelu i wybierz **Spróbuj ponownie**.
+Zarówno instalator sieciowy, jak i instalator USB mogą na obsługiwanych panelach poprosić o aktualizację, której zgodność zweryfikowano. Jeśli aktualizacja się nie zakończy, możesz ukończyć konfigurację w kreatorze panelu. Home Assistant poczeka wtedy, aż panel będzie mógł wyświetlić twój pulpit. Aby ponowić próbę, w Home Assistant wybierz kolejno **Ustawienia**, **System**, **Naprawy**, otwórz naprawę dotyczącą aktualizacji panelu i wybierz **Spróbuj ponownie**.
 
 Jeśli nie można zainstalować aktualizacji, postępuj zgodnie z instrukcjami w sekcji [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/).
 

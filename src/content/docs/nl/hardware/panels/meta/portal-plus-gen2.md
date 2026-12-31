@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (2e generatie)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Niet getest met Panel Assistant.**
@@ -34,7 +34,7 @@ Volg de stappen voor de geteste [Portal 10" (2e generatie)](/nl/hardware/panels/
 
 De app [kiest zelf het profiel](/nl/hardware/panels/meta/#how-to-tell-which-model-you-have). Als je Portal+ `cipher` of `omni` doorgeeft, gebruikt de app het profiel voor de Meta Portal-serie. Anders gebruikt de app het generieke profiel.
 
-Onderzoek uit de community noemt `cipher` als codenaam voor dit model. Panel Assistant schakelt de appcontrole van Meta op `cipher` nog niet uit, waardoor app-updates geweigerd kunnen worden.
+Onderzoek uit de community noemt `cipher` als codenaam voor dit model. In versies vóór 1.1.0-rc2 schakelt Panel Assistant de appcontrole van Meta op `cipher` niet uit, waardoor app-updates geweigerd kunnen worden.
 
 Als laatste redmiddel werkt de procedure voor het [herstellen van de fabrieksinstellingen](/nl/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) van het 10-inch model naar verwachting ook hier. Hiermee wis je alles. Om het toestel opnieuw in te stellen, moet je je bij Meta aanmelden.
 

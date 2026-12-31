@@ -1,7 +1,7 @@
 ---
 title: Meta Portal Go
 description: Vad du kan vänta dig när du kör Panel Assistant på Meta Portal Go, en batteridriven Portal på 10,1 tum från 2021. Ännu otestad.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 model: Portal Go
 soc: Ej publicerat
@@ -22,7 +22,7 @@ sidebar:
 
 Två saker kan skilja sig på Portal Go:
 
-- **Appuppdateringar kan nekas.** Panel Assistant stänger ännu inte av Metas appkontroll, skärmsläckare eller fält för att svepa uppåt på enheter med kodnamnet `terry`. Enligt undersökningar i användargemenskapen är det kodnamnet för den här modellen.
+- **Före 1.1.0-rc2 kan appuppdateringar nekas.** Tidigare versioner stänger inte av Metas appkontroll, skärmsläckare eller fält för att svepa uppåt på enheter med kodnamnet `terry`. Enligt undersökningar i användargemenskapen är det kodnamnet för den här modellen.
 - **Fabriksåterställningen kanske inte fungerar.** Första steget är att koppla bort strömmen, och den här modellen har ett batteri. En återställning raderar allt, och du måste logga in hos Meta för att konfigurera enheten igen.
 
 <a id="setup"></a>

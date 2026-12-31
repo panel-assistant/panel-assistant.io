@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: 'Portal 10" (2. generation)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Portal 10" (2. generation), model **WD50JM**, fungerer som Home Assistant-panel uden root. Log ind med Facebook, og [slå ADB til](#enabling-adb), så computeren kan installere appen. [Installér derefter via USB](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Vi testede én almindelig butikskøbt Portal uden root med firmware `QKQ1.210213
 - **Lad automatisk dvale være slået fra som standard.** Ellers kan skærmen blive ved med at slukke og tænde igen, mens du er foran den.
 - **Det første talte svar kan være lydløst.** Medielydstyrken kan starte på nul. Indstil den med panelets entitet **Medieafspiller** i Home Assistant.
 - **Metas app Indstillinger skjuler Androids egen.** For at åbne Androids indstillinger skal du trykke på **Startskærm** i panelappens navigation og derefter på **Indstillinger**.
-- **Appens kameraindikator på skærmen kan ikke slås fra.**
+- **I versioner af panelappen før 1.1.0-rc2 kan appens kameraindikator på skærmen ikke slås fra.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Vi testede én almindelig butikskøbt Portal uden root med firmware `QKQ1.210213
 
 Start opdateringen fra Home Assistant. Hvis Androids installationsdialog bliver stående på Portals skærm, skal du trykke på **Installér**. Fra version 1.0 virker opdateringer efter en genstart uden root eller netværksfejlfinding.
 
-Hvis panelappen ikke har tilladelse til at installere opdateringer, viser Home Assistant en reparation, når Portal er genstartet. Sådan opdaterer du appen:
+Hvis panelappen ikke har tilladelse til at installere opdateringer, viser Home Assistant en reparation, når Portal er genstartet. Fra 1.1.0-rc2 vises der også en reparation, hvis Androids pakkekontrol afviser en opdatering. I begge tilfælde skal du gøre følgende:
 
 1. Slå [ADB](#enabling-adb) til, og tilslut Portal til computeren via USB.
 2. Start USB-installationsprogrammet fra Home Assistant som beskrevet i [et panel, der ikke kan opdateres](/da/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Det slår netværksfejlfinding til igen, så opdateringen kan køre.

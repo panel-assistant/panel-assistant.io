@@ -1,7 +1,7 @@
 ---
 title: Antes de remover o ha-paneld
 description: Saiba o que acontece ao remover o ha-paneld, em que painéis e versões de firmware pode perder o acesso às Definições do Android e o que verificar primeiro.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 O painel deixou de funcionar? Para fazer esta remoção, o painel tem de estar a funcionar. Consulte [Substituir um painel avariado](/pt-pt/manage/replace-a-panel/) antes de eliminar a respetiva entrada.
@@ -38,7 +38,7 @@ Se já eliminou a entrada, volte a adicionar o painel no Home Assistant e use a 
 
 Selecione **Aceder** na página do dispositivo no Home Assistant, abra **Painel de controlo** e procure _Firmware_. Num Sonoff, use esse número, por exemplo 4.0.12, e não o da _Versão do produto_.
 
-Num Shelly Wall Display, _Firmware_ não indica o número da versão da Shelly. Num X2i, abra **Definições → Geral → Acerca do dispositivo** na própria aplicação de definições da Shelly e consulte **Versão do firmware**.
+Num Shelly Wall Display, _Firmware_ indica o número da versão da Shelly a partir da versão 1.1.0-rc2 da aplicação do painel. Nas versões anteriores, não indica esse número. Num X2i, abra **Definições → Geral → Acerca do dispositivo** na própria aplicação Definições da Shelly e consulte **Versão do firmware**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Se não conseguir aceder às Definições do Android desta forma, não desinstal
 3. O Panel Assistant tenta repor as definições do fabricante e do ecrã que alterou durante a instalação. Mesmo que não consiga repô-las, o Panel Assistant pode desinstalar o ha-paneld.
 4. Verifica novamente o ecrã inicial e desinstala o ha-paneld.
 
-As eventuais atualizações do motor do navegador permanecem no painel. O próprio firmware do painel pode desativar a depuração pela rede mais tarde, inclusive após um reinício.
+A partir da versão 1.1.0-rc2, a remoção também reverte qualquer atualização do motor do navegador instalada com a versão 1.1.0-rc2 ou posterior da aplicação do painel. As restantes permanecem no painel. O próprio firmware do painel pode desativar a depuração pela rede mais tarde, inclusive após um reinício.
 
 Se a remoção parar a meio, siga as instruções do erro antes de tentar novamente.
 

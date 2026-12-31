@@ -1,16 +1,29 @@
 ---
 title: Înlocuiește un panou defect
 description: Înlocuiește un panou de perete care nu mai funcționează și păstrează ID-urile entităților, istoricul și majoritatea automatizărilor.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Noul panou poate folosi ID-urile entităților de pe cel vechi. Astfel, tablourile de bord și majoritatea automatizărilor funcționează în continuare, iar istoricul se păstrează.
 
 :::caution
-Parcurge pașii 1 și 2 înainte de a șterge panoul vechi. În Panel Assistant 1.0, când ștergi panoul, se șterg și copiile lui de rezervă.
+Nu șterge încă panoul vechi. În Panel Assistant 1.0, când ștergi panoul, se șterg și copiile lui de rezervă.
 :::
 
 Nu ești sigur că panoul e defect? Încearcă mai întâi să [recuperezi un panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Lasă noul panou să preia rolul celui vechi
+
+Începând cu Panel Assistant 1.1.0-rc2, un panou nou poate prelua numele, zona, entitățile, istoricul și automatizările celui vechi.
+
+1. Oprește panoul vechi. Dacă este conectat direct la rețeaua electrică, decuplează siguranța înainte de a înlocui panoul.
+2. Așteaptă până când panoul vechi apare ca indisponibil în Home Assistant.
+3. [Adaugă panoul nou](/ro/install/installing-ha-paneld/) prin rețea. La întrebarea **Acest panou înlocuiește un alt panou?**, alege panoul vechi și confirmă.
+4. În bara laterală Panel Assistant, deschide **Toate panourile**, **Copii de rezervă**. Pe cardul panoului, restaurează o copie de rezervă creată înainte de înlocuire. [Pasul 6](#6-restore-the-settings) explică când poți sări peste această etapă.
+
+Dacă Home Assistant nu îți pune această întrebare sau dacă instalezi prin USB, urmează instrucțiunile din secțiunile numerotate de mai jos.
 
 <a id="1-write-down-its-details"></a>
 

@@ -1,7 +1,7 @@
 ---
 title: Wbudowany renderer
 description: Skonfiguruj wyświetlanie pulpitu w aplikacji panelu, włącz filtrowanie encji i przywróć działanie pulpitu po awarii.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Aplikacja panelu sama wyświetla pulpit Home Assistant, więc nie potrzebujesz osobnej aplikacji pulpitu. Konfiguracja z przewodnikiem wybiera dla Ciebie wbudowany renderer.
@@ -20,11 +20,11 @@ Na nowym lub zresetowanym panelu:
 Na już skonfigurowanym panelu:
 
 1. Wybierz **Odwiedź** na stronie urządzenia panelu w Home Assistant, a następnie otwórz **Konfiguracja**.
-2. W sekcji **Połączenie z Home Assistant** wpisz adres URL Home Assistant i wybierz **Logowanie przez przeglądarkę**. Ta metoda działa bez uprawnień root.
+2. W sekcji **Połączenie z Home Assistant** wpisz adres URL Home Assistant, a następnie się zaloguj. Ta metoda działa bez uprawnień root.
 3. Pokaż ustawienia zaawansowane na karcie **Pulpit**.
 4. W polu **Aplikacja pulpitu** wybierz **Wbudowany renderer (Panel Assistant)**.
 
-Jeśli pulpit ma niewłaściwy rozmiar, zmień ustawienie zaawansowane **Powiększenie (%)**, którego domyślna wartość to 100%, lub zobacz [rozmiar wyświetlania](/pl/manage/display-sizing/).
+Jeśli pulpit ma niewłaściwy rozmiar, zmień ustawienie **Powiększenie (%)**, którego domyślna wartość to 100%, lub zobacz [rozmiar wyświetlania](/pl/manage/display-sizing/).
 
 Aby panel wracał do pulpitu głównego, gdy nikt go nie dotyka, ustaw **Powrót do pulpitu głównego po bezczynności (min)** na karcie **Wbudowany renderer**. Wartość `0` wyłącza tę funkcję. Opcja **Pulpit główny** na karcie **Pulpit** określa, dokąd wraca panel.
 
@@ -103,7 +103,7 @@ Pociągnij w dół od samej górnej krawędzi ekranu, aby przeładować pulpit. 
 | Instrukcje logowania                                                                                          | Home Assistant odrzucił próbę logowania. Postępuj zgodnie z instrukcjami.                                                                                                                                           |
 | **Wymagana aktualizacja Home Assistant**                                                                      | Zaktualizuj Home Assistant do wersji 2026.4.2 lub nowszej, a następnie wybierz **Spróbuj ponownie**.                                                                                                                |
 | **Komponent WebView na tym panelu jest zbyt stary**                                                           | [Zaktualizuj WebView](/pl/hardware/guides/update-the-webview/). Jeśli komunikat nie zniknie, uruchom panel ponownie. Samo wybranie **Spróbuj ponownie** nie wystarczy, aby panel zaczął korzystać z nowego WebView. |
-| Ekran startowy administratora zamiast pulpitu                                                                 | Strona pulpitu wielokrotnie ulegała awarii. Zobacz [rozwiązywanie problemów](/pl/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                               |
+| **Ekran startowy panelu** zamiast pulpitu                                                                     | Strona pulpitu wielokrotnie ulegała awarii. Zobacz [rozwiązywanie problemów](/pl/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                               |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Pociągnij w dół od samej górnej krawędzi ekranu, aby przeładować pulpit. 
 
 Te opcje znajdziesz w ustawieniach zaawansowanych na stronie Konfiguracja:
 
-| Opcja konfiguracji                                                  | Co zmienia                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ukryj nawigację Home Assistant (natywnie)** (domyślnie wyłączona) | Prosi Home Assistant o ukrycie nawigacji. Tylko wbudowany renderer. Nie blokuje Androida.                                                                                                                                                                                                                                                                             |
-| **Ukryj paski systemowe Androida** (domyślnie włączona)             | Ukrywa paski stanu i nawigacji Androida. Przesuń palcem od krawędzi, aby je pokazać. Tylko wbudowany renderer. Nie uniemożliwia opuszczenia aplikacji.                                                                                                                                                                                                                |
-| **Zablokuj Androida na pulpicie** (domyślnie wyłączona)             | Ukrywa paski systemowe Androida i wraca do pulpitu w ciągu około trzech sekund po otwarciu innej aplikacji lub widoku ostatnich aplikacji. Wymaga [uprawnień root i debugowania przez sieć](/pl/hardware/guides/root-access/). Bez uprawnień root nie działa. Zniechęca do swobodnego korzystania z innych aplikacji, ale nie zabezpiecza przed zdeterminowaną osobą. |
+| Opcja konfiguracji                                                  | Co zmienia                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ukryj nawigację Home Assistant (natywnie)** (domyślnie wyłączona) | Prosi Home Assistant o ukrycie nawigacji. Tylko wbudowany renderer. Nie blokuje Androida.                                                                                                                                                                                                                                           |
+| **Ukryj paski systemowe Androida** (domyślnie włączona)             | Ukrywa paski stanu i nawigacji Androida. Przesuń palcem od krawędzi, aby je pokazać. Tylko wbudowany renderer. Nie uniemożliwia opuszczenia aplikacji.                                                                                                                                                                              |
+| **Zablokuj Android na pulpicie** (domyślnie wyłączona)              | Ukrywa paski systemowe Androida i wraca do pulpitu w ciągu około trzech sekund po otwarciu innej aplikacji lub widoku ostatnich aplikacji. Wymaga [uprawnień root](/pl/hardware/guides/root-access/) i bez nich nie działa. Zniechęca do swobodnego korzystania z innych aplikacji, ale nie zabezpiecza przed zdeterminowaną osobą. |
 
 Włącz **Ukryj nawigację Home Assistant (natywnie)** dopiero wtedy, gdy nikt nie potrzebuje tej nawigacji na panelu.
 
@@ -173,7 +173,7 @@ Home Assistant nadal może zastąpić wybór panelu, na przykład gdy motyw ma t
 - Wyświetla jeden serwer Home Assistant na pulpit.
 - Nie odbiera powiadomień push aplikacji Companion na Androidzie. Przy wersji 1.1 aplikacji panelu i integracji obsługuje [karty powiadomień na panelu](/pl/manage/notifications/).
 - Nie obsługuje wyboru plików ani odtwarzania w trybie przesyłania multimediów. Wideo na pulpicie działa w trybie pełnoekranowym.
-- HTTPS z prywatnym urzędem certyfikacji działa po zainstalowaniu certyfikatu tego urzędu na panelu.
+- HTTPS z prywatnym urzędem certyfikacji działa. W Panel Assistant 1.1 z aplikacją panelu w wersji 1.1 panel ufa certyfikatowi twojej instancji Home Assistant. W pozostałych przypadkach zainstaluj na panelu certyfikat tego urzędu.
 
 [Sterowanie głosowe Assist](/pl/manage/voice-assistant/) działa z dowolną aplikacją pulpitu na panelu z mikrofonem.
 

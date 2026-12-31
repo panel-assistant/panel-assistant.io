@@ -1,7 +1,7 @@
 ---
 title: '通知'
 description: '使用与 Companion 应用相同的选项，在面板上以卡片形式显示 Home Assistant 通知，卡片可包含图片、摄像头实时画面、按钮和倒计时。'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 此功能需要 Panel Assistant 1.1、1.1 版面板应用和[内置渲染器](/zh-hans/manage/built-in-renderer/)。
@@ -100,6 +100,8 @@ actions:
 
 摄像头画面静音播放，最长两分钟，播放期间屏幕保持常亮。播放结束后，或面板无法播放时，卡片会显示一张定期刷新的静态图片，并标注**非实时**。
 
+如果摄像头能播放声音且面板配有麦克风，卡片上还会显示**对讲**按钮，可进行最长 10 分钟的免提通话。
+
 <a id="options"></a>
 
 ## 选项
@@ -121,9 +123,10 @@ actions:
 
 <a id="close-or-dismiss-a-message"></a>
 
-## 关闭或清除消息
+<a id="dismiss-a-message"></a>
 
-- **关闭**会收起卡片，并将消息保留在 Home Assistant 的**通知**列表中。带有自定义按钮的卡片没有**关闭**按钮。
-- **清除**会从所有仪表盘中移除消息。如果你添加了按钮，还会触发 `mobile_app_notification_cleared` 事件。
+## 清除消息
+
+选择**清除**会从所有仪表盘移除该消息。如果你添加了按钮，还会触发 `mobile_app_notification_cleared` 事件。
 
 面板离线期间可能漏收了列表中的消息。

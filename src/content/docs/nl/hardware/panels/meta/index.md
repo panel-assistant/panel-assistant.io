@@ -1,7 +1,7 @@
 ---
 title: Meta Portal-serie
 description: Welke Meta Portal-modellen met Panel Assistant werken, hoe je ze uit elkaar houdt en wat je moet weten voordat je een tweedehands Portal koopt.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 panelIndex: true
 sidebar:
@@ -37,7 +37,7 @@ Voor de Portal-profielen heb je versie 1.0 of hoger van de paneel-app nodig. De 
 
 Deze stappen werkten op de 10" (2e generatie). Of ze op andere modellen werken, is nog niet bevestigd. [Meta beschrijft de ADB-schakelaar](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) voor elk model.
 
-In stap 3 probeert Panel Assistant de pakketcontrole van Android uit te schakelen op Portals die `omni` of `aloha` doorgeven. Android slaat dan Meta's handtekeningcontrole voor apps en updates over. Op apparaten met andere codenamen, zoals `cipher` en `terry`, kan Android app-updates weigeren.
+In stap 3 probeert Panel Assistant de pakketcontrole van Android uit te schakelen op Portals die `omni` of `aloha` doorgeven. Vanaf 1.1.0-rc2 gebeurt dit ook op `cipher` en `terry`. Bij eerdere versies kunnen die modellen app-updates weigeren. Android slaat na het uitschakelen van de pakketcontrole Meta's handtekeningcontrole voor apps en updates over.
 
 Met **Van dit paneel verwijderen** probeert Panel Assistant de instelling via netwerk-ADB te herstellen. Als dat mislukt, kan de verwijdering doorgaan.
 

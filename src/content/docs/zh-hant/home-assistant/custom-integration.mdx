@@ -1,7 +1,7 @@
 ---
 title: 安裝整合
 description: 使用 Home Assistant 2026.11 以上版本內建的 Marketplace 安裝 Panel Assistant。較早但仍受支援的版本請使用 HACS。
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ import { LinkButton } from '@astrojs/starlight/components';
 
 <a id="reload-the-dashboard"></a>
 
-## 重新載入儀表板
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## 重新載入儀表板或重新啟動應用程式
 
 在 Home Assistant 的面板裝置頁面上，選擇 **重新載入儀表板** 即可重新整理內建儀表板。
+
+在 Panel Assistant 1.1 中，如果頁面持續卡住，請試試**重新啟動儀表板應用程式**。更新應用程式期間無法使用此功能，且需符合以下條件：
+
+- Android 10 至 14。
+- 已設定內建儀表板，並將其設為預設的主畫面應用程式。
+- 已取得顯示在其他應用程式上層的權限。
+- 未設定安全螢幕鎖定。
+
+此按鈕預設為停用狀態：
+
+1. 在裝置頁面上，選擇顯示已停用實體數量的那一列，再選擇**重新啟動儀表板應用程式**。
+2. 在此按鈕的設定中啟用它。
+3. 按下此按鈕，重新開啟已儲存的儀表板檢視畫面。Android 會繼續運作，並保留你的設定。
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Home Assistant 重新啟動時
 
-面板上的卡片會顯示 Home Assistant 預計何時恢復運作。第一次重新啟動時不會顯示預估時間。如果重新啟動比平常久，會以加號標示超出的時間。
+在 Panel Assistant 1.1 中，面板上的卡片會顯示儀表板預計何時可用。如果重新啟動比平常久，會以加號標示超出的時間。
+
+當**正在等待**下方仍列有整合時，你可能已經可以使用儀表板。
 
 <a id="help-and-feedback"></a>
 

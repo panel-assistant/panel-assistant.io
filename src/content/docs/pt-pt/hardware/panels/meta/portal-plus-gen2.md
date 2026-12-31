@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (2.ª geração)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Por testar com o Panel Assistant.**
@@ -34,7 +34,7 @@ Siga os passos para o [Portal 10" (2.ª geração)](/pt-pt/hardware/panels/meta/
 
 A aplicação [escolhe o perfil](/pt-pt/hardware/panels/meta/#how-to-tell-which-model-you-have) automaticamente. Se o seu Portal+ indicar `cipher` ou `omni`, a aplicação usa o perfil da família Meta Portal. Nos restantes casos, usa o perfil Genérico.
 
-A investigação da comunidade indica `cipher` para este modelo. O Panel Assistant ainda não desativa a verificação de aplicações da Meta em `cipher`, pelo que as atualizações da aplicação podem ser recusadas.
+A investigação da comunidade indica `cipher` para este modelo. Nas versões anteriores à 1.1.0-rc2, o Panel Assistant não desativa a verificação de aplicações da Meta em `cipher`, pelo que as atualizações da aplicação podem ser recusadas.
 
 Como último recurso, espera-se que a [reposição de fábrica](/pt-pt/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) do modelo de 10 pol. também funcione neste modelo. Apaga tudo e, para voltar a configurar o dispositivo, é necessário iniciar sessão na conta Meta.
 

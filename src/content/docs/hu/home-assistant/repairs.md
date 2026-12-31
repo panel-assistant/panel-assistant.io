@@ -1,7 +1,7 @@
 ---
 title: 'Javítások'
 description: 'A Panel Assistant javítási üzeneteiben jelzett problémák megoldása a Home Assistantban.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A Home Assistantban nyisd meg a **Beállítások → Rendszer → Javítások** menüpontot, és válaszd ki a Panel Assistant üzenetét. A **További információ** hivatkozás az alábbiak közül a megfelelő szakaszt nyitja meg. Ha nincs ilyen, kövesd a javítási üzenet utasításait.
@@ -53,7 +53,7 @@ A Panel Assistant 1.0-s és újabb verziói nem tudják automatikusan áttelepí
 
    Ha nem tudod megnyitni az Android beállításait, vagy nincs másik választható kezdőképernyő-alkalmazás, ne távolítsd el a régi alkalmazást. Használd tovább. Ne állítsd alaphelyzetbe a panelt.
 
-4. Ha a panelnek még van bejegyzése a Panel Assistantban, távolítsd el. Ezután a Panel Assistant aktuális verziójával [add hozzá a panelt](/hu/install/installing-ha-paneld/) az alkalmazás aktuális verziójának telepítéséhez.
+4. Ha a panelnek még van bejegyzése a Panel Assistantban, távolítsd el. Ezután a Panel Assistant aktuális verziójával [add hozzá a panelt](/hu/install/installing-ha-paneld/). Amikor verziót kér, válaszd a legújabb 1.0-s verziót. Az alkalmazás 1.1.0-rc2-es és újabb verziói nem tudják importálni a régi alkalmazás beállításait.
 
    Fejezd be a panel beállítását a hivatkozott oldalon, majd térj vissza a Home Assistantba, és válaszd a **Mehet** lehetőséget.
 
@@ -147,7 +147,9 @@ A mikrofon ellenőrzése során nem érkezett hang, és a javítási üzenetben 
 
 A panelen ugyanezzel az ébresztőszó-azonosítóval saját modell található, ezért a panel nem a megosztott modellt használja. Ha ezt szeretted volna, hagyd így.
 
-A megosztott modell használatához nyisd meg a panelt a Panel Assistantban, majd válaszd a **Beállítás**, azon belül az **Ébresztőszavak** lehetőséget. Itt importáld a megosztott modellhez tartozó .json leírófájlt és .tflite fájlt. Ezzel lecseréled a megosztott példányt, és más panelek is frissülhetnek.
+A megosztott modell használatához nyisd meg a panelt a Panel Assistantban, majd válaszd a **Beállítás**, azon belül az **Ébresztőszavak** lehetőséget. Az 1.1-es verzióban először jelenítsd meg a **Hangvezérlés** kártya speciális beállításait.
+
+Itt importáld a megosztott modellhez tartozó .json leírófájlt és .tflite fájlt. Ezzel lecseréled a megosztott példányt, és más panelek is frissülhetnek.
 
 Ha a panelen ehelyett a **Módosítás az összes panelen** lehetőség jelenik meg, kövesd [a megosztott ébresztőszó cseréjének lépéseit](/hu/manage/custom-wake-words/#replacing-a-shared-wake-word). Mindkét fájlra és egy új névre lesz szükséged. Ha nincsenek meg a fájlok, hagyd változatlanul a beállítást.
 
@@ -159,7 +161,7 @@ Ez a panel elutasította a megosztott ébresztőszót. A többi ébresztőszava 
 
 1. A javítási értesítésben megadott ok alapján javítsd ki vagy tanítsd újra a microWakeWord modellt.
 2. Nyisd meg ezt a panelt a Panel Assistantban, majd válaszd a **Beállítás**, azon belül az **Ébresztőszavak** lehetőséget.
-3. Importáld a modellhez tartozó .json leírófájlt és .tflite fájlt. Ezzel lecseréled a megosztott példányt, és más panelek is frissülhetnek.
+3. Az 1.1-es verzióban először jelenítsd meg a **Hangvezérlés** kártya speciális beállításait. Importáld a modellhez tartozó .json leírófájlt és .tflite fájlt. Ezzel lecseréled a megosztott példányt, és más panelek is frissülhetnek.
 4. Jelöld ki az ébresztőszót, ha szeretnéd, hogy a panel figyeljen rá.
 
 Ha a panelen ehelyett a **Módosítás az összes panelen** lehetőség jelenik meg, kövesd [a megosztott ébresztőszó cseréjének lépéseit](/hu/manage/custom-wake-words/#replacing-a-shared-wake-word) a javított fájlokkal. Tartsd meg a régi ébresztőszót, amíg az új működni nem kezd, mert ha eltávolítod, minden panelről törlődik.
@@ -212,7 +214,7 @@ Több panel ugyanazt az azonosítót küldi, ezért a Home Assistant nem tudja m
 
 ## Telepítőhiba
 
-Nyisd meg a javítási értesítésben található [támogatási jelentést](/hu/home-assistant/support-report/), szüntesd meg a hiba ott megadott okát, majd válaszd az **Újrapróbálkozás** lehetőséget.
+Nyisd meg a javítási értesítésben található [támogatási jelentést](/hu/home-assistant/support-report/#copy-the-report-instead), szüntesd meg a hiba ott megadott okát, majd válaszd az **Újrapróbálkozás** lehetőséget.
 
 Amíg nem tudod, mi van telepítve, ne indíts új automatikus telepítést, ne távolítsd el az alkalmazást, és ne állítsd alaphelyzetbe a panelt. Lásd [a telepítés helyreállításáról szóló útmutatót](/hu/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -228,13 +230,13 @@ A telepítés még azelőtt leállt, hogy bármi megváltozott volna a panelen. 
 
 ## Telepítőhiba: sikertelen előzetes ellenőrzés
 
-Az alkalmazás nem települt, mert a panel nem ment át az egyik ellenőrzésen. Hárítsd el a támogatási jelentésben megnevezett problémát. Ellenőrizd, hogy továbbra is a kiválasztott panelre szeretnéd-e telepíteni a kiválasztott kiadást, majd válaszd az **Újrapróbálkozás** lehetőséget.
+Az alkalmazás nem települt, mert a panel nem ment át az egyik ellenőrzésen. Hárítsd el a [támogatási jelentésben](/hu/home-assistant/support-report/#copy-the-report-instead) megnevezett problémát. Ellenőrizd, hogy továbbra is a kiválasztott panelre szeretnéd-e telepíteni a kiválasztott kiadást, majd válaszd az **Újrapróbálkozás** lehetőséget.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Telepítőhiba: a telepítőcsomag elutasítva
 
-Az alkalmazás nem települt, mert nem sikerült ellenőrizni vagy előkészíteni a kiadást. Hárítsd el a támogatási jelentésben megnevezett problémát, majd próbálkozz újra a javítási értesítésből.
+Az alkalmazás nem települt, mert nem sikerült ellenőrizni vagy előkészíteni a kiadást. Hárítsd el a [támogatási jelentésben](/hu/home-assistant/support-report/#copy-the-report-instead) megnevezett problémát, majd próbálkozz újra a javítási értesítésből.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ A Home Assistant nem tudta befejezni az alkalmazás átvitelét vagy telepítés
 
 ## Telepítőhiba: sikertelen telepítés
 
-Az Android elutasította a telepítést. Hárítsd el a támogatási jelentésben szereplő Android-hibát, majd válaszd az **Újrapróbálkozás** lehetőséget.
+Az Android elutasította a telepítést. Hárítsd el a [támogatási jelentésben](/hu/home-assistant/support-report/#copy-the-report-instead) szereplő Android-hibát, majd válaszd az **Újrapróbálkozás** lehetőséget.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Telepítőhiba: sikertelen indítás
 
-Az alkalmazás települt, de nem indult el. Nyisd meg a Panel Assistantot a panel alkalmazáslistájából, majd válaszd az **Újrapróbálkozás** lehetőséget. Ha az alkalmazás nem nyílik meg, olvasd el a támogatási jelentést.
+Az alkalmazás települt, de nem indult el. Nyisd meg a Panel Assistantot a panel alkalmazáslistájából, majd válaszd az **Újrapróbálkozás** lehetőséget. Ha az alkalmazás nem nyílik meg, olvasd el a [támogatási jelentést](/hu/home-assistant/support-report/#copy-the-report-instead).
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ A Home Assistant nem kapott választ az alkalmazástól a 8888-as TCP-porton.
 
 A Panel Assistant nem tudja megállapítani, hogy a sikertelen próbálkozás módosított-e bármit a panelen. Az üzenet eltüntetése érdekében ne távolítsd el az alkalmazást, ne töröld az adatait, és ne állítsd alaphelyzetbe a panelt.
 
-Olvasd el a javítási értesítésben található támogatási jelentést.
+Olvasd el a javítási értesítésben található [támogatási jelentést](/hu/home-assistant/support-report/#copy-the-report-instead).
 
 Ha a Panel Assistant telepítve van a panelen, és megnyílik, válaszd az **Újrapróbálkozás** lehetőséget. Ellenkező esetben [kérj segítséget](/hu/manage/troubleshooting/#the-install-may-have-changed-the-panel), mielőtt újra próbálkoznál.
 
@@ -282,7 +284,7 @@ Ha a Panel Assistant telepítve van a panelen, és megnyílik, válaszd az **Új
 
 A Panel Assistantnak ellenőriznie kell a panelt, mielőtt bármi mást telepítene.
 
-Az üzenet eltüntetése érdekében ne távolítsd el az alkalmazást, ne töröld az adatait, és ne állítsd alaphelyzetbe a panelt. Olvasd el a támogatási jelentést.
+Az üzenet eltüntetése érdekében ne távolítsd el az alkalmazást, ne töröld az adatait, és ne állítsd alaphelyzetbe a panelt. Olvasd el a [támogatási jelentést](/hu/home-assistant/support-report/#copy-the-report-instead).
 
 Ha a Panel Assistant telepítve van a panelen, és megnyílik, válaszd az **Újrapróbálkozás** lehetőséget. Ellenkező esetben [kérj segítséget](/hu/manage/troubleshooting/#the-install-may-have-changed-the-panel), mielőtt újra próbálkoznál.
 
@@ -293,7 +295,7 @@ Ha a Panel Assistant telepítve van a panelen, és megnyílik, válaszd az **Új
 A Home Assistant nem tudta megerősíteni, hogy a frissítés befejeződött. Lehet, hogy az alkalmazás már frissült, de a böngészőmotorja (WebView) még nem. Amíg nem vagy biztos benne, ne távolítsd el az alkalmazást, és ne állítsd alaphelyzetbe a panelt.
 
 1. Ha a javítási értesítés felkínálja a **Frissítések engedélyezése** lehetőséget, ezzel engedélyezd a Home Assistant hozzáférését a panelen.
-2. Olvasd el a támogatási jelentést, és hárítsd el a benne megadott kapcsolódási vagy telepítési problémát.
+2. Olvasd el a [támogatási jelentést](/hu/home-assistant/support-report/#copy-the-report-instead), és hárítsd el a benne megadott kapcsolódási vagy telepítési problémát.
 3. Válaszd az **Újrapróbálkozás** lehetőséget. Ha már csak a böngészőmotor frissítése van hátra, és az alkalmazás verzióját sikerült ellenőrizni, az alkalmazás nem települ újra.
 
 Ha a böngészőmotor nem frissíthető, lásd a [WebView útmutatóját](/hu/hardware/guides/update-the-webview/).
@@ -304,7 +306,7 @@ Ha a böngészőmotor nem frissíthető, lásd a [WebView útmutatóját](/hu/ha
 
 Egy biztonsági ellenőrzés vagy váratlan hiba miatt az újrapróbálkozás szünetel. Amíg nem tudod biztosan, mi van telepítve, ne telepítsd újra az alkalmazást, ne távolítsd el, és ne állítsd alaphelyzetbe a panelt.
 
-Szüntesd meg a hiba támogatási jelentésben megadott okát. Ellenőrizd, hogy továbbra is a kiválasztott panelre szeretnéd-e telepíteni a kiválasztott kiadást, majd válaszd az **Újrapróbálkozás** lehetőséget.
+Szüntesd meg a hiba [támogatási jelentésben](/hu/home-assistant/support-report/#copy-the-report-instead) megadott okát. Ellenőrizd, hogy továbbra is a kiválasztott panelre szeretnéd-e telepíteni a kiválasztott kiadást, majd válaszd az **Újrapróbálkozás** lehetőséget.
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ Egyes panelek öt percnyi kapcsolatkimaradás után újra megnyithatják a felü
 
 ### Helyi HTTPS új panelekhez
 
-Ha a Home Assistant titkosítatlan HTTP-t használ, külön HTTPS-címet adhatsz meg a panelekhez. Ehhez a Panel Assistant 1.1 és egy ezt támogató panelalkalmazás szükséges. Add hozzá az alábbiakat a `configuration.yaml` fájlhoz. Ha már van `panel_assistant` blokk, abba illeszd be az új beállításokat. Ezután indítsd újra a Home Assistantot.
+Ha a Home Assistant titkosítatlan HTTP-t használ, külön HTTPS-címet adhatsz meg az új panelekhez. Ehhez a Panel Assistant 1.1.0-rc2 vagy újabb verziója és egy ezt támogató panelalkalmazás szükséges.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. A Home Assistantban nyisd meg a **Beállítások → Eszközök és szolgáltatások → Panel Assistant** oldalt, majd bármelyik panelnél válaszd a **Beállítás** lehetőséget.
+2. Válaszd a **Helyi HTTPS** lehetőséget, kapcsold be a **Helyi HTTPS engedélyezése új panelekhez** beállítást, majd válaszd a **Küldés** lehetőséget.
 
 A cím a Home Assistant észlelt privát IP-címén a 8124-es TCP-portot használja. A jelenlegi HTTP-port, a meglévő kliensek és a már beállított panelek változatlanok maradnak.
 
@@ -384,9 +384,12 @@ Fejezd be a bejelentkezést az új panelen, hogy használni tudja a címet és a
 
 ## Kevés a szabad tárhely a panelen
 
-**Mit jelent?** A panel továbbra is működik, de a következő alkalmazásfrissítéshez kevés lehet a hely. Az 1.1.0-rc2 verziótól a Panel Assistant csak akkor küldi el a frissítést, ha az elfér a panelen. Az automatikus frissítések megvárják, amíg lesz elég hely.
+A panel továbbra is működik, de a következő alkalmazásfrissítéshez kevés lehet a hely.
 
-**Mit tehetsz?** Indítsd újra a panelt, és kérésre oldd fel a zárolását. Ha tíz perc múlva még látható a javítás, távolítsd el a nem használt alkalmazásokat a panel Android-beállításaiban. Tartsd meg a Panel Assistant alkalmazást és adatait. Az alkalmazásadatok törlése a beállításokat és a párosítást is eltávolítja. A javítás magától eltűnik, ha van elég hely.
+1. Indítsd újra a panelt, és kérésre oldd fel a zárolását.
+2. Ha tíz perc múlva még látható a javítás, távolítsd el a nem használt alkalmazásokat a panel Android-beállításaiban.
+
+Tartsd meg a Panel Assistant alkalmazást és adatait a panelen. Az alkalmazásadatok törlése a beállításokat és a párosítást is eltávolítja.
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ Ez a panel egy másik Home Assistant-példányhoz van beállítva. Ha itt hozzá
 
 Ha a panel a másik kiszolgálóhoz tartozik, hagyd változatlanul a beállításait, és hagyd figyelmen kívül ezt a javítást. Ha inkább ide szeretnéd csatlakoztatni:
 
-1. A javításban található hivatkozással nyisd meg a **Konfigurálás** oldalt. Ha az oldalsávról nem érhető el, nyisd meg a **Konfigurálás** oldalt közvetlenül a panel hálózatáról.
+1. A panel saját képernyőjén nyisd meg a **Beállítás**, majd a **Home Assistant-kapcsolat** menüpontot.
 2. Add meg ennek a Home Assistant-példánynak a címét, majd mentsd a beállítást.
 3. Csatlakozz újra, és jelentkezz be azzal a fiókkal, amelyet a panelnek használnia kell.
 
@@ -406,7 +409,7 @@ Ha a panel a másik kiszolgálóhoz tartozik, hagyd változatlanul a beállítá
 
 A panel legalább 30 perce nem fogadja el az entitásszűrő ugyanazon frissítését. Az irányítópultja továbbra is a korábbi entitáskészletet használja. Ez a javítás a Panel Assistant 1.1-es verziójától érhető el.
 
-A javításból nyisd meg az **Entitások** oldalt. Keress rá egy olyan entitásra, amelynek hozzáadását vagy eltávolítását vártad a módosítástól, és ellenőrizd, hogy a panel jelenleg megkapja-e. A javítás eltűnik, amint a panel elfogadja a frissítést.
+Ha valami hiányzik az irányítópultról, vagy nem naprakész, indítsd újra a panelt. Ha kéri, oldd fel a képernyőzárat. A javítási értesítés eltűnik, amint a panel elfogadja a frissítést.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ Ha a panel egyetlen napon sok adatot ír, például egy alkalmazásfrissítés m
 Ha hamarabb szeretnéd látni, hogy segített-e egy módosítás, nézd meg a panel eszközoldalán a **Naponta a tárhelyre írt adat** értékét. Ez az elmúlt nap adatait mutatja.
 
 Ez a javítás a Panel Assistant 1.1-es verziójától érhető el.
+
+<a id="home-screen-kept"></a>
+
+## A kezdőképernyő változatlan maradt
+
+Ezen a panelen az Android továbbra is a saját alkalmazásindítóját használja kezdőképernyőként. A Panel Assistant továbbra is fut, a beállítás befejeződött. Válaszd a **Figyelmen kívül hagyás** lehetőséget.
+
+<a id="root-access-lost"></a>
+
+## Megszűnt a rootjogosultság
+
+A rootjogosultság visszaszerzéséhez indítsd újra a panelt. Ha nincs beállítva képernyőzár, a Home Assistant a javítási értesítésből újra tudja indítani a panelt. Ellenkező esetben indítsd újra kézzel, és oldd fel a képernyőzárat.

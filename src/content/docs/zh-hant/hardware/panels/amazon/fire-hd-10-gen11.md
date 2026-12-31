@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10（第 11 代）'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 請在將平板裝上牆之前完成以下設定。**尚未測試：** 我們尚未實際操作過這款平板。以下資訊來自原廠 Fire OS 7.3.3.1 韌體與公開規格。
@@ -101,7 +101,9 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 
 切勿側載 `com.android.webview` 或 `com.google.android.webview`。Android 會忽略這些套件，Panel Assistant 也會拒絕使用。只能透過 Fire OS 或 Amazon Appstore 取得更新。
 
-Fire OS 7.3.3.1 內建 Chromium 120，目前可顯示 Home Assistant 儀表板，但低於 Home Assistant 2026.12 的[最低要求 Chromium 132](/zh-hant/hardware/guides/home-assistant-frontend-floor/)。除非 Amazon 推出更新版本，否則 Home Assistant 會提供速度較慢的舊版前端。
+Fire OS 7.3.3.1 內建 Chromium 120，目前可顯示 Home Assistant 儀表板，但低於 Home Assistant 2026.12 的[最低要求 Chromium 132](/zh-hant/hardware/guides/home-assistant-frontend-floor/)，因此 Home Assistant 會提供速度較慢的舊版前端。
+
+從 1.1.0-rc2 起，如果儲存空間足夠，Panel Assistant 會改為安裝[自帶的瀏覽器引擎](/zh-hant/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated)。如果平板電腦上的應用程式仍是 1.0 版，就得多更新一次才能取得內建的瀏覽器引擎。
 
 若使用 Let's Encrypt 憑證搭配 HTTPS，憑證鏈必須可追溯至 **ISRG Root X1**。Fire OS 7.3.3.1 不含 **ISRG Root X2**。
 

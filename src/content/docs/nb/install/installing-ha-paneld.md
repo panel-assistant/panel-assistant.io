@@ -1,7 +1,7 @@
 ---
 title: Legg til et panel
 description: Legg til et panel fra Home Assistant, over nettverket eller med USB-kabel.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Skal du bytte ut et ødelagt panel? Les [Bytt ut et ødelagt panel](/nb/manage/replace-a-panel/) først.
@@ -74,7 +74,7 @@ Les [Før du fjerner ha-paneld](/nb/manage/removal-risks/) før du angrer oppset
 
 Åpne deretter panelets **Konfigurer**-meny i Home Assistant og velg **Fjern fra dette panelet**. Panel Assistant prøver å gjenopprette startskjermen, visnings- og tekststørrelsen og produsentinnstillingene som ble endret.
 
-Feilsøking over nettverket slås ikke av når du fjerner appen, og den oppdaterte nettlesermotoren beholdes.
+Feilsøking over nettverket slås ikke av når du fjerner appen. Fra og med 1.1.0-rc2 tilbakestilles også en eventuell oppdatering av nettlesermotoren som ble installert med panelappen 1.1.0-rc2 eller nyere. Andre oppdateringer beholdes.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Feilsøking over nettverket slås ikke av når du fjerner appen, og den oppdater
 
 - **Enheter som annonserer seg selv.** Alle Android-enheter som annonserer feilsøking over nettverket, vises som paneler du kan legge til. Det samme gjelder alle Shelly Wall Display-enheter som annonserer seg selv.
 - **Paneler andre apper kjenner til.** Når du åpner Legg til panel, søkes det etter paneler som Fully Kiosk, Shelly, ESPHome eller Companion-appen kjenner til. Portene for feilsøking over nettverket og panelappen sjekkes kort.
-- **Bakgrunnssjekk.** Fra og med versjon 1.1 kan denne sjekken også kjøres én gang etter at Home Assistant har startet. Den er av med mindre du slår den på. Paneler som blir funnet, vises under Oppdaget.
-  - For å slå på sjekken åpner du **Alle paneler**, **Innstillinger** i sidepanelet. Under _Paneler andre apper kjenner til_ slår du på _Se etter dem etter at Home Assistant har startet_.
+- **Bakgrunnssjekk.** Fra og med versjon 1.1 kjøres denne sjekken også tidligst 15 minutter etter at Home Assistant har startet, med mindre Home Assistant fortsatt er opptatt. Paneler som blir funnet, vises under Oppdaget.
+  - For å stoppe sjekken åpner du **Alle paneler**, **Innstillinger** i sidepanelet. Under _Paneler andre apper kjenner til_ slår du av _Se etter dem etter at Home Assistant har startet_.
 - **På nettet.**
   - USB-installasjonssiden lastes fra install.panel-assistant.io.
   - Hver sjette time sjekker Home Assistant om det finnes nye utgivelser av panelappen på panel-assistant.io, eller på GitHub hvis sjekken mislykkes.

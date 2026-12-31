@@ -1,7 +1,7 @@
 ---
 title: Telepítés USB-n
 description: A panel alkalmazásának telepítése a böngészőből, USB-kábellel, még a falra szerelés előtt.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Telepítsd a panel alkalmazását a böngészőből USB-kábellel. Ehhez nem kell bekapcsolnod a panelen a hálózati hibakeresést (ADB).
@@ -32,6 +32,7 @@ A Sonoff NSPanel Pro 120P esetén az USB-s telepítés törölheti a panel alkal
 6. Kattints a **Panel keresése** gombra, majd válaszd ki a panelt a listából.
 7. Ha a panel az USB-hibakeresés engedélyezését kéri, jelöld be a **Mindig engedélyezze erről a számítógépről** jelölőnégyzetet, majd hagyd jóvá a kérést.
 8. Amikor a telepítő kéri, erősítsd meg a telepítést.
+9. Ha a panel nem csatlakozik Wi-Fi-hálózathoz, válaszd ki a hálózatodat a telepítőben. Ha a telepítő ehelyett a panel Wi-Fi-beállításait nyitja meg, ott csatlakozz. Ezt a lépést kihagyhatod, és később is csatlakozhatsz, de a beállításhoz szükség lesz a kapcsolatra.
 
 Ha a számítógép és a panel ugyanazon a hálózaton van, a telepítő automatikusan megnyitja a panel beállítóvarázslóját. Ha a telepítő megáll, vagy azt jelzi, hogy a panel egy másik Home Assistant-rendszerbe van bejelentkezve, kövesd az utasításait. Ha erre kér, fejezd be a beállítást a panel képernyőjén.
 
@@ -48,7 +49,7 @@ Ha a számítógép és a panel ugyanazon a hálózaton van, a telepítő automa
 
 ## A telepítés után
 
-Ha a panel még nem csatlakozik a hálózatodhoz, nyisd meg a képernyőjén a **Hálózati beállítások** menüpontot vagy a panel saját Beállítások alkalmazását. Ott csatlakozz a hálózatodhoz.
+Ha kihagytad a Wi-Fi beállítását, nyisd meg a panel képernyőjén a **Hálózati beállítások** menüpontot vagy a panel saját Beállítások alkalmazását. Ott csatlakozz a hálózatodhoz.
 
 Ha a beállítás után a panel nem jelenik meg a Home Assistantban, válaszd újra az **Integráció hozzáadása**, majd a **Panel Assistant** lehetőséget. Ezután válaszd a **Panel hozzáadása a hálózatodról** lehetőséget, és add meg a [panel címét](/hu/install/installing-ha-paneld/#over-the-network).
 

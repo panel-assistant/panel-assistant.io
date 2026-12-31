@@ -1,7 +1,7 @@
 ---
 title: Lisää paneeli
 description: Paneelin lisääminen Home Assistantista verkon tai USB-kaapelin kautta.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Oletko vaihtamassa rikkoutunutta paneelia? Lue ensin [Vaihda rikkoutunut paneeli](/fi/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Ennen kuin perut käyttöönoton, lue [Ennen kuin poistat ha-paneld:n](/fi/manag
 
 Avaa sitten Home Assistantissa paneelin **Määritä**-valikko ja valitse **Poista tältä paneelilta**. Toiminto yrittää palauttaa aloitusnäytön, näytön ja tekstin koon sekä valmistajan asetukset, joita se muutti.
 
-Verkkovirheenkorjaus ei kytkeydy pois käytöstä poiston yhteydessä, ja päivitetty selainmoottori säilyy.
+Verkkovirheenkorjaus ei kytkeydy pois käytöstä poiston yhteydessä. Versiosta 1.1.0-rc2 lähtien poisto kumoaa myös selainmoottorin päivityksen, jos se asennettiin paneelisovelluksen versiolla 1.1.0-rc2 tai uudemmalla. Muut päivitykset säilyvät.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Verkkovirheenkorjaus ei kytkeydy pois käytöstä poiston yhteydessä, ja päivi
 
 - **Itsestään ilmoittavat laitteet.** Jokaista verkkovirheenkorjauksesta ilmoittavaa Android-laitetta ehdotetaan paneeliksi. Sama koskee jokaista itsestään ilmoittavaa Shelly Wall Display -laitetta.
 - **Muiden sovellusten tuntemat paneelit.** Kun avaat Lisää paneeli -toiminnon, Panel Assistant etsii Fully Kioskin, Shellyn, ESPHomen tai Companion-sovelluksen tuntemia paneeleita. Se tarkistaa lyhyesti niiden verkkovirheenkorjaus- ja sovellusportit.
-- **Taustatarkistus.** Versiosta 1.1 lähtien sama tarkistus voidaan tehdä myös kerran Home Assistantin käynnistyttyä. Tarkistus on pois käytöstä, ellet ota sitä käyttöön. Löydetyt paneelit näkyvät kohdassa Löydetyt.
-  - Jos haluat ottaa tarkistuksen käyttöön, avaa sivupalkista **Kaikki paneelit** ja sitten **Asetukset**. Ota kohdassa _Muiden sovellusten tuntemat paneelit_ käyttöön asetus _Etsi paneeleita Home Assistantin käynnistyttyä_.
+- **Taustatarkistus.** Versiosta 1.1 lähtien sama tarkistus tehdään myös aikaisintaan 15 minuutin kuluttua Home Assistantin käynnistymisestä, ellei Home Assistant ole edelleen kuormittunut. Löydetyt paneelit näkyvät kohdassa Löydetyt.
+  - Jos haluat poistaa tarkistuksen käytöstä, avaa sivupalkista **Kaikki paneelit** ja sitten **Asetukset**. Poista kohdassa _Muiden sovellusten tuntemat paneelit_ käytöstä asetus _Etsi paneeleita Home Assistantin käynnistyttyä_.
 - **Internetissä.**
   - USB-asennusohjelman sivu ladataan osoitteesta install.panel-assistant.io.
   - Home Assistant tarkistaa kuuden tunnin välein uudet sovellusjulkaisut osoitteesta panel-assistant.io tai GitHubista, jos tarkistus epäonnistuu.

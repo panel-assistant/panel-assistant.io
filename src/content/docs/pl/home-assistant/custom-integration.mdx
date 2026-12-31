@@ -1,7 +1,7 @@
 ---
 title: Instalacja integracji
 description: Instalacja Panel Assistant przez wbudowany Marketplace w Home Assistant 2026.11 lub nowszym albo przez HACS w obsługiwanych starszych wersjach.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Aby zapisywać dzienniki ze wszystkich paneli, także dodanych później, otwór
 
 <a id="reload-the-dashboard"></a>
 
-## Wczytaj ponownie pulpit
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Odśwież pulpit lub uruchom ponownie aplikację
 
 Na stronie urządzenia panelu w Home Assistant wybierz **Wczytaj ponownie pulpit**, aby odświeżyć wbudowany pulpit.
+
+W Panel Assistant 1.1, jeśli strona nadal nie reaguje, wypróbuj opcję **Uruchom ponownie aplikację pulpitu**. Jest niedostępna podczas aktualizacji aplikacji i wymaga spełnienia następujących warunków:
+
+- Android w wersji od 10 do 14.
+- Skonfigurowany wbudowany pulpit ustawiony jako domyślna aplikacja ekranu głównego.
+- Uprawnienie do wyświetlania nad innymi aplikacjami.
+- Brak bezpiecznej blokady ekranu.
+
+Przycisk jest domyślnie wyłączony:
+
+1. Na stronie urządzenia wybierz wiersz z liczbą wyłączonych encji, a następnie **Uruchom ponownie aplikację pulpitu**.
+2. Włącz przycisk w jego ustawieniach.
+3. Naciśnij go, aby ponownie otworzyć zapisany widok pulpitu. Android pozostanie włączony, a ustawienia zostaną zachowane.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Gdy Home Assistant uruchamia się ponownie
 
-Karta na panelu pokazuje, kiedy Home Assistant będzie znów dostępny. Przy pierwszym ponownym uruchomieniu nie ma jeszcze prognozy. Jeśli ponowne uruchomienie trwa dłużej niż zwykle, znak plus wskazuje dodatkowy czas.
+W Panel Assistant 1.1 karta na panelu pokazuje przewidywany czas, po którym pulpit będzie gotowy do użycia. Jeśli ponowne uruchomienie trwa dłużej niż zwykle, znak plus wskazuje dodatkowy czas.
+
+Być może uda Ci się korzystać z pulpitu, choć w sekcji **Oczekiwanie na** nadal widnieją integracje.
 
 <a id="help-and-feedback"></a>
 

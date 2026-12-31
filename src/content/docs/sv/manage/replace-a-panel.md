@@ -1,16 +1,29 @@
 ---
 title: Byt ut en trasig panel
 description: Ersätt en trasig väggpanel med en ny och behåll dina entitets-ID:n, din historik och de flesta automatiseringar.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 En ny panel kan använda den gamla panelens entitets-ID:n. Då fortsätter dina instrumentpaneler och de flesta automatiseringar att fungera och historiken bevaras.
 
 :::caution
-Gör steg 1 och 2 innan du tar bort den gamla panelen. I Panel Assistant 1.0 tas även säkerhetskopiorna bort när du tar bort panelen.
+Ta inte bort den gamla panelen än. I Panel Assistant 1.0 tas även säkerhetskopiorna bort när du tar bort panelen.
 :::
 
 Är du osäker på om panelen är trasig? Prova först att [få igång en panel som har hängt sig](/sv/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Låt den nya panelen ta över
+
+Från och med Panel Assistant 1.1.0-rc2 kan en ny panel ta över den gamla panelens namn, område, entiteter, historik och automatiseringar.
+
+1. Stäng av den gamla panelen. Om den är fast ansluten till elnätet bryter du strömmen med säkringen innan du byter panel.
+2. Vänta tills den gamla panelen visas som otillgänglig i Home Assistant.
+3. [Lägg till den nya panelen](/sv/install/installing-ha-paneld/) via nätverket. Vid frågan **Ersätter den här panelen en annan panel?** väljer du den gamla panelen och bekräftar.
+4. Öppna **Alla paneler**, **Säkerhetskopior** i sidofältet i Panel Assistant. På panelens kort återställer du en säkerhetskopia från tiden före bytet. I [steg 6](#6-restore-the-settings) står det när du kan hoppa över det här.
+
+Om Home Assistant inte ställer den frågan eller om du installerar via USB följer du i stället de numrerade avsnitten nedan.
 
 <a id="1-write-down-its-details"></a>
 

@@ -1,7 +1,7 @@
 ---
 title: 配置文件格式与兼容性
 description: 概述模式 2 面板配置文件的字段、取值和限制，以及面板应用强制执行的匹配和兼容性规则。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 从[最小社区示例](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml)开始，编辑下列字段。然后在将使用该文件的面板上进行检查：
@@ -161,7 +161,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 | `platform.has_native_navbar`             | 可选                  | 布尔值。会覆盖面板应用自身的检测结果。如需保留自动检测，请省略此字段。                                                                                                                                                                                                                                                                                                                             |
 | `platform.launcher.vendor_home_packages` | 可选；默认为空        | 最多包含 8 个不重复的 Android 包名的列表。列出不属于应用抽屉的厂商主屏幕应用。导航栏的“启动器”按钮会跳过这些应用，没有其他符合条件的应用时会打开面板启动器。                                                                                                                                                                                                                                       |
 | `hardware.led`                           | 必填                  | 映射。                                                                                                                                                                                                                                                                                                                                                                                             |
-| `hardware.led.mechanism`                 | 必填                  | `none`、`autodetect`、`rk3576-ioctl`、`rk3576-ioctl-daemon` 或 `sysfs-daemon`。`platform.app_can_su` 为 `true` 时，不接受只能通过守护进程工作的机制。                                                                                                                                                                                                                                              |
+| `hardware.led.mechanism`                 | 必填                  | `none`、`autodetect`、`rk3576-ioctl`、`rk3576-ioctl-daemon` 或 `sysfs-daemon`。从 1.1.0-rc2 起，还支持 `sysfs`，LED 路径在 `hardware.led.sysfs` 中指定。`platform.app_can_su` 为 `true` 时，不接受只能通过守护进程工作的机制。                                                                                                                                                                     |
 | `hardware.led.transfer`                  | 可选；默认 `identity` | 传递曲线，如 `identity`、`rk3576-four-bit`、`perceptual`、`gamma` 或实测的 `points`。参数见面板应用提供的模式。                                                                                                                                                                                                                                                                                    |
 | `hardware.screen_off`                    | 必填                  | 关屏驱动，如 `brightness-zero`、`su-blpower`、`daemon-blpower`、`keyevent`、`screen-timeout`、`device-admin`、`vendor-rpc` 或 `accessibility-lock`（1.0.9 及更高版本）。`vendor-rpc` 还需要 `platform.launcher.vendor_service`，该映射包含厂商应用的 `activity`（如 `com.example.app/.MainActivity`）和本地 TCP `port`。不同驱动的访问权限和唤醒要求各异，请查阅面板应用提供的模式并在实机上测试。 |
 | `hardware.has_button_backlight`          | 可选；默认 `false`    | 布尔值。`true` 表示通过辅助程序启用按键背光。                                                                                                                                                                                                                                                                                                                                                      |
@@ -261,6 +261,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 | `hardware.led.mechanism: rk3576-ioctl`                            | `led.rk3576-ioctl`          |
 | `hardware.led.mechanism: rk3576-ioctl-daemon`                     | `led.rk3576-ioctl-daemon`   |
 | `hardware.led.mechanism: sysfs-daemon`                            | `led.sysfs-daemon`          |
+| `hardware.led.mechanism: sysfs`（1.1.0-rc2 及更高版本）           | `led.sysfs`                 |
 | `hardware.screen_off: brightness-zero`                            | `screen.brightness-zero`    |
 | `hardware.screen_off: su-blpower`                                 | `screen.su-blpower`         |
 | `hardware.screen_off: daemon-blpower`                             | `screen.daemon-blpower`     |

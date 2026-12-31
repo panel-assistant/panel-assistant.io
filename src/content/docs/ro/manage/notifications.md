@@ -1,7 +1,7 @@
 ---
 title: 'Notificări'
 description: 'Afișează notificările Home Assistant pe panou sub formă de carduri cu imagini, transmisii în direct de la camere, butoane și numărătoare inversă, folosind aceleași opțiuni ca în aplicația Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ai nevoie de Panel Assistant 1.1, de versiunea 1.1 a aplicației pentru panou și de [motorul de randare încorporat](/ro/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Imaginile de la cameră sunt redate fără sunet timp de cel mult două minute, iar ecranul rămâne aprins în acest timp. După aceea sau dacă panoul nu poate reda imaginile, cardul afișează o imagine statică actualizată periodic, marcată cu **Nu este în direct**.
 
+Dacă camera poate reda sunet și panoul are microfon, cardul are și un buton **Vorbește** pentru o conversație cu mâinile libere de până la 10 minute.
+
 <a id="options"></a>
 
 ## Opțiuni
@@ -121,9 +123,10 @@ Cardul afișează textul așa cum a fost scris, fără formatare Markdown. Texte
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Închide sau elimină un mesaj
+<a id="dismiss-a-message"></a>
 
-- **Închide** ascunde cardul și păstrează mesajul în lista **Notificări** din Home Assistant. Un card cu butoane personalizate nu are butonul **Închide**.
-- **Elimină** șterge mesajul de pe toate tablourile de bord. Dacă ai adăugat butoane, declanșează și evenimentul `mobile_app_notification_cleared`.
+## Elimină un mesaj
+
+**Elimină** șterge mesajul de pe toate tablourile de bord. Dacă ai adăugat butoane, declanșează și evenimentul `mobile_app_notification_cleared`.
 
 Este posibil ca panoul să nu fi primit un mesaj din listă cât timp a fost deconectat.

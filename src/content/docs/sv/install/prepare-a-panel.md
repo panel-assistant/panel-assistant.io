@@ -1,7 +1,7 @@
 ---
 title: Förbered panelen
 description: Aktivera felsökning innan du lägger till en panel och kontrollera att panelens WebView kan visa din kontrollpanel.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Läs först [hårdvarusidan](/sv/hardware/) för din panel. Hur du gör beror på modell och firmware.
@@ -39,7 +39,7 @@ På de flesta paneler kan du återkalla godkännandet genom att öppna **Utveckl
 
 Systemets WebView visar din kontrollpanel. Med en gammal WebView kan kontrollpanelen bli tom eller bara visas delvis. Konfigurationsguiden varnar om WebView är för gammal.
 
-Både installationsprogrammet för nätverket och det för USB kan begära en verifierad, kompatibel uppdatering på paneler som stöds. Om uppdateringen inte slutförs kan du ändå slutföra konfigureringen, men det kan hända att kontrollpanelen inte visas. För att försöka igen öppnar du reparationen för panelens uppdatering under **Inställningar**, **System**, **Reparationer** i Home Assistant och väljer **Försök igen**.
+Både installationsprogrammet för nätverket och det för USB kan begära en verifierad, kompatibel uppdatering på paneler som stöds. Om uppdateringen inte slutförs kan du ändå slutföra guiden på panelen. Home Assistant väntar då tills panelen kan visa din kontrollpanel. För att försöka igen öppnar du reparationen för panelens uppdatering under **Inställningar**, **System**, **Reparationer** i Home Assistant och väljer **Försök igen**.
 
 Om uppdateringen inte går att installera följer du anvisningarna i [Uppdatera systemets WebView](/sv/hardware/guides/update-the-webview/).
 

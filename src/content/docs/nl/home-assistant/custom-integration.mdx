@@ -1,7 +1,7 @@
 ---
 title: De integratie installeren
 description: Installeer Panel Assistant via de ingebouwde Marketplace op Home Assistant 2026.11 of nieuwer, of via HACS op ondersteunde oudere versies.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -71,15 +71,32 @@ Wil je logregels vastleggen van alle panelen, ook van panelen die je later toevo
 
 <a id="reload-the-dashboard"></a>
 
-## Het dashboard opnieuw laden
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Het dashboard opnieuw laden of de app opnieuw starten
 
 Kies op de apparaatpagina van het paneel in Home Assistant **Dashboard opnieuw laden** om het ingebouwde dashboard te vernieuwen.
+
+Blijft de pagina hangen in Panel Assistant 1.1, probeer dan **Dashboard-app opnieuw starten**. Deze knop is niet beschikbaar tijdens app-updates en werkt alleen onder de volgende voorwaarden:
+
+- Android 10 tot en met 14.
+- Het ingebouwde dashboard is geconfigureerd en ingesteld als standaardapp voor het startscherm.
+- De app heeft toestemming om over andere apps heen te worden weergegeven.
+- Er is geen beveiligde schermvergrendeling ingesteld.
+
+De knop is standaard uitgeschakeld:
+
+1. Selecteer op de apparaatpagina de regel met het aantal uitgeschakelde entiteiten en vervolgens **Dashboard-app opnieuw starten**.
+2. Schakel de knop in via de instellingen ervan.
+3. Druk op de knop om de opgeslagen dashboardweergave opnieuw te openen. Android blijft actief en je instellingen blijven behouden.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Als Home Assistant opnieuw opstart
 
-Een kaart op het paneel geeft aan wanneer Home Assistant naar verwachting weer beschikbaar is. Bij de eerste herstart is er nog geen schatting. Duurt een herstart langer dan normaal, dan zie je de extra tijd met een plusteken ervoor.
+In Panel Assistant 1.1 geeft een kaart op het paneel aan wanneer het dashboard naar verwachting weer bruikbaar is. Duurt een herstart langer dan normaal, dan zie je de extra tijd met een plusteken ervoor.
+
+Mogelijk kun je het dashboard al gebruiken terwijl er nog integraties onder **Wachten op** staan.
 
 <a id="help-and-feedback"></a>
 

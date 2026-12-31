@@ -1,16 +1,29 @@
 ---
 title: Substituir um painel avariado
 description: Substitua um painel de parede que deixou de funcionar e mantenha os IDs das entidades, o histórico e a maioria das automatizações.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 O novo painel pode usar os IDs das entidades do antigo. Assim, os painéis de controlo e a maioria das automatizações continuam a funcionar e mantém o histórico.
 
 :::caution
-Conclua os passos 1 e 2 antes de eliminar o painel antigo. No Panel Assistant 1.0, ao eliminar o painel, elimina também as respetivas cópias de segurança.
+Ainda não elimine o painel antigo. No Panel Assistant 1.0, ao eliminar o painel, elimina também as respetivas cópias de segurança.
 :::
 
 Não tem a certeza de que o painel deixou de funcionar? Experimente primeiro [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Substituir o painel antigo pelo novo
+
+A partir do Panel Assistant 1.1.0-rc2, um novo painel pode herdar o nome, a área, as entidades, o histórico e as automatizações do painel antigo.
+
+1. Desligue o painel antigo. Se estiver ligado diretamente à rede elétrica, desligue o disjuntor antes de trocar os painéis.
+2. Aguarde até que o painel antigo apareça como indisponível no Home Assistant.
+3. [Adicione o novo painel](/pt-pt/install/installing-ha-paneld/) pela rede. Em **Este painel vai substituir outro?**, escolha o painel antigo e confirme.
+4. Na barra lateral do Panel Assistant, abra **Todos os painéis**, **Cópias de segurança**. No cartão do painel, restaure uma cópia de segurança anterior à troca. O [passo 6](#6-restore-the-settings) indica quando pode ignorar este passo.
+
+Se o Home Assistant não fizer essa pergunta ou se fizer a instalação por USB, siga as secções numeradas abaixo.
 
 <a id="1-write-down-its-details"></a>
 

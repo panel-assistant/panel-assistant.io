@@ -1,7 +1,7 @@
 ---
 title: Panel hozzáadása
 description: Panel hozzáadása a Home Assistantból a hálózaton vagy USB-kábelen keresztül.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Meghibásodott panelt cserélsz? Először olvasd el a [Meghibásodott panel cseréje](/hu/manage/replace-a-panel/) című útmutatót.
@@ -74,7 +74,7 @@ A beállítás visszavonása előtt olvasd el a [Tudnivalók a ha-paneld eltávo
 
 Ezután a Home Assistantban nyisd meg a panel **Konfigurálás** menüjét, és válaszd az **Eltávolítás erről a panelről** lehetőséget. A Panel Assistant megpróbálja visszaállítani a kezdőképernyőt, a kijelző- és szövegméretet, valamint azokat a gyártói beállításokat, amelyeket módosított.
 
-Az eltávolítás nem kapcsolja ki a hálózati hibakeresést, és a frissített böngészőmotor is megmarad.
+Az eltávolítás nem kapcsolja ki a hálózati hibakeresést. Az 1.1.0-rc2 verziótól az eltávolítás a panelalkalmazás 1.1.0-rc2 vagy újabb verziójával telepített böngészőmotor-frissítést is visszavonja. Minden más böngészőmotor-frissítés megmarad.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Az eltávolítás nem kapcsolja ki a hálózati hibakeresést, és a frissített
 
 - **A jelenlétüket hirdető eszközök.** A Panel Assistant minden hálózati hibakeresést hirdető Android-eszközt felajánl panelként. Ugyanez vonatkozik minden olyan Shelly Wall Display eszközre is, amely hirdeti a jelenlétét.
 - **Más alkalmazások által ismert panelek.** A Panel hozzáadása megnyitásakor a Panel Assistant megkeresi azokat a paneleket, amelyeket a Fully Kiosk, a Shelly, az ESPHome vagy a Companion alkalmazás már ismer. Ilyenkor röviden ellenőrzi a hálózati hibakeresés és az alkalmazás portjait.
-- **Háttérbeli ellenőrzés.** Az 1.1-es verziótól ez az ellenőrzés a Home Assistant indulása után is lefuthat egyszer. Csak akkor fut le, ha bekapcsolod. A megtalált panelek a Felfedezve szakaszban jelennek meg.
-  - A bekapcsolásához az oldalsávon nyisd meg az **Összes panel** → **Beállítások** menüpontot. A _Más alkalmazások által ismert panelek_ alatt kapcsold be a _Keresés a Home Assistant indulása után_ lehetőséget.
+- **Háttérbeli ellenőrzés.** Az 1.1-es verziótól ez az ellenőrzés a Home Assistant indulása után is lefut, legkorábban 15 perc elteltével, kivéve, ha a Home Assistant továbbra is foglalt. A megtalált panelek a Felfedezve szakaszban jelennek meg.
+  - A kikapcsolásához az oldalsávon nyisd meg az **Összes panel**, majd a **Beállítások** menüpontot. A _Más alkalmazások által ismert panelek_ alatt kapcsold ki a _Keresés a Home Assistant indulása után_ lehetőséget.
 - **Internetes kapcsolatok.**
   - Az USB-telepítő oldala az install.panel-assistant.io címről töltődik be.
   - A Home Assistant hatóránként ellenőrzi a panel-assistant.io oldalon, hogy van-e új kiadás a panel alkalmazásából. Ha ez nem sikerül, a GitHubon ellenőrzi.

@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Sin probar:** aún no se ha ejecutado Panel Assistant en ningún Portal Go. Los enlaces siguientes llevan a las instrucciones para el [Portal de 10 pulgadas (2.ª gen.)](/es/hardware/panels/meta/portal-10-gen2/), el modelo que hemos probado. La mayoría deberían servir también para este modelo, ya que ambos usan el mismo software de Meta en Android 10.
 
 Hay dos cosas que podrían ser distintas en el Portal Go:
 
-- **Es posible que se rechacen las actualizaciones de la app.** Panel Assistant aún no desactiva la comprobación de apps de Meta, el salvapantallas ni la barra para deslizar hacia arriba en los dispositivos con el nombre en clave `terry`. Las investigaciones de la comunidad atribuyen ese nombre en clave a este modelo.
+- **En versiones anteriores a 1.1.0-rc2, es posible que se rechacen las actualizaciones de la app.** Esas versiones no desactivan la comprobación de apps de Meta, el salvapantallas ni la barra para deslizar hacia arriba en los dispositivos con el nombre en clave `terry`. Las investigaciones de la comunidad atribuyen ese nombre en clave a este modelo.
 - **Es posible que el restablecimiento de fábrica no funcione.** El primer paso es desconectar la alimentación y este modelo tiene batería. El restablecimiento borra todo y, para volver a configurar el dispositivo, hay que iniciar sesión en Meta.
 
 <a id="setup"></a>

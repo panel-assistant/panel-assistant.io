@@ -1,7 +1,7 @@
 ---
 title: Klargør panelet
 description: Slå fejlretning til, før du tilføjer et panel, og kontrollér, at panelets WebView kan vise dit betjeningspanel.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se først [hardwaresiden](/da/hardware/) for dit panel. Fremgangsmåden afhænger af model og firmware.
@@ -39,7 +39,7 @@ På de fleste paneler kan du tilbagekalde godkendelsen ved at åbne **Udviklerin
 
 Systemets WebView viser dit betjeningspanel. Med en gammel WebView kan betjeningspanelet være tomt eller kun vises delvist. Opsætningsguiden advarer dig, hvis systemets WebView er for gammel.
 
-Installationsprogrammerne til både netværk og USB kan anmode om en verificeret, kompatibel opdatering på understøttede paneler. Hvis opdateringen ikke fuldføres, kan du stadig gøre opsætningen færdig, men betjeningspanelet vises muligvis ikke. Hvis du vil prøve igen, skal du åbne reparationen for panelets opdatering under **Indstillinger**, **System**, **Reparationer** i Home Assistant og vælge **Prøv igen**.
+Installationsprogrammerne til både netværk og USB kan anmode om en verificeret, kompatibel opdatering på understøttede paneler. Hvis opdateringen ikke fuldføres, kan du gøre panelets guide færdig. Home Assistant venter derefter, indtil panelet kan vise dit betjeningspanel. Hvis du vil prøve igen, skal du åbne reparationen for panelets opdatering under **Indstillinger**, **System**, **Reparationer** i Home Assistant og vælge **Prøv igen**.
 
 Hvis opdateringen ikke kan installeres, skal du følge vejledningen [Opdatér systemets WebView](/da/hardware/guides/update-the-webview/).
 

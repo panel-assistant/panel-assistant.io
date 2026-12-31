@@ -1,16 +1,29 @@
 ---
 title: 更換故障的面板
 description: 用新的壁掛面板替換故障的面板，保留實體 ID、歷史記錄和大部分自動化。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 新面板可以沿用舊面板的實體 ID。這樣就能繼續使用原有的儀表板和大部分自動化，也能保留歷史記錄。
 
 :::caution
-刪除舊面板前，請先完成步驟 1 和 2。在 Panel Assistant 1.0 中，刪除面板也會一併刪除其備份。
+請先別刪除舊面板。在 Panel Assistant 1.0 中，刪除面板也會一併刪除其備份。
 :::
 
 不確定面板是否真的壞了？請先試試[救回卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
+
+<a id="let-the-new-panel-take-over"></a>
+
+## 讓新面板接替舊面板
+
+從 Panel Assistant 1.1.0-rc2 起，新面板可以沿用舊面板的名稱、區域、實體、歷史記錄和自動化。
+
+1. 關閉舊面板的電源。如果面板直接接上市電，請先關閉斷路器，再更換面板。
+2. 等到舊面板在 Home Assistant 中顯示為無法使用。
+3. 透過網路[新增新面板](/zh-hant/install/installing-ha-paneld/)。看到 **此面板要取代另一部面板嗎？** 時，請選擇舊面板並確認。
+4. 在 Panel Assistant 側邊欄依序開啟**所有面板**、**備份**。在面板卡片上還原更換前的備份。[步驟 6](#6-restore-the-settings) 說明了何時可以略過這一步。
+
+如果 Home Assistant 沒有詢問上述問題，或你是透過 USB 安裝，請改為依照下方各節的編號順序操作。
 
 <a id="1-write-down-its-details"></a>
 

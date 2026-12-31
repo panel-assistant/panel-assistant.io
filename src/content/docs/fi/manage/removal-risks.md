@@ -1,7 +1,7 @@
 ---
 title: Ennen ha-paneldin poistamista
 description: Mitä tapahtuu, kun poistat ha-paneldin, millä paneeleilla ja laiteohjelmistoversioilla pääsy Androidin asetuksiin voi estyä ja mitä kannattaa tarkistaa ensin.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Onko paneeli lakannut toimimasta? Tähän poistotapaan tarvitaan toimiva paneeli. Katso [Rikkoutuneen paneelin vaihtaminen](/fi/manage/replace-a-panel/) ennen kuin poistat paneelin tietueen.
@@ -38,7 +38,7 @@ Jos olet jo poistanut tietueen, lisää paneeli uudelleen Home Assistantiin ja k
 
 Valitse Home Assistantissa paneelin laitesivulla **Vieraile**, avaa **Kojelauta** ja etsi kohta _Laiteohjelmisto_. Käytä Sonoffissa tämän kohdan numeroa, esimerkiksi 4.0.12, älä kohdan _Tuoteversio_ numeroa.
 
-Shelly Wall Display -paneelissa _Laiteohjelmisto_ ei ole Shellyn versionumero. Avaa X2i:ssä Shellyn omassa asetussovelluksessa **Asetukset → Yleiset → Tietoja laitteesta** ja katso kohta **Laiteohjelmiston versio**.
+Shelly Wall Display -paneelissa _Laiteohjelmisto_ näyttää Shellyn versionumeron paneelisovelluksen versiosta 1.1.0-rc2 lähtien. Vanhemmissa versioissa se ei näytä Shellyn versionumeroa. Avaa X2i:ssä Shellyn omassa Asetukset-sovelluksessa **Asetukset → Yleiset → Tietoja laitteesta** ja katso kohta **Laiteohjelmiston versio**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Jos et pääse näin Androidin asetuksiin, älä poista ha-paneldin asennusta k�
 3. Panel Assistant yrittää palauttaa valmistajan asetukset ja näyttöasetukset, joita se muutti asennuksen yhteydessä. Jos asetuksia ei saada palautettua, Panel Assistant voi silti poistaa ha-paneldin.
 4. Panel Assistant tarkistaa aloitusnäytön uudelleen ja poistaa sitten ha-paneldin asennuksen.
 
-Selainmoottorin mahdolliset päivitykset jäävät paneeliin. Paneelin oma laiteohjelmisto voi myöhemmin poistaa verkkovirheenkorjauksen käytöstä, myös uudelleenkäynnistyksen jälkeen.
+Versiosta 1.1.0-rc2 lähtien poisto kumoaa myös selainmoottorin päivityksen, jos se asennettiin paneelisovelluksen versiolla 1.1.0-rc2 tai uudemmalla. Muut päivitykset jäävät paneeliin. Paneelin oma laiteohjelmisto voi myöhemmin poistaa verkkovirheenkorjauksen käytöstä, myös uudelleenkäynnistyksen jälkeen.
 
 Jos poisto keskeytyy, noudata virheilmoituksen ohjeita ennen uutta yritystä.
 

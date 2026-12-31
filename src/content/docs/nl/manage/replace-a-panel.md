@@ -1,16 +1,29 @@
 ---
 title: Een defect paneel vervangen
 description: Vervang een defect wandpaneel en behoud je entiteits-ID's, geschiedenis en de meeste automatiseringen.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Een nieuw paneel kan de entiteits-ID's van het oude paneel gebruiken. Zo blijven je dashboards en de meeste automatiseringen werken en loopt je geschiedenis door.
 
 :::caution
-Voer stap 1 en 2 uit voordat je het oude paneel verwijdert. In Panel Assistant 1.0 verwijder je daarmee ook de back-ups van het paneel.
+Verwijder het oude paneel nog niet. In Panel Assistant 1.0 verwijder je daarmee ook de back-ups van het paneel.
 :::
 
 Weet je niet zeker of het paneel defect is? Probeer dan eerst [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Laat het nieuwe paneel het oude vervangen
+
+Vanaf Panel Assistant 1.1.0-rc2 kan een nieuw paneel de naam, ruimte, entiteiten, geschiedenis en automatiseringen van het oude paneel overnemen.
+
+1. Zet het oude paneel uit. Is het rechtstreeks op het lichtnet aangesloten, schakel dan de groep uit voordat je de panelen verwisselt.
+2. Wacht tot het oude paneel in Home Assistant als niet beschikbaar wordt weergegeven.
+3. [Voeg het nieuwe paneel toe](/nl/install/installing-ha-paneld/) via het netwerk. Kies bij **Vervangt dit paneel een ander paneel?** het oude paneel en bevestig je keuze.
+4. Open in de zijbalk van Panel Assistant **Alle panelen**, **Back-ups**. Zet op de kaart van het paneel een back-up van vóór de vervanging terug. In [stap 6](#6-restore-the-settings) lees je wanneer je dit kunt overslaan.
+
+Stelt Home Assistant die vraag niet of installeer je via USB, volg dan de genummerde stappen hieronder.
 
 <a id="1-write-down-its-details"></a>
 

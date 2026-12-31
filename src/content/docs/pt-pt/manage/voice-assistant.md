@@ -1,7 +1,7 @@
 ---
 title: Assistente de voz
 description: Ative o assistente de voz do painel para usar o Assist do Home Assistant, escolha palavras de ativação e fluxos e resolva problemas comuns.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Um painel com microfone pode receber comandos de voz para o [Assist](https://www.home-assistant.io/voice_control/) do Home Assistant e dar as respostas em voz alta.
@@ -39,6 +39,8 @@ O próprio painel deteta as palavras de ativação. Enquanto o assistente de voz
 
 Após a ativação, o painel envia áudio até terminar o comando. Se a opção [**Guardar clipes de ativação**](#wake-clips) estiver ativa, envia também os 3 segundos anteriores à ativação.
 
+A partir da versão 1.1.0-rc2, a opção **Voz de nova geração** no Home Assistant Labs também faz com que o painel envie esses 3 segundos. Nesse caso, diga a palavra de ativação e o comando sem fazer uma pausa, pois o painel não emite nenhum som de ativação.
+
 As perguntas de seguimento, as conversas iniciadas por uma automatização e o botão Assist do painel de controlo não precisam de uma palavra de ativação. A gravação no painel de controlo e o áudio ambiente da câmara também podem usar o microfone.
 
 <a id="during-a-conversation"></a>
@@ -49,7 +51,9 @@ Quando ouve uma palavra de ativação, o painel emite um breve sinal sonoro e mo
 
 No Panel Assistant 1.1, o volume dos leitores multimédia que estejam a reproduzir na área do painel é reduzido ou silenciado e depois reposto. Para impedir que isto aconteça, abra o passo **Voz** nas opções do painel no Home Assistant. Desative **Baixar o volume de outros leitores nesta área enquanto o painel escuta**.
 
-Se dois dispositivos comunicarem a mesma palavra de ativação com uma diferença de até dois segundos, o Assist ignora a segunda comunicação, mesmo que os dispositivos estejam em áreas diferentes. Para escolher qual responde, atribua-lhes palavras de ativação diferentes. Se partilharem a lista de **Todos os painéis**, desative **Assistente de voz** no que não deve responder.
+Se dois dispositivos comunicarem a mesma palavra de ativação com uma diferença de até dois segundos, apenas um responde, mesmo que estejam em áreas diferentes. Entre painéis da mesma área com a versão 1.1.0-rc2 da aplicação do painel, responde o que melhor ouviu a palavra de ativação.
+
+Para escolher qual responde, atribua-lhes palavras de ativação diferentes. Se partilharem a lista de **Todos os painéis**, desative **Assistente de voz** no que não deve responder.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Estas ações exigem que **Assistente de voz** esteja ativo:
 - **`assist_satellite.start_conversation`** lê uma pergunta ou indicação em voz alta e depois fica à escuta da resposta. O agente de conversação tem de suportar esta ação e o agente integrado do Home Assistant não a suporta.
 
 Sem microfone ou sem o assistente de voz, use a [síntese de voz](/pt-pt/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+A partir da versão 1.1.0-rc2, o cartão **Panel Assistant Transmissão** permite fazer transmissões para os seus painéis ou ligar-lhes. Para tal, num telemóvel ou computador, tem de abrir o Home Assistant por HTTPS, mesmo em casa. O painel de controlo do próprio painel não requer HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Expanda as definições avançadas do cartão **Voz** para ver estas opções:
 
 - **Sensibilidade de ativação:** Baixa, Normal ou Alta. Com a sensibilidade Alta, o painel ativa-se mais facilmente, mas também mais vezes por engano.
 - **Ganho do microfone (dB):** aumente-o se o painel se ativar mas entender mal os comandos dados do outro lado da divisão.
-- **Fonte de áudio:** mantenha `voice_recognition`, salvo indicação em contrário.
+- **Fonte de áudio:** mantenha **Reconhecimento de voz**, salvo indicação em contrário.
 
 O Panel Assistant 1.1 e a aplicação do painel 1.1 acrescentam estas opções ao cartão Voz:
 
 - **Silenciar microfone:** interrompe toda a escuta no painel, incluindo a palavra de ativação, o Assist, o áudio ambiente da câmara e as páginas do painel de controlo. A opção também está disponível como interruptor no dispositivo do painel no Home Assistant.
 - **Sensor de ruído na divisão** (desativado por predefinição): disponibiliza o sensor Nível de ruído na divisão, que indica em quantos decibéis o ruído ultrapassa o nível de silêncio do próprio painel. Não é gravado nem enviado qualquer som. O sensor usa o microfone mesmo com o assistente de voz desligado.
-- **Volume adaptativo da voz** (desativado por predefinição): reproduz as respostas e os anúncios a um volume mais baixo numa divisão silenciosa. Requer que o sensor de ruído na divisão esteja ativo. **Volume adaptativo numa divisão silenciosa (%)** define esse volume, que por predefinição é de 40% do volume do painel.
+- **Volume adaptativo da voz** (desativado por predefinição): reproduz as respostas e os anúncios a um volume mais baixo numa divisão silenciosa. Requer que o sensor de ruído na divisão esteja ativo. **Volume adaptativo em silêncio (%)** define esse volume, que por predefinição é de 70% do volume do painel.
 
 <a id="wake-clips"></a>
 

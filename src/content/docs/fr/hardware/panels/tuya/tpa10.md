@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Vérifiez la version du micrologiciel du panneau avant de commencer. Ces étapes ont été testées sur un appareil Android 11 [rooté](/fr/hardware/guides/root-access/) sous `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Vérifiez la version du micrologiciel du panneau avant de commencer. Ces étapes
 2. [Remplacez le WebView](#webview-update-this-first), le moteur du navigateur qui affiche votre tableau de bord. Celui d’origine est trop ancien pour un tableau de bord Home Assistant actuel.
 3. [Installez l’application du panneau](/fr/install/installing-ha-paneld/).
 
-Sur le firmware `3.6.023`, la WebView est assez récente et l’accès root est inutile, mais le panneau refuse l’installation d’applications via ADB. [Installez plutôt l’application depuis l’application Fichiers du panneau](#install-on-firmware-36023).
+Sur le firmware `3.6.023`, la WebView est assez récente et l’accès root est inutile, mais le panneau refuse l’installation d’applications via ADB. À partir de la version 1.1.0-rc2, Panel Assistant [effectue l’installation via l’application Fichiers du panneau](#install-on-firmware-36023) et vous indique où appuyer.
 
 Pour toute autre version, lisez d’abord [Firmware et accès root](#firmware-and-root-access). L’accès root peut être absent, alors que les étapes de mise à jour de la WebView l’exigent.
 
@@ -222,7 +222,9 @@ Un fournisseur indique que les TPA10-M2E et TPA10-M2U sont [compatibles avec les
 
 Ce firmware refuse toute installation d’application via ADB avec l’erreur `SHELL Not Allowed`. L’application Fichiers du panneau permet toutefois d’en installer sans accès root. spsneo a découvert cette méthode et Jonnyboyraver l’a utilisée pour installer Panel Assistant 1.0.11, chacun sur son propre TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Nous ne l’avons pas testée nous-mêmes.
 
-Il vous faut un ordinateur équipé d’[`adb`](/fr/hardware/tools/) et un câble USB. Le [guide de spsneo](https://diy.spsneo.com/tpa10-home-assistant/) explique comment activer ADB sur ce firmware et indique le mot de passe.
+Le [guide de spsneo](https://diy.spsneo.com/tpa10-home-assistant/) explique comment activer ADB sur ce firmware et indique le mot de passe. À partir de la version 1.1.0-rc2, une fois ADB activé, [procédez à l’installation comme d’habitude](/fr/install/installing-ha-paneld/) et suivez les instructions du message concernant l’application Fichiers.
+
+Avec une version antérieure ou si Panel Assistant ne parvient pas à ouvrir l’application Fichiers, procédez à l’installation manuellement. Il vous faut un ordinateur équipé d’[`adb`](/fr/hardware/tools/) et un câble USB.
 
 1. Téléchargez le fichier `.apk` de l’application du panneau depuis la [dernière version](https://github.com/panel-assistant/android/releases/latest) et renommez-le `panel-assistant.apk`.
 2. Réveillez le panneau, copiez-y le fichier, autorisez l’application Fichiers à installer des applications, puis ouvrez-la :

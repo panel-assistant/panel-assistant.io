@@ -1,7 +1,7 @@
 ---
 title: Instalar por USB
 description: Instala la aplicación del panel desde el navegador con un cable USB antes de colocar el panel en la pared.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Instala la aplicación del panel desde el navegador con un cable USB. No necesitas activar la depuración por red (ADB) en el panel.
@@ -32,6 +32,7 @@ En un Sonoff NSPanel Pro 120P, el uso del USB puede borrar las aplicaciones y lo
 6. Pulsa **Buscar mi panel** y selecciona el panel en la lista.
 7. Si el panel pide permiso para la depuración USB, marca **Permitir siempre desde este ordenador** y aprueba la solicitud.
 8. Confirma la instalación cuando se te solicite.
+9. Si el panel no está conectado a una red Wi-Fi, elige tu red en el instalador. Si el instalador abre los ajustes de Wi-Fi del panel, conéctate desde allí. Puedes omitir este paso y conectarte más tarde, pero necesitas la conexión para completar la configuración.
 
 Cuando el ordenador y el panel están en la misma red, el instalador abre automáticamente el asistente de configuración del panel. Si el instalador se detiene o indica que el panel tiene una sesión iniciada en otro Home Assistant, sigue sus instrucciones. Si te lo pide, termina la configuración en la pantalla del panel.
 
@@ -48,7 +49,7 @@ Cuando el ordenador y el panel están en la misma red, el instalador abre autom�
 
 ## Después
 
-Si el panel no está en tu red, abre **Ajustes de red** en su pantalla o la aplicación Ajustes del propio panel. Conéctalo a tu red desde allí.
+Si omitiste la conexión Wi-Fi, abre **Ajustes de red** en la pantalla del panel o la aplicación Ajustes del propio panel. Conéctalo a tu red desde allí.
 
 Si el panel no aparece en Home Assistant al terminar la configuración, vuelve a elegir **Añadir integración** y **Panel Assistant**. Después elige **Añadir un panel de tu red** e introduce la [dirección del panel](/es/install/installing-ha-paneld/#over-the-network).
 

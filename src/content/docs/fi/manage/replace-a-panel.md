@@ -1,16 +1,29 @@
 ---
 title: Vaihda rikkoutunut paneeli
 description: Vaihda rikkoutunut seinäpaneeli uuteen ja säilytä entiteettitunnukset, historia ja useimmat automaatiot.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Uusi paneeli voi käyttää vanhan paneelin entiteettitunnuksia. Näin koontinäytöt ja useimmat automaatiot toimivat edelleen ja historia säilyy.
 
 :::caution
-Tee vaiheet 1 ja 2 ennen kuin poistat vanhan paneelin. Panel Assistantin versiossa 1.0 paneelin poistaminen poistaa myös sen varmuuskopiot.
+Älä poista vanhaa paneelia vielä. Panel Assistantin versiossa 1.0 paneelin poistaminen poistaa myös sen varmuuskopiot.
 :::
 
 Etkö ole varma, onko paneeli rikki? Kokeile ensin ohjetta [Jumiutuneen paneelin pelastaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Korvaa vanha paneeli uudella
+
+Panel Assistantin versiosta 1.1.0-rc2 lähtien uusi paneeli voi periä vanhan paneelin nimen, alueen, entiteetit, historian ja automaatiot.
+
+1. Sammuta vanha paneeli. Jos se on kytketty kiinteästi sähköverkkoon, katkaise virta johdonsuojakatkaisijasta ennen paneelien vaihtamista.
+2. Odota, kunnes vanha paneeli näkyy Home Assistantissa tilassa Ei käytettävissä.
+3. [Lisää uusi paneeli](/fi/install/installing-ha-paneld/) verkon kautta. Valitse kysymyksen **Korvaako tämä paneeli toisen paneelin?** kohdalla vanha paneeli ja vahvista valinta.
+4. Avaa Panel Assistantin sivupalkista **Kaikki paneelit** ja sitten **Varmuuskopiot**. Palauta paneelin kortista ennen vaihtoa tehty varmuuskopio. [Vaiheessa 6](#6-restore-the-settings) kerrotaan, milloin tämä vaihe jätetään väliin.
+
+Jos Home Assistant ei esitä tätä kysymystä tai asennat USB:n kautta, noudata sen sijaan alla olevien numeroitujen osioiden ohjeita.
 
 <a id="1-write-down-its-details"></a>
 

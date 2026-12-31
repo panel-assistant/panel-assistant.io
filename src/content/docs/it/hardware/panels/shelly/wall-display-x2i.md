@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Mantieni il firmware alla versione 2.8.5 o precedente]
@@ -31,7 +31,7 @@ Consulta l’[avviso sul firmware](/it/hardware/panels/shelly/#current-firmware-
 1. [Sblocca la modalità sviluppatore](#unlocking-developer-mode) e attiva il debug USB. Se lavori su una scrivania, il cavo USB del passaggio 2 può alimentare il pannello, quindi non serve collegarlo alla rete elettrica.
 2. Collega il pannello al computer con un cavo **da USB-A a USB-C** che trasmetta dati. Un cavo da USB-C a USB-C non funziona.
 3. Avvia il [programma di installazione via USB](/it/install/install-over-usb/) da Home Assistant. Se il pannello ti chiede di accettare una chiave del computer, accettala.
-4. Collegati al Wi-Fi dall’app Impostazioni del pannello oppure, dopo l’installazione, da **Impostazioni di rete** sullo schermo del pannello.
+4. Collegati al Wi-Fi quando il programma di installazione apre le impostazioni Wi-Fi sul pannello. Se non le apre o se salti questo passaggio, usa **Impostazioni di rete** sul pannello in un secondo momento.
 5. Se il pannello ti chiede di scegliere un’app Home, segui le istruzioni sullo schermo.
 6. Esegui i movimenti della mano richiesti durante la configurazione. Servono a insegnare al pannello a rilevare la presenza di qualcuno nelle vicinanze.
 
@@ -69,7 +69,7 @@ Da Panel Assistant 1.0, l’app del pannello può spegnere completamente la retr
 - **Avvicinamento:** agita la mano o avvicinati al pannello. Questa funzione richiede i movimenti della mano eseguiti durante la configurazione.
 - **Home Assistant:** accendi lo schermo manualmente o con un’automazione.
 
-La protezione tramite password di Shelly può impedire all’app del pannello di spegnere lo schermo.
+Dalla versione 1.1.0-rc2, se la protezione tramite password di Shelly è attiva, il pannello usa invece il timeout dello schermo o il blocco schermo di Android. Se nessuno dei due funziona, può solo ridurre la luminosità dello schermo.
 
 Con una password Shelly impostata, un tocco simulato non ha riattivato il nostro pannello. Non abbiamo provato un tocco reale. Dopo la rimozione della password, Home Assistant ha riacceso lo schermo.
 
@@ -81,6 +81,7 @@ Dalla versione 1.0.1 dell’app del pannello, Panel Assistant può commutare i r
 
 - **I relè non funzionano quando il pannello è alimentato via USB.** Richiedono il collegamento alla rete elettrica tramite la base di alimentazione.
 - Un aggiornamento del firmware Shelly può bloccare il controllo dei relè.
+- Dalla versione 1.1.0-rc2, un pulsante collegato al morsetto SW attiva o disattiva il relè 1 anche senza Home Assistant. Con il firmware Shelly 2.8.6 o successivo, funziona solo quando lo schermo è acceso. Non è possibile disattivare questa funzione.
 
 <a id="what-this-panel-does-not-have"></a>
 

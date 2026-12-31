@@ -1,7 +1,7 @@
 ---
 title: Felsökning
 description: Vanliga problem med väggpaneler och var du börjar felsöka.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Om inget av avsnitten nedan stämmer med ditt problem öppnar du panelens egen rapport:
@@ -18,6 +18,7 @@ Om Home Assistant inte kan nå panelen kontrollerar du panelens strömförsörjn
 
 1. Kontrollera systemets WebView, som visar kontrollpanelen. En föråldrad WebView är den vanligaste orsaken. I [Uppdatera systemets WebView](/sv/hardware/guides/update-the-webview/) ser du hur WebView uppdateras på din panel.
 2. Tryck på **Läs in kontrollpanelen igen** på panelens enhetssida.
+3. I Panel Assistant 1.1 [aktiverar du och trycker på **Starta om kontrollpanelsappen**](/sv/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) om den inbyggda kontrollpanelen har hängt sig och inte kommer igång igen. Knappen finns bara på paneler som stöds.
 
 Om WebView är uppdaterad, se [start och återställning](/sv/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant kan meddela att panelen redan har en annan byggversion. Öppna i 
 
 ### Installationen kan ha ändrat panelen
 
-I meddelandet står det att installationen kan ha ändrat panelen, att den inte slutfördes eller att den inte kunde bekräftas eller verifieras. Det kan också stå att installationsprogrammet ”stannade med ett okänt resultat” eller att Home Assistant inte kan fastställa att det är säkert att fortsätta.
+I meddelandet står det att installationen avbröts innan den var klar, att den kanske inte slutfördes eller att det inte gick att bekräfta att den slutfördes. I äldre versioner står det att installationsprogrammet ”stannade med ett okänt resultat” eller att det inte kan fastställa att det är säkert att fortsätta.
 
 Vänta med att försöka installera automatiskt igen. Välj **Försök igen** i en reparation först när du har kontrollerat panelen och [supportrapporten](/sv/home-assistant/support-report/). Titta på panelen:
 

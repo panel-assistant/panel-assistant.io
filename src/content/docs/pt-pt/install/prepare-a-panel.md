@@ -1,7 +1,7 @@
 ---
 title: Preparar o painel
 description: Ative a depuração antes de adicionar um painel e verifique se o WebView consegue apresentar o painel de controlo.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Consulte primeiro a [página de hardware](/pt-pt/hardware/) do seu painel. O procedimento depende do modelo e do firmware.
@@ -39,7 +39,7 @@ Para a revogar na maioria dos painéis, abra **Opções de programador** e selec
 
 O WebView do sistema apresenta o painel de controlo. Com um WebView antigo, o painel de controlo pode ficar em branco ou aparecer incompleto. O assistente de configuração avisa se o WebView for demasiado antigo.
 
-Nos painéis suportados, tanto o instalador pela rede como o instalador por USB podem pedir uma atualização verificada e compatível. Se a atualização não terminar, pode concluir a configuração, mas o painel de controlo pode não aparecer. Para tentar novamente, no Home Assistant, aceda a **Definições**, **Sistema**, **Reparações**, abra a reparação relativa à atualização do painel e selecione **Tentar novamente**.
+Nos painéis suportados, tanto o instalador pela rede como o instalador por USB podem pedir uma atualização verificada e compatível. Se a atualização não terminar, pode concluir o assistente de configuração do painel. O Home Assistant aguarda então até que o painel consiga apresentar o seu painel de controlo. Para tentar novamente, no Home Assistant, aceda a **Definições**, **Sistema**, **Reparações**, abra a reparação relativa à atualização do painel e selecione **Tentar novamente**.
 
 Se não for possível instalar a atualização, siga o guia [Atualizar o WebView do sistema](/pt-pt/hardware/guides/update-the-webview/).
 

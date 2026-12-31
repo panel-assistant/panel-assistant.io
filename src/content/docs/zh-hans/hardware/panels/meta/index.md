@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: 概览
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 如果您打算购买，请认准 **Portal 10 英寸（第二代）**，型号为 **WD50JM**。这是我们唯一测试过的 Portal 型号。您必须让 Meta 账户保持登录状态。请先阅读[购买前须知](/zh-hans/hardware/panels/meta/portal-10-gen2/#before-you-buy)，因为默认情况下，设备重启后，用于设置的调试连接（ADB）会断开。
@@ -37,7 +37,7 @@ Portal 配置文件需要面板应用 1.0 或更高版本。1.1 版的配置文�
 
 以下步骤已在 10 英寸（第二代）上验证，尚未在其他型号上验证。[Meta 文档介绍了各型号的 ADB 开关](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)。
 
-在第 3 步中，Panel Assistant 会尝试在报告设备代号为 `omni` 或 `aloha` 的 Portal 上关闭 Android 的软件包验证。关闭后，Android 安装应用或更新时会跳过 Meta 的签名检查。使用其他设备代号（如 `cipher` 和 `terry`）的机型可能会拒绝安装应用更新。
+在第 3 步中，Panel Assistant 会尝试在报告设备代号为 `omni` 或 `aloha` 的 Portal 上关闭 Android 的软件包验证。从 1.1.0-rc2 起，也会在 `cipher` 和 `terry` 上尝试关闭此验证。使用更早版本时，这些机型可能会拒绝安装应用更新。关闭后，Android 安装应用或更新时会跳过 Meta 的签名检查。
 
 选择**从此面板移除**时，Panel Assistant 会尝试通过网络 ADB 恢复该设置。即使恢复失败，仍可继续移除。
 

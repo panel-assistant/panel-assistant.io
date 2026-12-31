@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Mantenha o firmware na versão 2.8.5 ou anterior]
@@ -31,7 +31,7 @@ Consulte o [aviso sobre o firmware](/pt-pt/hardware/panels/shelly/#current-firmw
 1. [Desbloqueie o modo de programador](#unlocking-developer-mode) e ative a depuração USB. Se tiver o painel sobre uma mesa, o cabo USB do passo 2 pode alimentá-lo, pelo que não precisa de o ligar à rede elétrica.
 2. Ligue o painel ao computador com um cabo **USB-A para USB-C** que transmita dados. Um cabo USB-C para USB-C não funciona.
 3. Execute o [instalador por USB](/pt-pt/install/install-over-usb/) a partir do Home Assistant. Se o painel pedir que aceite uma chave do computador, aceite-a.
-4. Ligue o painel à rede Wi-Fi na aplicação Definições do painel ou, após a instalação, em **Definições de rede** no ecrã do painel.
+4. Ligue-se à rede Wi-Fi quando o instalador abrir as definições de Wi-Fi no painel. Se o instalador não as abrir ou se ignorar este passo, use mais tarde as **Definições de rede** no painel.
 5. Se o painel pedir que escolha uma aplicação de ecrã inicial, siga a instrução no ecrã.
 6. Faça os movimentos da mão pedidos durante a configuração. Estes ensinam o painel a detetar quando alguém está por perto.
 
@@ -69,7 +69,7 @@ A partir do Panel Assistant 1.0, a aplicação do painel pode desligar totalment
 - **Aproximação:** acene com a mão ou aproxime-se do painel. Para isso, tem de ter feito os movimentos da mão durante a configuração.
 - **Home Assistant:** ligue o ecrã manualmente ou através de uma automatização.
 
-A proteção por palavra-passe da Shelly pode impedir a aplicação do painel de desligar o ecrã.
+A partir da versão 1.1.0-rc2, se a proteção por palavra-passe da Shelly estiver ativa, o painel passa a usar o tempo limite do ecrã ou o bloqueio de ecrã do Android. Se nenhum dos dois funcionar, o painel só consegue reduzir o brilho do ecrã.
 
 Com uma palavra-passe da Shelly definida, um toque simulado não reativou o nosso painel. Não testámos um toque físico. Depois de removermos a palavra-passe, o Home Assistant voltou a ligar o ecrã.
 
@@ -81,6 +81,7 @@ A partir da versão 1.0.1 da aplicação do painel, o Panel Assistant pode comut
 
 - **Os relés não funcionam enquanto o painel recebe alimentação por USB.** Precisam de alimentação da rede elétrica através da base.
 - Uma atualização de firmware da Shelly pode bloquear o controlo dos relés.
+- A partir da versão 1.1.0-rc2, um botão de pressão ligado ao terminal SW liga ou desliga o Relé 1, mesmo sem o Home Assistant. Com o firmware 2.8.6 da Shelly ou posterior, o botão só funciona enquanto o ecrã estiver ligado. Não é possível desativar esta função.
 
 <a id="what-this-panel-does-not-have"></a>
 

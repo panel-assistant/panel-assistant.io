@@ -3,7 +3,7 @@ title: Shelly Wall Display
 description: Quais os modelos Shelly Wall Display compatíveis com o Panel Assistant, que versão de firmware manter e quais as características de cada modelo.
 vendor: Shelly
 panelIndex: true
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 sidebar:
   label: Visão geral
   order: 0
@@ -74,7 +74,7 @@ Nos restantes casos, utilize a integração Shelly do Home Assistant. Os relés 
 
 O X1i, o XL, o U1 e o D1 executam o mesmo firmware da Shelly que o X2i. A aplicação do painel usa as seguintes conclusões também nestes modelos, mas só as verificámos no X2i:
 
-- **Desligar completamente o ecrã sem acesso root.** Uma palavra-passe da Shelly pode impedir a aplicação do painel de desligar o ecrã.
+- **Desligar completamente o ecrã sem acesso root.** A partir da versão 1.1.0-rc2, se definir uma palavra-passe da Shelly, a aplicação do painel passa a usar o tempo limite do ecrã do Android.
 - **Apenas Voltar e Início.** Não há botão Recentes.
 - **Panel Assistant como ecrã inicial.** Isto aplica-se ao firmware 2.8.5 e anteriores.
 - **Painel de controlo sem sobreposição.** O Panel Assistant desativa a sobreposição que a Shelly desenha no canto.

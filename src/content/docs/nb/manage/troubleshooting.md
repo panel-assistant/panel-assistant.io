@@ -1,7 +1,7 @@
 ---
 title: Feilsøking
 description: Vanlige problemer med veggpaneler og hvor du bør lete etter årsaken først.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Hvis ingen av avsnittene nedenfor passer til problemet ditt, åpner du panelets egen rapport:
@@ -18,6 +18,7 @@ Hvis Home Assistant ikke får kontakt med panelet, sjekker du strømforsyningen 
 
 1. Sjekk systemets WebView, som viser dashbordet. En utdatert WebView er den vanligste årsaken. [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/) viser hvordan du kan oppdatere WebView på panelet ditt.
 2. Trykk på **Last inn dashbordet på nytt** på panelets enhetsside.
+3. Hvis det innebygde dashbordet fortsatt henger i Panel Assistant 1.1, [aktiverer du **Start dashbordappen på nytt** og trykker på knappen](/nb/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Knappen finnes bare på paneler som støtter funksjonen.
 
 Hvis WebView er oppdatert, kan du lese om [oppstart og gjenoppretting](/nb/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant kan melde at panelet allerede har en annen utgave av appen. I så
 
 ### Installasjonen kan ha endret panelet
 
-Meldingen sier at installasjonen kan ha endret panelet, at den ikke ble fullført, eller at den ikke kunne bekreftes eller verifiseres. Det kan også stå at installasjonsprogrammet «stoppet med et ukjent resultat», eller at Home Assistant ikke kan fastslå at det er trygt å fortsette.
+Meldingen sier at installasjonen stoppet underveis, at den kanskje ikke ble fullført, eller at det ikke var mulig å bekrefte at den ble fullført. I eldre versjoner står det at installasjonsprogrammet «stoppet med et ukjent resultat» eller ikke kan fastslå at det er trygt å fortsette.
 
 Ikke prøv den automatiske installasjonen på nytt ennå. I en reparasjon skal du bare velge **Prøv igjen** etter at du har sjekket panelet og [støtterapporten](/nb/home-assistant/support-report/). Se på panelet:
 

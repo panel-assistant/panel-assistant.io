@@ -1,7 +1,7 @@
 ---
 title: Klargjør panelet
 description: Slå på feilsøking før du legger til et panel, og sjekk at WebView kan vise dashbordet ditt.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Sjekk [maskinvaresiden](/nb/hardware/) for panelet ditt først. Fremgangsmåten avhenger av modell og fastvare.
@@ -39,7 +39,7 @@ På de fleste paneler kan du trekke den tilbake ved å åpne **Utvikleralternati
 
 Systemets WebView viser dashbordet ditt. Med en gammel WebView-versjon kan dashbordet bli helt eller delvis tomt. Oppsettsveiviseren varsler deg hvis versjonen er for gammel.
 
-Både ved installasjon over nettverket og via USB kan installasjonsprogrammet be om en oppdatering som er bekreftet kompatibel med panelet, hvis panelet støtter dette. Hvis oppdateringen ikke fullføres, kan du fortsatt fullføre oppsettet, men det kan hende dashbordet ikke vises. For å prøve på nytt åpner du reparasjonen for paneloppdateringen under **Innstillinger**, **System**, **Reparasjoner** i Home Assistant og velger **Prøv på nytt**.
+Både ved installasjon over nettverket og via USB kan installasjonsprogrammet be om en oppdatering som er bekreftet kompatibel med panelet, hvis panelet støtter dette. Hvis oppdateringen ikke fullføres, kan du fullføre veiviseren på panelet. Home Assistant venter da til panelet kan vise dashbordet ditt. For å prøve på nytt åpner du reparasjonen for paneloppdateringen under **Innstillinger**, **System**, **Reparasjoner** i Home Assistant og velger **Prøv på nytt**.
 
 Hvis oppdateringen ikke kan installeres, følger du [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/).
 

@@ -1,7 +1,7 @@
 ---
 title: Motorul de randare integrat
 description: Configurează afișarea tabloului de bord în aplicația panoului, filtrează entitățile și restabilește afișarea după o eroare.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Aplicația panoului afișează singură tabloul de bord Home Assistant, așa că nu ai nevoie de o aplicație separată pentru tabloul de bord. Configurarea ghidată selectează acest motor de randare integrat.
@@ -20,11 +20,11 @@ Pe un panou nou sau resetat:
 Pe un panou deja configurat:
 
 1. Alege **Vizitează** pe pagina dispozitivului panoului din Home Assistant, apoi deschide **Configurare**.
-2. La **Conexiune Home Assistant**, introdu adresa URL Home Assistant și alege **Autentificare în browser**. Funcționează fără root.
+2. La **Conexiune Home Assistant**, introdu adresa URL Home Assistant, apoi autentifică-te. Funcționează fără root.
 3. Afișează setările avansate din cardul **Tablou de bord**.
 4. La **Aplicația tabloului de bord**, selectează **Motor de randare integrat (Panel Assistant)**.
 
-Dacă dimensiunea tabloului de bord este nepotrivită, modifică **Zoom (%)**, o setare avansată cu valoarea inițială de 100%, sau consultă [dimensionarea afișajului](/ro/manage/display-sizing/).
+Dacă dimensiunea tabloului de bord este nepotrivită, modifică **Zoom tablou de bord (%)**, cu valoarea inițială de 100%, sau consultă [dimensionarea afișajului](/ro/manage/display-sizing/).
 
 Pentru ca panoul să revină la tabloul de bord principal când nu îl atinge nimeni, setează **Revenire la tabloul principal după inactivitate (min)** în cardul **Motor de randare integrat**. Valoarea `0` dezactivează revenirea. Opțiunea **Tablou de bord principal** din cardul **Tablou de bord** stabilește unde revine panoul.
 
@@ -103,7 +103,7 @@ Glisează în jos pornind chiar de la marginea de sus a ecranului pentru a reîn
 | Instrucțiuni de autentificare                                                                                | Home Assistant a respins autentificarea. Urmează instrucțiunile.                                                                                                                   |
 | **Home Assistant trebuie actualizat**                                                                        | Actualizează Home Assistant la versiunea 2026.4.2 sau una mai nouă, apoi alege **Reîncearcă**.                                                                                     |
 | **Vizualizatorul web al acestui panou este prea vechi**                                                      | [Actualizează WebView](/ro/hardware/guides/update-the-webview/). Dacă mesajul persistă, repornește panoul. Butonul **Reîncearcă** nu este suficient pentru a detecta noul WebView. |
-| Lansatorul de administrare în locul tabloului de bord                                                        | Pagina tabloului de bord s-a închis repetat din cauza unor erori. Consultă [depanarea](/ro/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).    |
+| **Lansatorul panoului** în locul tabloului de bord                                                           | Pagina tabloului de bord s-a închis repetat din cauza unor erori. Consultă [depanarea](/ro/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).    |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Glisează în jos pornind chiar de la marginea de sus a ecranului pentru a reîn
 
 Aceste comenzi se află în setările avansate de pe pagina Configurare:
 
-| Opțiune în Configurare                                         | Ce face                                                                                                                                                                                                                                                                                                                                                                                            |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ascunde navigarea Home Assistant (nativ)** (oprită implicit) | Cere interfeței Home Assistant să-și ascundă navigarea. Opțiune disponibilă doar în motorul integrat. Nu blochează Android.                                                                                                                                                                                                                                                                        |
-| **Ascunde barele de sistem Android** (pornită implicit)        | Ascunde barele Android de stare și navigare. Glisează de la o margine pentru a le afișa. Opțiune disponibilă doar în motorul integrat. Nu împiedică ieșirea din aplicație.                                                                                                                                                                                                                         |
-| **Limitează Android la tabloul de bord** (oprită implicit)     | Ascunde barele de sistem Android și revine la tabloul de bord în aproximativ trei secunde după deschiderea altei aplicații sau a ecranului de aplicații recente. Necesită [acces root și depanare prin rețea](/ro/hardware/guides/root-access/) și nu are efect fără root. Descurajează utilizarea ocazională în afara tabloului de bord, dar nu oferă protecție împotriva unei persoane hotărâte. |
+| Opțiune în Configurare                                         | Ce face                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ascunde navigarea Home Assistant (nativ)** (oprită implicit) | Cere interfeței Home Assistant să-și ascundă navigarea. Opțiune disponibilă doar în motorul integrat. Nu blochează Android.                                                                                                                                                                                                                                                   |
+| **Ascunde barele de sistem Android** (pornită implicit)        | Ascunde barele Android de stare și navigare. Glisează de la o margine pentru a le afișa. Opțiune disponibilă doar în motorul integrat. Nu împiedică ieșirea din aplicație.                                                                                                                                                                                                    |
+| **Limitează Android la tabloul de bord** (oprită implicit)     | Ascunde barele de sistem Android și revine la tabloul de bord în aproximativ trei secunde după deschiderea altei aplicații sau a ecranului de aplicații recente. Necesită [acces root](/ro/hardware/guides/root-access/) și nu are efect fără acesta. Descurajează utilizarea ocazională în afara tabloului de bord, dar nu oferă protecție împotriva unei persoane hotărâte. |
 
 Pornește **Ascunde navigarea Home Assistant (nativ)** doar când nimeni nu mai are nevoie de acea navigare pe panou.
 
@@ -173,7 +173,7 @@ Home Assistant poate avea în continuare prioritate față de alegerea panoului,
 - Afișează un singur server Home Assistant pe tablou de bord.
 - Nu primește notificările push Android ale aplicației Companion. Cu versiunea 1.1 a aplicației panoului și a integrării, acceptă [carduri de notificare pe panou](/ro/manage/notifications/).
 - Nu are selector de fișiere și nu acceptă redarea prin casting. Redarea pe tot ecranul a videoclipurilor din tabloul de bord funcționează.
-- HTTPS cu o autoritate de certificare privată funcționează după ce instalezi autoritatea pe panou.
+- HTTPS cu o autoritate de certificare privată funcționează. Cu Panel Assistant 1.1 și versiunea 1.1 a aplicației panoului, panoul acordă încredere certificatului propriei instanțe Home Assistant. În caz contrar, instalează autoritatea de certificare pe panou.
 
 [Comenzile vocale Assist](/ro/manage/voice-assistant/) funcționează cu orice aplicație pentru tabloul de bord pe un panou cu microfon.
 

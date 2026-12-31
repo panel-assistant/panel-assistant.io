@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Behold firmware 2.8.5 eller ældre]
@@ -31,7 +31,7 @@ Se [firmwareadvarslen](/da/hardware/panels/shelly/#current-firmware-and-compatib
 1. [Lås udviklertilstand op](#unlocking-developer-mode), og slå USB-fejlfinding til. Hvis du har panelet liggende på et bord, kan USB-kablet i trin 2 give det strøm, så du ikke behøver netstrøm.
 2. Slut panelet til din computer med et **USB-A til USB-C**-kabel, der kan overføre data. Et USB-C til USB-C-kabel virker ikke.
 3. Kør [USB-installationsprogrammet](/da/install/install-over-usb/) fra Home Assistant. Hvis panelet beder dig om at godkende en nøgle fra computeren, skal du godkende den.
-4. Opret forbindelse til Wi-Fi i panelets app Indstillinger eller via **Netværksindstillinger** på skærmen efter installationen.
+4. Opret forbindelse til Wi-Fi, når installationsprogrammet åbner Wi-Fi-indstillingerne på panelet. Hvis det ikke sker, eller du springer dette trin over, skal du senere bruge **Netværksindstillinger** på panelet.
 5. Hvis panelet beder dig om at vælge en startapp, skal du følge anvisningen på skærmen.
 6. Lav de håndbevægelser, du bliver bedt om under opsætningen. De lærer panelet at registrere, når nogen er tæt på.
 
@@ -69,7 +69,7 @@ Fra Panel Assistant 1.0 kan panelappen slukke bagbelysningen helt uden root. Så
 - **Nærhed:** Vink, eller gå hen til panelet. Det kræver, at du har lavet håndbevægelserne under opsætningen.
 - **Home Assistant:** Tænd skærmen manuelt eller via en automatisering.
 
-Shellys adgangskodebeskyttelse kan forhindre panelappen i at slukke skærmen.
+Fra 1.1.0-rc2 bruger panelet i stedet Androids skærmtimeout eller skærmlås, hvis Shellys adgangskodebeskyttelse er slået til. Hvis ingen af delene virker, kan panelet kun dæmpe skærmen.
 
 Med en Shelly-adgangskode aktiveret vækkede et simuleret tryk ikke vores panel. Vi har ikke testet fysisk berøring. Home Assistant tændte skærmen igen, efter at vi fjernede adgangskoden.
 
@@ -81,6 +81,7 @@ Fra version 1.0.1 af panelappen kan Panel Assistant slå relæerne i strømsokle
 
 - **Relæerne virker ikke, mens panelet får strøm via USB.** De kræver netstrøm gennem strømsoklen.
 - En firmwareopdatering fra Shelly kan blokere relæstyringen.
+- Fra 1.1.0-rc2 tænder eller slukker en trykknap på SW-klemmen Relæ 1, også uden Home Assistant. Med Shelly-firmware 2.8.6 eller nyere virker det kun, mens skærmen er tændt. Du kan ikke slå denne funktion fra.
 
 <a id="what-this-panel-does-not-have"></a>
 

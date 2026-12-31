@@ -1,7 +1,7 @@
 ---
 title: Cuenta del panel y seguridad de red
 description: Elige la cuenta de Home Assistant que utiliza tu panel y planifica su acceso a la red.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Para que el panel pueda mostrar paneles de control sin acceder a la configuración de Home Assistant, inicia sesión en él con un usuario sin permisos de administrador. [Crea primero ese usuario](https://www.home-assistant.io/docs/configuration/user-configuration/) si hace falta. Ocultar un elemento de la barra lateral no restringe el acceso a él.
@@ -11,12 +11,12 @@ Para que el panel pueda mostrar paneles de control sin acceder a la configuraci�
 ## Cambiar la cuenta con la que inicia sesión el panel
 
 1. En Home Assistant, abre **Panel Assistant**, selecciona el panel y abre su pestaña **Configurar**.
-2. En **Inicio de sesión en el navegador**, elige **Volver a conectar** y **Copiar enlace**.
+2. En **Conexión con Home Assistant**, elige **Volver a conectar** y **Copiar enlace**.
 3. Abre el enlace en una ventana privada del navegador.
 4. Inicia sesión con la cuenta existente de Home Assistant que quieras usar en el panel. Deja que el navegador vuelva al panel.
 5. Si en **Configuración → Sistema → Reparaciones** aparece **Confirmar el usuario de Home Assistant de &lt;panel&gt;**, elige **Revisar y confirmar**. Envía el formulario solo si figura el usuario que elegiste.
 
-Si tu navegador no puede acceder al panel, conéctate a la red del panel. También puedes abrir **Configurar** en el propio panel e iniciar sesión allí.
+Si tu navegador no puede acceder al panel, conéctate a la red del panel. Si el panel no está conectado a Home Assistant, inicia sesión en su propia pantalla. Abre **Configurar** y luego **Conexión con Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

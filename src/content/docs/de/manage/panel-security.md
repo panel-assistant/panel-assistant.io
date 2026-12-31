@@ -1,7 +1,7 @@
 ---
 title: Panelkonto und Netzwerksicherheit
 description: Wähle das Home Assistant-Konto, das dein Panel verwendet, und plane seinen Netzwerkzugriff.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Damit ein Panel auf Dashboards zugreifen kann, aber nicht auf die Einstellungen von Home Assistant, melde es als Benutzer ohne Administratorrechte an. [Lege diesen Benutzer bei Bedarf zuerst an](https://www.home-assistant.io/docs/configuration/user-configuration/). Einen Seitenleisteneintrag auszublenden, schränkt den Zugriff darauf nicht ein.
@@ -11,12 +11,12 @@ Damit ein Panel auf Dashboards zugreifen kann, aber nicht auf die Einstellungen 
 ## Die Anmeldung des Panels ändern
 
 1. Öffne in Home Assistant **Panel Assistant**, wähle das Panel und öffne dann dessen Registerkarte **Konfiguration**.
-2. Wähle unter **Browser-Anmeldung** die Optionen **Neu verbinden** und **Link kopieren**.
+2. Wähle unter **Home Assistant-Verbindung** die Optionen **Neu verbinden** und **Link kopieren**.
 3. Öffne den Link in einem privaten Browserfenster.
 4. Melde dich mit dem bestehenden Home Assistant-Konto an, das das Panel verwenden soll. Lass den Browser zum Panel zurückkehren.
 5. Wenn unter **Einstellungen → System → Reparaturen** die Meldung **Home Assistant-Benutzer für &lt;panel&gt; bestätigen** erscheint, wähle **Prüfen und bestätigen**. Bestätige nur, wenn der von dir gewählte Benutzer genannt wird.
 
-Wenn dein Browser das Panel nicht erreichen kann, verbinde dich mit dem Netzwerk des Panels. Oder öffne **Konfiguration** direkt auf dem Panel und melde dich dort an.
+Wenn dein Browser das Panel nicht erreichen kann, verbinde dich mit dem Netzwerk des Panels. Wenn das Panel nicht mit Home Assistant verbunden ist, melde dich direkt auf dem Panel an. Öffne dazu **Konfiguration** und dann **Home Assistant-Verbindung**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

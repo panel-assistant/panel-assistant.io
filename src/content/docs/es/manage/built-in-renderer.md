@@ -1,7 +1,7 @@
 ---
 title: El renderizador integrado
 description: Configura la visualización del panel de control en la propia app del panel, filtra sus entidades y aprende a recuperarlo si falla.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 La propia app del panel dibuja tu panel de control de Home Assistant, así que no necesitas otra app para mostrarlo. La configuración guiada elige por ti este renderizador integrado.
@@ -20,11 +20,11 @@ En un panel nuevo o restablecido:
 En un panel ya configurado:
 
 1. Selecciona **Visitar** en la página de dispositivo del panel en Home Assistant y abre **Configurar**.
-2. En **Conexión con Home Assistant**, introduce la URL de Home Assistant y elige **Inicio de sesión en el navegador**. Funciona sin root.
+2. En **Conexión con Home Assistant**, introduce la URL de Home Assistant e inicia sesión. Funciona sin root.
 3. Muestra los ajustes avanzados de la tarjeta **Panel de control**.
 4. En **Aplicación del panel de control**, selecciona **Renderizador integrado (Panel Assistant)**.
 
-Si el tamaño del panel de control no es el adecuado, cambia **Nivel de zoom (%)**, un ajuste avanzado cuyo valor inicial es del 100 %, o consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
+Si el tamaño del panel de control no es el adecuado, cambia **Nivel de zoom (%)**, cuyo valor inicial es del 100 %, o consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
 
 Para volver al **Panel de control de inicio** cuando nadie toque el panel, configura **Volver al inicio tras inactividad (min)** en la tarjeta **Renderizador integrado**. El valor `0` desactiva esta función. **Panel de control de inicio**, en la tarjeta **Panel de control**, determina adónde vuelve.
 
@@ -103,7 +103,7 @@ Desliza hacia abajo desde el borde superior de la pantalla para recargar el pane
 | Instrucciones de inicio de sesión                                                                     | Home Assistant ha rechazado el inicio de sesión. Sigue las instrucciones.                                                                                                               |
 | **Es necesario actualizar Home Assistant**                                                            | Actualiza Home Assistant a la versión 2026.4.2 o posterior y selecciona **Reintentar**.                                                                                                 |
 | **El visor web de este panel es demasiado antiguo**                                                   | [Actualiza WebView](/es/hardware/guides/update-the-webview/). Si el mensaje persiste, reinicia el panel. No basta con pulsar **Reintentar** para que el panel detecte el nuevo WebView. |
-| El lanzador de administración en lugar del panel de control                                           | La página del panel de control ha fallado repetidamente. Consulta [Solución de problemas](/es/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).      |
+| **Lanzador del panel** en lugar del panel de control                                                  | La página del panel de control ha fallado repetidamente. Consulta [Solución de problemas](/es/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).      |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Desliza hacia abajo desde el borde superior de la pantalla para recargar el pane
 
 Estos controles están en los ajustes avanzados de la página Configurar:
 
-| Opción de Configurar                                                        | Qué hace                                                                                                                                                                                                                                                                                                                                            |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ocultar navegación de Home Assistant (nativa)** (desactivada por defecto) | Pide a Home Assistant que oculte su navegación. Solo para el renderizador integrado. No bloquea Android.                                                                                                                                                                                                                                            |
-| **Ocultar barras del sistema Android** (activada por defecto)               | Oculta las barras de estado y navegación de Android. Desliza desde un borde para mostrarlas. Solo para el renderizador integrado. No impide salir de la app.                                                                                                                                                                                        |
-| **Bloquear Android en el panel de control** (desactivada por defecto)       | Oculta las barras del sistema Android y vuelve al panel de control en unos tres segundos si se abre otra app o la vista de aplicaciones recientes. Requiere [root y depuración por red](/es/hardware/guides/root-access/) y no tiene efecto sin root. Disuade del uso ocasional, pero no es una barrera de seguridad frente a una persona decidida. |
+| Opción de Configurar                                                        | Qué hace                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ocultar navegación de Home Assistant (nativa)** (desactivada por defecto) | Pide a Home Assistant que oculte su navegación. Solo para el renderizador integrado. No bloquea Android.                                                                                                                                                                                                                            |
+| **Ocultar barras del sistema Android** (activada por defecto)               | Oculta las barras de estado y navegación de Android. Desliza desde un borde para mostrarlas. Solo para el renderizador integrado. No impide salir de la app.                                                                                                                                                                        |
+| **Bloquear Android en el panel de control** (desactivada por defecto)       | Oculta las barras del sistema Android y vuelve al panel de control en unos tres segundos si se abre otra aplicación o la vista de aplicaciones recientes. Requiere [root](/es/hardware/guides/root-access/) y no tiene efecto sin él. Disuade del uso ocasional, pero no es una barrera de seguridad frente a una persona decidida. |
 
 Activa **Ocultar navegación de Home Assistant (nativa)** solo cuando nadie necesite esa navegación en el panel.
 
@@ -173,7 +173,7 @@ Home Assistant aún puede imponer su elección sobre la del panel, por ejemplo, 
 - Muestra un servidor de Home Assistant por panel de control.
 - No recibe las notificaciones push de Android de la app Companion. Con la app del panel 1.1 y la integración 1.1, admite [tarjetas de notificación en el panel](/es/manage/notifications/).
 - No tiene selector de archivos ni reproducción de tipo casting. El vídeo del panel de control funciona a pantalla completa.
-- HTTPS con una autoridad de certificación privada funciona una vez que instalas la autoridad en el panel.
+- HTTPS funciona con una autoridad de certificación privada. Con Panel Assistant 1.1 y la versión 1.1 de la aplicación del panel, el panel confía en el certificado de tu propia instancia de Home Assistant. En caso contrario, instala la autoridad de certificación en el panel.
 
 El [control por voz de Assist](/es/manage/voice-assistant/) funciona con cualquier app de panel de control en un panel con micrófono.
 

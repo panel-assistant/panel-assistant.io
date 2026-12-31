@@ -1,7 +1,7 @@
 ---
 title: Meta-Portal-Familie
 description: Auf welchen Meta-Portal-Modellen Panel Assistant läuft, wie du sie unterscheidest und was du vor dem Gebrauchtkauf wissen solltest.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 panelIndex: true
 sidebar:
@@ -37,7 +37,7 @@ Die Portal-Profile erfordern die Panel-App ab Version 1.0. Die Profile aus Versi
 
 Diese Schritte funktionierten beim Portal 10" (2. Generation). Ob sie auch bei anderen Modellen funktionieren, ist noch nicht bestätigt. [Meta dokumentiert den ADB-Schalter](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) für jedes Modell.
 
-In Schritt 3 versucht Panel Assistant, die Android-Paketprüfung auf Portal-Geräten zu deaktivieren, die `omni` oder `aloha` melden. Android überspringt dann Metas Signaturprüfung für Apps und Updates. Bei anderen Codenamen wie `cipher` und `terry` können App-Updates abgelehnt werden.
+In Schritt 3 versucht Panel Assistant, die Android-Paketprüfung auf Portal-Geräten zu deaktivieren, die `omni` oder `aloha` melden. Ab 1.1.0-rc2 gilt das auch für `cipher` und `terry`. In früheren Versionen können diese Modelle App-Updates ablehnen. Bei deaktivierter Paketprüfung überspringt Android Metas Signaturprüfung für Apps und Updates.
 
 Über **Von diesem Panel entfernen** versucht Panel Assistant, die Einstellung per Netzwerk-ADB wiederherzustellen. Scheitert das, kann die App trotzdem entfernt werden.
 

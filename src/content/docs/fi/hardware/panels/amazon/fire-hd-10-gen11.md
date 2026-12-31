@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11. sukupolvi)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Tee nämä vaiheet ennen tabletin kiinnittämistä seinälle. **Ei testattu:** emme ole kokeilleet tätä tablettia. Tiedot perustuvat Fire OS 7.3.3.1:n vakiolaiteohjelmistoon ja julkaistuihin teknisiin tietoihin.
@@ -101,7 +101,9 @@ Ota **Määritä**-sivulla **Sovelluksen valvonta** käyttöön **Toiminta**-osi
 
 Älä koskaan asenna paketteja `com.android.webview` tai `com.google.android.webview` sovelluskaupan ulkopuolelta. Android ohittaa ne ja Panel Assistant hylkää ne. Päivitykset tulevat vain Fire OS:n tai Amazon Appstoren kautta.
 
-Fire OS 7.3.3.1 sisältää Chromium 120:n, joka näyttää Home Assistant -hallintapaneelit tällä hetkellä. Se jää alle Home Assistant 2026.12:n [Chromium 132 -vähimmäisvaatimuksen](/fi/hardware/guides/home-assistant-frontend-floor/). Ellei Amazon julkaise uudempaa versiota, Home Assistant tarjoaa vanhemman ja hitaamman koontiversion.
+Fire OS 7.3.3.1 sisältää Chromium 120:n, joka näyttää tällä hetkellä Home Assistantin kojelaudat. Se jää alle Home Assistant 2026.12:n [Chromium 132 -vähimmäisvaatimuksen](/fi/hardware/guides/home-assistant-frontend-floor/), joten Home Assistant tarjoaa vanhemman ja hitaamman koontiversion.
+
+Versiosta 1.1.0-rc2 alkaen Panel Assistant asentaa sen sijaan [oman selainmoottorinsa](/fi/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated), jos tilaa on riittävästi. Jos tabletissa on vielä sovelluksen versio 1.0, se saa selainmoottorin yhtä päivitystä myöhemmin.
 
 Jos käytät HTTPS-yhteyttä ja Let's Encrypt -varmennetta, varmenneketjun on päätyttävä **ISRG Root X1** -juurivarmenteeseen. Fire OS 7.3.3.1 ei sisällä **ISRG Root X2** -juurivarmennetta.
 

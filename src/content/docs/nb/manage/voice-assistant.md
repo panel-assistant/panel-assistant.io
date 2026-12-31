@@ -1,7 +1,7 @@
 ---
 title: Taleassistent
 description: Slå på panelets taleassistent for Assist i Home Assistant, velg aktiveringsord og Assist-kjeder og løs vanlige problemer.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Et panel med mikrofon kan ta imot talekommandoer for [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant og lese opp svarene.
@@ -39,6 +39,8 @@ Panelet gjenkjenner aktiveringsordene lokalt. Mens taleassistenten venter på et
 
 Etter aktivering sender panelet lyd til du er ferdig med kommandoen. Hvis [**Lagre lydklipp før aktivering**](#wake-clips) er på, sender panelet også de 3 sekundene med lyd før aktiveringen.
 
+Fra og med 1.1.0-rc2 får også **Neste generasjons tale** i Home Assistant Labs panelet til å sende disse 3 sekundene. Si da aktiveringsordet og kommandoen i ett, for panelet spiller ikke av noen aktiveringslyd.
+
 Oppfølgingsspørsmål, samtaler som startes av en automasjon, og Assist-knappen på dashbordet krever ikke aktiveringsord. Opptak på dashbordet og kameraets romlyd kan også bruke mikrofonen.
 
 <a id="during-a-conversation"></a>
@@ -49,7 +51,9 @@ Panelet spiller av en kort lyd og viser en bølge på skjermen når det hører e
 
 I Panel Assistant 1.1 skrus lyden ned eller helt av på mediespillere som spiller av noe i panelets område. Lyden gjenopprettes etterpå. Hvis du vil slå av denne funksjonen, åpner du trinnet **Stemme** i panelets innstillinger i Home Assistant. Slå av **Senk lyden på andre mediespillere i området mens panelet lytter**.
 
-Hvis to enheter melder det samme aktiveringsordet med høyst to sekunders mellomrom, ignorerer Assist den andre meldingen, selv om enhetene er i forskjellige områder. Gi dem ulike aktiveringsord for å velge hvilken enhet som svarer. Hvis de deler listen under **Alle paneler**, slår du av **Taleassistent** på enheten som ikke skal svare.
+Hvis to enheter melder det samme aktiveringsordet med høyst to sekunders mellomrom, svarer bare én av dem, selv om de er i forskjellige områder. Blant paneler i samme område med panelappen 1.1.0-rc2 svarer det som hørte aktiveringsordet best.
+
+Gi enhetene ulike aktiveringsord for å velge hvilken som svarer. Hvis de deler listen under **Alle paneler**, slår du av **Taleassistent** på enheten som ikke skal svare.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Disse handlingene krever at **Taleassistent** er på:
 - **`assist_satellite.start_conversation`** leser opp et spørsmål eller en beskjed og lytter deretter etter svaret. Samtaleagenten må støtte dette. Den innebygde samtaleagenten i Home Assistant gjør ikke det.
 
 Hvis panelet mangler mikrofon eller taleassistenten er av, kan du bruke [tekst-til-tale](/nb/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Fra og med 1.1.0-rc2 kan du bruke kortet **Panel Assistant Fellesmelding** til å sende fellesmeldinger til panelene eller ringe dem. På en telefon eller datamaskin må du åpne Home Assistant via HTTPS for å gjøre dette, også hjemme. Panelets eget dashbord trenger ikke HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Utvid de avanserte innstillingene på kortet **Stemme** for å se disse valgene:
 
 - **Følsomhet for aktivering:** Lav, Normal eller Høy. Med Høy reagerer panelet lettere, men også oftere ved en feil.
 - **Mikrofonforsterkning (dB):** Øk verdien hvis panelet oppfatter aktiveringsordet, men misforstår kommandoer fra den andre siden av rommet.
-- **Lydkilde:** Behold `voice_recognition` med mindre du har fått beskjed om å velge en annen verdi.
+- **Lydkilde:** Behold **Talegjenkjenning** med mindre du har fått beskjed om å velge en annen verdi.
 
 Panel Assistant 1.1 og panelapp 1.1 legger til disse innstillingene på kortet Stemme:
 
 - **Demp mikrofonen:** Stopper all lytting på panelet, inkludert aktiveringsord, Assist, kameraets romlyd og sider på dashbordet. Valget finnes også som bryter på panelets enhet i Home Assistant.
 - **Støysensor for rommet** (av som standard): Sensoren Støynivå i rommet viser støynivået i desibel over panelets eget nivå i et stille rom. Ingen lyd tas opp eller sendes. Sensoren bruker mikrofonen selv når taleassistenten er av.
-- **Adaptivt talevolum** (av som standard): Spiller av svar og kunngjøringer på lavere volum i et stille rom. Dette krever at støysensoren for rommet er på. **Adaptivt volum i et stille rom (%)** angir det lavere volumet. Standardverdien er 40 % av panelets volum.
+- **Adaptivt talevolum** (av som standard): Spiller av svar og kunngjøringer på lavere volum i et stille rom. Dette krever at støysensoren for rommet er på. **Adaptivt volum i et stille rom (%)** angir det lavere volumet. Standardverdien er 70 % av panelets volum.
 
 <a id="wake-clips"></a>
 

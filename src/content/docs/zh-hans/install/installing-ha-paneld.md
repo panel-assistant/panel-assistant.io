@@ -1,5 +1,5 @@
 ---
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 title: 添加面板
 description: 在 Home Assistant 中通过网络或 USB 线添加面板。
 ---
@@ -74,7 +74,7 @@ Home Assistant 还会自动执行以下操作：
 
 然后，在 Home Assistant 中打开面板的 **配置** 菜单，选择 **从此面板移除**。移除时会尝试恢复主屏幕、显示大小和文字大小，以及之前更改过的厂商设置。
 
-移除操作不会关闭网络调试，也会保留更新后的浏览器引擎。
+移除操作不会关闭网络调试。从 1.1.0-rc2 起，移除操作还会撤销随 1.1.0-rc2 或更高版本的面板应用安装的浏览器引擎更新。其他浏览器引擎更新会保留。
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Home Assistant 还会自动执行以下操作：
 
 - **广播自身信息的设备。** 任何广播网络调试服务的 Android 设备都会作为面板供您选择。任何广播自身信息的 Shelly Wall Display 也是如此。
 - **其他应用已知的面板。** 打开“添加面板”时，系统会查找 Fully Kiosk、Shelly、ESPHome 或 Companion 应用已知的面板，并短暂检查这些面板的网络调试端口和应用端口。
-- **后台检查。** 从 1.1 版起，还可以在 Home Assistant 启动后执行一次上述检查。此功能默认关闭。找到的面板会显示在“已发现”下。
-  - 要开启此功能，请从侧边栏进入 **所有面板**，打开 **设置**。在 _其他应用已知的面板_ 下，开启 _在 Home Assistant 启动后查找这些面板_。
+- **后台检查。** 从 1.1 版起，除非 Home Assistant 一直处于繁忙状态，否则在其启动至少 15 分钟后还会执行一次上述检查。找到的面板会显示在“已发现”下。
+  - 要停止此检查，请从侧边栏进入 **所有面板**，打开 **设置**。在 _其他应用已知的面板_ 下，关闭 _在 Home Assistant 启动后查找这些面板_。
 - **在线。**
   - USB 安装程序页面从 install.panel-assistant.io 加载。
   - Home Assistant 每六小时在 panel-assistant.io 上检查一次应用的新版本。如果检查失败，则改在 GitHub 上检查。

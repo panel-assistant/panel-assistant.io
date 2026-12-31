@@ -1,7 +1,7 @@
 ---
 title: Kom i gang
 description: Fra et tomt Android-vægpanel til dit betjeningspanel i Home Assistant på få minutter. Home Assistant guider dig gennem alle trin.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Du skal bruge Home Assistant 2026.8.3 eller nyere og et ARM-vægpanel med Android 8.0 eller nyere og adgang til fejlretning. Tjek først din model i [panelvejledningen](/da/install/supported-panels/).
@@ -139,4 +139,4 @@ Panelet bruger den Home Assistant-konto, du logger ind med. Hvis du allerede er 
 </figure>
 </div>
 
-Hvis guiden advarer om panelets browsermotor, skal du følge [WebView-vejledningen](/da/hardware/guides/update-the-webview/). Opsætningen kan godt blive færdig, selv om browsermotoren er for gammel til at vise dit betjeningspanel.
+Hvis guiden advarer om panelets browsermotor, skal du følge [WebView-vejledningen](/da/hardware/guides/update-the-webview/). Du kan gøre guiden færdig, men Home Assistant venter, indtil panelet kan vise dit betjeningspanel.

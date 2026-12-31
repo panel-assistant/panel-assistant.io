@@ -1,7 +1,7 @@
 ---
 title: 'Notificaciones'
 description: 'Muestra las notificaciones de Home Assistant en un panel en forma de tarjetas con imágenes, vídeo en directo de cámaras, botones y una cuenta atrás, con las mismas opciones que la aplicación Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se necesitan Panel Assistant 1.1, la versión 1.1 de la aplicación del panel y el [motor de renderizado integrado](/es/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 El vídeo de la cámara se reproduce sin sonido durante un máximo de dos minutos y la pantalla permanece encendida durante la reproducción. Pasado ese tiempo, o si el panel no puede reproducir el vídeo, la tarjeta muestra una imagen fija que se actualiza periódicamente y lleva la etiqueta **Sin vídeo en directo**.
 
+Si la cámara puede reproducir sonido y el panel tiene micrófono, la tarjeta también incluye el botón **Hablar** para mantener una conversación en modo manos libres de hasta 10 minutos.
+
 <a id="options"></a>
 
 ## Opciones
@@ -121,9 +123,10 @@ La tarjeta muestra el texto tal como se ha escrito, sin aplicar formato Markdown
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Cerrar o descartar un mensaje
+<a id="dismiss-a-message"></a>
 
-- **Cerrar** oculta la tarjeta y deja el mensaje en la lista de **Notificaciones** de Home Assistant. Las tarjetas con botones personalizados no tienen el botón **Cerrar**.
-- **Descartar** elimina el mensaje de todos los paneles de control. Si has añadido botones, también dispara el evento `mobile_app_notification_cleared`.
+## Descartar un mensaje
+
+**Descartar** elimina el mensaje de todos los paneles de control. Si añadiste botones, también genera el evento `mobile_app_notification_cleared`.
 
 Es posible que el panel no haya recibido algún mensaje de la lista mientras estaba sin conexión.

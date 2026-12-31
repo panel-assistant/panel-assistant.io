@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Nieprzetestowany:** na żadnym urządzeniu Portal Go nie uruchomiono jeszcze Panel Assistant. Poniższe linki prowadzą do instrukcji dla przetestowanego przez nas modelu [Portal 10" (2. generacja)](/pl/hardware/panels/meta/portal-10-gen2/). Większość wskazówek powinna mieć zastosowanie również tutaj, ponieważ oba modele korzystają z tego samego oprogramowania firmy Meta na Androidzie 10.
 
 W przypadku Portal Go dwie rzeczy mogą działać inaczej:
 
-- **Urządzenie może odrzucać aktualizacje aplikacji.** Panel Assistant nie wyłącza jeszcze sprawdzania aplikacji przez firmę Meta, wygaszacza ekranu ani paska gestu przesunięcia w górę na urządzeniach o nazwie kodowej `terry`. Według ustaleń społeczności taką nazwę kodową ma ten model.
+- **W wersjach wcześniejszych niż 1.1.0-rc2 urządzenie może odrzucać aktualizacje aplikacji.** Wcześniejsze wersje nie wyłączają sprawdzania aplikacji przez firmę Meta, wygaszacza ekranu ani paska gestu przesunięcia w górę na urządzeniach o nazwie kodowej `terry`. Według ustaleń społeczności taką nazwę kodową ma ten model.
 - **Przywracanie ustawień fabrycznych może nie działać.** Pierwszym krokiem jest odłączenie zasilania, a ten model ma akumulator. Przywrócenie ustawień fabrycznych usuwa wszystkie dane, a ponowna konfiguracja wymaga zalogowania się na konto Meta.
 
 <a id="setup"></a>

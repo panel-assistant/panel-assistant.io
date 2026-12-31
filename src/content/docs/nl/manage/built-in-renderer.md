@@ -1,7 +1,7 @@
 ---
 title: De ingebouwde renderer
 description: Stel de dashboardweergave van de paneel-app in, filter entiteiten en herstel de weergave bij problemen.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 De paneel-app tekent je Home Assistant-dashboard zelf, dus je hebt geen afzonderlijke dashboardapp nodig. De begeleide installatie kiest deze ingebouwde renderer voor je.
@@ -20,11 +20,11 @@ Op een nieuw of gereset paneel:
 Op een paneel dat al is ingesteld:
 
 1. Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en open **Configureren**.
-2. Voer onder **Home Assistant-verbinding** de Home Assistant-URL in en kies **Inloggen via de browser**. Dit werkt zonder root.
+2. Voer onder **Home Assistant-verbinding** de Home Assistant-URL in en meld je aan. Dit werkt zonder root.
 3. Toon de geavanceerde instellingen op de kaart **Dashboard**.
 4. Kies onder **Dashboard-app** de optie **Ingebouwde renderer (Panel Assistant)**.
 
-Heeft het dashboard de verkeerde grootte, pas dan **Zoom (%)** aan, een geavanceerde instelling die standaard op 100% staat, of zie [Beeldschermgrootte](/nl/manage/display-sizing/).
+Heeft het dashboard de verkeerde grootte, pas dan **Zoom (%)** aan, die standaard op 100% staat, of zie [Beeldschermgrootte](/nl/manage/display-sizing/).
 
 Wil je dat het paneel terugkeert naar het startdashboard als niemand het aanraakt, stel dan **Terug naar startdashboard bij inactiviteit (min)** in op de kaart **Ingebouwde renderer**. Met `0` schakel je dit uit. Onder **Startdashboard** op de kaart **Dashboard** kies je waarnaar het paneel terugkeert.
 
@@ -103,7 +103,7 @@ Trek vanaf de uiterste bovenrand van het scherm omlaag om het dashboard te herla
 | Aanmeldinstructies                                                                                     | Home Assistant heeft de aanmelding geweigerd. Volg de instructies.                                                                                                                                    |
 | **Upgrade van Home Assistant vereist**                                                                 | Werk Home Assistant bij naar 2026.4.2 of nieuwer en kies **Opnieuw proberen**.                                                                                                                        |
 | **De webviewer van dit paneel is te oud**                                                              | [Werk de WebView bij](/nl/hardware/guides/update-the-webview/). Blijft de melding staan, start het paneel dan opnieuw op. Met alleen **Opnieuw proberen** herkent het paneel een nieuwe WebView niet. |
-| De beheerlauncher in plaats van het dashboard                                                          | De dashboardpagina bleef crashen. Zie [Problemen oplossen](/nl/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                                   |
+| **Paneellauncher** in plaats van het dashboard                                                         | De dashboardpagina bleef crashen. Zie [Problemen oplossen](/nl/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                                   |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Trek vanaf de uiterste bovenrand van het scherm omlaag om het dashboard te herla
 
 Deze opties vind je in de geavanceerde instellingen op de pagina Configureren:
 
-| Optie in Configureren                                               | Wat de optie doet                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Navigatie van Home Assistant verbergen (native)** (standaard uit) | Vraagt Home Assistant om de navigatie te verbergen. Alleen voor de ingebouwde renderer. Vergrendelt Android niet.                                                                                                                                                                                                                                                                                                  |
-| **Android-systeembalken verbergen** (standaard aan)                 | Verbergt de status- en navigatiebalk van Android. Veeg vanaf een schermrand om ze te tonen. Alleen voor de ingebouwde renderer. Voorkomt niet dat iemand de app verlaat.                                                                                                                                                                                                                                           |
-| **Android vergrendelen op het dashboard** (standaard uit)           | Verbergt de Android-systeembalken en keert binnen ongeveer drie seconden terug naar het dashboard wanneer iemand een andere app of het overzicht van recente apps opent. Vereist [roottoegang en netwerkdebugging](/nl/hardware/guides/root-access/) en heeft zonder root geen effect. Ontmoedigt het zomaar verlaten van het dashboard, maar biedt geen beveiliging tegen iemand die vastbesloten is dat te doen. |
+| Optie in Configureren                                               | Wat de optie doet                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navigatie van Home Assistant verbergen (native)** (standaard uit) | Vraagt Home Assistant om de navigatie te verbergen. Alleen voor de ingebouwde renderer. Vergrendelt Android niet.                                                                                                                                                                                                                                                                              |
+| **Android-systeembalken verbergen** (standaard aan)                 | Verbergt de status- en navigatiebalk van Android. Veeg vanaf een schermrand om ze te tonen. Alleen voor de ingebouwde renderer. Voorkomt niet dat iemand de app verlaat.                                                                                                                                                                                                                       |
+| **Android vergrendelen op het dashboard** (standaard uit)           | Verbergt de Android-systeembalken en keert binnen ongeveer drie seconden terug naar het dashboard wanneer iemand een andere app of het overzicht van recente apps opent. Vereist [roottoegang](/nl/hardware/guides/root-access/) en heeft zonder root geen effect. Ontmoedigt het zomaar verlaten van het dashboard, maar biedt geen beveiliging tegen iemand die vastbesloten is dat te doen. |
 
 Schakel **Navigatie van Home Assistant verbergen (native)** pas in als niemand die navigatie op het paneel meer nodig heeft.
 
@@ -173,7 +173,7 @@ Home Assistant kan de keuze van het paneel nog steeds overschrijven, bijvoorbeel
 - De renderer toont één Home Assistant-server per dashboard.
 - De renderer ontvangt geen Android-pushmeldingen van de Companion-app. Met versie 1.1 van de paneel-app en integratie ondersteunt de renderer [meldingskaarten op het paneel](/nl/manage/notifications/).
 - De renderer heeft geen bestandskiezer en ondersteunt geen weergave zoals bij casten. Dashboardvideo op volledig scherm werkt wel.
-- HTTPS met een private certificaatautoriteit werkt zodra je die autoriteit op het paneel installeert.
+- HTTPS met een private certificaatautoriteit werkt. Met Panel Assistant 1.1 en paneelapp 1.1 vertrouwt het paneel het certificaat van je eigen Home Assistant. Installeer anders de certificaatautoriteit op het paneel.
 
 [Assist-spraakbediening](/nl/manage/voice-assistant/) werkt met elke dashboardapp op een paneel met een microfoon.
 

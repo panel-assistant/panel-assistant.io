@@ -1,7 +1,7 @@
 ---
 title: Rozwiązywanie problemów
 description: Typowe problemy z panelem ściennym i co warto sprawdzić najpierw.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jeśli żadna z poniższych sekcji nie opisuje twojego problemu, otwórz raport samego panelu:
@@ -18,6 +18,7 @@ Jeśli Home Assistant nie może połączyć się z panelem, sprawdź zasilanie p
 
 1. Sprawdź systemowy WebView, który wyświetla pulpit. Jego przestarzała wersja to najczęstsza przyczyna problemu. Poradnik [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) opisuje sposób aktualizacji na twoim panelu.
 2. Na stronie urządzenia panelu naciśnij **Załaduj ponownie pulpit**.
+3. Jeśli wbudowany pulpit nadal nie reaguje, w Panel Assistant 1.1 [włącz i naciśnij przycisk **Uruchom ponownie aplikację pulpitu**](/pl/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Jest dostępny tylko na obsługiwanych panelach.
 
 Jeśli WebView jest aktualny, zobacz sekcję [Uruchamianie i odzyskiwanie](/pl/manage/built-in-renderer/#startup-and-recovery).
 
@@ -83,7 +84,7 @@ Home Assistant może poinformować, że na panelu jest już inna kompilacja. Je�
 
 ### Instalacja mogła wprowadzić zmiany na panelu
 
-Komunikat informuje, że instalacja mogła wprowadzić zmiany na panelu, nie zakończyła się lub nie udało się jej potwierdzić albo zweryfikować. Może też informować, że instalator „zatrzymał się z nierozpoznanym wynikiem” lub że Home Assistant nie może potwierdzić, że kontynuowanie jest bezpieczne.
+Komunikat informuje, że instalacja została przerwana w trakcie, mogła się nie zakończyć lub nie udało się potwierdzić jej zakończenia. W starszych wersjach instalator „zatrzymał się z nierozpoznanym wynikiem” lub nie może potwierdzić, że kontynuowanie jest bezpieczne.
 
 Na razie nie ponawiaj instalacji automatycznej. W oknie naprawy wybierz **Spróbuj ponownie** dopiero po sprawdzeniu panelu i [raportu dla pomocy technicznej](/pl/home-assistant/support-report/). Spójrz na panel:
 

@@ -1,7 +1,7 @@
 ---
 title: '修复'
 description: '如何处理 Home Assistant 中的各项 Panel Assistant 修复提示。'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 在 Home Assistant 中打开**设置 → 系统 → 修复**，选择 Panel Assistant 的消息。点击**了解更多**可打开下方对应的章节。如果没有对应章节，请按照修复提示中的说明操作。
@@ -55,7 +55,7 @@ Panel Assistant 1.0 及更高版本无法自动迁移旧版 ha-paneld 应用。�
 
    如果无法打开 Android 设置，或没有其他主屏幕应用可供选择，请勿卸载。请继续使用旧版应用。请勿重置面板。
 
-4. 如果 Panel Assistant 中仍有此面板的条目，请将其移除。然后使用当前版本的 Panel Assistant [添加面板](/zh-hans/install/installing-ha-paneld/)，以安装当前版本的应用。
+4. 如果 Panel Assistant 中仍有此面板的条目，请将其移除。然后使用当前版本的 Panel Assistant [添加面板](/zh-hans/install/installing-ha-paneld/)。提示选择版本时，请选择 1.0 系列的最新版本。应用 1.1.0-rc2 及更高版本无法导入旧应用的设置。
 
    在链接指向的面板设置页面上完成设置，然后返回 Home Assistant，选择**提交**。
 
@@ -149,7 +149,9 @@ Panel Assistant 1.0 及更高版本无法自动迁移旧版 ha-paneld 应用。�
 
 此面板在同一唤醒词 ID 下有自己的模型，因此未使用共享模型。如果这正是你的本意，无需操作。
 
-要使用共享模型，请在 Panel Assistant 中打开该面板，然后依次选择**配置**、**唤醒词**。在此处导入共享模型配套的 .json 清单文件和 .tflite 文件。这会替换共享副本，并可能更新其他面板。
+要使用共享模型，请在 Panel Assistant 中打开该面板，然后依次选择**设置**、**唤醒词**。在 1.1 中，请先展开**语音**卡片的高级设置。
+
+在此处导入共享模型配套的 .json 清单文件和 .tflite 文件。这会替换共享副本，并可能更新其他面板。
 
 如果面板显示的是**在所有面板上更改**，请按照[替换共享唤醒词](/zh-hans/manage/custom-wake-words/#replacing-a-shared-wake-word)中的说明操作。你需要备齐这两个文件，并为它们指定一个新名称。如果没有这两个文件，请保持现状。
 
@@ -161,7 +163,7 @@ Panel Assistant 1.0 及更高版本无法自动迁移旧版 ha-paneld 应用。�
 
 1. 根据修复项中给出的原因，修正或重新训练 microWakeWord 模型。
 2. 在 Panel Assistant 中打开此面板，然后依次选择**配置**、**唤醒词**。
-3. 导入配套的 .json 清单文件和 .tflite 文件。这会替换共享副本，并可能更新其他面板。
+3. 在 1.1 中，请先展开**语音**卡片的高级设置。导入配套的 .json 清单文件和 .tflite 文件。这会替换共享副本，并可能更新其他面板。
 4. 如果希望面板监听该唤醒词，请选中它。
 
 如果面板显示的是**在所有面板上更改**，请使用修正后的文件，按照[替换共享唤醒词](/zh-hans/manage/custom-wake-words/#replacing-a-shared-wake-word)中的说明操作。在新唤醒词能正常使用之前，请保留旧唤醒词，因为一旦移除，所有面板上的旧唤醒词都会被移除。
@@ -214,7 +216,7 @@ Home Assistant 仍在运行上一版本的 Panel Assistant。准备好重启 Hom
 
 ## 安装程序出错
 
-打开修复项中的[支持报告](/zh-hans/home-assistant/support-report/)，解决报告指出的问题，然后选择**重试**。
+打开修复项中的[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)，解决报告指出的问题，然后选择**重试**。
 
 在确认已安装的内容之前，请勿开始新的自动安装，也不要执行卸载或重置操作。请参阅[安装恢复](/zh-hans/manage/troubleshooting/#a-network-install-stopped-partway)。
 
@@ -230,13 +232,13 @@ Home Assistant 仍在运行上一版本的 Panel Assistant。准备好重启 Hom
 
 ## 安装程序出错：未通过预检
 
-面板未通过检查，因此未安装应用。请解决支持报告中指出的问题。确认所选面板和发布版本仍符合你的要求，然后选择**重试**。
+面板未通过检查，因此未安装应用。请解决[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)中指出的问题。确认所选面板和发布版本仍符合你的要求，然后选择**重试**。
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## 安装程序出错：安装包被拒绝
 
-无法验证发布版本或完成安装准备，因此未安装应用。请解决支持报告中指出的问题，然后通过修复项重试。
+无法验证发布版本或完成安装准备，因此未安装应用。请解决[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)中指出的问题，然后通过修复项重试。
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -248,13 +250,13 @@ Home Assistant 无法完成应用的传输或安装。请恢复面板的连接�
 
 ## 安装程序出错：安装失败
 
-Android 拒绝了安装。请解决支持报告中的 Android 错误，然后选择**重试**。
+Android 拒绝了安装。请解决[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)中的 Android 错误，然后选择**重试**。
 
 <a id="installer-failure-launch-failed"></a>
 
 ## 安装程序出错：启动失败
 
-应用已安装，但未能启动。请从面板的应用列表中打开 Panel Assistant，然后选择**重试**。如果无法打开，请查看支持报告。
+应用已安装，但未能启动。请从面板的应用列表中打开 Panel Assistant，然后选择**重试**。如果无法打开，请查看[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)。
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -274,7 +276,7 @@ Home Assistant 未收到应用通过 TCP 端口 8888 发回的响应。
 
 Panel Assistant 无法确定此次失败的尝试是否对面板做了更改。请勿为了清除此消息而卸载应用、清除应用数据或重置面板。
 
-查看修复项中的支持报告。
+查看修复项中的[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)。
 
 如果面板上已安装 Panel Assistant 且能正常打开，请选择**重试**。否则，请先[寻求帮助](/zh-hans/manage/troubleshooting/#the-install-may-have-changed-the-panel)，再重试。
 
@@ -284,7 +286,7 @@ Panel Assistant 无法确定此次失败的尝试是否对面板做了更改。�
 
 Panel Assistant 必须先检查面板，才能继续安装任何内容。
 
-请勿为了清除此消息而卸载应用、清除应用数据或重置面板。请查看支持报告。
+请勿为了清除此消息而卸载应用、清除应用数据或重置面板。请查看[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)。
 
 如果面板上已安装 Panel Assistant 且能正常打开，请选择**重试**。否则，请先[寻求帮助](/zh-hans/manage/troubleshooting/#the-install-may-have-changed-the-panel)，再重试。
 
@@ -295,7 +297,7 @@ Panel Assistant 必须先检查面板，才能继续安装任何内容。
 Home Assistant 无法确认更新是否已完成。应用可能已更新，但其浏览器引擎（WebView）尚未更新。在情况未明时，请勿卸载应用或重置面板。
 
 1. 如果修复项提供**允许更新**选项，请使用该选项在面板上为 Home Assistant 授权。
-2. 查看支持报告，解决报告中指出的连接或安装问题。
+2. 查看[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)，解决报告中指出的连接或安装问题。
 3. 选择**重试**。如果只剩浏览器引擎需要更新，且应用版本已确认，则不会重新安装应用。
 
 如果无法更新浏览器引擎，请参阅 [WebView 指南](/zh-hans/hardware/guides/update-the-webview/)。
@@ -306,7 +308,7 @@ Home Assistant 无法确认更新是否已完成。应用可能已更新，但�
 
 安全检查或意外错误导致重试暂停。在确认已安装的内容之前，请勿重新安装、卸载或重置。
 
-解决支持报告中指出的问题。确认所选面板和发布版本仍符合你的要求，然后选择**重试**。
+解决[支持报告](/zh-hans/home-assistant/support-report/#copy-the-report-instead)中指出的问题。确认所选面板和发布版本仍符合你的要求，然后选择**重试**。
 
 <a id="panel-address-unreachable"></a>
 
@@ -371,12 +373,10 @@ Panel Assistant 无法将身份已更改的面板与其现有配置对应起来�
 
 ### 为新面板启用本地 HTTPS
 
-如果 Home Assistant 使用明文 HTTP 提供服务，你可以为面板添加单独的 HTTPS 地址。这需要 Panel Assistant 1.1 和支持此功能的面板应用。将以下内容添加到 `configuration.yaml` 中，如已有 `panel_assistant` 配置块，请将以下内容合并到该配置块中。完成后，重启 Home Assistant。
+如果 Home Assistant 使用明文 HTTP 提供服务，你可以为新面板添加单独的 HTTPS 地址。这需要 Panel Assistant 1.1.0-rc2 或更高版本以及支持此功能的面板应用。
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. 在 Home Assistant 中，打开**设置 → 设备与服务 → Panel Assistant**，然后在任一面板上选择**设置**。
+2. 选择**本地 HTTPS**，开启**为新面板启用本地 HTTPS**，然后选择**提交**。
 
 该地址使用检测到的 Home Assistant 私有地址和 TCP 端口 8124。当前的 HTTP 端口、现有客户端和已配置的面板均保持不变。
 
@@ -386,9 +386,12 @@ panel_assistant:
 
 ## 面板存储空间不足
 
-**含义：** 面板仍能正常工作，但剩余空间可能不足以安装下一次应用更新。从 1.1.0-rc2 开始，如果面板空间不足，Panel Assistant 就不会发送更新。自动更新会等到空间充足后再进行。
+面板仍能正常工作，但剩余空间可能不足以安装下一次应用更新。
 
-**解决方法：** 重启面板，如果出现提示，请解锁。十分钟后如果修复提示仍在，请在面板的 Android 设置中卸载不使用的应用。请保留面板上的 Panel Assistant 及其数据。清除应用数据会删除设置和配对信息。空间充足后，修复提示会自动消失。
+1. 重启面板，如果出现提示，请解锁。
+2. 十分钟后如果修复提示仍在，请在面板的 Android 设置中卸载不使用的应用。
+
+请保留面板上的 Panel Assistant 及其数据。清除应用数据会删除设置和配对信息。
 
 <a id="another-home-assistant"></a>
 
@@ -398,7 +401,7 @@ panel_assistant:
 
 如果面板应继续使用另一台服务器，请保留其原有设置并忽略此修复项。要改为连接到此处，请按以下步骤操作：
 
-1. 通过修复项中的链接打开**配置**。如果无法从侧边栏访问，请在面板所在的网络中直接打开**配置**。
+1. 在面板本机的屏幕上打开**设置**，然后选择 **Home Assistant 连接**。
 2. 输入此 Home Assistant 的地址并保存。
 3. 重新连接，然后用你想为面板指定的账号登录。
 
@@ -408,7 +411,7 @@ panel_assistant:
 
 至少 30 分钟以来，面板一直未接受同一项实体筛选器更新。面板的仪表盘仍在使用原来的一组实体。此修复项自 Panel Assistant 1.1 起提供。
 
-从修复项打开**实体**。搜索一个你预期此次更改会添加或移除的实体，查看面板目前是否收到该实体。面板接受更新后，此修复项会自动消失。
+如果仪表盘上有内容缺失或未更新，请重启面板。如有提示，请解锁面板。面板接受更新后，此修复项会自动消失。
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -433,3 +436,15 @@ Panel Assistant 无法读取或分析某个仪表盘。请检查该仪表盘能�
 要更快了解更改是否有效，请查看面板设备页面上的**每日存储写入量**。该值反映过去一天的写入量。
 
 此修复项自 Panel Assistant 1.1 起提供。
+
+<a id="home-screen-kept"></a>
+
+## 已保留原主屏幕
+
+此面板上的 Android 保留了自带的启动器作为主屏幕。Panel Assistant 仍在运行，设置已完成。请选择**忽略**。
+
+<a id="root-access-lost"></a>
+
+## 已失去 root 权限
+
+重启面板以恢复 root 权限。如果面板未设置屏幕锁，Home Assistant 可以通过修复项重启面板。否则，请手动重启面板并解锁。

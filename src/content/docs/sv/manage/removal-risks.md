@@ -1,7 +1,7 @@
 ---
 title: Innan du tar bort ha-paneld
 description: Vad som händer när du tar bort ha-paneld, vilka paneler och firmwareversioner som kan förlora åtkomsten till Android-inställningarna och vad du bör kontrollera först.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Har panelen slutat fungera? För att ta bort ha-paneld på det här sättet behöver du en fungerande panel. Se [Byt ut en trasig panel](/sv/manage/replace-a-panel/) innan du tar bort panelens post.
@@ -38,7 +38,7 @@ Om du redan har tagit bort posten lägger du till panelen igen i Home Assistant 
 
 Välj **Besök** på panelens enhetssida i Home Assistant, öppna sedan **Kontrollpanel** och leta efter _Firmware_. På en Sonoff ska du använda det numret, till exempel 4.0.12, och inte _Produktversion_.
 
-På en Shelly Wall Display visar _Firmware_ inte Shellys versionsnummer. På en X2i öppnar du **Inställningar → Allmänt → Om enheten** i Shellys egen inställningsapp och läser av **FW-version**.
+På en Shelly Wall Display visar _Firmware_ Shellys versionsnummer från och med panelappen 1.1.0-rc2. I äldre versioner gör det inte det. På en X2i öppnar du **Inställningar → Allmänt → Om enheten** i Shellys egen inställningsapp och läser av **FW-version**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Om du inte kan öppna Android-inställningarna på det här sättet ska du inte 
 3. Panel Assistant försöker återställa de tillverkar- och skärminställningar som ändrades vid installationen. Om det misslyckas kan Panel Assistant ändå avinstallera ha-paneld.
 4. Panel Assistant kontrollerar startskärmen igen och avinstallerar sedan ha-paneld.
 
-Eventuella uppdateringar av webbläsarmotorn finns kvar på panelen. Panelens egen firmware kan stänga av nätverksfelsökningen senare, även efter en omstart.
+Från och med 1.1.0-rc2 tas även en uppdatering av webbläsarmotorn bort när du tar bort appen om uppdateringen installerades med panelappen 1.1.0-rc2 eller senare. Andra uppdateringar finns kvar på panelen. Panelens egen firmware kan stänga av nätverksfelsökningen senare, även efter en omstart.
 
 Om borttagningen avbryts under arbetets gång följer du anvisningarna i felmeddelandet innan du försöker igen.
 

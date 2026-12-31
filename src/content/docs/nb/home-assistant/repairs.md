@@ -1,7 +1,7 @@
 ---
 title: 'Reparasjoner'
 description: 'Slik løser du hvert av problemene som Panel Assistant melder om under Reparasjoner i Home Assistant.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Åpne **Innstillinger → System → Reparasjoner** i Home Assistant og velg meldingen fra Panel Assistant. **Les mer** åpner det aktuelle avsnittet nedenfor. Hvis det ikke finnes noe slikt avsnitt, følger du instruksjonene i reparasjonsmeldingen.
@@ -53,7 +53,7 @@ Panel Assistant 1.0 og nyere kan ikke migrere den gamle ha-paneld-appen automati
 
    Hvis du ikke kan åpne Android-innstillingene, eller hvis det ikke finnes noen annen startskjermapp å velge, må du ikke avinstallere appen. Fortsett å bruke den gamle appen. Ikke tilbakestill panelet.
 
-4. Fjern panelet fra Panel Assistant hvis det fortsatt er oppført der. Bruk deretter gjeldende versjon av Panel Assistant til å [legge til panelet](/nb/install/installing-ha-paneld/) slik at gjeldende versjon av appen installeres.
+4. Fjern panelet fra Panel Assistant hvis det fortsatt er oppført der. Bruk deretter gjeldende versjon av Panel Assistant til å [legge til panelet](/nb/install/installing-ha-paneld/). Når du blir bedt om å velge versjon, velger du den nyeste 1.0-versjonen. Appversjon 1.1.0-rc2 og nyere kan ikke importere innstillingene fra den gamle appen.
 
    Fullfør paneloppsettet på siden lenken fører til. Gå deretter tilbake til Home Assistant og velg **Send inn**.
 
@@ -147,7 +147,9 @@ Mikrofonkontrollen mottok ingen lyd, og reparasjonsmeldingen viser feilen som pa
 
 Dette panelet har en egen modell med samme ID for aktiveringsordet og bruker derfor ikke den delte modellen. Hvis det var meningen, lar du det være som det er.
 
-For å bruke den delte modellen åpner du panelet i Panel Assistant og velger **Konfigurer**, deretter **Aktiveringsord**. Der importerer du .json-manifestet og .tflite-filen som hører til den delte modellen. Dette erstatter den delte kopien og kan oppdatere andre paneler.
+For å bruke den delte modellen åpner du panelet i Panel Assistant og velger **Konfigurer**, deretter **Aktiveringsord**. I 1.1 må du først vise de avanserte innstillingene på kortet **Stemme**.
+
+Der importerer du .json-manifestet og .tflite-filen som hører til den delte modellen. Dette erstatter den delte kopien og kan oppdatere andre paneler.
 
 Hvis panelet viser **Endre i Alle paneler** i stedet, følger du veiledningen for å [erstatte et delt aktiveringsord](/nb/manage/custom-wake-words/#replacing-a-shared-wake-word). Du trenger begge filene og et nytt navn på dem. Hvis du ikke har filene, lar du dette stå som det er.
 
@@ -159,7 +161,7 @@ Dette panelet avviste det delte aktiveringsordet. De andre aktiveringsordene på
 
 1. Bruk årsaken som er oppgitt i reparasjonen, til å rette opp eller trene microWakeWord-modellen på nytt.
 2. Åpne dette panelet i Panel Assistant og velg **Konfigurer**, deretter **Aktiveringsord**.
-3. Importer .json-manifestet og .tflite-filen som hører sammen. Dette erstatter den delte kopien og kan oppdatere andre paneler.
+3. I 1.1 må du først vise de avanserte innstillingene på kortet **Stemme**. Importer .json-manifestet og .tflite-filen som hører sammen. Dette erstatter den delte kopien og kan oppdatere andre paneler.
 4. Velg aktiveringsordet hvis du vil at panelet skal lytte etter det.
 
 Hvis panelet viser **Endre i Alle paneler** i stedet, følger du veiledningen for å [erstatte et delt aktiveringsord](/nb/manage/custom-wake-words/#replacing-a-shared-wake-word) med de korrigerte filene. Behold det gamle aktiveringsordet til det nye fungerer. Hvis du fjerner det gamle, fjernes det fra alle paneler.
@@ -212,7 +214,7 @@ Flere paneler oppgir samme identitet, så Home Assistant kan ikke skille dem fra
 
 ## Feil i installasjonsprogrammet
 
-Åpne [støtterapporten](/nb/home-assistant/support-report/) i reparasjonen, løs problemet som er beskrevet der, og velg deretter **Prøv på nytt**.
+Åpne [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead) i reparasjonen, løs problemet som er beskrevet der, og velg deretter **Prøv på nytt**.
 
 Før du vet hva som er installert, må du ikke starte en ny automatisk installasjon, avinstallere appen eller tilbakestille panelet. Se [gjenoppretting etter en avbrutt installasjon](/nb/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -228,13 +230,13 @@ Installasjonen stoppet før noe ble endret på panelet. Legg til panelet på nyt
 
 ## Feil i installasjonsprogrammet: Forhåndskontrollen ble ikke bestått
 
-Appen ble ikke installert fordi panelet ikke besto en kontroll. Rett opp problemet som er beskrevet i støtterapporten. Kontroller at du fortsatt har valgt ønsket panel og versjon, og velg deretter **Prøv på nytt**.
+Appen ble ikke installert fordi panelet ikke besto en kontroll. Rett opp problemet som er beskrevet i [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead). Kontroller at du fortsatt har valgt ønsket panel og versjon, og velg deretter **Prøv på nytt**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Feil i installasjonsprogrammet: Installasjonspakken ble avvist
 
-Appen ble ikke installert fordi versjonen ikke kunne verifiseres eller klargjøres. Rett opp problemet som er beskrevet i støtterapporten, og prøv deretter på nytt via reparasjonen.
+Appen ble ikke installert fordi versjonen ikke kunne verifiseres eller klargjøres. Rett opp problemet som er beskrevet i [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead), og prøv deretter på nytt via reparasjonen.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ Home Assistant kunne ikke fullføre overføringen eller installasjonen av appen.
 
 ## Feil i installasjonsprogrammet: Installasjonen mislyktes
 
-Android avviste installasjonen. Rett opp Android-feilen som er beskrevet i støtterapporten, og velg deretter **Prøv på nytt**.
+Android avviste installasjonen. Rett opp Android-feilen som er beskrevet i [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead), og velg deretter **Prøv på nytt**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Feil i installasjonsprogrammet: Oppstarten mislyktes
 
-Appen er installert, men startet ikke. Åpne Panel Assistant fra applisten på panelet og velg deretter **Prøv på nytt**. Les støtterapporten hvis appen ikke åpnes.
+Appen er installert, men startet ikke. Åpne Panel Assistant fra applisten på panelet og velg deretter **Prøv på nytt**. Les [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead) hvis appen ikke åpnes.
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ Home Assistant fikk ikke svar fra appen på TCP-port 8888.
 
 Panel Assistant kan ikke avgjøre om det mislykkede forsøket endret panelet. Du må ikke avinstallere appen, slette appdata eller tilbakestille panelet for å fjerne meldingen.
 
-Les støtterapporten i reparasjonen.
+Les [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead) i reparasjonen.
 
 Hvis Panel Assistant er installert på panelet og kan åpnes, velger du **Prøv på nytt**. Ellers må du [be om hjelp](/nb/manage/troubleshooting/#the-install-may-have-changed-the-panel) før du prøver på nytt.
 
@@ -282,7 +284,7 @@ Hvis Panel Assistant er installert på panelet og kan åpnes, velger du **Prøv 
 
 Panel Assistant må kontrollere panelet før den installerer noe mer.
 
-Du må ikke avinstallere appen, slette appdata eller tilbakestille panelet for å fjerne meldingen. Les støtterapporten.
+Du må ikke avinstallere appen, slette appdata eller tilbakestille panelet for å fjerne meldingen. Les [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead).
 
 Hvis Panel Assistant er installert på panelet og kan åpnes, velger du **Prøv på nytt**. Ellers må du [be om hjelp](/nb/manage/troubleshooting/#the-install-may-have-changed-the-panel) før du prøver på nytt.
 
@@ -293,7 +295,7 @@ Hvis Panel Assistant er installert på panelet og kan åpnes, velger du **Prøv 
 Home Assistant kunne ikke bekrefte at oppdateringen ble fullført. Det kan hende at appen allerede er oppdatert, mens nettlesermotoren (WebView) ikke er det. Ikke avinstaller appen eller tilbakestill panelet så lenge du er usikker.
 
 1. Hvis reparasjonen har valget **Tillat oppdateringer**, bruker du det til å godkjenne Home Assistant på panelet.
-2. Les støtterapporten og rett opp tilkoblings- eller installasjonsproblemet som er beskrevet der.
+2. Les [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead) og rett opp tilkoblings- eller installasjonsproblemet som er beskrevet der.
 3. Velg **Prøv på nytt**. Hvis bare nettlesermotoren gjenstår og appversjonen er bekreftet, installeres ikke appen på nytt.
 
 Hvis nettlesermotoren ikke kan oppdateres, kan du se [WebView-veiledningen](/nb/hardware/guides/update-the-webview/).
@@ -304,7 +306,7 @@ Hvis nettlesermotoren ikke kan oppdateres, kan du se [WebView-veiledningen](/nb/
 
 En sikkerhetskontroll eller en uventet feil satte det nye forsøket på vent. Så lenge du er usikker på hva som er installert, må du ikke installere appen på nytt, avinstallere den eller tilbakestille panelet.
 
-Løs problemet som er beskrevet i støtterapporten. Kontroller at du fortsatt har valgt ønsket panel og versjon, og velg deretter **Prøv på nytt**.
+Løs problemet som er beskrevet i [støtterapporten](/nb/home-assistant/support-report/#copy-the-report-instead). Kontroller at du fortsatt har valgt ønsket panel og versjon, og velg deretter **Prøv på nytt**.
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ Enkelte paneler kan åpne administrert ADB-tilgang over nettverket igjen for å 
 
 ### Lokal HTTPS for nye paneler
 
-Hvis Home Assistant bruker ukryptert HTTP, kan du legge til en egen HTTPS-adresse for paneler. Dette krever Panel Assistant 1.1 og en panelapp som støtter det. Legg til dette i `configuration.yaml`. Hvis det allerede finnes en `panel_assistant`-blokk, fletter du det inn i den. Start deretter Home Assistant på nytt.
+Hvis Home Assistant bruker ukryptert HTTP, kan du legge til en egen HTTPS-adresse for nye paneler. Dette krever Panel Assistant 1.1.0-rc2 eller nyere og en panelapp som støtter det.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. I Home Assistant åpner du **Innstillinger → Enheter og tjenester → Panel Assistant** og velger **Konfigurer** på et valgfritt panel.
+2. Velg **Lokal HTTPS**, slå på **Aktiver lokal HTTPS for nye paneler** og velg **Send inn**.
 
 Adressen bruker TCP-port 8124 på den private adressen som er oppdaget for Home Assistant. Den nåværende HTTP-porten, eksisterende klienter og konfigurerte paneler forblir uendret.
 
@@ -384,9 +384,12 @@ Fullfør innloggingen på et nytt panel slik at det kan bruke adressen og sertif
 
 ## Lite ledig lagringsplass på panelet
 
-**Dette betyr meldingen.** Panelet virker fortsatt, men det kan være for lite plass til neste appoppdatering. Fra 1.1.0-rc2 sender Panel Assistant bare oppdateringer som får plass på panelet. Automatiske oppdateringer venter til det er nok plass.
+Panelet virker fortsatt, men det kan være for lite plass til neste appoppdatering.
 
-**Slik løser du det.** Start panelet på nytt og lås det opp hvis du blir bedt om det. Hvis reparasjonen fortsatt vises etter ti minutter, fjern apper du ikke bruker i panelets Android-innstillinger. Behold Panel Assistant og appdataene. Sletting av appdata fjerner innstillingene og paringen. Reparasjonen forsvinner av seg selv når det er nok plass.
+1. Start panelet på nytt og lås det opp hvis du blir bedt om det.
+2. Hvis reparasjonen fortsatt vises etter ti minutter, fjern apper du ikke bruker i panelets Android-innstillinger.
+
+Behold Panel Assistant og appdataene på panelet. Sletting av appdata fjerner innstillingene og paringen.
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ Dette panelet er konfigurert for en annen Home Assistant-instans. Hvis du legger
 
 Hvis panelet hører til på den andre serveren, lar du innstillingene være som de er og ignorerer denne reparasjonen. Slik kobler du det til her i stedet:
 
-1. Følg lenken til **Konfigurer** i reparasjonen. Hvis sidepanelet ikke får kontakt med panelet, åpner du **Konfigurer** direkte på nettverket til panelet.
+1. På panelets egen skjerm åpner du **Konfigurer** og deretter **Tilkobling til Home Assistant**.
 2. Skriv inn adressen til denne Home Assistant-instansen og lagre.
 3. Koble til på nytt og logg inn med kontoen du vil at panelet skal bruke.
 
@@ -406,7 +409,7 @@ Hvis panelet hører til på den andre serveren, lar du innstillingene være som 
 
 Det har gått minst 30 minutter uten at panelet har godtatt den samme oppdateringen av entitetsfilteret. Dashbordet fortsetter å bruke det forrige settet med entiteter. Denne reparasjonen er tilgjengelig fra Panel Assistant 1.1.
 
-Åpne **Entiteter** fra reparasjonen. Søk etter en entitet du forventet at endringen skulle legge til eller fjerne, for å se om panelet mottar den nå. Reparasjonen forsvinner når panelet godtar oppdateringen.
+Hvis noe på dashbordet mangler eller er utdatert, starter du panelet på nytt. Lås det opp hvis du blir bedt om det. Reparasjonen forsvinner når panelet godtar oppdateringen.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ Panelet fungerer fortsatt. I det siste har panelet skrevet så mye til lagringsm
 Hvis du vil se raskere om en endring hjalp, kan du sjekke **Skrevet til lagringen per dag** på enhetssiden til panelet. Verdien gjelder det siste døgnet.
 
 Denne reparasjonen er tilgjengelig fra Panel Assistant 1.1.
+
+<a id="home-screen-kept"></a>
+
+## Startskjermen er beholdt
+
+Android på dette panelet beholder sin egen startapp som startskjerm. Panel Assistant kjører fortsatt, og oppsettet er fullført. Velg **Ignorer**.
+
+<a id="root-access-lost"></a>
+
+## Root-tilgang mistet
+
+Start panelet på nytt for å få tilbake root-tilgangen. Hvis panelet ikke har skjermlås, kan Home Assistant starte det på nytt fra reparasjonen. Ellers må du starte det på nytt manuelt og låse det opp.

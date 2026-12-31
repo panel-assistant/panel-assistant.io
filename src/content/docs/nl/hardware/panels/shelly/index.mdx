@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 [Schakel op een X2i de ontwikkelaarsmodus in](/nl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) en [installeer daarna de paneel-app via USB](/nl/install/install-over-usb/). De X2i is het enige model waarop deze stappen zijn bevestigd. Een eigenaar meldt dat de stappen om de ontwikkelaarsmodus in te schakelen niet meer werken op firmware 2.8.4.
@@ -74,7 +74,7 @@ Gebruik anders de Shelly-integratie van Home Assistant. De relais hebben netvoed
 
 De X1i, XL, U1 en D1 draaien dezelfde Shelly-firmware als de X2i. De paneel-app past de volgende bevindingen ook op die modellen toe, maar ze zijn alleen op de X2i gecontroleerd:
 
-- **Het scherm volledig uitschakelen zonder root.** Een Shelly-wachtwoord kan voorkomen dat de paneel-app het scherm uitschakelt.
+- **Het scherm volledig uitschakelen zonder root.** Vanaf 1.1.0-rc2 gebruikt de paneel-app in plaats daarvan de schermtime-out van Android als je een Shelly-wachtwoord instelt.
 - **Alleen Terug en Start.** Er is geen knop voor Recente apps.
 - **Panel Assistant als startscherm.** Dit geldt voor firmware 2.8.5 en eerder.
 - **Een schoon dashboard.** Panel Assistant schakelt de overlay uit die Shelly in de hoek weergeeft.

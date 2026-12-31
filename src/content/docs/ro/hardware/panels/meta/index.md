@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dacă vrei să cumperi un Portal, caută **Portal 10" (a doua generație)**, modelul **WD50JM**, singurul Portal pe care l-am testat. Trebuie să rămâi conectat la un cont Meta. Citește mai întâi [Înainte de a cumpăra](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy), deoarece, în mod implicit, conexiunea de depanare folosită la configurare (ADB) se pierde la repornire.
@@ -37,7 +37,7 @@ Profilurile Portal necesită versiunea 1.0 sau o versiune ulterioară a aplicaț
 
 Acești pași au funcționat pe modelul de 10" (a doua generație) și nu au fost verificați pe alte modele. [Meta descrie opțiunea ADB](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) pentru fiecare model.
 
-La pasul 3, Panel Assistant încearcă să dezactiveze verificatorul de pachete Android pe dispozitivele Portal care raportează `omni` sau `aloha`. Android nu mai verifică apoi semnătura Meta a aplicațiilor și actualizărilor. Pe dispozitivele cu alte nume de cod, precum `cipher` și `terry`, actualizările aplicațiilor pot fi refuzate.
+La pasul 3, Panel Assistant încearcă să dezactiveze verificatorul de pachete Android pe dispozitivele Portal care raportează `omni` sau `aloha`. Începând cu 1.1.0-rc2, face acest lucru și pe `cipher` și `terry`. Cu versiunile anterioare, aceste modele pot refuza actualizările aplicațiilor. Android nu mai verifică apoi semnătura Meta a aplicațiilor și actualizărilor.
 
 Opțiunea **Elimină de pe acest panou** încearcă să restaureze setarea prin ADB în rețea, dar eliminarea poate continua dacă restaurarea eșuează.
 

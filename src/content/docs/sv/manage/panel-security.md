@@ -1,7 +1,7 @@
 ---
 title: Panelens konto och nätverkssäkerhet
 description: Välj vilket Home Assistant-konto panelen ska använda och planera panelens nätverksåtkomst.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Om du vill ge panelen tillgång till instrumentpaneler utan åtkomst till inställningarna i Home Assistant loggar du in på panelen som en användare utan administratörsbehörighet. [Skapa användaren först](https://www.home-assistant.io/docs/configuration/user-configuration/) om det behövs. Om du döljer ett objekt i sidofältet begränsas inte åtkomsten till objektet.
@@ -11,12 +11,12 @@ Om du vill ge panelen tillgång till instrumentpaneler utan åtkomst till instä
 ## Byt konto för panelens inloggning
 
 1. Öppna **Panel Assistant** i Home Assistant, välj panelen och öppna fliken **Konfigurera**.
-2. Under **Logga in via webbläsaren** väljer du **Anslut igen** och **Kopiera länk**.
+2. Under **Anslutning till Home Assistant** väljer du **Anslut igen** och **Kopiera länk**.
 3. Öppna länken i ett privat webbläsarfönster.
 4. Logga in som den befintliga Home Assistant-användare som panelen ska använda. Låt webbläsaren återgå till panelen.
 5. Om **Bekräfta Home Assistant-användaren för &lt;panel&gt;** visas under **Inställningar → System → Reparationer** väljer du **Granska och bekräfta**. Skicka bara in bekräftelsen om den angivna användaren är den du valde.
 
-Om webbläsaren inte når panelen ansluter du till panelens nätverk. Du kan också öppna **Konfigurera** direkt på panelen och logga in där.
+Om webbläsaren inte når panelen ansluter du till panelens nätverk. Om panelen inte är ansluten till Home Assistant loggar du in på panelens egen skärm. Öppna **Konfigurera** och sedan **Anslutning till Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

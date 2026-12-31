@@ -1,7 +1,7 @@
 ---
 title: 'Notifiche'
 description: 'Mostra le notifiche di Home Assistant sul pannello sotto forma di schede con immagini, video in diretta dalle telecamere, pulsanti e un conto alla rovescia, usando le stesse opzioni dell’app Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Sono necessari Panel Assistant 1.1, la versione 1.1 dell’app per il pannello e il [renderer integrato](/it/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 La diretta viene riprodotta senza audio per un massimo di due minuti e lo schermo resta acceso durante la riproduzione. Trascorso questo tempo, o se il pannello non riesce a riprodurre la diretta, la scheda mostra un'immagine statica che si aggiorna periodicamente, con la dicitura **Non in diretta**.
 
+Se la videocamera può riprodurre audio e il pannello dispone di un microfono, la scheda include anche un pulsante **Parla** per conversare in vivavoce fino a 10 minuti.
+
 <a id="options"></a>
 
 ## Opzioni
@@ -121,9 +123,10 @@ La scheda mostra il testo così com'è scritto, senza formattazione Markdown. I 
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Chiudere o ignorare un messaggio
+<a id="dismiss-a-message"></a>
 
-- **Chiudi** nasconde la scheda e lascia il messaggio nell'elenco **Notifiche** di Home Assistant. Le schede con pulsanti personalizzati non hanno il pulsante **Chiudi**.
-- **Ignora** rimuove il messaggio da tutte le dashboard. Se hai aggiunto pulsanti, genera anche l'evento `mobile_app_notification_cleared`.
+## Chiudere un messaggio
+
+**Chiudi** rimuove il messaggio da tutte le plance. Se hai aggiunto pulsanti, genera anche l’evento `mobile_app_notification_cleared`.
 
 Mentre era offline, il pannello potrebbe non aver ricevuto un messaggio presente nell'elenco.

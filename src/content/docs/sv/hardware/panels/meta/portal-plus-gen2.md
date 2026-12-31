@@ -1,7 +1,7 @@
 ---
 title: Meta Portal+ (2:a generationen)
 description: Hårdvarufakta och länkar till konfigurationsanvisningar för Meta Portal+ (2:a generationen), en Portal på 14 tum från 2021 som är otestad med Panel Assistant.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 model: Portal+ (2:a generationen)
 soc: Ej publicerat
@@ -34,7 +34,7 @@ Följ stegen för den testade modellen [Portal 10" (2:a generationen)](/sv/hardw
 
 Appen [väljer profil](/sv/hardware/panels/meta/#how-to-tell-which-model-you-have) automatiskt. Om din Portal+ rapporterar `cipher` eller `omni` använder appen profilen för Meta Portal-familjen. Annars använder den profilen Generic.
 
-Användare som har undersökt modellen anger kodnamnet `cipher`. Panel Assistant stänger ännu inte av Metas appkontroll på `cipher`, så appuppdateringar kan nekas.
+Användare som har undersökt modellen anger kodnamnet `cipher`. Före 1.1.0-rc2 stänger Panel Assistant inte av Metas appkontroll på `cipher`, så appuppdateringar kan nekas.
 
 Som en sista utväg förväntas 10-tumsmodellens [fabriksåterställning](/sv/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) fungera även här. Den raderar allt och du måste logga in hos Meta för att konfigurera enheten igen.
 

@@ -1,7 +1,7 @@
 ---
 title: Asenna USB:n kautta
 description: Asenna paneelisovellus selaimesta USB-kaapelilla ennen paneelin kiinnittämistä seinälle.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Asenna paneelisovellus selaimesta USB-kaapelilla. Paneelissa ei tarvitse ottaa käyttöön verkkovirheenkorjausta (ADB).
@@ -32,6 +32,7 @@ Sonoff NSPanel Pro 120P -mallissa USB-yhteys voi poistaa paneelin sovellukset ja
 6. Paina **Etsi paneelini** ja valitse paneeli luettelosta.
 7. Jos paneeli pyytää lupaa USB-virheenkorjaukseen, valitse **Salli aina tältä tietokoneelta** ja hyväksy pyyntö.
 8. Vahvista asennus pyydettäessä.
+9. Jos paneeli ei ole Wi-Fi-verkossa, valitse verkkosi asennusohjelmassa. Jos asennusohjelma avaa sen sijaan paneelin Wi-Fi-asetukset, liity verkkoon siellä. Voit ohittaa tämän vaiheen ja liittyä verkkoon myöhemmin, mutta käyttöönotto edellyttää Wi-Fi-yhteyttä.
 
 Kun tietokone ja paneeli ovat samassa verkossa, asennusohjelma avaa paneelin ohjatun käyttöönoton automaattisesti. Jos asennusohjelma pysähtyy tai ilmoittaa, että paneeli on kirjautunut toiseen Home Assistant -järjestelmään, noudata sen ohjeita. Viimeistele käyttöönotto paneelin näytöllä, jos asennusohjelma pyytää sitä.
 
@@ -48,7 +49,7 @@ Kun tietokone ja paneeli ovat samassa verkossa, asennusohjelma avaa paneelin ohj
 
 ## Asennuksen jälkeen
 
-Jos paneeli ei ole verkossasi, avaa paneelin näytöltä **Verkkoasetukset** tai paneelin oma Asetukset-sovellus. Liitä paneeli siellä verkkoosi.
+Jos ohitit Wi-Fi-verkkoon liittymisen, avaa paneelin näytöltä **Verkkoasetukset** tai paneelin oma Asetukset-sovellus. Liitä paneeli siellä verkkoosi.
 
 Jos paneeli ei näy Home Assistantissa käyttöönoton jälkeen, valitse uudelleen **Lisää integraatio** ja **Panel Assistant**. Valitse sitten **Lisää verkossa oleva paneeli** ja anna [paneelin osoite](/fi/install/installing-ha-paneld/#over-the-network).
 

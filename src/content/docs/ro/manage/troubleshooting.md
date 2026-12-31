@@ -1,7 +1,7 @@
 ---
 title: Depanare
 description: Cele mai frecvente probleme ale unui panou de perete și ce să verifici mai întâi.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dacă problema ta nu se regăsește în secțiunile de mai jos, deschide raportul panoului:
@@ -18,6 +18,7 @@ Dacă Home Assistant nu se poate conecta la panou, verifică alimentarea panoulu
 
 1. Verifică componenta WebView a sistemului, care afișează tabloul de bord. O versiune veche este cea mai frecventă cauză. Ghidul [Actualizează componenta WebView a sistemului](/ro/hardware/guides/update-the-webview/) arată cum o poți actualiza pe panoul tău.
 2. Apasă pe **Reîncarcă tabloul de bord** pe pagina dispozitivului corespunzător panoului.
+3. În Panel Assistant 1.1, [activează și apasă **Repornește aplicația tabloului de bord**](/ro/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) dacă tabloul de bord încorporat rămâne blocat. Butonul este disponibil numai pe panourile compatibile.
 
 Dacă ai o versiune actuală de WebView, consultă secțiunea despre [pornire și recuperare](/ro/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant poate semnala că pe panou este deja instalat un alt build al apl
 
 ### Este posibil ca instalarea să fi modificat panoul
 
-Mesajul spune că este posibil ca instalarea să fi modificat panoul, că instalarea nu s-a încheiat sau că nu a putut fi confirmată ori verificată. Sau spune că programul de instalare „s-a oprit cu un rezultat nerecunoscut” ori că Home Assistant nu poate confirma că este sigur să continue.
+Mesajul indică faptul că instalarea s-a oprit pe parcurs, că este posibil să nu se fi încheiat sau că finalizarea ei nu a putut fi confirmată. În versiunile anterioare, programul de instalare „s-a oprit cu un rezultat nerecunoscut” sau nu poate confirma că este sigur să continue.
 
 Nu încerca din nou instalarea automată deocamdată. În detaliile unei reparații, alege **Încearcă din nou** numai după ce ai verificat panoul și [raportul de asistență](/ro/home-assistant/support-report/). Uită-te la panou:
 

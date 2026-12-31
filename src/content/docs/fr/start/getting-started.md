@@ -1,7 +1,7 @@
 ---
 title: Premiers pas
 description: En quelques minutes, passez d’un panneau mural Android non configuré à votre tableau de bord Home Assistant, guidé à chaque étape par Home Assistant.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Il vous faut Home Assistant 2026.8.3 ou ultérieur et un panneau mural ARM sous Android 8.0 ou une version plus récente, avec un accès au débogage. Vérifiez d’abord votre modèle dans le [guide des panneaux](/fr/install/supported-panels/).
@@ -139,4 +139,4 @@ Le panneau utilise le compte Home Assistant avec lequel vous vous connectez. Si 
 </figure>
 </div>
 
-Si l’assistant affiche un avertissement concernant le moteur du navigateur du panneau, suivez le [guide WebView](/fr/hardware/guides/update-the-webview/). La configuration peut se terminer même si le moteur est trop ancien pour afficher votre tableau de bord.
+Si l’assistant affiche un avertissement concernant le moteur du navigateur du panneau, suivez le [guide WebView](/fr/hardware/guides/update-the-webview/). Vous pouvez aller au bout de l’assistant, mais Home Assistant attend que le panneau puisse afficher votre tableau de bord.

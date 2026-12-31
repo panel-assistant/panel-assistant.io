@@ -1,7 +1,7 @@
 ---
 title: 面板帳號與網路安全
 description: 選擇面板使用的 Home Assistant 帳號，並規劃面板如何存取網路。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 若要讓面板使用儀表板，但無法存取 Home Assistant 的設定，請以非管理員帳號登入面板。如有需要，請[先建立該帳號](https://www.home-assistant.io/docs/configuration/user-configuration/)。隱藏側邊欄項目並不會限制存取該項目。
@@ -11,12 +11,12 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ## 變更面板的登入帳號
 
 1. 在 Home Assistant 中開啟 **Panel Assistant**，選擇面板後開啟**設定**分頁。
-2. 在**使用瀏覽器登入**區塊選擇**重新連線**，再選擇**複製連結**。
+2. 在 **Home Assistant 連線**下選擇**重新連線**，再選擇**複製連結**。
 3. 在瀏覽器的私密視窗中開啟連結。
 4. 以你希望面板使用的現有 Home Assistant 帳號登入，然後讓瀏覽器返回面板。
 5. 如果**設定 → 系統 → 修復**中顯示**確認 &lt;面板&gt; 的 Home Assistant 使用者**，請選擇**檢閱並確認**。只有在畫面列出的使用者是你選擇的帳號時，才提交確認。
 
-如果瀏覽器無法連線至面板，請連上面板所在的網路。你也可以直接在面板上開啟**設定**並登入。
+如果瀏覽器無法連線至面板，請連上面板所在的網路。如果面板尚未連上 Home Assistant，請直接在面板螢幕上登入。依序開啟**設定**、**Home Assistant 連線**。
 
 <a id="which-account-a-new-panel-uses"></a>
 

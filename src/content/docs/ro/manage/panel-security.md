@@ -1,7 +1,7 @@
 ---
 title: Securitatea contului și a rețelei panoului
 description: Alege contul Home Assistant pe care îl folosește panoul și stabilește ce acces la rețea îi trebuie.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Pentru ca panoul să aibă acces la tablourile de bord fără a avea acces la setările Home Assistant, autentifică-l cu un cont fără drepturi de administrator. [Creează mai întâi acest utilizator](https://www.home-assistant.io/docs/configuration/user-configuration/) dacă este nevoie. Ascunderea unui element din bara laterală nu restricționează accesul la acel element.
@@ -11,12 +11,12 @@ Pentru ca panoul să aibă acces la tablourile de bord fără a avea acces la se
 ## Schimbă contul cu care se autentifică panoul
 
 1. În Home Assistant, deschide **Panel Assistant**, selectează panoul, apoi fila **Configurare**.
-2. În secțiunea **Autentificare în browser**, alege **Reconectează**, apoi **Copiază linkul**.
+2. În secțiunea **Conexiune Home Assistant**, alege **Reconectează**, apoi **Copiază linkul**.
 3. Deschide linkul într-o fereastră de navigare privată.
 4. Autentifică-te cu contul Home Assistant existent pe care vrei să îl folosească panoul. Lasă browserul să revină la panou.
 5. Dacă în **Setări → Sistem → Reparații** apare **Confirmă utilizatorul Home Assistant pentru &lt;panou&gt;**, alege **Verifică și confirmă**. Trimite confirmarea numai dacă apare numele utilizatorului pe care l-ai ales.
 
-Dacă browserul nu poate accesa panoul, conectează-te la rețeaua panoului. Sau deschide **Configurare** direct pe panou și autentifică-te acolo.
+Dacă browserul nu poate accesa panoul, conectează-te la rețeaua panoului. Dacă panoul nu este conectat la Home Assistant, autentifică-te direct pe ecranul panoului. Deschide **Configurare**, apoi **Conexiune Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

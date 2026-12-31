@@ -1,7 +1,7 @@
 ---
 title: 'Reparații'
 description: 'Cum să rezolvi fiecare problemă semnalată de Panel Assistant în secțiunea Reparații din Home Assistant.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 În Home Assistant, deschide **Setări → Sistem → Reparații** și alege mesajul Panel Assistant. **Află mai multe** deschide secțiunea corespunzătoare de mai jos. Dacă nu există o astfel de secțiune, urmează instrucțiunile din mesajul de reparație.
@@ -53,7 +53,7 @@ Panel Assistant 1.0 și versiunile ulterioare nu pot migra automat aplicația ve
 
    Dacă nu poți deschide setările Android sau nu poți alege o altă aplicație pentru ecranul de pornire, nu dezinstala aplicația veche. Continuă să o folosești. Nu reseta panoul.
 
-4. Elimină orice înregistrare a acestui panou rămasă în Panel Assistant. Apoi [adaugă panoul](/ro/install/installing-ha-paneld/) folosind versiunea actuală de Panel Assistant pentru a instala versiunea actuală a aplicației.
+4. Elimină orice înregistrare a acestui panou rămasă în Panel Assistant. Apoi [adaugă panoul](/ro/install/installing-ha-paneld/) folosind versiunea actuală de Panel Assistant. Când ți se cere să alegi o versiune, alege cea mai recentă versiune 1.0. Versiunea 1.1.0-rc2 a aplicației și cele mai noi nu pot importa setările aplicației vechi.
 
    Finalizează configurarea panoului pe pagina indicată de link, apoi revino în Home Assistant și selectează **Trimite**.
 
@@ -147,7 +147,9 @@ La verificarea microfonului nu s-a primit niciun semnal audio, iar mesajul de re
 
 Acest panou are propriul model cu același ID al cuvântului de activare, așa că nu folosește modelul comun. Dacă asta ai intenționat, lasă configurația așa cum este.
 
-Pentru a folosi modelul partajat, deschide panoul în Panel Assistant, apoi selectează **Configurează**, **Cuvinte de activare**. Importă acolo manifestul .json și fișierul .tflite corespunzătoare modelului partajat. Această operație înlocuiește copia partajată și poate actualiza și alte panouri.
+Pentru a folosi modelul partajat, deschide panoul în Panel Assistant, apoi selectează **Configurare**, **Cuvinte de activare**. În 1.1, afișează mai întâi setările avansate ale cardului **Voce**.
+
+Importă acolo manifestul .json și fișierul .tflite corespunzătoare modelului partajat. Această operație înlocuiește copia partajată și poate actualiza și alte panouri.
 
 Dacă panoul afișează în schimb **Modifică în Toate panourile**, urmează instrucțiunile pentru [înlocuirea unui cuvânt de activare partajat](/ro/manage/custom-wake-words/#replacing-a-shared-wake-word). Ai nevoie de ambele fișiere și de un nume nou pentru ele. Dacă nu ai fișierele, lasă configurația așa cum este.
 
@@ -159,7 +161,7 @@ Acest panou a refuzat cuvântul de activare partajat. Celelalte cuvinte de activ
 
 1. Folosește motivul indicat în notificarea de remediere pentru a corecta sau a reantrena modelul microWakeWord.
 2. Deschide acest panou în Panel Assistant, apoi selectează **Configurează**, **Cuvinte de activare**.
-3. Importă manifestul .json și fișierul .tflite corespunzătoare. Această operație înlocuiește copia partajată și poate actualiza și alte panouri.
+3. În 1.1, afișează mai întâi setările avansate ale cardului **Voce**. Importă manifestul .json și fișierul .tflite corespunzătoare. Această operație înlocuiește copia partajată și poate actualiza și alte panouri.
 4. Selectează cuvântul de activare dacă vrei ca panoul să îl detecteze.
 
 Dacă panoul afișează în schimb **Modifică în Toate panourile**, urmează instrucțiunile pentru [înlocuirea unui cuvânt de activare partajat](/ro/manage/custom-wake-words/#replacing-a-shared-wake-word) folosind fișierele corectate. Păstrează vechiul cuvânt de activare până când cel nou funcționează, deoarece, dacă îl elimini, va dispărea de pe toate panourile.
@@ -212,7 +214,7 @@ Mai multe panouri raportează aceeași identitate, așa că Home Assistant nu le
 
 ## Eroare a programului de instalare
 
-Deschide [raportul de asistență](/ro/home-assistant/support-report/) din notificarea de remediere, înlătură cauza indicată, apoi alege **Încearcă din nou**.
+Deschide [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead) din notificarea de remediere, înlătură cauza indicată, apoi alege **Încearcă din nou**.
 
 Până când afli ce este instalat, nu începe o nouă instalare automată, nu dezinstala și nu reseta nimic. Consultă [recuperarea după o instalare întreruptă](/ro/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -228,13 +230,13 @@ Instalarea s-a oprit înainte de a se modifica ceva pe panou. Adaugă din nou pa
 
 ## Eroare a programului de instalare: panoul nu a trecut verificarea preliminară
 
-Aplicația nu a fost instalată deoarece panoul nu a trecut o verificare. Rezolvă problema indicată în raportul de asistență. Verifică dacă panoul și versiunea sunt în continuare cele dorite, apoi alege **Încearcă din nou**.
+Aplicația nu a fost instalată deoarece panoul nu a trecut o verificare. Rezolvă problema indicată în [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead). Verifică dacă panoul și versiunea sunt în continuare cele dorite, apoi alege **Încearcă din nou**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Eroare a programului de instalare: pachet respins
 
-Aplicația nu a fost instalată deoarece versiunea nu a putut fi verificată sau pregătită. Rezolvă problema indicată în raportul de asistență, apoi încearcă din nou din notificarea de remediere.
+Aplicația nu a fost instalată deoarece versiunea nu a putut fi verificată sau pregătită. Rezolvă problema indicată în [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead), apoi încearcă din nou din notificarea de remediere.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ Home Assistant nu a putut finaliza transferul sau instalarea aplicației. Restab
 
 ## Eroare a programului de instalare: instalarea a eșuat
 
-Android a respins instalarea. Remediază eroarea Android indicată în raportul de asistență, apoi alege **Încearcă din nou**.
+Android a respins instalarea. Remediază eroarea Android indicată în [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead), apoi alege **Încearcă din nou**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Eroare a programului de instalare: lansarea a eșuat
 
-Aplicația este instalată, dar nu a pornit. Deschide Panel Assistant din lista de aplicații a panoului, apoi alege **Încearcă din nou**. Dacă aplicația nu se deschide, citește raportul de asistență.
+Aplicația este instalată, dar nu a pornit. Deschide Panel Assistant din lista de aplicații a panoului, apoi alege **Încearcă din nou**. Dacă aplicația nu se deschide, citește [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead).
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ Home Assistant nu a primit niciun răspuns de la aplicație pe portul TCP 8888.
 
 Panel Assistant nu poate stabili dacă încercarea eșuată a modificat panoul. Nu dezinstala aplicația, nu șterge datele aplicației și nu reseta panoul pentru a elimina mesajul.
 
-Citește raportul de asistență din notificarea de remediere.
+Citește [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead) din notificarea de remediere.
 
 Dacă Panel Assistant este instalat pe panou și se deschide, alege **Încearcă din nou**. În caz contrar, [cere ajutor](/ro/manage/troubleshooting/#the-install-may-have-changed-the-panel) înainte de a încerca din nou.
 
@@ -282,7 +284,7 @@ Dacă Panel Assistant este instalat pe panou și se deschide, alege **Încearcă
 
 Panel Assistant trebuie să verifice panoul înainte de a mai instala ceva.
 
-Nu dezinstala aplicația, nu șterge datele aplicației și nu reseta panoul pentru a elimina mesajul. Citește raportul de asistență.
+Nu dezinstala aplicația, nu șterge datele aplicației și nu reseta panoul pentru a elimina mesajul. Citește [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead).
 
 Dacă Panel Assistant este instalat pe panou și se deschide, alege **Încearcă din nou**. În caz contrar, [cere ajutor](/ro/manage/troubleshooting/#the-install-may-have-changed-the-panel) înainte de a încerca din nou.
 
@@ -293,7 +295,7 @@ Dacă Panel Assistant este instalat pe panou și se deschide, alege **Încearcă
 Home Assistant nu a putut confirma finalizarea actualizării. Este posibil ca aplicația să fie deja actualizată, dar motorul browserului (WebView) să nu fie încă actualizat. Nu dezinstala aplicația și nu reseta panoul cât timp ai îndoieli.
 
 1. Dacă notificarea de remediere oferă opțiunea **Permite actualizările**, folosește-o pentru a autoriza Home Assistant pe panou.
-2. Citește raportul de asistență și rezolvă problema de conectare sau de instalare indicată în acesta.
+2. Citește [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead) și rezolvă problema de conectare sau de instalare indicată în acesta.
 3. Alege **Încearcă din nou**. Dacă mai trebuie actualizat doar motorul browserului și versiunea aplicației este confirmată, aplicația nu se reinstalează.
 
 Dacă motorul browserului nu poate fi actualizat, consultă [ghidul WebView](/ro/hardware/guides/update-the-webview/).
@@ -304,7 +306,7 @@ Dacă motorul browserului nu poate fi actualizat, consultă [ghidul WebView](/ro
 
 O verificare de siguranță sau o eroare neașteptată a suspendat reîncercarea. Nu reinstala, nu dezinstala și nu reseta nimic până nu știi sigur ce este instalat.
 
-Înlătură cauza indicată în raportul de asistență. Verifică dacă panoul și versiunea sunt în continuare cele dorite, apoi alege **Încearcă din nou**.
+Înlătură cauza indicată în [raportul de asistență](/ro/home-assistant/support-report/#copy-the-report-instead). Verifică dacă panoul și versiunea sunt în continuare cele dorite, apoi alege **Încearcă din nou**.
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ După cinci minute fără conexiune, unele panouri pot reactiva accesul gestiona
 
 ### HTTPS local pentru panouri noi
 
-Dacă Home Assistant folosește HTTP necriptat, poți adăuga o adresă HTTPS separată pentru panouri. Ai nevoie de Panel Assistant 1.1 și de o aplicație pentru panou compatibilă cu această funcție. Adaugă configurația de mai jos în `configuration.yaml`, integrând-o în blocul `panel_assistant` dacă acesta există deja, apoi repornește Home Assistant.
+Dacă Home Assistant folosește HTTP necriptat, poți adăuga o adresă HTTPS separată pentru panourile noi. Ai nevoie de Panel Assistant 1.1.0-rc2 sau mai nou și de o aplicație pentru panou compatibilă cu această funcție.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. În Home Assistant, deschide **Setări → Dispozitive și servicii → Panel Assistant** și alege **Configurare** pe oricare dintre panouri.
+2. Alege **HTTPS local**, activează opțiunea **Activează HTTPS local pentru panourile noi** și selectează **Trimite**.
 
 Se folosește portul TCP 8124 la adresa IP privată detectată pentru Home Assistant. Portul HTTP actual, clienții existenți și panourile configurate rămân neschimbate.
 
@@ -384,9 +384,12 @@ Finalizează autentificarea pe un panou nou pentru ca acesta să poată folosi a
 
 ## Spațiu de stocare redus pe panou
 
-**Ce înseamnă:** Panoul funcționează în continuare, dar este posibil să nu aibă loc pentru următoarea actualizare a aplicației. Începând cu versiunea 1.1.0-rc2, Panel Assistant trimite actualizarea doar dacă panoul are suficient spațiu. Actualizările automate așteaptă până când există suficient spațiu.
+Panoul funcționează în continuare, dar este posibil să nu aibă loc pentru următoarea actualizare a aplicației.
 
-**Cum rezolvi:** Repornește panoul și deblochează-l dacă ți se cere. Dacă remedierea apare și după zece minute, elimină aplicațiile nefolosite din setările Android ale panoului. Păstrează Panel Assistant și datele sale. Ștergerea datelor aplicației elimină setările și asocierea. Remedierea dispare automat când există suficient spațiu.
+1. Repornește panoul și deblochează-l dacă ți se cere.
+2. Dacă remedierea apare și după zece minute, elimină aplicațiile nefolosite din setările Android ale panoului.
+
+Păstrează Panel Assistant și datele sale pe panou. Ștergerea datelor aplicației elimină setările și asocierea.
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ Acest panou este configurat pentru o altă instanță Home Assistant. Adăugarea
 
 Dacă panoul trebuie să rămână pe celălalt server, lasă setările neschimbate și ignoră această notificare de reparare. Pentru a-l conecta aici:
 
-1. Urmează linkul din notificarea de reparare către **Configurează**. Dacă pagina nu poate fi accesată din bara laterală, deschide **Configurează** direct din rețeaua panoului.
+1. Direct pe ecranul panoului, deschide **Configurare**, apoi **Conexiune Home Assistant**.
 2. Introdu adresa acestei instanțe Home Assistant și salvează.
 3. Reconectează-te și autentifică-te cu contul pe care vrei să îl folosească panoul.
 
@@ -406,7 +409,7 @@ Dacă panoul trebuie să rămână pe celălalt server, lasă setările neschimb
 
 Au trecut cel puțin 30 de minute fără ca panoul să accepte aceeași actualizare a filtrului de entități. Tabloul de bord al panoului folosește în continuare setul anterior de entități. Această notificare de reparare este disponibilă începând cu Panel Assistant 1.1.
 
-Deschide **Entități** din notificarea de reparare. Caută o entitate pe care te așteptai să o vezi adăugată sau eliminată în urma modificării, ca să verifici dacă panoul o primește acum. Notificarea de reparare dispare când panoul acceptă actualizarea.
+Dacă lipsește ceva din tabloul de bord sau unele informații nu sunt la zi, repornește panoul. Deblochează-l dacă ți se cere. Notificarea de remediere dispare când panoul acceptă actualizarea.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ O singură zi cu activitate intensă, de exemplu la actualizarea unei aplicații
 Pentru a vedea mai repede dacă o modificare a ajutat, verifică **Scris în spațiul de stocare pe zi** pe pagina dispozitivului corespunzător panoului. Valoarea se referă la ultimele 24 de ore.
 
 Această notificare de reparare este disponibilă începând cu Panel Assistant 1.1.
+
+<a id="home-screen-kept"></a>
+
+## Ecranul de pornire a fost păstrat
+
+Pe acest panou, Android își păstrează propria aplicație de lansare ca ecran de pornire. Panel Assistant rulează în continuare, iar configurarea s-a încheiat. Selectează **Ignoră**.
+
+<a id="root-access-lost"></a>
+
+## Accesul root a fost pierdut
+
+Repornește panoul pentru a recupera accesul root. Home Assistant îl poate reporni din notificarea de remediere dacă panoul nu are activată blocarea ecranului. În caz contrar, repornește-l manual și deblochează-l.

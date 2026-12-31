@@ -1,7 +1,7 @@
 ---
 title: Pregătește panoul
 description: Activează depanarea înainte de a adăuga un panou și verifică dacă WebView poate afișa tabloul de bord.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Consultă mai întâi [pagina hardware](/ro/hardware/) a panoului tău. Pașii diferă în funcție de model și de firmware.
@@ -39,7 +39,7 @@ Pentru a o revoca pe majoritatea panourilor, deschide **Opțiuni pentru dezvolta
 
 WebView de sistem afișează tabloul de bord. Dacă WebView este vechi, tabloul de bord poate rămâne gol sau se poate afișa doar parțial. Asistentul de configurare te avertizează dacă WebView este prea vechi.
 
-Pe panourile compatibile, atât programul de instalare prin rețea, cât și cel prin USB pot solicita o actualizare verificată și compatibilă. Dacă actualizarea nu se finalizează, poți totuși termina configurarea, dar e posibil ca tabloul de bord să nu se afișeze. Pentru a reîncerca, în Home Assistant, mergi la **Setări**, **Sistem**, **Remedieri**, deschide remedierea pentru actualizarea panoului și alege **Încearcă din nou**.
+Pe panourile compatibile, atât programul de instalare prin rețea, cât și cel prin USB pot solicita o actualizare verificată și compatibilă. Dacă actualizarea nu se finalizează, poți termina configurarea în asistentul panoului. Home Assistant așteaptă apoi până când panoul poate afișa tabloul tău de bord. Pentru a reîncerca, în Home Assistant, mergi la **Setări**, **Sistem**, **Remedieri**, deschide remedierea pentru actualizarea panoului și alege **Încearcă din nou**.
 
 Dacă actualizarea nu se poate instala, urmează instrucțiunile din [Actualizarea WebView de sistem](/ro/hardware/guides/update-the-webview/).
 

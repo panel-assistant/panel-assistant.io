@@ -4,7 +4,7 @@ description: Opdatér en forældet Android System WebView, så dit vægpanel kan
 sidebar:
   label: Opdatér WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Hvis betjeningspanelet er tomt, ikke fungerer korrekt, mangler kort eller viser beskeden »browseren understøttes ikke«, skal du opdatere panelets **Android System WebView**. Det er den, der viser betjeningspanelet.
@@ -22,6 +22,14 @@ Hvis dit panel har **Google Play**, skal du opdatere _Android System WebView_ fr
 Vælg **Besøg** på panelets enhedsside i Home Assistant for at se din version. Åbn **Betjeningspanel**, og find _Systemets WebView_.
 
 Gå efter en WebView-version over Home Assistants [minimumsversion for den moderne brugerflade](/da/hardware/guides/home-assistant-frontend-floor/). Under den grænse får du en ældre og langsommere udgave af betjeningspanelet, eller det vises måske slet ikke.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Hvis WebView ikke kan opdateres
+
+Fra 1.1.0-rc2 kan Panel Assistant installere en app med sin egen browsermotor, GeckoView, på visse paneler. Det sker automatisk på en Fire HD 10, eller når WebView på en NSPanel Pro eller TPA10 er for gammel og afviser opdateringen. Panelet skal have ca. 1.5 GB ledig lagerplads. Hvis du selv vil vælge GeckoView, skal du indstille **Motor til næste opdatering** til **GeckoView** på panelets kort under **Alle paneler**, hvis muligheden findes.
+
+Med GeckoView virker panelnotifikationer ikke, opkald fra kortet Fællesbesked ringer ikke, og videoopkald sender kun lyd.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

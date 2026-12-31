@@ -1,7 +1,7 @@
 ---
 title: Problemen oplossen
 description: Wat er meestal misgaat met een wandpaneel en waar je het eerst moet kijken.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Staat je probleem hieronder niet vermeld, open dan het eigen rapport van het paneel:
@@ -18,6 +18,7 @@ Kan Home Assistant het paneel niet bereiken, controleer dan de voeding en netwer
 
 1. Controleer de systeem-WebView die het dashboard weergeeft. Een verouderde WebView is de meest voorkomende oorzaak. [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/) beschrijft hoe je de WebView op jouw paneel bijwerkt.
 2. Druk op **Dashboard opnieuw laden** op de apparaatpagina van het paneel.
+3. Blijft het ingebouwde dashboard hangen, [schakel dan **Dashboard-app opnieuw starten** in en druk op de knop](/nl/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) in Panel Assistant 1.1. Alleen ondersteunde panelen hebben deze knop.
 
 Is de WebView actueel, zie dan [Opstarten en herstel](/nl/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant kan melden dat er al een andere build op het paneel staat. Open d
 
 ### De installatie heeft het paneel mogelijk gewijzigd
 
-De melding zegt dat de installatie het paneel mogelijk heeft gewijzigd, niet is voltooid of niet kon worden bevestigd of geverifieerd. Of er staat dat het installatieprogramma "is gestopt met een onbekend resultaat" of dat Home Assistant niet kan aantonen dat het veilig is om door te gaan.
+De melding geeft aan dat de installatie halverwege is gestopt, mogelijk niet is voltooid of dat niet kon worden bevestigd dat de installatie is voltooid. In oudere versies staat er dat het installatieprogramma "is gestopt met een onbekend resultaat" of niet kan aantonen dat het veilig is om door te gaan.
 
 Probeer de automatische installatie nog niet opnieuw. Kies bij een reparatie pas **Opnieuw proberen** nadat je het paneel en het [ondersteuningsrapport](/nl/home-assistant/support-report/) hebt gecontroleerd. Kijk op het paneel:
 

@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2. sukupolvi)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 10 tuuman Portal (2. sukupolvi), malli **WD50JM**, toimii Home Assistant -paneelina ilman root-oikeuksia. Kirjaudu sisään Facebookilla ja [ota ADB käyttöön](#enabling-adb), jotta voit asentaa sovelluksen tietokoneelta. [Asenna sovellus sitten USB:n kautta](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Testasimme yhtä vähittäismyynnistä ostettua Portalia ilman root-oikeuksia. L
 - **Jätä automaattinen lepotila oletuksen mukaisesti pois käytöstä.** Näyttö voi sammua ja herätä toistuvasti, vaikka olet sen edessä.
 - **Ensimmäinen puhuttu vastaus ei ehkä kuulu.** Median äänenvoimakkuus voi olla aluksi nolla. Säädä sitä paneelin **Mediasoitin**-entiteetillä Home Assistantissa.
 - **Metan asetussovellus piilottaa Androidin asetussovelluksen.** Avaa Androidin asetukset napauttamalla paneelisovelluksen navigoinnissa ensin **Käynnistin** ja sitten **Asetukset**.
-- **Sovelluksen näytöllä näkyvää kameran käyttöilmaisinta ei voi poistaa käytöstä.**
+- **Paneelisovelluksen versiota 1.1.0-rc2 aiemmissa versioissa sovelluksen näytöllä näkyvää kameran käyttöilmaisinta ei voi poistaa käytöstä.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Testasimme yhtä vähittäismyynnistä ostettua Portalia ilman root-oikeuksia. L
 
 Käynnistä päivitys Home Assistantista. Jos Androidin asennuskehote jää Portalin näytölle, napauta **Asenna**. Versiosta 1.0 alkaen päivitykset toimivat uudelleenkäynnistyksen jälkeen ilman root-oikeuksia tai verkkovirheenkorjausta.
 
-Jos paneelisovelluksella ei ole lupaa asentaa päivityksiä, Home Assistant näyttää korjausilmoituksen Portalin uudelleenkäynnistyksen jälkeen. Päivitä sovellus näin:
+Jos paneelisovelluksella ei ole lupaa asentaa päivityksiä, Home Assistant näyttää korjausilmoituksen Portalin uudelleenkäynnistyksen jälkeen. Versiosta 1.1.0-rc2 alkaen korjausilmoitus tulee näkyviin myös, jos Androidin pakettien varmennus hylkää päivityksen. Toimi kummassakin tapauksessa näin:
 
 1. Ota [ADB](#enabling-adb) käyttöön ja liitä Portal tietokoneeseen USB-kaapelilla.
 2. Käynnistä USB-asennusohjelma Home Assistantista kohdan [Paneeli, jota ei voi päivittää](/fi/manage/updates-and-recovery/#a-panel-that-cannot-be-updated) ohjeiden mukaan. Asennusohjelma ottaa verkkovirheenkorjauksen uudelleen käyttöön, jotta päivitys voi käynnistyä.

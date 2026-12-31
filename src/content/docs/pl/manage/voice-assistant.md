@@ -1,7 +1,7 @@
 ---
 title: Asystent głosowy
 description: Włącz asystenta głosowego panelu dla funkcji Assist w Home Assistant, wybierz hasła wybudzania i potoki oraz rozwiąż typowe problemy.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panel z mikrofonem może przyjmować polecenia głosowe dla funkcji [Assist](https://www.home-assistant.io/voice_control/) w Home Assistant i odczytywać odpowiedzi.
@@ -39,6 +39,8 @@ Panel sam wykrywa hasła wybudzania. Gdy asystent głosowy czeka na hasło, pane
 
 Po wybudzeniu panel wysyła dźwięk do końca polecenia. Jeśli opcja [**Zachowuj nagrania sprzed wybudzenia**](#wake-clips) jest włączona, panel wysyła też 3 sekundy dźwięku sprzed wybudzenia.
 
+Od wersji 1.1.0-rc2 włączenie opcji **Głos nowej generacji** w Home Assistant Labs również powoduje, że panel wysyła te 3 sekundy nagrania. Wypowiedz wtedy słowo wybudzające i polecenie jednym tchem, ponieważ panel nie odtwarza dźwięku wybudzenia.
+
 Dodatkowe pytania, rozmowy rozpoczynane przez automatyzację i przycisk Assist na pulpicie nie wymagają hasła wybudzania. Z mikrofonu mogą też korzystać funkcje nagrywania na pulpicie i przesyłania dźwięku z pomieszczenia przez kamerę.
 
 <a id="during-a-conversation"></a>
@@ -49,7 +51,9 @@ Gdy panel usłyszy hasło wybudzania, emituje krótki sygnał i wyświetla rozch
 
 W Panel Assistant 1.1 odtwarzacze multimediów grające w obszarze panelu są ściszane lub wyciszane, a po rozmowie wracają do poprzedniego stanu. Aby temu zapobiec, otwórz krok **Głos** w opcjach panelu w Home Assistant. Wyłącz opcję **Ścisz inne odtwarzacze w tym obszarze, gdy panel nasłuchuje**.
 
-Jeśli dwa urządzenia zgłoszą to samo hasło wybudzania w odstępie do dwóch sekund, Assist zignoruje drugie zgłoszenie, nawet jeśli pochodzi z innego obszaru. Aby wybrać, które urządzenie odpowie, przypisz im różne hasła wybudzania. Jeśli korzystają ze wspólnej listy **Wszystkie panele**, wyłącz opcję **Asystent głosowy** na urządzeniu, które nie powinno odpowiadać.
+Jeśli dwa urządzenia zgłoszą to samo słowo wybudzające w odstępie do dwóch sekund, odpowie tylko jedno z nich, nawet jeśli znajdują się w różnych obszarach. Spośród paneli w jednym obszarze z aplikacją panelu w wersji 1.1.0-rc2 odpowie ten, który najlepiej usłyszał słowo wybudzające.
+
+Aby wybrać, które urządzenie odpowie, przypisz im różne słowa wybudzające. Jeśli korzystają ze wspólnej listy **Wszystkie panele**, wyłącz opcję **Asystent głosowy** na urządzeniu, które nie powinno odpowiadać.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Te akcje wymagają włączonej opcji **Asystent głosowy**:
 - **`assist_satellite.start_conversation`** odczytuje komunikat rozpoczynający rozmowę, a następnie nasłuchuje odpowiedzi. Agent rozmowy musi obsługiwać tę funkcję. Wbudowany agent Home Assistant jej nie obsługuje.
 
 Jeśli panel nie ma mikrofonu lub asystenta głosowego, użyj [zamiany tekstu na mowę](/pl/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Od wersji 1.1.0-rc2 karta **Panel Assistant Komunikat głosowy** umożliwia nadawanie komunikatów na panele lub nawiązywanie z nimi połączeń głosowych. Na telefonie lub komputerze musisz w tym celu otworzyć Home Assistant przez HTTPS, również w domu. Pulpit na samym panelu nie wymaga HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Rozwiń ustawienia zaawansowane karty **Głos**, aby zobaczyć te opcje:
 
 - **Czułość wybudzania:** niska, normalna lub wysoka. Przy wysokiej czułości panel wybudza się łatwiej, ale też częściej przez pomyłkę.
 - **Wzmocnienie mikrofonu (dB):** zwiększ je, jeśli panel się wybudza, ale błędnie rozpoznaje polecenia z drugiego końca pokoju.
-- **Źródło dźwięku:** pozostaw `voice_recognition`, chyba że otrzymasz inne zalecenie.
+- **Źródło dźwięku:** pozostaw **Rozpoznawanie głosu**, chyba że otrzymasz inne zalecenie.
 
 Panel Assistant 1.1 i aplikacja panelu 1.1 dodają do karty Głos następujące ustawienia:
 
 - **Wyciszenie mikrofonu:** wyłącza nasłuchiwanie na panelu we wszystkich funkcjach: wykrywaniu hasła wybudzania, Assist, przesyłaniu dźwięku z pomieszczenia przez kamerę i nagrywaniu na stronach pulpitu. Ta opcja jest też dostępna jako przełącznik na urządzeniu panelu w Home Assistant.
 - **Czujnik hałasu w pomieszczeniu** (domyślnie wyłączony): udostępnia czujnik „Poziom hałasu w pomieszczeniu”, który podaje w decybelach, o ile poziom hałasu przekracza poziom odniesienia panelu w ciszy. Dźwięk nie jest nagrywany ani przesyłany. Czujnik używa mikrofonu nawet wtedy, gdy asystent głosowy jest wyłączony.
-- **Adaptacyjna głośność mowy** (domyślnie wyłączona): w cichym pomieszczeniu panel ciszej odtwarza odpowiedzi i komunikaty. Wymaga włączonego czujnika hałasu w pomieszczeniu. **Adaptacyjna głośność w cichym pomieszczeniu (%)** ustala poziom głośności w ciszy, domyślnie 40% głośności panelu.
+- **Adaptacyjna głośność mowy** (domyślnie wyłączona): w cichym pomieszczeniu panel ciszej odtwarza odpowiedzi i komunikaty. Wymaga włączonego czujnika hałasu w pomieszczeniu. **Adaptacyjna głośność w ciszy (%)** ustala poziom głośności w ciszy, domyślnie 70% głośności panelu.
 
 <a id="wake-clips"></a>
 

@@ -1,7 +1,7 @@
 ---
 title: Het paneel voorbereiden
 description: Schakel foutopsporing in voordat je een paneel toevoegt en controleer of de WebView je dashboard kan weergeven.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Bekijk eerst de [hardwarepagina](/nl/hardware/) van je paneel. De stappen hangen af van je model en firmware.
@@ -39,7 +39,7 @@ Op de meeste panelen trek je de toestemming in door **Ontwikkelaarsopties** te o
 
 De systeem-WebView geeft je dashboard weer. Met een oude WebView kan het dashboard leeg blijven of slechts gedeeltelijk worden weergegeven. De installatiewizard waarschuwt je als de WebView te oud is.
 
-Zowel het netwerk- als het USB-installatieprogramma kunnen op ondersteunde panelen een geverifieerde, compatibele update aanvragen. Als de update niet wordt voltooid, kun je het instellen nog steeds afronden, maar het dashboard wordt mogelijk niet weergegeven. Om het opnieuw te proberen, open je in Home Assistant onder **Instellingen**, **Systeem**, **Reparaties** de reparatie voor de update van het paneel en kies je **Opnieuw proberen**.
+Zowel het netwerk- als het USB-installatieprogramma kunnen op ondersteunde panelen een geverifieerde, compatibele update aanvragen. Als de update niet wordt voltooid, kun je de wizard van het paneel afronden. Home Assistant wacht dan tot het paneel je dashboard kan weergeven. Om het opnieuw te proberen, open je in Home Assistant onder **Instellingen**, **Systeem**, **Reparaties** de reparatie voor de update van het paneel en kies je **Opnieuw proberen**.
 
 Als de update niet kan worden geïnstalleerd, volg dan [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/).
 

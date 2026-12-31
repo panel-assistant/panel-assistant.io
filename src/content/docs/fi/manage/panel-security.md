@@ -1,7 +1,7 @@
 ---
 title: Paneelin tilin ja verkon turvallisuus
 description: Valitse paneelin käyttämä Home Assistant -tili ja suunnittele paneelin verkkoyhteydet.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jos haluat sallia paneelissa kojelautojen käytön ilman pääsyä Home Assistantin asetuksiin, kirjaudu paneelissa käyttäjänä, jolla ei ole järjestelmänvalvojan oikeuksia. [Luo käyttäjä ensin](https://www.home-assistant.io/docs/configuration/user-configuration/) tarvittaessa. Sivupalkin kohteen piilottaminen ei rajoita pääsyä siihen.
@@ -11,12 +11,12 @@ Jos haluat sallia paneelissa kojelautojen käytön ilman pääsyä Home Assistan
 ## Vaihda paneelin kirjautumistiliä
 
 1. Avaa Home Assistantissa **Panel Assistant**, valitse paneeli ja avaa sen **Määritä**-välilehti.
-2. Valitse kohdassa **Selaimessa kirjautuminen** ensin **Yhdistä uudelleen** ja sitten **Kopioi linkki**.
+2. Valitse kohdassa **Home Assistant -yhteys** ensin **Yhdistä uudelleen** ja sitten **Kopioi linkki**.
 3. Avaa linkki selaimen yksityisessä ikkunassa.
 4. Kirjaudu Home Assistantiin sillä olemassa olevalla tilillä, jota haluat paneelin käyttävän. Anna selaimen palata paneeliin.
 5. Jos kohdassa **Asetukset → Järjestelmä → Korjaukset** näkyy **Vahvista paneelin &lt;panel&gt; Home Assistant -käyttäjä**, valitse **Tarkista ja vahvista**. Lähetä vahvistus vain, jos ilmoituksessa mainitaan valitsemasi käyttäjä.
 
-Jos selaimesi ei tavoita paneelia, liity paneelin verkkoon. Voit myös avata **Määritä**-välilehden suoraan paneelissa ja kirjautua sisään siellä.
+Jos selaimesi ei tavoita paneelia, liity paneelin verkkoon. Jos paneelilla ei ole yhteyttä Home Assistantiin, kirjaudu sisään paneelin omalla näytöllä. Avaa ensin **Määritä** ja sitten **Home Assistant -yhteys**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2e generatie)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 De Portal 10" (2e generatie), model **WD50JM**, werkt zonder root als Home Assistant-paneel. Meld je aan met Facebook en [schakel ADB in](#enabling-adb), zodat je computer de app kan installeren. [Installeer de app daarna via USB](#installing-panel-assistant).
@@ -88,13 +88,13 @@ We hebben één in de winkel gekochte Portal zonder root getest met firmware `QK
 - **Laat de automatische slaapstand uit, zoals standaard is ingesteld.** Het scherm kan steeds uit- en weer aangaan terwijl je ervoor staat.
 - **Het eerste gesproken antwoord is mogelijk niet hoorbaar.** Het mediavolume kan bij het opstarten op nul staan. Stel het in met de entiteit **Mediaspeler** van het paneel in Home Assistant.
 - **Meta's app Instellingen verbergt die van Android.** Tik in de navigatie van de paneel-app op **Launcher** en daarna op **Instellingen** om de Android-instellingen te openen.
-- **De camera-indicator van de app op het scherm kan niet worden uitgeschakeld.**
+- **In versies van de paneel-app vóór 1.1.0-rc2 kan de camera-indicator van de app op het scherm niet worden uitgeschakeld.**
 
 ## Updates
 
 Start de update vanuit Home Assistant. Blijft de installatievraag van Android op het scherm van de Portal staan, tik dan op **Installeren**. Vanaf versie 1.0 werken updates ook na een herstart, zonder root of netwerkfoutopsporing.
 
-Als de paneel-app geen updates mag installeren, toont Home Assistant na een herstart van de Portal een Reparatie. Zo werk je de app bij:
+Als de paneel-app geen updates mag installeren, toont Home Assistant na een herstart van de Portal een Reparatie. Vanaf 1.1.0-rc2 verschijnt er ook een Reparatie als de pakketcontrole van Android een update weigert. Doe in beide gevallen het volgende:
 
 1. Schakel [ADB](#enabling-adb) in en verbind de Portal via USB met je computer.
 2. Start het USB-installatieprogramma vanuit Home Assistant, zoals beschreven bij [een paneel dat niet kan worden bijgewerkt](/nl/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Het schakelt netwerkfoutopsporing weer in zodat de update kan worden uitgevoerd.

@@ -1,7 +1,7 @@
 ---
 title: 'Notificações'
 description: 'Apresente as notificações do Home Assistant num painel sob a forma de cartões com imagens, transmissões em direto de câmaras, botões e uma contagem decrescente, com as mesmas opções da aplicação Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Esta funcionalidade requer o Panel Assistant 1.1, a versão 1.1 da aplicação do painel e o [motor de renderização integrado](/pt-pt/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 O vídeo da câmara é reproduzido sem som durante, no máximo, dois minutos e o ecrã permanece ligado durante a reprodução. Depois desse período, ou se o painel não conseguir reproduzir o vídeo, o cartão mostra uma imagem estática que se atualiza periodicamente, com a indicação **Sem transmissão em direto**.
 
+Se a câmara conseguir reproduzir som e o painel tiver um microfone, o cartão também apresenta um botão **Falar** para uma conversa em modo mãos-livres de até 10 minutos.
+
 <a id="options"></a>
 
 ## Opções
@@ -121,9 +123,10 @@ O cartão mostra o texto tal como foi escrito, sem formatação Markdown. Os tex
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Fechar ou ignorar uma mensagem
+<a id="dismiss-a-message"></a>
 
-- **Fechar** oculta o cartão e mantém a mensagem na lista de **Notificações** do Home Assistant. Um cartão com botões personalizados não tem o botão **Fechar**.
-- **Ignorar** remove a mensagem de todos os painéis de controlo. Se tiver adicionado botões, também desencadeia o evento `mobile_app_notification_cleared`.
+## Dispensar uma mensagem
+
+**Dispensar** remove a mensagem de todos os painéis de controlo. Se tiver adicionado botões, também aciona o evento `mobile_app_notification_cleared`.
 
 O painel pode não ter recebido uma mensagem da lista enquanto esteve sem ligação.

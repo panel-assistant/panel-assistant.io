@@ -1,7 +1,7 @@
 ---
 title: Solución de problemas
 description: Los problemas habituales de un panel de pared y dónde mirar primero.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Si ninguna de las secciones siguientes describe tu problema, abre el informe del propio panel:
@@ -18,6 +18,7 @@ Si Home Assistant no puede acceder al panel, comprueba la alimentación y la con
 
 1. Comprueba el WebView del sistema, que se encarga de mostrar el panel de control. La causa más habitual es un WebView antiguo. [Actualizar el WebView del sistema](/es/hardware/guides/update-the-webview/) indica cómo actualizarlo en tu panel.
 2. Pulsa **Recargar el panel de control** en la página del dispositivo del panel.
+3. En Panel Assistant 1.1, [habilita y pulsa **Reiniciar la aplicación del panel**](/es/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) si el panel de control integrado sigue bloqueado. Solo está disponible en los paneles compatibles.
 
 Si el WebView está actualizado, consulta [Inicio y recuperación](/es/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Puede que Home Assistant indique que el panel ya tiene instalada otra compilaci�
 
 ### La instalación puede haber modificado el panel
 
-El mensaje indica que la instalación puede haber modificado el panel, que no finalizó o que no se pudo confirmar o verificar. También puede indicar que el instalador «se detuvo con un resultado no reconocido» o que Home Assistant no puede demostrar que sea seguro continuar.
+El mensaje indica que la instalación se detuvo a mitad del proceso, que quizá no haya terminado o que no se pudo confirmar que hubiera terminado. En versiones anteriores, el instalador «se detuvo con un resultado no reconocido» o no puede demostrar que sea seguro continuar.
 
 No vuelvas a intentar la instalación automática todavía. En una reparación, selecciona **Volver a intentarlo** solo después de comprobar el panel y el [informe de soporte](/es/home-assistant/support-report/). Fíjate en el panel:
 

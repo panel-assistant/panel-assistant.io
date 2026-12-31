@@ -1,7 +1,7 @@
 ---
 title: Ajouter un panneau
 description: Ajouter un panneau depuis Home Assistant, par le réseau ou avec un câble USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Vous remplacez un panneau en panne ? Lisez d’abord [Remplacer un panneau en panne](/fr/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Avant d’annuler la configuration, lisez [Avant de supprimer ha-paneld](/fr/man
 
 Ouvrez ensuite le menu **Configurer** du panneau dans Home Assistant et choisissez **Retirer de ce panneau**. Panel Assistant tente de rétablir l’écran d’accueil, la taille d’affichage et du texte ainsi que les réglages du fabricant qu’il a modifiés.
 
-La suppression ne désactive pas le débogage réseau et le moteur du navigateur conserve sa version mise à jour.
+La suppression ne désactive pas le débogage réseau. À partir de 1.1.0-rc2, elle annule aussi toute mise à jour du moteur du navigateur installée avec l’application du panneau 1.1.0-rc2 ou ultérieure. Les autres mises à jour sont conservées.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ La suppression ne désactive pas le débogage réseau et le moteur du navigateur
 
 - **Appareils qui signalent leur présence.** Tout appareil Android qui annonce le débogage réseau est proposé comme panneau. Il en va de même pour tout Shelly Wall Display qui signale sa présence.
 - **Panneaux connus des autres applications.** Lorsque vous ouvrez Ajouter un panneau, Panel Assistant recherche les panneaux connus de Fully Kiosk, Shelly, ESPHome ou de l’application Companion. Il vérifie brièvement leurs ports de débogage réseau et leurs ports d’application.
-- **Vérification en arrière-plan.** À partir de la version 1.1, cette vérification peut aussi s’exécuter une fois après le démarrage de Home Assistant. Elle reste désactivée tant que vous ne l’activez pas. Les panneaux trouvés apparaissent sous Découverts.
-  - Pour l’activer, ouvrez **Tous les panneaux**, **Paramètres** dans la barre latérale. Sous _Panneaux connus des autres applications_, activez _Les rechercher après le démarrage de Home Assistant_.
+- **Vérification en arrière-plan.** À partir de la version 1.1, cette vérification s’exécute aussi au moins 15 minutes après le démarrage de Home Assistant, sauf si celui-ci reste occupé. Les panneaux trouvés apparaissent sous Découverts.
+  - Pour la désactiver, ouvrez **Tous les panneaux**, **Paramètres** dans la barre latérale. Sous _Panneaux connus des autres applications_, désactivez _Les rechercher après le démarrage de Home Assistant_.
 - **En ligne.**
   - La page d’installation par USB se charge depuis install.panel-assistant.io.
   - Toutes les six heures, Home Assistant consulte panel-assistant.io ou, en cas d’échec, GitHub pour vérifier si de nouvelles versions de l’application sont disponibles.

@@ -4,7 +4,7 @@ description: Werk een verouderde Android System WebView bij zodat je wandpaneel 
 sidebar:
   label: De WebView bijwerken
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Is je dashboard leeg of werkt het niet goed, ontbreken er kaarten of zie je de melding "browser niet ondersteund"? Werk dan de **Android System WebView** van het paneel bij. Die zorgt voor de weergave van het dashboard.
@@ -22,6 +22,14 @@ Heeft je paneel **Google Play**, werk _Android System WebView_ dan bij via de Pl
 Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant om je versie te bekijken. Open **Dashboard** en zoek _Systeem-WebView_.
 
 Streef naar een WebView boven de [minimumversie voor de moderne frontend](/nl/hardware/guides/home-assistant-frontend-floor/) van Home Assistant. Onder die grens krijg je een oudere, tragere versie van het dashboard of verschijnt het dashboard mogelijk helemaal niet.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Als de WebView niet kan worden bijgewerkt
+
+Vanaf 1.1.0-rc2 kan Panel Assistant op sommige panelen een app met een eigen browserengine, GeckoView, installeren. Dit gebeurt automatisch op een Fire HD 10 of als de WebView van een NSPanel Pro of TPA10 te oud is en de update weigert. Het paneel heeft ongeveer 1.5 GB vrije opslagruimte nodig. Wil je zelf voor GeckoView kiezen, stel dan in **Alle panelen** op de kaart van het paneel **Browserengine voor de volgende update** in op **GeckoView**, als die optie beschikbaar is.
+
+Met GeckoView werken paneelmeldingen niet, hoor je geen beltoon bij oproepen vanaf de kaart Panel Assistant Omroepbericht en wordt bij videogesprekken alleen geluid verzonden.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

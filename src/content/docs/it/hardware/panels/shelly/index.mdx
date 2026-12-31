@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Panoramica
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Su X2i, [attiva la modalità sviluppatore](/it/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), poi [installa l’app del pannello tramite USB](/it/install/install-over-usb/). X2i è l’unico modello su cui questa procedura è confermata. Un proprietario segnala che i passaggi per attivare la modalità sviluppatore non funzionano più con il firmware 2.8.4.
@@ -74,7 +74,7 @@ Negli altri casi, usa l’integrazione Shelly di Home Assistant. I relè richied
 
 X1i, XL, U1 e D1 usano lo stesso firmware Shelly di X2i. L’app del pannello applica anche a questi modelli quanto emerso dalle prove, ma i risultati sono stati verificati solo su X2i:
 
-- **Spegnimento completo dello schermo senza root.** Una password Shelly può impedire all’app del pannello di spegnere lo schermo.
+- **Spegnimento completo dello schermo senza root.** Dalla versione 1.1.0-rc2, se imposti una password Shelly, l’app del pannello usa invece il timeout dello schermo di Android.
 - **Solo Indietro e Home.** Non c’è il pulsante Recenti.
 - **Panel Assistant come schermata Home.** Vale per il firmware 2.8.5 e le versioni precedenti.
 - **Una plancia pulita.** Panel Assistant disattiva la sovrapposizione che Shelly visualizza nell’angolo.

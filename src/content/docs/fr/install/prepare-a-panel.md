@@ -1,7 +1,7 @@
 ---
 title: Préparer le panneau
 description: Activez le débogage avant d’ajouter un panneau et vérifiez que son WebView peut afficher votre tableau de bord.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Consultez d’abord la [page consacrée au matériel](/fr/hardware/) de votre panneau. Les étapes dépendent du modèle et du micrologiciel.
@@ -39,7 +39,7 @@ Pour la révoquer sur la plupart des panneaux, ouvrez les **Options pour les dé
 
 Le WebView système affiche votre tableau de bord. Une ancienne version peut laisser le tableau de bord vide ou partiellement affiché. L’assistant de configuration vous avertit si la version est trop ancienne.
 
-Les installateurs réseau et USB peuvent tous deux demander une mise à jour vérifiée et compatible sur les panneaux pris en charge. Si la mise à jour n’aboutit pas, vous pouvez tout de même terminer la configuration, mais le tableau de bord risque de ne pas s’afficher. Pour réessayer, dans Home Assistant, accédez à **Paramètres**, **Système**, **Réparations**, ouvrez la réparation liée à la mise à jour du panneau et choisissez **Réessayer**.
+Les installateurs réseau et USB peuvent tous deux demander une mise à jour vérifiée et compatible sur les panneaux pris en charge. Si la mise à jour n’aboutit pas, vous pouvez tout de même aller au bout de l’assistant de configuration du panneau. Home Assistant attend alors que le panneau puisse afficher votre tableau de bord. Pour réessayer, dans Home Assistant, accédez à **Paramètres**, **Système**, **Réparations**, ouvrez la réparation liée à la mise à jour du panneau et choisissez **Réessayer**.
 
 Si la mise à jour ne peut pas s’installer, suivez le guide [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/).
 

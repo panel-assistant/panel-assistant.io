@@ -4,7 +4,7 @@ description: Mettez à jour Android System WebView s’il est obsolète pour aff
 sidebar:
   label: Mettre à jour le WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Si votre tableau de bord est vide, s’affiche mal, présente des cartes manquantes ou indique « navigateur non pris en charge », mettez à jour **Android System WebView** sur le panneau. C’est lui qui affiche le tableau de bord.
@@ -22,6 +22,14 @@ Si votre panneau dispose de **Google Play**, mettez à jour _Android System WebV
 Pour connaître votre version, sélectionnez **Visiter** sur la page de l’appareil dans Home Assistant. Ouvrez **Tableau de bord** et recherchez _WebView système_.
 
 Privilégiez une version du WebView supérieure au [seuil de l’interface moderne](/fr/hardware/guides/home-assistant-frontend-floor/) de Home Assistant. En dessous de ce seuil, le tableau de bord est plus ancien et plus lent, voire impossible à afficher.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Si la WebView ne peut pas être mise à jour
+
+À partir de la version 1.1.0-rc2, Panel Assistant peut installer sur certains panneaux une application dotée de son propre moteur de navigation, GeckoView. Il le fait automatiquement sur une Fire HD 10 ou lorsque la WebView d’un NSPanel Pro ou d’un TPA10 est trop ancienne et refuse la mise à jour. Le panneau doit disposer d’environ 1.5 GB d’espace de stockage libre. Pour choisir ce moteur, dans **Tous les panneaux**, réglez **Moteur pour la prochaine mise à jour** sur **GeckoView** dans la carte du panneau, si cette option est proposée.
+
+Avec GeckoView, les notifications du panneau ne fonctionnent pas, les appels depuis la carte Annonce ne sonnent pas et les appels vidéo ne transmettent que le son.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

@@ -1,7 +1,7 @@
 ---
 title: Innebygd visning
 description: Sett opp panelappens egen dashbordvisning, filtrer entitetene og gjenopprett visningen ved feil.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panelappen viser Home Assistant-dashbordet selv, så du trenger ingen separat dashbordapp. Det veiledede oppsettet velger innebygd visning for deg.
@@ -20,11 +20,11 @@ På et nytt eller nullstilt panel:
 På et panel som allerede er satt opp:
 
 1. Velg **Besøk** på enhetssiden for panelet i Home Assistant, og åpne deretter **Konfigurer**.
-2. Skriv inn Home Assistant-adressen under **Tilkobling til Home Assistant** og velg **Logg på i nettleseren**. Dette fungerer uten root.
+2. Skriv inn Home Assistant-adressen under **Tilkobling til Home Assistant** og logg deretter på. Dette fungerer uten root.
 3. Vis de avanserte innstillingene på kortet **Dashbord**.
 4. Under **Dashbordapp** velger du **Innebygd visning (Panel Assistant)**.
 
-Hvis dashbordet har feil størrelse, kan du endre den avanserte innstillingen **Zoom (%)**, som har standardverdien 100 %, eller se [skalering og tekststørrelse](/nb/manage/display-sizing/).
+Hvis dashbordet har feil størrelse, kan du endre **Zoom (%)**, som har standardverdien 100 %, eller se [skalering og tekststørrelse](/nb/manage/display-sizing/).
 
 Hvis panelet skal gå tilbake til startdashbordet når ingen berører det, angir du **Retur til hjemmedashbordet ved inaktivitet (min)** på kortet **Innebygd visning**. `0` slår av funksjonen. **Startdashbord** på kortet **Dashbord** bestemmer hvor panelet går tilbake.
 
@@ -103,7 +103,7 @@ Dra ned helt fra toppen av skjermen for å laste dashbordet inn på nytt. I pane
 | Instruksjoner for pålogging                                                                             | Home Assistant avviste påloggingen. Følg instruksjonene.                                                                                                                                |
 | **Home Assistant må oppdateres**                                                                        | Oppgrader Home Assistant til 2026.4.2 eller nyere, og velg deretter **Prøv igjen**.                                                                                                     |
 | **Nettvisningen på dette panelet er for gammel**                                                        | [Oppdater WebView](/nb/hardware/guides/update-the-webview/). Hvis meldingen fortsatt vises, starter du panelet på nytt. **Prøv igjen** alene er ikke nok til å ta i bruk en ny WebView. |
-| Startskjermen for administrasjon i stedet for dashbordet                                                | Dashbordsiden krasjet gjentatte ganger. Se [feilsøking](/nb/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                        |
+| **Panelets startskjerm** i stedet for dashbordet                                                        | Dashbordsiden krasjet gjentatte ganger. Se [feilsøking](/nb/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                        |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Dra ned helt fra toppen av skjermen for å laste dashbordet inn på nytt. I pane
 
 Du finner disse valgene i de avanserte innstillingene på siden Konfigurer:
 
-| Innstilling                                                          | Hva den gjør                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Skjul navigasjonen i Home Assistant (innebygd)** (av som standard) | Ber Home Assistant om å skjule sin egen navigasjon. Gjelder bare innebygd visning. Låser ikke Android.                                                                                                                                                                                                                                                                                          |
-| **Skjul systemlinjer i Android** (på som standard)                   | Skjuler statuslinjen og navigasjonslinjen i Android. Sveip inn fra en kant for å vise linjene igjen. Gjelder bare innebygd visning. Hindrer ikke noen i å forlate appen.                                                                                                                                                                                                                        |
-| **Lås Android til dashbord** (av som standard)                       | Skjuler systemlinjene i Android og går tilbake til dashbordet innen omtrent tre sekunder hvis en annen app eller oversikten over nylige apper åpnes. Krever [root og feilsøking over nettverk](/nb/hardware/guides/root-access/) og har ingen virkning uten root. Gjør det vanskeligere å bruke panelet til andre ting, men gir ingen beskyttelse mot noen som er fast bestemt på å omgå låsen. |
+| Innstilling                                                          | Hva den gjør                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Skjul navigasjonen i Home Assistant (innebygd)** (av som standard) | Ber Home Assistant om å skjule sin egen navigasjon. Gjelder bare innebygd visning. Låser ikke Android.                                                                                                                                                                                                                                                              |
+| **Skjul systemlinjer i Android** (på som standard)                   | Skjuler statuslinjen og navigasjonslinjen i Android. Sveip inn fra en kant for å vise linjene igjen. Gjelder bare innebygd visning. Hindrer ikke noen i å forlate appen.                                                                                                                                                                                            |
+| **Lås Android til dashbord** (av som standard)                       | Skjuler systemlinjene i Android og går tilbake til dashbordet innen omtrent tre sekunder hvis en annen app eller oversikten over nylige apper åpnes. Krever [root](/nb/hardware/guides/root-access/) og har ingen virkning uten root. Gjør det vanskeligere å bruke panelet til andre ting, men gir ingen beskyttelse mot noen som er fast bestemt på å omgå låsen. |
 
 Slå på **Skjul navigasjonen i Home Assistant (innebygd)** først når ingen lenger trenger denne navigasjonen på panelet.
 
@@ -173,7 +173,7 @@ Home Assistant kan fortsatt overstyre panelets valg, for eksempel med et tema so
 - Den viser én Home Assistant-server per dashbord.
 - Den mottar ikke Android-pushvarsler fra Companion-appen. Med panelappen og integrasjonen i versjon 1.1 støtter den [varselkort på panelet](/nb/manage/notifications/).
 - Den har ingen filvelger og støtter ikke avspilling av typen casting. Fullskjermvideo på dashbordet fungerer.
-- HTTPS med en privat sertifikatutsteder fungerer når du har installert sertifikatutstederens sertifikat på panelet.
+- HTTPS med en privat sertifikatutsteder fungerer. Med Panel Assistant 1.1 og panelappen 1.1 stoler panelet på sertifikatet til din egen Home Assistant-instans. Ellers må du installere sertifikatutstederens sertifikat på panelet.
 
 [Talestyring med Assist](/nb/manage/voice-assistant/) fungerer med alle dashbordapper på paneler med mikrofon.
 

@@ -1,7 +1,7 @@
 ---
 title: Prepara il pannello
 description: Attiva il debug prima di aggiungere un pannello e verifica che il WebView possa visualizzare la plancia.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Consulta prima la [pagina hardware](/it/hardware/) del pannello. I passaggi dipendono dal modello e dal firmware.
@@ -39,7 +39,7 @@ Per revocarla sulla maggior parte dei pannelli, apri **Opzioni sviluppatore** e 
 
 Il WebView di sistema visualizza la plancia. Se è obsoleto, la plancia può rimanere vuota o essere visualizzata solo in parte. La procedura guidata di configurazione ti avvisa se il WebView è troppo vecchio.
 
-Sia il programma di installazione di rete sia quello USB possono richiedere un aggiornamento verificato e compatibile sui pannelli supportati. Se l’aggiornamento non si completa, puoi comunque terminare la configurazione, ma la plancia potrebbe non essere visualizzata. Per riprovare, in Home Assistant vai in **Impostazioni**, **Sistema**, **Riparazioni**, apri la riparazione relativa all’aggiornamento del pannello e scegli **Riprova**.
+Sia il programma di installazione di rete sia quello USB possono richiedere un aggiornamento verificato e compatibile sui pannelli supportati. Se l’aggiornamento non si completa, puoi comunque terminare la procedura guidata del pannello. Home Assistant attende quindi che il pannello sia in grado di mostrare la tua plancia. Per riprovare, in Home Assistant vai in **Impostazioni**, **Sistema**, **Riparazioni**, apri la riparazione relativa all’aggiornamento del pannello e scegli **Riprova**.
 
 Se non è possibile installare l’aggiornamento, segui [Aggiornare il WebView di sistema](/it/hardware/guides/update-the-webview/).
 

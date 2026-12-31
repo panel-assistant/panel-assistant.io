@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Zanim zaczniesz, sprawdź wersję firmware panelu. Poniższe kroki przetestowano na urządzeniu z Androidem 11, [dostępem root](/pl/hardware/guides/root-access/) i firmware w wersji `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Zanim zaczniesz, sprawdź wersję firmware panelu. Poniższe kroki przetestowano
 2. [Wymień WebView](#webview-update-this-first), czyli silnik przeglądarki wyświetlający pulpit. Fabryczna wersja jest za stara dla aktualnego pulpitu Home Assistant.
 3. [Zainstaluj aplikację panelu](/pl/install/installing-ha-paneld/).
 
-W wersji oprogramowania `3.6.023` komponent WebView jest wystarczająco nowy i nie potrzebujesz roota, ale panel blokuje instalację aplikacji przez ADB. [Zainstaluj aplikację z poziomu aplikacji Pliki na panelu](#install-on-firmware-36023).
+W wersji oprogramowania `3.6.023` komponent WebView jest wystarczająco nowy i nie potrzebujesz roota, ale panel blokuje instalację aplikacji przez ADB. Od wersji 1.1.0-rc2 Panel Assistant [przeprowadza instalację za pomocą aplikacji Pliki na panelu](#install-on-firmware-36023) i podpowiada, czego dotknąć.
 
 W przypadku innych wersji najpierw przeczytaj sekcję [Oprogramowanie układowe i dostęp do roota](#firmware-and-root-access). Twoja wersja może nie zapewniać dostępu do roota, którego wymagają czynności związane z WebView.
 
@@ -222,7 +222,9 @@ Według dostawcy modele TPA10-M2E i TPA10-M2U są [zgodne z instalacjami domofon
 
 Ta wersja oprogramowania blokuje każdą próbę instalacji aplikacji przez ADB i wyświetla błąd `SHELL Not Allowed`. Wbudowana aplikacja Pliki na panelu nadal pozwala instalować aplikacje bez roota. Ten sposób odkrył spsneo, a Jonnyboyraver zainstalował w ten sposób Panel Assistant 1.0.11. Każdy z nich korzystał z własnego TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Sami nie testowaliśmy tej metody.
 
-Potrzebujesz komputera z [`adb`](/pl/hardware/tools/) i kabla USB. [Poradnik spsneo](https://diy.spsneo.com/tpa10-home-assistant/) pokazuje, jak włączyć ADB w tej wersji oprogramowania, i podaje wymagane hasło.
+[Poradnik spsneo](https://diy.spsneo.com/tpa10-home-assistant/) pokazuje, jak włączyć ADB w tej wersji oprogramowania, i podaje wymagane hasło. Od wersji 1.1.0-rc2 po włączeniu ADB [przeprowadź instalację jak zwykle](/pl/install/installing-ha-paneld/) i postępuj zgodnie z komunikatem dotyczącym aplikacji Pliki.
+
+Jeśli używasz wcześniejszej wersji lub Panel Assistant nie może otworzyć aplikacji Pliki, przeprowadź instalację ręcznie. Potrzebujesz komputera z [`adb`](/pl/hardware/tools/) i kabla USB.
 
 1. Pobierz plik `.apk` aplikacji na panel z [najnowszego wydania](https://github.com/panel-assistant/android/releases/latest) i zmień jego nazwę na `panel-assistant.apk`.
 2. Wybudź panel, skopiuj na niego plik, zezwól aplikacji Pliki na instalowanie aplikacji i otwórz ją:

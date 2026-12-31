@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Testaamaton:** Panel Assistantia ei ole vielä käytetty yhdelläkään Portal Go -laitteella. Alla olevat linkit vievät testaamamme [10 tuuman Portalin (2. sukupolvi)](/fi/hardware/panels/meta/portal-10-gen2/) ohjeisiin. Useimpien ohjeiden pitäisi päteä myös tähän malliin, sillä molemmissa on sama Metan ohjelmisto ja Android 10.
 
 Portal Gossa kaksi asiaa saattaa toimia eri tavalla:
 
-- **Laite saattaa hylätä sovelluspäivitykset.** Panel Assistant ei vielä poista käytöstä Metan sovellustarkistusta, näytönsäästäjää eikä ylöspyyhkäisypalkkia laitteilla, joiden koodinimi on `terry`. Yhteisön selvitysten mukaan se on tämän mallin koodinimi.
+- **Versiota 1.1.0-rc2 aiemmissa versioissa laite saattaa hylätä sovelluspäivitykset.** Aiemmat versiot eivät poista käytöstä Metan sovellustarkistusta, näytönsäästäjää eivätkä ylöspyyhkäisypalkkia laitteilla, joiden koodinimi on `terry`. Yhteisön selvitysten mukaan se on tämän mallin koodinimi.
 - **Tehdasasetusten palautus ei välttämättä onnistu.** Palautus aloitetaan irrottamalla virtajohto, ja tässä mallissa on akku. Palautus poistaa kaikki tiedot, ja uusi käyttöönotto vaatii kirjautumisen Meta-tilille.
 
 <a id="setup"></a>

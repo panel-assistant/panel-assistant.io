@@ -1,7 +1,7 @@
 ---
 title: Voordat je ha-paneld verwijdert
 description: Wat er gebeurt als je ha-paneld verwijdert, bij welke panelen en firmware je daarna mogelijk niet meer bij de Android-instellingen kunt en wat je eerst moet controleren.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Werkt het paneel helemaal niet meer? Voor deze verwijderprocedure heb je een werkend paneel nodig. Zie [Een defect paneel vervangen](/nl/manage/replace-a-panel/) voordat je de vermelding verwijdert.
@@ -38,7 +38,7 @@ Als je de vermelding al hebt verwijderd, voeg je het paneel opnieuw toe in Home 
 
 Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant, open **Dashboard** en zoek naar _Firmware_. Gebruik op een Sonoff dat nummer, bijvoorbeeld 4.0.12, en niet _Productversie_.
 
-Op een Shelly Wall Display is _Firmware_ niet het versienummer van Shelly. Open op een X2i in de eigen app Instellingen van Shelly **Instellingen → Algemeen → Over het apparaat** en kijk bij **FW-versie**.
+Op een Shelly Wall Display geeft _Firmware_ vanaf paneelapp 1.1.0-rc2 het versienummer van Shelly aan. In oudere versies is dat niet zo. Open op een X2i in de eigen app Instellingen van Shelly **Instellingen → Algemeen → Over het apparaat** en kijk bij **FW-versie**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Als je de Android-instellingen zo niet kunt openen, verwijder ha-paneld dan niet
 3. Panel Assistant probeert de instellingen van de fabrikant en de weergave-instellingen te herstellen die het tijdens de installatie heeft gewijzigd. Lukt dat niet, dan kan het ha-paneld alsnog verwijderen.
 4. Panel Assistant controleert het startscherm opnieuw en verwijdert daarna ha-paneld.
 
-Eventuele updates van de browserengine blijven op het paneel staan. De eigen firmware van het paneel kan netwerkfoutopsporing later uitschakelen, ook na een herstart.
+Vanaf 1.1.0-rc2 wordt bij het verwijderen ook een update van de browserengine ongedaan gemaakt als die met paneelapp 1.1.0-rc2 of later is geïnstalleerd. Andere updates blijven op het paneel staan. De eigen firmware van het paneel kan netwerkfoutopsporing later uitschakelen, ook na een herstart.
 
 Stopt de verwijdering halverwege, volg dan de aanwijzingen in de foutmelding voordat je het opnieuw probeert.
 

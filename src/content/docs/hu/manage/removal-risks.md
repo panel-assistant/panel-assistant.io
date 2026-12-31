@@ -1,7 +1,7 @@
 ---
 title: A ha-paneld eltávolítása előtt
 description: Mi történik a ha-paneld eltávolításakor, mely paneleknél és firmware-verzióknál veszítheted el a hozzáférést az Android beállításaihoz, és mit ellenőrizz előtte.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Nem működik a panel? Ehhez az eltávolításhoz működő panel kell. Mielőtt törlöd a bejegyzését, olvasd el [A meghibásodott panel cseréje](/hu/manage/replace-a-panel/) útmutatót.
@@ -38,7 +38,7 @@ Ha már törölted a bejegyzést, add hozzá ismét a panelt a Home Assistanthoz
 
 A Home Assistantban a panel eszközoldalán válaszd a **Megtekintés** lehetőséget, majd nyisd meg az **Irányítópult** oldalt, és keresd meg a _Firmware_ mezőt. Sonoff panelen az itt látható számot használd, például a 4.0.12-t, ne a _Termékverzió_ értékét.
 
-A Shelly Wall Display panelen a _Firmware_ mezőben nem a Shelly verziószáma látható. X2i modellen a Shelly saját Beállítások alkalmazásában nyisd meg a **Beállítások → Általános → Az eszköz névjegye** menüpontot, és nézd meg a **Firmware-verzió** értékét.
+A Shelly Wall Display panelen a panelalkalmazás 1.1.0-rc2 verziójától a _Firmware_ mezőben a Shelly verziószáma látható. A korábbi verziókban nem a Shelly verziószáma szerepel itt. X2i modellen a Shelly saját Beállítások alkalmazásában nyisd meg a **Beállítások → Általános → Az eszköz névjegye** menüpontot, és nézd meg a **Firmware-verzió** értékét.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Ha így nem éred el az Android beállításait, ne távolítsd el kézzel a ha-
 3. Megpróbálja visszaállítani a telepítéskor módosított gyártói és kijelzőbeállításokat. Ha ez nem sikerül, attól még eltávolíthatja a ha-paneldet.
 4. Még egyszer ellenőrzi a kezdőképernyőt, majd eltávolítja a ha-paneldet.
 
-A böngészőmotor esetleges frissítései a panelen maradnak. A panel saját firmware-e később kikapcsolhatja a hálózati hibakeresést, akár újraindítás után is.
+Az 1.1.0-rc2 verziótól az eltávolítás a panelalkalmazás 1.1.0-rc2 vagy újabb verziójával telepített böngészőmotor-frissítést is visszavonja. Minden más böngészőmotor-frissítés a panelen marad. A panel saját firmware-e később kikapcsolhatja a hálózati hibakeresést, akár újraindítás után is.
 
 Ha az eltávolítás félbeszakad, kövesd a hibaüzenet utasításait, mielőtt újra próbálkozol.
 

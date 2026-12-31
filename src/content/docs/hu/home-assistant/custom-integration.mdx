@@ -1,7 +1,7 @@
 ---
 title: Az integráció telepítése
 description: A Panel Assistant telepítése a beépített Piactérről a Home Assistant 2026.11-es vagy újabb verzióján, illetve HACS-ból a támogatott régebbi verziókon.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Ha minden panel naplóit rögzíteni szeretnéd, a később hozzáadottakét is,
 
 <a id="reload-the-dashboard"></a>
 
-## Az irányítópult újratöltése
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Az irányítópult újratöltése vagy az alkalmazás újraindítása
 
 A beépített irányítópult frissítéséhez a Home Assistantban a panel eszközoldalán válaszd az **Irányítópult újratöltése** lehetőséget.
+
+Ha az oldal továbbra sem reagál, a Panel Assistant 1.1-ben próbáld meg újraindítani az alkalmazást **Az irányítópult alkalmazás újraindítása** gombbal. A gomb alkalmazásfrissítés közben nem érhető el, és használatához a következő feltételeknek kell teljesülniük:
+
+- Android 10–14.
+- A beépített irányítópult legyen beállítva, és ez legyen az alapértelmezett kezdőképernyő-alkalmazás.
+- Legyen engedélyezve a más alkalmazások feletti megjelenítés.
+- Ne legyen beállítva biztonságos képernyőzár.
+
+A gomb alapértelmezés szerint le van tiltva:
+
+1. Az eszköz oldalán válaszd ki a letiltott entitások számát jelző sort, majd a listából **Az irányítópult alkalmazás újraindítása** lehetőséget.
+2. Engedélyezd a gombot a beállításaiban.
+3. Nyomd meg a gombot az irányítópult mentett nézetének újbóli megnyitásához. Az Android tovább fut, a beállításaid megmaradnak.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## A Home Assistant újraindításakor
 
-A panelen egy kártya jelzi, hogy várhatóan mikor lesz újra elérhető a Home Assistant. Az első újraindításkor még nincs becslés. Ha az újraindítás a szokásosnál tovább tart, pluszjel jelzi a többletidőt.
+A Panel Assistant 1.1-ben a panelen egy kártya jelzi, hogy várhatóan mikor lesz használható az irányítópult. Ha az újraindítás a szokásosnál tovább tart, pluszjel jelzi a többletidőt.
+
+Előfordulhat, hogy már akkor is használhatod az irányítópultot, amikor a **Várakozás** alatt még integrációk szerepelnek.
 
 <a id="help-and-feedback"></a>
 

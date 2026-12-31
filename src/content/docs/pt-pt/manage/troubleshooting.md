@@ -1,7 +1,7 @@
 ---
 title: Resolução de problemas
 description: Os problemas mais comuns num painel de parede e o que verificar primeiro.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se nenhuma das secções abaixo corresponder ao seu problema, abra o relatório do próprio painel:
@@ -18,6 +18,7 @@ Se o Home Assistant não conseguir contactar o painel, verifique a alimentação
 
 1. Verifique o WebView do sistema, que apresenta o painel de controlo. A causa mais comum é um WebView desatualizado. O guia [Atualizar o WebView](/pt-pt/hardware/guides/update-the-webview/) indica como o atualizar no seu painel.
 2. Prima **Recarregar o painel de controlo** na página do dispositivo do painel.
+3. No Panel Assistant 1.1, [ative e prima **Reiniciar a aplicação do painel**](/pt-pt/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) se o painel de controlo integrado continuar bloqueado. Esta opção só está disponível nos painéis suportados.
 
 Se o WebView estiver atualizado, consulte a secção sobre [arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ O Home Assistant pode indicar que o painel já tem uma compilação diferente. N
 
 ### A instalação pode ter alterado o painel
 
-A mensagem indica que a instalação pode ter alterado o painel, que não foi concluída ou que não foi possível confirmá-la ou verificá-la. Também pode indicar que o instalador «parou com um resultado não reconhecido» ou que o Home Assistant não consegue confirmar que é seguro prosseguir.
+A mensagem indica que a instalação parou a meio, que pode não ter sido concluída ou que não foi possível confirmar a sua conclusão. Nas versões anteriores, o instalador «parou com um resultado não reconhecido» ou não consegue confirmar que é seguro prosseguir.
 
 Para já, não volte a tentar a instalação automática. Numa Reparação, selecione **Tentar novamente** só depois de verificar o painel e o [relatório de suporte](/pt-pt/home-assistant/support-report/). Observe o painel:
 

@@ -1,5 +1,5 @@
 ---
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 title: 移除 ha-paneld 之前
 description: 了解从面板移除 ha-paneld 的影响、哪些面板和固件版本可能导致您无法再进入 Android 设置，以及移除前应检查的事项。
 ---
@@ -38,7 +38,7 @@ description: 了解从面板移除 ha-paneld 的影响、哪些面板和固件�
 
 在 Home Assistant 的面板设备页面选择**访问**，然后打开**仪表盘**，找到 _固件_。如果是 Sonoff 面板，请以该版本号（例如 4.0.12）为准，不要使用 _产品版本_。
 
-在 Shelly Wall Display 上，_固件_ 显示的不是 Shelly 的版本号。如果是 X2i，请在 Shelly 自带的设置应用中打开**设置 → 常规 → 关于设备**，查看**固件版本**。
+在 Shelly Wall Display 上，从面板应用 1.1.0-rc2 起，_固件_ 显示的是 Shelly 的版本号。旧版应用显示的不是 Shelly 的版本号。如果是 X2i，请在 Shelly 自带的设置应用中打开**设置 → 常规 → 关于设备**，查看**固件版本**。
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Shelly 主屏幕没有进入 Android 设置的入口。
 3. Panel Assistant 会尝试还原安装时更改的厂商设置和显示设置。如果还原失败，仍可能卸载 ha-paneld。
 4. Panel Assistant 会再次检查主屏幕，然后卸载 ha-paneld。
 
-已安装的浏览器引擎更新会保留在面板上。面板自身的固件日后可能会关闭网络调试，包括在重启后关闭。
+从 1.1.0-rc2 起，移除操作还会撤销随 1.1.0-rc2 或更高版本的面板应用安装的浏览器引擎更新。其他浏览器引擎更新会保留在面板上。面板自身的固件日后可能会关闭网络调试，包括在重启后关闭。
 
 如果移除中途停止，请按照错误消息中的说明操作后再试。
 

@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: Fire HD 10 (11. gen.)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A táblagép felszerelése előtt végezze el az alábbi lépéseket. **Nem tesztelt:** ezt a táblagépet még nem próbáltuk ki. Az adatok a gyári Fire OS 7.3.3.1 firmware-ből és a közzétett műszaki leírásokból származnak.
@@ -101,7 +101,9 @@ Az **Android zárolása a vezérlőpultra** funkcióhoz rootjogosultság szüks�
 
 Soha ne telepítse kézzel a `com.android.webview` vagy a `com.google.android.webview` csomagot. Az Android figyelmen kívül hagyja, a Panel Assistant pedig elutasítja ezeket. Frissítések csak a Fire OS-en vagy az Amazon Appstore-on keresztül érkeznek.
 
-A Fire OS 7.3.3.1 a Chromium 120-at tartalmazza, amely jelenleg megjeleníti a Home Assistant vezérlőpultjait. Ez a verzió elmarad a Home Assistant 2026.12 által [minimumként előírt Chromium 132-től](/hu/hardware/guides/home-assistant-frontend-floor/). Ha az Amazon nem ad ki újabb verziót, a Home Assistant a régebbi, lassabb változatot szolgálja ki.
+A Fire OS 7.3.3.1 a Chromium 120-at tartalmazza, amely jelenleg megjeleníti a Home Assistant irányítópultjait. Ez a verzió elmarad a Home Assistant 2026.12 által [minimumként előírt Chromium 132-től](/hu/hardware/guides/home-assistant-frontend-floor/), ezért a Home Assistant a régebbi, lassabb változatot szolgálja ki.
+
+Az 1.1.0-rc2 verziótól a Panel Assistant ehelyett [saját böngészőmotort](/hu/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) telepít, ha van elég szabad tárhely. Ha a táblagépen még az alkalmazás 1.0-s verziója fut, a böngészőmotort egy frissítéssel később kapja meg.
 
 Ha HTTPS-t használ Let's Encrypt-tanúsítvánnyal, a tanúsítványláncnak az **ISRG Root X1** gyökértanúsítványhoz kell vezetnie. A Fire OS 7.3.3.1 nem tartalmazza az **ISRG Root X2** gyökértanúsítványt.
 

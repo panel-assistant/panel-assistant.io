@@ -1,7 +1,7 @@
 ---
 title: Antes de eliminar ha-paneld
 description: Qué ocurre al eliminar ha-paneld de un panel, qué paneles y versiones de firmware pueden quedar sin acceso a los Ajustes de Android y qué comprobar antes.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 ¿El panel ha dejado de funcionar? Para eliminar ha-paneld, el panel debe funcionar. Consulta [Sustituir un panel averiado](/es/manage/replace-a-panel/) antes de borrar su entrada.
@@ -38,7 +38,7 @@ Si ya has eliminado la entrada, vuelve a añadir el panel en Home Assistant y, d
 
 Selecciona **Visitar** en la página del dispositivo del panel en Home Assistant, abre **Panel de control** y busca _Firmware_. En un Sonoff, usa ese número, por ejemplo 4.0.12, no el de _Versión del producto_.
 
-En un Shelly Wall Display, _Firmware_ no indica el número de versión de Shelly. En un X2i, abre **Ajustes → General → Acerca del dispositivo** en la aplicación Ajustes de Shelly y consulta **Versión del firmware**.
+En un Shelly Wall Display, _Firmware_ indica el número de versión de Shelly a partir de la versión 1.1.0-rc2 de la aplicación del panel. En versiones anteriores no lo indica. En un X2i, abre **Ajustes → General → Acerca del dispositivo** en la aplicación Ajustes de Shelly y consulta **Versión del firmware**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Si no puedes acceder así a los Ajustes de Android, no desinstales ha-paneld man
 3. Intenta restaurar los ajustes del fabricante y de pantalla que modificó durante la instalación. Si no lo consigue, aún puede desinstalar ha-paneld.
 4. Vuelve a comprobar la pantalla de inicio y desinstala ha-paneld.
 
-Las actualizaciones del motor del navegador permanecen en el panel. El firmware del propio panel puede desactivar la depuración por red más adelante, incluso después de un reinicio.
+A partir de 1.1.0-rc2, al quitar la aplicación también se revierte cualquier actualización del motor del navegador instalada con la versión 1.1.0-rc2 o posterior de la aplicación del panel. Las demás permanecen en el panel. El firmware del propio panel puede desactivar la depuración por red más adelante, incluso después de un reinicio.
 
 Si la eliminación se detiene a medias, sigue las indicaciones del mensaje de error antes de volver a intentarlo.
 

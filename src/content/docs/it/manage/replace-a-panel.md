@@ -1,16 +1,29 @@
 ---
 title: Sostituire un pannello guasto
 description: Sostituisci un pannello a parete che non funziona più e conserva gli ID entità, la cronologia e la maggior parte delle automazioni.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Il nuovo pannello può usare gli stessi ID entità del vecchio. Così le tue plance e la maggior parte delle automazioni continuano a funzionare e la cronologia viene mantenuta.
 
 :::caution
-Completa i passaggi 1 e 2 prima di eliminare il vecchio pannello. In Panel Assistant 1.0, eliminando il pannello elimini anche i suoi backup.
+Non eliminare ancora il vecchio pannello. In Panel Assistant 1.0, eliminando il pannello elimini anche i suoi backup.
 :::
 
 Hai dubbi che sia davvero guasto? Prova prima a [recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Far subentrare il nuovo pannello
+
+Da Panel Assistant 1.1.0-rc2, un nuovo pannello può ereditare il nome, l’area, le entità, la cronologia e le automazioni del vecchio pannello.
+
+1. Spegni il vecchio pannello. Se è collegato direttamente alla rete elettrica, disinserisci l’interruttore automatico prima di sostituire il pannello.
+2. Attendi che il vecchio pannello risulti non disponibile in Home Assistant.
+3. [Aggiungi il nuovo pannello](/it/install/installing-ha-paneld/) tramite la rete. Alla domanda **Questo pannello ne sostituisce un altro?**, scegli il vecchio pannello e conferma.
+4. Nella barra laterale di Panel Assistant, apri **Tutti i pannelli**, **Backup**. Nella scheda del pannello, ripristina un backup precedente alla sostituzione. Il [passaggio 6](#6-restore-the-settings) indica quando saltare questo passaggio.
+
+Se Home Assistant non pone questa domanda o se esegui l’installazione tramite USB, segui invece le sezioni numerate qui sotto.
 
 <a id="1-write-down-its-details"></a>
 

@@ -1,16 +1,29 @@
 ---
 title: Wymiana uszkodzonego panelu
 description: Zamontuj nowy panel ścienny w miejsce uszkodzonego i zachowaj identyfikatory encji, historię oraz większość automatyzacji.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Nowy panel może używać identyfikatorów encji starego panelu. Dzięki temu pulpity i większość automatyzacji nadal będą działać, a historia zachowa ciągłość.
 
 :::caution
-Wykonaj kroki 1 i 2 przed usunięciem starego panelu. W Panel Assistant 1.0 usunięcie panelu powoduje też usunięcie jego kopii zapasowych.
+Nie usuwaj jeszcze starego panelu. W Panel Assistant 1.0 usunięcie panelu powoduje też usunięcie jego kopii zapasowych.
 :::
 
 Nie masz pewności, czy panel się zepsuł? Najpierw spróbuj [przywrócić działanie zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Zastępowanie starego panelu nowym
+
+Od wersji 1.1.0-rc2 Panel Assistant nowy panel może przejąć nazwę, obszar, encje, historię i automatyzacje starego panelu.
+
+1. Wyłącz stary panel. Jeśli jest podłączony na stałe do sieci elektrycznej, przed wymianą paneli wyłącz odpowiedni wyłącznik nadprądowy.
+2. Poczekaj, aż stary panel będzie widoczny w Home Assistant jako niedostępny.
+3. [Dodaj nowy panel](/pl/install/installing-ha-paneld/) przez sieć. Gdy pojawi się pytanie **Czy ten panel zastępuje inny?**, wybierz stary panel i potwierdź.
+4. Na pasku bocznym Panel Assistant wybierz kolejno **Wszystkie panele**, **Kopie zapasowe**. Na karcie panelu przywróć kopię zapasową sprzed wymiany. W [kroku 6](#6-restore-the-settings) opisano, kiedy pominąć tę czynność.
+
+Jeśli Home Assistant nie zada tego pytania lub instalujesz przez USB, postępuj zgodnie z instrukcjami w ponumerowanych sekcjach poniżej.
 
 <a id="1-write-down-its-details"></a>
 

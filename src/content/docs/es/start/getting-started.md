@@ -1,7 +1,7 @@
 ---
 title: Primeros pasos
 description: Configura tu panel de pared Android desde cero y accede a tu panel de control de Home Assistant en minutos. Home Assistant te guía paso a paso.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Necesitas Home Assistant 2026.8.3 o posterior y un panel de pared ARM con Android 8.0 o posterior y acceso a la depuración. Consulta primero tu modelo en la [guía de paneles](/es/install/supported-panels/).
@@ -139,4 +139,4 @@ El panel se conecta con la cuenta de Home Assistant con la que inicies sesión. 
 </figure>
 </div>
 
-Si el asistente muestra un aviso sobre el motor del navegador del panel, sigue la [guía de WebView](/es/hardware/guides/update-the-webview/). La configuración puede terminar aunque el motor sea demasiado antiguo para mostrar tu panel de control.
+Si el asistente muestra un aviso sobre el motor del navegador del panel, sigue la [guía de WebView](/es/hardware/guides/update-the-webview/). Puedes completar el asistente, pero Home Assistant esperará hasta que el panel pueda mostrar tu panel de control.

@@ -1,7 +1,7 @@
 ---
 title: 入门
 description: 只需几分钟，就能让尚未配置的 Android 墙面面板显示 Home Assistant 仪表盘，每一步都有 Home Assistant 引导。
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 你需要 Home Assistant 2026.8.3 或更新版本，以及一台运行 Android 8.0 或更新版本、可进行调试的 ARM 墙面面板。请先在[面板指南](/zh-hans/install/supported-panels/)中查看你的型号。
@@ -139,4 +139,4 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 </figure>
 </div>
 
-如果向导针对面板的浏览器引擎发出警告，请按照 [WebView 指南](/zh-hans/hardware/guides/update-the-webview/)操作。即使引擎过旧，无法显示你的仪表盘，也可以完成设置。
+如果向导针对面板的浏览器引擎发出警告，请按照 [WebView 指南](/zh-hans/hardware/guides/update-the-webview/)操作。你仍可完成向导，但 Home Assistant 会等待面板能够显示你的仪表盘。

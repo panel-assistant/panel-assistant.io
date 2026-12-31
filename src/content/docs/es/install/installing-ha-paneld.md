@@ -1,7 +1,7 @@
 ---
 title: Añadir un panel
 description: Cómo añadir un panel desde Home Assistant, por la red o mediante un cable USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 ¿Vas a sustituir un panel averiado? Lee primero [Sustituir un panel averiado](/es/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Antes de deshacer la configuración, lee [Antes de quitar ha-paneld](/es/manage/
 
 Después, abre el menú **Configurar** del panel en Home Assistant y elige **Quitar de este panel**. Panel Assistant intenta restaurar la pantalla de inicio, el tamaño de visualización y del texto y los ajustes del fabricante que cambió.
 
-Al quitar la aplicación, no se desactiva la depuración por red y se conserva la versión actualizada del motor del navegador.
+Al quitar la aplicación, no se desactiva la depuración por red. A partir de 1.1.0-rc2, también se revierte cualquier actualización del motor del navegador instalada con la versión 1.1.0-rc2 o posterior de la aplicación del panel. Las demás se conservan.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Al quitar la aplicación, no se desactiva la depuración por red y se conserva l
 
 - **Dispositivos que se anuncian.** Cualquier dispositivo Android que anuncie la depuración por red se ofrece como panel. Lo mismo ocurre con cualquier Shelly Wall Display que se anuncie.
 - **Paneles conocidos por otras aplicaciones.** Al abrir Añadir panel, se buscan los paneles que Fully Kiosk, Shelly, ESPHome o la aplicación Companion ya conocen. Se comprueban brevemente los puertos de depuración por red y de la aplicación de esos paneles.
-- **Comprobación en segundo plano.** A partir de la versión 1.1, esta comprobación también puede ejecutarse una vez después de que se inicie Home Assistant. Está desactivada a menos que la actives. Los paneles que encuentra aparecen en Descubiertos.
-  - Para activarla, abre **Todos los paneles** en la barra lateral y ve a **Ajustes**. En _Paneles conocidos por otras aplicaciones_, activa _Buscarlos después de que se inicie Home Assistant_.
+- **Comprobación en segundo plano.** A partir de la versión 1.1, esta comprobación también se ejecuta una vez transcurridos al menos 15 minutos desde el inicio de Home Assistant, salvo que siga ocupado. Los paneles que encuentra aparecen en Descubiertos.
+  - Para desactivarla, abre **Todos los paneles** en la barra lateral y ve a **Ajustes**. En _Paneles conocidos por otras aplicaciones_, desactiva _Buscarlos después de que se inicie Home Assistant_.
 - **En internet.**
   - La página del instalador USB se carga desde install.panel-assistant.io.
   - Cada seis horas, Home Assistant consulta panel-assistant.io para comprobar si hay nuevas versiones de la aplicación. Si la consulta falla, consulta GitHub.

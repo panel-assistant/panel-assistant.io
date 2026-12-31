@@ -1,7 +1,7 @@
 ---
 title: Aan de slag
 description: Van een leeg Android-wandpaneel naar je Home Assistant-dashboard in een paar minuten. Home Assistant begeleidt je bij elke stap.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Je hebt Home Assistant 2026.8.3 of nieuwer nodig en een ARM-wandpaneel met Android 8.0 of nieuwer en toegang tot foutopsporing. Zoek eerst je model op in de [panelengids](/nl/install/supported-panels/).
@@ -139,4 +139,4 @@ Het paneel maakt verbinding met het Home Assistant-account waarmee je je aanmeld
 </figure>
 </div>
 
-Als de wizard waarschuwt voor de browser-engine van het paneel, volg dan de [WebView-handleiding](/nl/hardware/guides/update-the-webview/). Je kunt de configuratie afronden, ook als de browser-engine te oud is om je dashboard weer te geven.
+Als de wizard waarschuwt voor de browserengine van het paneel, volg dan de [WebView-handleiding](/nl/hardware/guides/update-the-webview/). Je kunt de wizard afronden, maar Home Assistant wacht tot het paneel je dashboard kan weergeven.

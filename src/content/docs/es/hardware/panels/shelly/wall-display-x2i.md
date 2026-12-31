@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Mantén el firmware en la versión 2.8.5 o anterior]
@@ -31,7 +31,7 @@ Consulta el [aviso sobre el firmware](/es/hardware/panels/shelly/#current-firmwa
 1. [Desbloquea el modo de desarrollador](#unlocking-developer-mode) y activa la depuración USB. Si tienes el panel sobre una mesa, el cable USB del paso 2 puede alimentarlo, así que no necesitas conectarlo a la red eléctrica.
 2. Conecta el panel al ordenador con un cable **USB-A a USB-C** que transmita datos. Un cable USB-C a USB-C no funciona.
 3. Ejecuta el [instalador USB](/es/install/install-over-usb/) desde Home Assistant. Si el panel te pide que aceptes una clave del ordenador, acéptala.
-4. Conecta el panel al Wi-Fi desde la app Ajustes del panel o desde **Ajustes de red** en su pantalla después de la instalación.
+4. Conecta el panel al Wi-Fi cuando el instalador abra los ajustes de Wi-Fi en el panel. Si no los abre o te saltas este paso, usa **Ajustes de red** en el panel más adelante.
 5. Si el panel te pide que elijas una app de inicio, sigue la instrucción en pantalla.
 6. Haz los movimientos de la mano que te pida la configuración. Así el panel aprende a detectar cuándo hay alguien cerca.
 
@@ -69,7 +69,7 @@ A partir de Panel Assistant 1.0, la app del panel puede apagar completamente la 
 - **Proximidad:** pasa la mano por delante del panel o acércate a él. Para ello, debes haber hecho los movimientos de la mano durante la configuración.
 - **Home Assistant:** enciende la pantalla manualmente o desde una automatización.
 
-La protección por contraseña de Shelly puede impedir que la app del panel apague la pantalla.
+A partir de 1.1.0-rc2, si la protección por contraseña de Shelly está activada, el panel usa en su lugar el tiempo de espera o el bloqueo de pantalla de Android. Si ninguno de los dos funciona, solo puede atenuar la pantalla.
 
 Con una contraseña de Shelly configurada, un toque simulado no activó nuestro panel. No hemos probado un toque físico. Home Assistant volvió a encender la pantalla después de que quitáramos la contraseña.
 
@@ -81,6 +81,7 @@ A partir de la versión 1.0.1 de la app del panel, Panel Assistant puede conmuta
 
 - **Los relés no funcionan mientras el panel recibe alimentación por USB.** Necesitan alimentación de la red eléctrica a través de la base.
 - Una actualización del firmware de Shelly puede bloquear el control de los relés.
+- A partir de 1.1.0-rc2, un pulsador conectado al terminal SW activa o desactiva el relé 1, incluso sin Home Assistant. Con el firmware de Shelly 2.8.6 o posterior, solo funciona mientras la pantalla está encendida. No puedes desactivar esta función.
 
 <a id="what-this-panel-does-not-have"></a>
 

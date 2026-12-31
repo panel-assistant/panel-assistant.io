@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Non testé :** aucun Portal Go n’a encore exécuté Panel Assistant. Les liens ci-dessous renvoient aux instructions pour le [Portal 10 pouces (2e gén.)](/fr/hardware/panels/meta/portal-10-gen2/), le modèle que nous avons testé. La plupart devraient s’appliquer ici, car les deux modèles utilisent le même logiciel Meta sous Android 10.
 
 Deux points peuvent différer sur le Portal Go :
 
-- **Les mises à jour de l’application peuvent être refusées.** Panel Assistant ne désactive pas encore la vérification des applications effectuée par Meta, ni l’économiseur d’écran, ni la barre de balayage vers le haut sur les appareils portant le nom de code `terry`. Les recherches de la communauté indiquent ce nom de code pour ce modèle.
+- **Avant la version 1.1.0-rc2, les mises à jour de l’application peuvent être refusées.** Les versions antérieures ne désactivent ni la vérification des applications par Meta, ni l’économiseur d’écran, ni la barre de balayage vers le haut sur les appareils portant le nom de code `terry`. Les recherches de la communauté indiquent ce nom de code pour ce modèle.
 - **La réinitialisation d’usine risque de ne pas fonctionner.** La première étape consiste à débrancher l’alimentation, et ce modèle dispose d’une batterie. La réinitialisation efface tout et la reconfiguration nécessite de se connecter à Meta.
 
 <a id="setup"></a>

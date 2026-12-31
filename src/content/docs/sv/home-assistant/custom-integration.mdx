@@ -1,7 +1,7 @@
 ---
 title: Installera integrationen
 description: Installera Panel Assistant via den inbyggda marknadsplatsen Marketplace i Home Assistant 2026.11 eller senare, eller via HACS i äldre versioner som stöds.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ För att spara loggar från alla paneler, även de som läggs till senare, öppn
 
 <a id="reload-the-dashboard"></a>
 
-## Läs in instrumentpanelen på nytt
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Ladda om kontrollpanelen eller starta om appen
 
 Välj **Läs in instrumentpanelen på nytt** på panelens enhetssida i Home Assistant för att uppdatera den inbyggda instrumentpanelen.
+
+Om sidan fortfarande inte svarar i Panel Assistant 1.1 kan du prova **Starta om kontrollpanelsappen**. Funktionen är inte tillgänglig under appuppdateringar och kräver följande:
+
+- Android 10 till och med 14.
+- En konfigurerad inbyggd kontrollpanel som är vald som standardapp för startskärmen.
+- Behörighet att visas ovanpå andra appar.
+- Inget säkert skärmlås.
+
+Knappen är inaktiverad som standard:
+
+1. På enhetssidan väljer du raden som visar antalet inaktiverade entiteter och sedan **Starta om kontrollpanelsappen**.
+2. Aktivera knappen i dess inställningar.
+3. Tryck på knappen för att öppna den sparade kontrollpanelsvyn igen. Android fortsätter att köras och dina inställningar finns kvar.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## När Home Assistant startas om
 
-Ett kort på panelen visar ungefär när Home Assistant är igång igen. Vid den första omstarten visas ingen uppskattning. Om omstarten tar längre tid än vanligt visas den extra tiden med ett plustecken.
+I Panel Assistant 1.1 visar ett kort på panelen ungefär när du kan använda kontrollpanelen igen. Om omstarten tar längre tid än vanligt visas den extra tiden med ett plustecken.
+
+Du kan eventuellt använda kontrollpanelen medan integrationer listas under **Väntar på**.
 
 <a id="help-and-feedback"></a>
 

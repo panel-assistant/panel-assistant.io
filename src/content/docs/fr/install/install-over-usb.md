@@ -1,7 +1,7 @@
 ---
 title: Installer par USB
 description: Installez l’application du panneau depuis votre navigateur avec un câble USB, avant de fixer le panneau au mur.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installez l’application du panneau depuis votre navigateur avec un câble USB. Vous n’avez pas besoin d’activer le débogage réseau (ADB) sur le panneau.
@@ -32,6 +32,7 @@ Sur un Sonoff NSPanel Pro 120P, l’utilisation du port USB peut effacer les app
 6. Appuyez sur **Trouver mon panneau** et choisissez le panneau dans la liste.
 7. Si le panneau vous demande d’autoriser le débogage USB, cochez **Toujours autoriser depuis cet ordinateur** et approuvez la demande.
 8. Confirmez l’installation lorsque vous y êtes invité.
+9. Si le panneau n’est pas connecté au Wi-Fi, choisissez votre réseau dans l’installateur. Si l’installateur ouvre les paramètres Wi-Fi du panneau à la place, connectez-vous depuis cet écran. Vous pouvez ignorer cette étape et vous connecter plus tard, mais la connexion est nécessaire pour la configuration.
 
 Lorsque l’ordinateur et le panneau sont sur le même réseau, l’installateur ouvre automatiquement l’assistant de configuration du panneau. Si l’installateur s’arrête ou indique que le panneau est connecté à une autre instance de Home Assistant, suivez ses instructions. S’il vous le demande, terminez la configuration sur l’écran du panneau.
 
@@ -48,7 +49,7 @@ Lorsque l’ordinateur et le panneau sont sur le même réseau, l’installateur
 
 ## Ensuite
 
-Si le panneau n’est pas connecté à votre réseau, ouvrez **Paramètres réseau** sur son écran ou ouvrez sa propre application Paramètres. Connectez-le à votre réseau depuis cet écran.
+Si vous avez ignoré l’étape du Wi-Fi, ouvrez **Paramètres réseau** sur l’écran du panneau ou ouvrez sa propre application Paramètres. Connectez-le à votre réseau depuis cet écran.
 
 Si le panneau n’apparaît pas dans Home Assistant une fois la configuration terminée, choisissez à nouveau **Ajouter une intégration**, puis **Panel Assistant**. Choisissez ensuite **Ajouter un panneau de votre réseau** et saisissez l’[adresse du panneau](/fr/install/installing-ha-paneld/#over-the-network).
 

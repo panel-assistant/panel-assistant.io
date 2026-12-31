@@ -1,16 +1,29 @@
 ---
 title: Sustituir un panel averiado
 description: Sustituye un panel de pared que ha dejado de funcionar y conserva los ID de entidad, el historial y la mayoría de las automatizaciones.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 El panel nuevo puede usar los ID de entidad del antiguo. Así conservarás tus paneles de control, la mayoría de las automatizaciones y el historial.
 
 :::caution
-Completa los pasos 1 y 2 antes de eliminar el panel antiguo. En Panel Assistant 1.0, al eliminarlo también se eliminan sus copias de seguridad.
+No elimines todavía el panel antiguo. En Panel Assistant 1.0, al eliminarlo también se eliminan sus copias de seguridad.
 :::
 
 ¿No sabes si se ha averiado? Prueba primero a [recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Sustituir el panel antiguo por el nuevo
+
+A partir de Panel Assistant 1.1.0-rc2, el nuevo panel puede heredar el nombre, el área, las entidades, el historial y las automatizaciones del antiguo.
+
+1. Apaga el panel antiguo. Si está conectado directamente a la red eléctrica, corta la corriente con el interruptor automático antes de cambiar los paneles.
+2. Espera a que el panel antiguo aparezca como no disponible en Home Assistant.
+3. [Añade el nuevo panel](/es/install/installing-ha-paneld/) a través de la red. En **¿Este panel sustituye a otro?**, elige el panel antiguo y confirma.
+4. En la barra lateral de Panel Assistant, abre **Todos los paneles** y luego **Copias de seguridad**. En la tarjeta del panel, restaura una copia de seguridad anterior al cambio. El [paso 6](#6-restore-the-settings) indica cuándo omitir este paso.
+
+Si Home Assistant no te hace esa pregunta o si instalas por USB, sigue en su lugar las secciones numeradas que aparecen a continuación.
 
 <a id="1-write-down-its-details"></a>
 

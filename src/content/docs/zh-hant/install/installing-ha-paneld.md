@@ -1,7 +1,7 @@
 ---
 title: 新增面板
 description: 從 Home Assistant 透過網路或 USB 傳輸線新增面板。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 要更換故障的面板嗎？請先閱讀[更換故障的面板](/zh-hant/manage/replace-a-panel/)。
@@ -74,7 +74,7 @@ Home Assistant 也會自動執行以下操作：
 
 接著，在 Home Assistant 中開啟面板的 **設定** 選單，選擇 **從這台面板移除**。Panel Assistant 會嘗試還原原先的主畫面、顯示與文字大小，以及它變更過的廠商設定。
 
-移除時不會關閉網路偵錯，也會保留已更新的瀏覽器引擎。
+移除時不會關閉網路偵錯。從 1.1.0-rc2 起，移除時也會復原透過 1.1.0-rc2 或更新版本的面板應用程式安裝的瀏覽器引擎更新。其他更新都會保留。
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Home Assistant 也會自動執行以下操作：
 
 - **主動宣告的裝置。** 任何在網路上宣告網路偵錯服務的 Android 裝置，都會列為可新增的面板。任何主動宣告的 Shelly Wall Display 也一樣。
 - **其他應用程式已知的面板。** 開啟「新增面板」時，會尋找 Fully Kiosk、Shelly、ESPHome 或 Companion 應用程式已知的面板，並短暫檢查其網路偵錯連接埠和應用程式連接埠。
-- **背景檢查。** 從 1.1 版起，也可以在 Home Assistant 啟動後執行一次相同的檢查。除非你主動開啟，否則這項功能會保持關閉。找到的面板會列在「已探索」下。
-  - 若要開啟，請在側邊欄依序開啟 **所有面板**、**設定**。在 _其他應用程式已知的面板_ 下，開啟 _在 Home Assistant 啟動後尋找這些面板_。
+- **背景檢查。** 從 1.1 版起，除非 Home Assistant 持續忙碌，否則也會在 Home Assistant 啟動至少 15 分鐘後執行相同的檢查。找到的面板會列在「已探索」下。
+  - 若要停止檢查，請在側邊欄依序開啟 **所有面板**、**設定**。在 _其他應用程式已知的面板_ 下，關閉 _在 Home Assistant 啟動後尋找這些面板_。
 - **網際網路。**
   - USB 安裝程式頁面從 install.panel-assistant.io 載入。
   - Home Assistant 每六小時會到 panel-assistant.io 檢查是否有新版應用程式。如果檢查失敗，則會改查 GitHub。

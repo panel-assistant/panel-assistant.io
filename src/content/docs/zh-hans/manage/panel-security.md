@@ -1,7 +1,7 @@
 ---
 title: 面板账户与网络安全
 description: 选择面板使用的 Home Assistant 账户，并规划其网络访问。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 若希望面板可以使用仪表盘，但无法访问 Home Assistant 设置，请让面板以非管理员用户身份登录。如有需要，请先[创建该用户](https://www.home-assistant.io/docs/configuration/user-configuration/)。隐藏某个侧边栏项目不会限制对它的访问。
@@ -11,12 +11,12 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ## 更改面板的登录账户
 
 1. 在 Home Assistant 中打开 **Panel Assistant**，选择面板，然后打开其**配置**标签页。
-2. 在**浏览器登录**下选择**重新连接**和**复制链接**。
+2. 在 **Home Assistant 连接** 下依次选择 **重新连接** 和 **复制链接**。
 3. 在浏览器隐私窗口中打开该链接。
 4. 以你希望面板使用的现有 Home Assistant 用户身份登录。让浏览器返回面板。
 5. 如果**设置 → 系统 → 修复**中显示**确认 &lt;panel&gt; 的 Home Assistant 用户**，请选择**查看并确认**。仅当所列用户是你选择的用户时才提交。
 
-如果浏览器无法访问面板，请连接到面板所在的网络。也可以直接在面板上打开**配置**并登录。
+如果浏览器无法访问面板，请连接到面板所在的网络。如果面板尚未连接到 Home Assistant，请直接在面板屏幕上登录。先打开**设置**，再打开 **Home Assistant 连接**。
 
 <a id="which-account-a-new-panel-uses"></a>
 

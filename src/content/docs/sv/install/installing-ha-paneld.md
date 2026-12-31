@@ -1,7 +1,7 @@
 ---
 title: Lägg till en panel
 description: Lägg till en panel från Home Assistant via nätverket eller en USB-kabel.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ska du byta ut en trasig panel? Läs [Byt ut en trasig panel](/sv/manage/replace-a-panel/) först.
@@ -74,7 +74,7 @@ Läs [Innan du tar bort ha-paneld](/sv/manage/removal-risks/) innan du ångrar i
 
 Öppna sedan panelens meny **Konfigurera** i Home Assistant och välj **Ta bort från den här panelen**. Panel Assistant försöker återställa startskärmen, visnings- och textstorleken samt de tillverkarinställningar som ändrades.
 
-Nätverksfelsökningen stängs inte av när du tar bort appen, och den uppdaterade webbläsarmotorn finns kvar.
+Nätverksfelsökningen stängs inte av när du tar bort appen. Från och med 1.1.0-rc2 tas då även en uppdatering av webbläsarmotorn bort om den installerades med panelappen 1.1.0-rc2 eller senare. Andra uppdateringar finns kvar.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Nätverksfelsökningen stängs inte av när du tar bort appen, och den uppdatera
 
 - **Enheter som annonserar sin närvaro.** Alla Android-enheter som annonserar nätverksfelsökning visas som paneler du kan lägga till. Detsamma gäller alla Shelly Wall Display som annonserar sin närvaro.
 - **Paneler som andra appar känner till.** När du öppnar Lägg till panel söker Panel Assistant efter paneler som Fully Kiosk, Shelly, ESPHome eller Companion-appen känner till. Panel Assistant gör en kort kontroll av deras portar för nätverksfelsökning och panelappen.
-- **Bakgrundskontroll.** Från och med version 1.1 kan kontrollen också köras en gång efter att Home Assistant har startat. Den är avstängd tills du slår på den. Paneler som hittas visas under Upptäckta.
-  - Öppna **Alla paneler**, **Inställningar** i sidofältet för att slå på kontrollen. Under _Paneler som andra appar känner till_ slår du på _Sök efter dem när Home Assistant har startat_.
+- **Bakgrundskontroll.** Från och med version 1.1 körs kontrollen också tidigast 15 minuter efter att Home Assistant har startat, såvida inte Home Assistant fortfarande är upptaget. Paneler som hittas visas under Upptäckta.
+  - Öppna **Alla paneler**, **Inställningar** i sidofältet för att stänga av kontrollen. Under _Paneler som andra appar känner till_ stänger du av _Sök efter dem när Home Assistant har startat_.
 - **På internet.**
   - USB-installationssidan laddas från install.panel-assistant.io.
   - Var sjätte timme letar Home Assistant efter nya versioner av panelappen på panel-assistant.io, eller på GitHub om det misslyckas.

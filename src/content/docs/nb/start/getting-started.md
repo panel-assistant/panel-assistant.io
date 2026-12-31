@@ -1,7 +1,7 @@
 ---
 title: Kom i gang
 description: Fra et Android-veggpanel uten oppsett til Home Assistant-dashbordet ditt på få minutter. Home Assistant veileder deg gjennom hvert trinn.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Du trenger Home Assistant 2026.8.3 eller nyere og et ARM-veggpanel med Android 8.0 eller nyere og tilgang til feilsøking. Sjekk modellen din i [panelveiledningen](/nb/install/supported-panels/) først.
@@ -139,4 +139,4 @@ Panelet kobler seg til med den Home Assistant-kontoen du logger på med. Hvis du
 </figure>
 </div>
 
-Hvis veiviseren varsler om nettlesermotoren på panelet, følger du [WebView-veiledningen](/nb/hardware/guides/update-the-webview/). Du kan fullføre oppsettet selv om nettlesermotoren er for gammel til å vise dashbordet ditt.
+Hvis veiviseren varsler om nettlesermotoren på panelet, følger du [WebView-veiledningen](/nb/hardware/guides/update-the-webview/). Du kan fullføre veiviseren, men Home Assistant venter til panelet kan vise dashbordet ditt.

@@ -1,7 +1,7 @@
 ---
 title: Dodawanie panelu
 description: Dodawanie panelu z poziomu Home Assistant, przez sieć lub przez kabel USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Wymieniasz uszkodzony panel? Najpierw przeczytaj [Wymiana uszkodzonego panelu](/pl/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Przed cofnięciem konfiguracji przeczytaj [Zanim usuniesz ha-paneld](/pl/manage/
 
 Następnie otwórz menu **Skonfiguruj** panelu w Home Assistant i wybierz **Usuń z tego panelu**. Panel Assistant spróbuje przywrócić poprzedni ekran główny, rozmiar wyświetlania i tekstu oraz zmienione ustawienia producenta.
 
-Usunięcie aplikacji nie wyłącza debugowania sieciowego. Zaktualizowany silnik przeglądarki pozostaje na panelu.
+Usunięcie aplikacji nie wyłącza debugowania sieciowego. Od wersji 1.1.0-rc2 cofa też aktualizację silnika przeglądarki zainstalowaną za pomocą aplikacji panelu w wersji 1.1.0-rc2 lub nowszej. Pozostałe aktualizacje pozostają na panelu.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Usunięcie aplikacji nie wyłącza debugowania sieciowego. Zaktualizowany silnik
 
 - **Urządzenia ogłaszające swoją obecność.** Każde urządzenie z Androidem, które ogłasza dostępność debugowania sieciowego, jest proponowane jako panel. To samo dotyczy każdego Shelly Wall Display, który ogłasza swoją obecność.
 - **Panele znane innym aplikacjom.** Po wybraniu opcji Dodaj panel rozpoczyna się wyszukiwanie paneli znanych aplikacjom Fully Kiosk, Shelly, ESPHome lub Companion. Przez chwilę sprawdzane są ich porty debugowania sieciowego i porty aplikacji.
-- **Sprawdzanie w tle.** Od wersji 1.1 takie sprawdzanie może też odbywać się jednorazowo po uruchomieniu Home Assistant. Opcja pozostaje wyłączona, dopóki jej nie włączysz. Znalezione panele pojawiają się w sekcji Wykryte.
-  - Aby włączyć tę opcję, na pasku bocznym otwórz **Wszystkie panele** i wybierz **Ustawienia**. W sekcji _Panele znane innym aplikacjom_ włącz opcję _Szukaj ich po uruchomieniu Home Assistant_.
+- **Sprawdzanie w tle.** Od wersji 1.1 takie sprawdzanie odbywa się też co najmniej 15 minut po uruchomieniu Home Assistant, chyba że Home Assistant nadal jest zajęty. Znalezione panele pojawiają się w sekcji Wykryte.
+  - Aby wyłączyć tę opcję, na pasku bocznym otwórz **Wszystkie panele** i wybierz **Ustawienia**. W sekcji _Panele znane innym aplikacjom_ wyłącz opcję _Szukaj ich po uruchomieniu Home Assistant_.
 - **W internecie.**
   - Strona instalatora USB jest wczytywana z install.panel-assistant.io.
   - Co sześć godzin Home Assistant sprawdza, czy na panel-assistant.io są nowe wydania aplikacji. Jeśli to się nie uda, sprawdza GitHub.

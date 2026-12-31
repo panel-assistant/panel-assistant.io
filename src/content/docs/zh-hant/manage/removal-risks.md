@@ -1,7 +1,7 @@
 ---
 title: 移除 ha-paneld 之前
 description: 了解從面板移除 ha-paneld 會有哪些變更、哪些面板及韌體可能無法再開啟 Android 設定，以及移除前應確認的事項。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 面板已經壞了嗎？這種移除方式需要面板能正常運作。刪除面板項目前，請先參閱[更換故障的面板](/zh-hant/manage/replace-a-panel/)。
@@ -38,7 +38,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 
 在 Home Assistant 的面板裝置頁面上選取 **造訪**，再開啟 **儀表板**，找到 _韌體_ 欄位。若使用 Sonoff，請以這個版本號碼為準，例如 4.0.12，別用 _產品版本_。
 
-在 Shelly Wall Display 上，_韌體_ 顯示的不是 Shelly 的版本號碼。若使用 X2i，請在 Shelly 自己的設定應用程式中開啟 **設定 → 一般 → 關於裝置**，查看 **韌體版本**。
+在 Shelly Wall Display 上，從面板應用程式 1.1.0-rc2 起，_韌體_ 顯示的是 Shelly 的版本號碼。舊版顯示的則不是。若使用 X2i，請在 Shelly 自己的設定應用程式中開啟 **設定 → 一般 → 關於裝置**，查看 **韌體版本**。
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 3. Panel Assistant 會嘗試還原安裝時變更的廠商設定與顯示設定。即使無法還原，仍可解除安裝 ha-paneld。
 4. Panel Assistant 會再次檢查主畫面，然後解除安裝 ha-paneld。
 
-已安裝的瀏覽器引擎更新都會保留在面板上。面板本身的韌體日後可能會關閉網路偵錯，包括在重新啟動後關閉。
+從 1.1.0-rc2 起，移除時也會復原透過 1.1.0-rc2 或更新版本的面板應用程式安裝的瀏覽器引擎更新。其他更新都會保留在面板上。面板本身的韌體日後可能會關閉網路偵錯，包括在重新啟動後關閉。
 
 如果移除中途停止，請依照錯誤訊息的指示處理，再試一次。
 

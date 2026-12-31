@@ -1,7 +1,7 @@
 ---
 title: Vianmääritys
 description: Seinäpaneelin yleisimmät ongelmat ja mistä niiden selvittäminen kannattaa aloittaa.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jos mikään alla olevista kohdista ei vastaa ongelmaasi, avaa paneelin oma raportti:
@@ -18,6 +18,7 @@ Jos Home Assistant ei tavoita paneelia, tarkista paneelin virransyöttö ja verk
 
 1. Tarkista järjestelmän WebView, joka piirtää kojelaudan. Vanhentunut WebView on yleisin syy näihin ongelmiin. Katso [WebView’n päivitysohjeesta](/fi/hardware/guides/update-the-webview/), miten se päivitetään paneelissasi.
 2. Paina paneelin laitesivulla **Lataa kojelauta uudelleen**.
+3. Jos sisäänrakennettu kojelauta jää jumiin Panel Assistantin versiossa 1.1, [ota käyttöön painike **Käynnistä hallintapaneelisovellus uudelleen** ja paina sitä](/fi/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Painike on vain tuetuissa paneeleissa.
 
 Jos WebView on ajan tasalla, katso [Käynnistys ja palautus](/fi/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant saattaa ilmoittaa, että paneelissa on jo eri koontiversio. Avaa 
 
 ### Asennus on saattanut muuttaa paneelia
 
-Ilmoituksen mukaan asennus on saattanut muuttaa paneelia, asennus jäi kesken tai sen onnistumista ei voitu vahvistaa tai todentaa. Ilmoituksessa voi myös lukea, että asennusohjelma ”pysähtyi tunnistamattomaan tulokseen” tai ettei Home Assistant pysty varmistamaan, että jatkaminen on turvallista.
+Ilmoituksen mukaan asennus keskeytyi, saattoi jäädä kesken tai sen valmistumista ei voitu vahvistaa. Vanhemmissa versioissa ilmoituksen mukaan asennusohjelma ”pysähtyi tunnistamattomaan tulokseen” tai ei pysty varmistamaan, että jatkaminen on turvallista.
 
 Älä vielä yritä automaattista asennusta uudelleen. Valitse korjauksessa **Yritä uudelleen** vasta, kun olet tarkistanut paneelin ja [tukiraportin](/fi/home-assistant/support-report/). Katso paneelia:
 

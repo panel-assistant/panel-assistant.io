@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Tarkista paneelin laiteohjelmistoversio ennen kuin aloitat. Nämä ohjeet testattiin Android 11 -laitteella, jossa oli [root-oikeudet](/fi/hardware/guides/root-access/) ja laiteohjelmistoversio `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Tarkista paneelin laiteohjelmistoversio ennen kuin aloitat. Nämä ohjeet testat
 2. [Vaihda WebView](#webview-update-this-first) eli selainmoottori, joka näyttää kojelaudan. Alkuperäinen versio on liian vanha nykyiselle Home Assistant -kojelaudalle.
 3. [Asenna paneelisovellus](/fi/install/installing-ha-paneld/).
 
-Laiteohjelmistossa `3.6.023` WebView on riittävän uusi etkä tarvitse root-oikeuksia, mutta paneeli estää sovellusten asentamisen ADB:n kautta. [Asenna sovellus paneelin Tiedostot-sovelluksella](#install-on-firmware-36023).
+Laiteohjelmistossa `3.6.023` WebView on riittävän uusi etkä tarvitse root-oikeuksia, mutta paneeli estää sovellusten asentamisen ADB:n kautta. Versiosta 1.1.0-rc2 alkaen Panel Assistant [asentaa sovelluksen paneelin Tiedostot-sovelluksella](#install-on-firmware-36023) ja kertoo, mitä napauttaa.
 
 Jos käytössäsi on jokin muu versio, lue ensin [Laiteohjelmisto ja root-oikeudet](#firmware-and-root-access). Root-oikeuksia ei välttämättä ole, ja WebView-ohjeiden noudattaminen vaatii niitä.
 
@@ -222,7 +222,9 @@ Erään toimittajan mukaan TPA10-M2E ja TPA10-M2U ovat [yhteensopivia rakennuste
 
 Tämä laiteohjelmisto estää kaikki sovellusasennukset ADB:n kautta virheellä `SHELL Not Allowed`. Paneelin omalla Tiedostot-sovelluksella asennus onnistuu silti ilman root-oikeuksia. spsneo löysi tämän asennustavan ja Jonnyboyraver asensi sillä Panel Assistantin version 1.0.11, kumpikin omalla TPA10-M2E-paneelillaan ([android #249](https://github.com/panel-assistant/android/issues/249)). Emme ole itse testanneet tätä tapaa.
 
-Tarvitset tietokoneen, johon on asennettu [`adb`](/fi/hardware/tools/), ja USB-kaapelin. [spsneon oppaassa](https://diy.spsneo.com/tpa10-home-assistant/) kerrotaan, miten ADB otetaan käyttöön tässä laiteohjelmistossa. Oppaassa on myös ADB:n salasana.
+[spsneon oppaassa](https://diy.spsneo.com/tpa10-home-assistant/) kerrotaan, miten ADB otetaan käyttöön tässä laiteohjelmistossa. Oppaassa on myös ADB:n salasana. Versiosta 1.1.0-rc2 alkaen [asenna sovellus tavalliseen tapaan](/fi/install/installing-ha-paneld/) ADB:n käyttöönoton jälkeen ja noudata Tiedostot-sovellusta koskevan viestin ohjeita.
+
+Jos käytät aiempaa versiota tai Panel Assistant ei saa Tiedostot-sovellusta auki, asenna sovellus käsin. Tarvitset tietokoneen, johon on asennettu [`adb`](/fi/hardware/tools/), ja USB-kaapelin.
 
 1. Lataa paneelisovelluksen `.apk`-tiedosto [uusimmasta julkaisusta](https://github.com/panel-assistant/android/releases/latest) ja nimeä se uudelleen nimellä `panel-assistant.apk`.
 2. Herätä paneeli, kopioi tiedosto paneeliin, anna Tiedostot-sovellukselle lupa asentaa sovelluksia ja avaa Tiedostot-sovellus:

@@ -4,7 +4,7 @@ description: Atualize o Android System WebView se estiver desatualizado para pod
 sidebar:
   label: Atualizar o WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se o painel de controlo ficar em branco, apresentar falhas, tiver cartões em falta ou mostrar a mensagem «navegador não suportado», atualize o **Android System WebView** do painel. É este componente que apresenta o painel de controlo.
@@ -22,6 +22,14 @@ Se o painel tiver **Google Play**, atualize o _Android System WebView_ na Play S
 Para consultar a versão instalada, selecione **Visitar** na página do dispositivo do painel no Home Assistant. Abra **Painel de controlo** e procure _WebView do sistema_.
 
 Procure usar uma versão do WebView acima do [limiar da interface moderna](/pt-pt/hardware/guides/home-assistant-frontend-floor/) do Home Assistant. Abaixo desse limiar, o painel de controlo é mais antigo e mais lento ou pode nem ser apresentado.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Se não for possível atualizar o WebView
+
+A partir da versão 1.1.0-rc2, o Panel Assistant pode instalar em alguns painéis uma aplicação com o seu próprio motor de navegação, o GeckoView. Fá-lo automaticamente num Fire HD 10 ou quando o WebView de um NSPanel Pro ou TPA10 é demasiado antigo e recusa a atualização. O painel precisa de cerca de 1.5 GB de espaço livre. Para escolher este motor, no cartão do painel em **Todos os painéis**, defina **Motor para a próxima atualização** como **GeckoView**, se a opção estiver disponível.
+
+Com o GeckoView, as notificações do painel não funcionam, as chamadas a partir do cartão Transmissão não tocam e as videochamadas só enviam som.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

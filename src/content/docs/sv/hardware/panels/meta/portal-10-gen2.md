@@ -1,7 +1,7 @@
 ---
 title: Meta Portal 10" (2:a generationen)
 description: Hårdvarufakta och köpråd för Meta Portal 10 tum (2:a generationen), modell WD50JM. Det är en smart skärm med Qualcomm QCS605 och Android 10. Mätningarna gjordes på ett fysiskt exemplar som körde Panel Assistant utan rootåtkomst.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 model: Portal 10" (2:a generationen), WD50JM
 soc: Qualcomm QCS605
@@ -88,7 +88,7 @@ Vi testade ett exemplar av Portal från detaljhandeln utan rootåtkomst, med fir
 - **Låt automatisk skärmvila vara avstängd enligt standardinställningen.** Skärmen kan släckas medan du är framför den och sedan väckas igen, gång på gång.
 - **Det första upplästa svaret kanske inte hörs.** Medievolymen kan från början stå på noll. Justera den med panelens entitet **Mediespelare** i Home Assistant.
 - **Metas inställningsapp döljer Androids inställningsapp.** Öppna Androids inställningar genom att trycka på **Startskärm** i panelappens navigering och sedan på **Inställningar**.
-- **Appens kameraindikator på skärmen går inte att stänga av.**
+- **I versioner av panelappen före 1.1.0-rc2 går det inte att stänga av appens kameraindikator på skärmen.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Vi testade ett exemplar av Portal från detaljhandeln utan rootåtkomst, med fir
 
 Starta uppdateringen från Home Assistant. Om Androids installationsfråga ligger kvar på Portal-skärmen trycker du på **Installera**. Från och med version 1.0 fungerar uppdateringar efter en omstart utan rootåtkomst eller nätverksfelsökning.
 
-Om panelappen saknar behörighet att installera uppdateringar visar Home Assistant ett meddelande under Reparationer när Portal har startat om. Så här uppdaterar du appen:
+Om panelappen saknar behörighet att installera uppdateringar visar Home Assistant ett meddelande under Reparationer när Portal har startat om. Från och med 1.1.0-rc2 visas ett meddelande under Reparationer även när Androids paketverifierare nekar en uppdatering. Gör så här i båda fallen:
 
 1. Aktivera [ADB](#enabling-adb) och anslut Portal till datorn via USB.
 2. Starta USB-installationsprogrammet från Home Assistant enligt anvisningarna i [En panel som inte kan uppdateras](/sv/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Det slår på nätverksfelsökningen igen så att uppdateringen kan genomföras.

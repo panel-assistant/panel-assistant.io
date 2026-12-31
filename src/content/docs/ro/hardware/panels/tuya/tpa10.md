@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Verifică versiunea de firmware a panoului înainte de a începe. Acești pași au fost testați pe un dispozitiv cu Android 11 și [acces root](/ro/hardware/guides/root-access/), cu versiunea `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Verifică versiunea de firmware a panoului înainte de a începe. Acești pași 
 2. [Înlocuiește WebView](#webview-update-this-first), motorul de browser care afișează tabloul de bord. Versiunea preinstalată este prea veche pentru un tablou de bord Home Assistant actual.
 3. [Instalează aplicația pentru panou](/ro/install/installing-ha-paneld/).
 
-Pe firmware-ul `3.6.023`, WebView este suficient de nou și nu ai nevoie de acces root, dar panoul refuză instalarea aplicațiilor prin ADB. [Instalează în schimb aplicația din aplicația Fișiere a panoului](#install-on-firmware-36023).
+Pe firmware-ul `3.6.023`, WebView este suficient de nou și nu ai nevoie de acces root, dar panoul refuză instalarea aplicațiilor prin ADB. Începând cu 1.1.0-rc2, Panel Assistant [instalează aplicația prin aplicația Fișiere a panoului](#install-on-firmware-36023) și îți spune ce să apeși.
 
 Pentru orice altă versiune, citește mai întâi [Firmware și acces root](#firmware-and-root-access). Este posibil să nu ai acces root, iar pașii pentru WebView îl necesită.
 
@@ -222,7 +222,9 @@ Un furnizor indică modelele TPA10-M2E și TPA10-M2U drept [compatibile cu inter
 
 Acest firmware refuză instalarea oricărei aplicații prin ADB și afișează eroarea `SHELL Not Allowed`. Aplicația Fișiere a panoului poate totuși instala aplicații fără acces root. spsneo a descoperit metoda, iar Jonnyboyraver a folosit-o pentru a instala Panel Assistant 1.0.11, fiecare pe propriul TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Noi nu am testat metoda.
 
-Ai nevoie de un computer cu [`adb`](/ro/hardware/tools/) și de un cablu USB. [Ghidul lui spsneo](https://diy.spsneo.com/tpa10-home-assistant/) arată cum să activezi ADB pe acest firmware și include parola necesară.
+[Ghidul lui spsneo](https://diy.spsneo.com/tpa10-home-assistant/) arată cum să activezi ADB pe acest firmware și include parola necesară. Începând cu 1.1.0-rc2, după ce activezi ADB, [instalează ca de obicei](/ro/install/installing-ha-paneld/) și urmează instrucțiunile din mesajul despre aplicația Fișiere.
+
+Dacă folosești o versiune anterioară sau dacă Panel Assistant nu poate deschide aplicația Fișiere, instalează manual. Ai nevoie de un computer cu [`adb`](/ro/hardware/tools/) și de un cablu USB.
 
 1. Descarcă fișierul `.apk` al aplicației pentru panou din [cea mai recentă versiune](https://github.com/panel-assistant/android/releases/latest) și redenumește-l `panel-assistant.apk`.
 2. Activează ecranul panoului, apoi copiază fișierul pe panou, permite aplicației Fișiere să instaleze aplicații și deschide-o:

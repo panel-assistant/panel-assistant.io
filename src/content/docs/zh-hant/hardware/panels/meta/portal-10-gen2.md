@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10 吋（第 2 代）
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Portal 10 吋（第 2 代）的型號為 **WD50JM**，無需 root 即可當作 Home Assistant 面板使用。先用 Facebook 登入，再[開啟 ADB](#enabling-adb)，讓電腦可以安裝應用程式。接著[透過 USB 安裝](#installing-panel-assistant)。
@@ -88,7 +88,7 @@ Portal 需要 1.0 以上版本的面板應用程式才受支援。
 - **自動休眠預設關閉，請維持關閉。** 即使你就在螢幕前，螢幕也可能反覆關閉又喚醒。
 - **第一則語音回覆可能沒有聲音。** 初始媒體音量可能為零。請在 Home Assistant 中使用面板的**媒體播放器**實體調整音量。
 - **Meta 的設定應用程式會隱藏 Android 的設定應用程式。** 若要開啟 Android 的設定，請在面板應用程式的導覽列中輕觸**啟動器**，再輕觸**設定**。
-- **無法關閉面板應用程式在螢幕上顯示的攝影機使用指示。**
+- **在面板應用程式 1.1.0-rc2 之前，無法關閉應用程式在螢幕上顯示的攝影機使用指示。**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Portal 需要 1.0 以上版本的面板應用程式才受支援。
 
 從 Home Assistant 啟動更新。如果 Android 的安裝提示一直停留在 Portal 螢幕上，請輕觸**安裝**。從 1.0 版起，重新啟動後也能更新，無需 root 或網路偵錯。
 
-如果面板應用程式沒有安裝更新的權限，Portal 重新啟動後，Home Assistant 會顯示一項修復事項。請按照以下步驟更新：
+如果面板應用程式沒有安裝更新的權限，Portal 重新啟動後，Home Assistant 會顯示一項修復事項。從 1.1.0-rc2 起，如果 Android 的套件驗證功能拒絕更新，也會顯示修復事項。這兩種情況都請按照以下步驟操作：
 
 1. 開啟 [ADB](#enabling-adb)，用 USB 將 Portal 接到電腦。
 2. 按照[面板無法更新時](/zh-hant/manage/updates-and-recovery/#a-panel-that-cannot-be-updated)的說明，從 Home Assistant 啟動 USB 安裝程式。安裝程式會重新開啟網路偵錯，讓更新得以進行。

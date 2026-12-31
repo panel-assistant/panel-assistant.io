@@ -1,7 +1,7 @@
 ---
 title: Stemmeassistent
 description: Slå panelets stemmeassistent til for Assist i Home Assistant, vælg aktiveringsord og pipelines, og løs almindelige problemer.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Et panel med mikrofon kan modtage talte kommandoer til [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant og læse svarene op.
@@ -39,6 +39,8 @@ Panelet genkender selv aktiveringsordene. Mens stemmeassistenten venter på et a
 
 Efter aktivering sender panelet lyd, indtil din kommando er slut. Hvis [**Gem lydklip før aktivering**](#wake-clips) er slået til, sender panelet også de 3 sekunders lyd før aktiveringen.
 
+Fra 1.1.0-rc2 får **Næste generation af stemmestyring** i Home Assistant Labs også panelet til at sende de 3 sekunder. Sig i så fald aktiveringsordet og kommandoen i ét stræk, da panelet ikke afspiller nogen aktiveringslyd.
+
 Opfølgende spørgsmål, samtaler startet af en automatisering og betjeningspanelets Assist-knap kræver ikke noget aktiveringsord. Optagelse i betjeningspanelet og kameraets rumlyd kan også bruge mikrofonen.
 
 <a id="during-a-conversation"></a>
@@ -49,7 +51,9 @@ Når panelet hører et aktiveringsord, afspiller det en kort lyd og viser en bø
 
 I Panel Assistant 1.1 bliver lyden på medieafspillere, der spiller i panelets område, dæmpet eller slået fra under samtalen. Bagefter gendannes lyden. Hvis du vil undgå det, skal du åbne trinnet **Stemme** i panelets indstillinger i Home Assistant. Slå **Dæmp andre afspillere i området, mens panelet lytter** fra.
 
-Hvis to enheder rapporterer det samme aktiveringsord med højst to sekunders mellemrum, ignorerer Assist den anden rapport, også hvis enhederne er i forskellige områder. Giv dem forskellige aktiveringsord for at vælge, hvilken enhed der svarer. Hvis de deler listen under **Alle paneler**, skal du slå **Stemmeassistent** fra på den enhed, der ikke skal svare.
+Hvis to enheder rapporterer det samme aktiveringsord med højst to sekunders mellemrum, svarer kun den ene, også hvis enhederne er i forskellige områder. Blandt paneler i samme område med panelappen 1.1.0-rc2 svarer det panel, der hørte aktiveringsordet bedst.
+
+Giv dem forskellige aktiveringsord for at vælge, hvilken enhed der svarer. Hvis de deler listen under **Alle paneler**, skal du slå **Stemmeassistent** fra på den enhed, der ikke skal svare.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Disse handlinger kræver, at **Stemmeassistent** er slået til:
 - **`assist_satellite.start_conversation`** læser et spørgsmål eller en besked op og lytter derefter til svaret. Samtaleagenten skal understøtte dette, og det gør den indbyggede agent i Home Assistant ikke.
 
 Hvis panelet ikke har en mikrofon eller en stemmeassistent, kan du bruge [tekst til tale](/da/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Fra 1.1.0-rc2 kan kortet **Panel Assistant Fællesbesked** sende fællesbeskeder til dine paneler eller ringe dem op. På en telefon eller computer skal du åbne Home Assistant via HTTPS for at bruge funktionen, også derhjemme. Panelets eget betjeningspanel kræver ikke HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Fold de avancerede indstillinger på kortet **Stemme** ud for at se følgende:
 
 - **Følsomhed for aktiveringsord:** Lav, Normal eller Høj. Med Høj reagerer panelet lettere, men også oftere ved en fejl.
 - **Mikrofonforstærkning (dB):** Skru op, hvis panelet registrerer aktiveringsordet, men hører forkert, når du giver kommandoer fra den anden ende af rummet.
-- **Lydkilde:** Behold `voice_recognition`, medmindre du er blevet bedt om at vælge noget andet.
+- **Lydkilde:** Behold **Stemmegenkendelse**, medmindre du er blevet bedt om at vælge noget andet.
 
 Panel Assistant 1.1 og panelapp 1.1 føjer disse indstillinger til kortet Stemme:
 
 - **Slå mikrofonen fra:** Stopper al lytning på panelet, herunder aktiveringsord, Assist, kameraets rumlyd og sider i betjeningspanelet. Indstillingen findes også som en kontakt på panelets enhed i Home Assistant.
 - **Sensor til støjniveau i rummet** (slået fra som standard): Viser via sensoren Støjniveau i rummet, hvor mange decibel støjen ligger over panelets eget niveau i et stille rum. Der optages eller sendes ingen lyd. Sensoren bruger mikrofonen, selv når stemmeassistenten er slået fra.
-- **Adaptiv stemmelydstyrke** (slået fra som standard): Afspiller svar og meddelelser ved lavere lydstyrke i et stille rum. Funktionen kræver, at sensoren til støjniveau i rummet er slået til. **Adaptiv lydstyrke i et stille rum (%)** angiver den lavere lydstyrke. Standardværdien er 40 % af panelets lydstyrke.
+- **Adaptiv stemmelydstyrke** (slået fra som standard): Afspiller svar og meddelelser ved lavere lydstyrke i et stille rum. Funktionen kræver, at sensoren til støjniveau i rummet er slået til. **Adaptiv lydstyrke i stille rum (%)** angiver den lavere lydstyrke. Standardværdien er 70 % af panelets lydstyrke.
 
 <a id="wake-clips"></a>
 

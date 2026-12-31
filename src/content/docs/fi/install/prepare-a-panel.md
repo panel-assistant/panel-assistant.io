@@ -1,7 +1,7 @@
 ---
 title: Valmistele paneeli
 description: Ota virheenkorjaus käyttöön ennen paneelin lisäämistä ja tarkista, että paneelin WebView pystyy näyttämään kojelaudan.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Tarkista ensin paneelisi [laitesivu](/fi/hardware/). Vaiheet riippuvat mallista ja laiteohjelmistosta.
@@ -39,7 +39,7 @@ Useimmissa paneeleissa voit peruuttaa luvan avaamalla **Kehittäjäasetukset** j
 
 Järjestelmän WebView piirtää kojelaudan. Jos WebView on vanha, kojelauta voi jäädä tyhjäksi tai näkyä vain osittain. Ohjattu käyttöönotto varoittaa, jos WebView on liian vanha.
 
-Sekä verkko- että USB-asennusohjelma voivat pyytää tuetuille paneeleille päivitystä, jonka yhteensopivuus on varmistettu. Jos päivitys jää kesken, voit silti viimeistellä käyttöönoton, mutta kojelauta ei ehkä näy. Voit yrittää uudelleen avaamalla Home Assistantissa kohdasta **Asetukset**, **Järjestelmä**, **Korjaukset** paneelin päivityksen korjaustoiminnon ja valitsemalla **Yritä uudelleen**.
+Sekä verkko- että USB-asennusohjelma voivat pyytää tuetuille paneeleille päivitystä, jonka yhteensopivuus on varmistettu. Jos päivitys jää kesken, voit viimeistellä paneelin ohjatun käyttöönoton. Home Assistant odottaa sitten, kunnes paneeli pystyy näyttämään kojelautasi. Voit yrittää uudelleen avaamalla Home Assistantissa kohdasta **Asetukset**, **Järjestelmä**, **Korjaukset** paneelin päivityksen korjaustoiminnon ja valitsemalla **Yritä uudelleen**.
 
 Jos päivityksen asennus ei onnistu, noudata ohjetta [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/).
 

@@ -1,7 +1,7 @@
 ---
 title: 'Ilmoitukset'
 description: 'Näytä Home Assistantin ilmoitukset paneelissa kortteina, joissa voi olla kuvia, reaaliaikaista kamerakuvaa, painikkeita ja lähtölaskenta. Käytettävissä ovat samat asetukset kuin Companion-sovelluksessa.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Tämä edellyttää Panel Assistantin versiota 1.1, paneelisovelluksen versiota 1.1 ja [sisäänrakennettua hahmonninta](/fi/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Kamerakuvaa näytetään äänettömänä enintään kaksi minuuttia, ja näyttö pysyy sen ajan päällä. Sen jälkeen tai jos paneeli ei pysty toistamaan kamerakuvaa, kortissa näkyy päivittyvä pysäytyskuva, jossa on merkintä **Ei suoraa kuvaa**.
 
+Jos kamera voi toistaa ääntä ja paneelissa on mikrofoni, kortissa on myös **Puhu**-painike, jolla voit keskustella kädet vapaina enintään 10 minuuttia.
+
 <a id="options"></a>
 
 ## Asetukset
@@ -121,9 +123,10 @@ Kortissa teksti näkyy sellaisenaan ilman Markdown-muotoilua. Pitkää tekstiä 
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Viestin sulkeminen tai kuittaaminen
+<a id="dismiss-a-message"></a>
 
-- **Sulje** piilottaa kortin ja jättää viestin Home Assistantin **Ilmoitukset**-luetteloon. Jos olet lisännyt korttiin omia painikkeita, siinä ei ole **Sulje**-painiketta.
-- **Kuittaa** poistaa viestin kaikilta kojelaudoilta. Jos olet lisännyt painikkeita, kuittaus laukaisee myös `mobile_app_notification_cleared`-tapahtuman.
+## Viestin kuittaaminen
+
+**Kuittaa** poistaa viestin kaikilta kojelaudoilta. Jos lisäsit painikkeita, kuittaus laukaisee myös tapahtuman `mobile_app_notification_cleared`.
 
 Paneelilta on saattanut jäädä luettelossa oleva viesti vastaanottamatta, kun paneeli oli poissa verkosta.

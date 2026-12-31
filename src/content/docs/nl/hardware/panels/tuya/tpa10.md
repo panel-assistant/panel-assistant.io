@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Controleer de firmwareversie van het paneel voordat je begint. Deze stappen zijn getest op een [geroot](/nl/hardware/guides/root-access/) Android 11-paneel met `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Controleer de firmwareversie van het paneel voordat je begint. Deze stappen zijn
 2. [Vervang de WebView](#webview-update-this-first), de browserengine die je dashboard weergeeft. De standaardversie is te oud voor een actueel Home Assistant-dashboard.
 3. [Installeer de paneelapp](/nl/install/installing-ha-paneld/).
 
-Op firmware `3.6.023` is de WebView nieuw genoeg en heb je geen roottoegang nodig, maar het paneel weigert apps via ADB te installeren. [Installeer de app via de app Bestanden op het paneel](#install-on-firmware-36023).
+Op firmware `3.6.023` is de WebView nieuw genoeg en heb je geen roottoegang nodig, maar het paneel weigert apps via ADB te installeren. Vanaf 1.1.0-rc2 [installeert Panel Assistant de app via de app Bestanden op het paneel](#install-on-firmware-36023) en geeft het aan waarop je moet tikken.
 
 Lees bij andere builds eerst [Firmware en roottoegang](#firmware-and-root-access). Mogelijk ontbreekt de roottoegang die nodig is voor de WebView-stappen.
 
@@ -222,7 +222,9 @@ Volgens een leverancier zijn de TPA10-M2E en TPA10-M2U [compatibel met intercoms
 
 Deze firmware weigert elke app-installatie via ADB met de foutmelding `SHELL Not Allowed`. Via de ingebouwde app Bestanden kun je wel apps installeren zonder roottoegang. spsneo ontdekte deze methode en Jonnyboyraver installeerde er Panel Assistant 1.0.11 mee, elk op hun eigen TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). We hebben dit zelf niet getest.
 
-Je hebt een computer met [`adb`](/nl/hardware/tools/) en een USB-kabel nodig. [De handleiding van spsneo](https://diy.spsneo.com/tpa10-home-assistant/) laat zien hoe je ADB op deze firmware inschakelt en vermeldt ook het wachtwoord.
+[De handleiding van spsneo](https://diy.spsneo.com/tpa10-home-assistant/) laat zien hoe je ADB op deze firmware inschakelt en vermeldt ook het wachtwoord. Vanaf 1.1.0-rc2 [installeer je de app zoals gebruikelijk](/nl/install/installing-ha-paneld/) zodra ADB is ingeschakeld. Volg de aanwijzingen in de melding over de app Bestanden.
+
+Gebruik je een eerdere versie of kan Panel Assistant de app Bestanden niet openen, installeer de app dan handmatig. Je hebt een computer met [`adb`](/nl/hardware/tools/) en een USB-kabel nodig.
 
 1. Download het `.apk`-bestand van de paneelapp uit de [nieuwste release](https://github.com/panel-assistant/android/releases/latest) en hernoem het naar `panel-assistant.apk`.
 2. Haal het paneel uit de slaapstand, kopieer het bestand ernaartoe, geef de app Bestanden toestemming om apps te installeren en open die app:

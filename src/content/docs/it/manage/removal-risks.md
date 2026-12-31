@@ -1,7 +1,7 @@
 ---
 title: Prima di rimuovere ha-paneld
 description: Cosa comporta rimuovere ha-paneld da un pannello, con quali pannelli e firmware potresti perdere l’accesso alle Impostazioni Android e cosa controllare prima.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Il pannello non funziona più? Questa procedura di rimozione richiede un pannello funzionante. Consulta [Sostituire un pannello guasto](/it/manage/replace-a-panel/) prima di eliminarne la voce.
@@ -38,7 +38,7 @@ Se hai già eliminato la voce, aggiungi di nuovo il pannello in Home Assistant, 
 
 Seleziona **Visita** nella pagina del pannello in Home Assistant, poi apri **Dashboard** e cerca _Firmware_. Su un Sonoff, usa quel numero, per esempio 4.0.12, non _Versione del prodotto_.
 
-Su uno Shelly Wall Display, _Firmware_ non indica il numero di versione di Shelly. Su un X2i, apri **Impostazioni → Generali → Informazioni sul dispositivo** nell’app Impostazioni di Shelly e leggi **Versione FW**.
+Su uno Shelly Wall Display, a partire dalla versione 1.1.0-rc2 dell’app del pannello, _Firmware_ indica il numero di versione di Shelly. Nelle versioni precedenti non lo indica. Su un X2i, apri **Impostazioni → Generali → Informazioni sul dispositivo** nell’app Impostazioni di Shelly e leggi **Versione FW**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Se non riesci ad accedere alle Impostazioni Android in questo modo, non disinsta
 3. Prova a ripristinare le impostazioni del produttore e dello schermo che ha modificato durante l’installazione. Se non ci riesce, può comunque disinstallare ha-paneld.
 4. Controlla di nuovo la schermata iniziale, poi disinstalla ha-paneld.
 
-Gli eventuali aggiornamenti del motore del browser rimangono sul pannello. Il firmware del pannello potrebbe disattivare il debug di rete in seguito, anche dopo un riavvio.
+Dalla versione 1.1.0-rc2, la rimozione annulla anche l’eventuale aggiornamento del motore del browser installato con la versione 1.1.0-rc2 o successiva dell’app del pannello. Gli altri aggiornamenti rimangono sul pannello. Il firmware del pannello potrebbe disattivare il debug di rete in seguito, anche dopo un riavvio.
 
 Se la rimozione si interrompe a metà, segui le indicazioni del messaggio di errore prima di riprovare.
 

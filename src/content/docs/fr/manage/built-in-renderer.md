@@ -1,7 +1,7 @@
 ---
 title: Le moteur de rendu intégré
 description: Configurez l’affichage du tableau de bord dans l’application du panneau, filtrez ses entités et rétablissez l’affichage en cas de panne.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 L’application du panneau affiche elle-même votre tableau de bord Home Assistant. Vous n’avez donc pas besoin d’une application de tableau de bord distincte. La configuration guidée choisit ce moteur de rendu intégré pour vous.
@@ -20,11 +20,11 @@ Sur un panneau neuf ou réinitialisé :
 Sur un panneau déjà configuré :
 
 1. Sélectionnez **Visiter** sur la fiche du panneau dans Home Assistant, puis ouvrez **Configurer**.
-2. Sous **Connexion à Home Assistant**, saisissez l’URL de Home Assistant et choisissez **Connexion par navigateur**. Cette méthode fonctionne sans root.
+2. Sous **Connexion à Home Assistant**, saisissez l’URL de Home Assistant, puis connectez-vous. Cette méthode fonctionne sans root.
 3. Affichez les paramètres avancés de la carte **Tableau de bord**.
 4. Sous **Appli du tableau de bord**, sélectionnez **Moteur de rendu intégré (Panel Assistant)**.
 
-Si le tableau de bord n’a pas la bonne taille, modifiez **Zoom (%)**, un paramètre avancé réglé par défaut sur 100 %, ou consultez [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
+Si le tableau de bord n’a pas la bonne taille, modifiez **Zoom (%)**, réglé par défaut sur 100 %, ou consultez [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
 
 Pour revenir au tableau de bord d’accueil lorsque personne ne touche le panneau, réglez **Retour à l’accueil après inactivité (min)** dans la carte **Moteur de rendu intégré**. La valeur `0` désactive ce retour. **Tableau de bord d’accueil**, dans la carte **Tableau de bord**, définit la destination du retour.
 
@@ -103,7 +103,7 @@ Tirez vers le bas depuis le bord supérieur de l’écran pour recharger le tabl
 | Instructions de connexion                                                                                    | Home Assistant a rejeté la connexion. Suivez les instructions.                                                                                                                                       |
 | **Mise à niveau de Home Assistant requise**                                                                  | Mettez Home Assistant à jour vers la version 2026.4.2 ou ultérieure, puis sélectionnez **Réessayer**.                                                                                                |
 | **Le moteur Web de ce panneau est trop ancien**                                                              | [Mettez à jour WebView](/fr/hardware/guides/update-the-webview/). Si le message persiste, redémarrez le panneau. Sélectionner **Réessayer** ne suffit pas pour prendre en compte le nouveau WebView. |
-| Le lanceur d’administration à la place du tableau de bord                                                    | La page du tableau de bord a planté à plusieurs reprises. Consultez le [guide de dépannage](/fr/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                 |
+| **Lanceur du panneau** à la place du tableau de bord                                                         | La page du tableau de bord a planté à plusieurs reprises. Consultez le [guide de dépannage](/fr/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                 |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Tirez vers le bas depuis le bord supérieur de l’écran pour recharger le tabl
 
 Ces commandes se trouvent dans les paramètres avancés de la page Configurer :
 
-| Option de la page Configurer                                              | Effet                                                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Masquer la navigation Home Assistant (native)** (désactivée par défaut) | Demande à Home Assistant de masquer sa navigation. Moteur de rendu intégré uniquement. Ne verrouille pas Android.                                                                                                                                                                                                                                                                  |
-| **Masquer les barres système Android** (activée par défaut)               | Masque les barres d’état et de navigation Android. Balayez depuis un bord pour les afficher. Moteur de rendu intégré uniquement. N’empêche pas de quitter l’application.                                                                                                                                                                                                           |
-| **Verrouiller Android sur le tableau de bord** (désactivée par défaut)    | Masque les barres système Android et revient au tableau de bord en environ trois secondes si une autre application ou la vue Applications récentes s’ouvre. Nécessite [l’accès root et le débogage réseau](/fr/hardware/guides/root-access/) et n’a aucun effet sans root. Décourage les usages occasionnels, mais ne constitue pas une protection contre une personne déterminée. |
+| Option de la page Configurer                                              | Effet                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Masquer la navigation Home Assistant (native)** (désactivée par défaut) | Demande à Home Assistant de masquer sa navigation. Moteur de rendu intégré uniquement. Ne verrouille pas Android.                                                                                                                                                                                                                                                 |
+| **Masquer les barres système Android** (activée par défaut)               | Masque les barres d’état et de navigation Android. Balayez depuis un bord pour les afficher. Moteur de rendu intégré uniquement. N’empêche pas de quitter l’application.                                                                                                                                                                                          |
+| **Verrouiller Android sur le tableau de bord** (désactivé par défaut)     | Masque les barres système Android et revient au tableau de bord en trois secondes environ si une autre application ou la vue Applications récentes s’ouvre. Nécessite [l’accès root](/fr/hardware/guides/root-access/) et n’a aucun effet sans cet accès. Décourage les usages occasionnels, mais ne constitue pas une protection contre une personne déterminée. |
 
 N’activez **Masquer la navigation Home Assistant (native)** que lorsque plus personne n’a besoin de cette navigation sur le panneau.
 
@@ -173,7 +173,7 @@ Home Assistant peut tout de même remplacer le choix du panneau, par exemple ave
 - Il affiche un seul serveur Home Assistant par tableau de bord.
 - Il ne reçoit pas les notifications push Android de l’application Companion. Avec l’application du panneau et l’intégration en version 1.1, il prend en charge les [cartes de notification sur le panneau](/fr/manage/notifications/).
 - Il ne propose ni sélecteur de fichiers ni lecture de type Cast. La vidéo du tableau de bord fonctionne en plein écran.
-- HTTPS avec une autorité de certification privée fonctionne une fois cette autorité installée sur le panneau.
+- HTTPS avec une autorité de certification privée fonctionne. Avec Panel Assistant 1.1 et l’application du panneau 1.1, le panneau fait confiance au certificat de votre propre instance de Home Assistant. Sinon, installez l’autorité de certification sur le panneau.
 
 La [commande vocale Assist](/fr/manage/voice-assistant/) fonctionne avec n’importe quelle application de tableau de bord sur un panneau doté d’un microphone.
 

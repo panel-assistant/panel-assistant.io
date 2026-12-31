@@ -1,7 +1,7 @@
 ---
 title: Instalar a integração
 description: Instale o Panel Assistant pelo Marketplace integrado no Home Assistant 2026.11 ou posterior ou pelo HACS nas versões anteriores suportadas.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Para guardar os registos de todos os painéis, incluindo os que adicionar mais t
 
 <a id="reload-the-dashboard"></a>
 
-## Recarregar o painel de controlo
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Recarregar o painel de controlo ou reiniciar a aplicação
 
 Na página do dispositivo do painel no Home Assistant, escolha **Recarregar painel de controlo** para atualizar o painel de controlo integrado.
+
+No Panel Assistant 1.1, se a página continuar bloqueada, experimente **Reiniciar a aplicação do painel**. Esta opção não está disponível durante as atualizações da aplicação e requer:
+
+- Android 10 a 14.
+- Um painel de controlo integrado configurado e definido como aplicação predefinida do ecrã principal.
+- Permissão para se sobrepor a outras aplicações.
+- Ausência de bloqueio de ecrã seguro.
+
+O botão está desativado por predefinição:
+
+1. Na página do dispositivo, selecione a linha que indica o número de entidades desativadas e depois **Reiniciar a aplicação do painel**.
+2. Ative o botão nas respetivas definições.
+3. Prima o botão para reabrir a vista guardada do painel de controlo. O Android continua ligado e as definições mantêm-se.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Quando o Home Assistant reinicia
 
-Um cartão no painel indica quando se prevê que o Home Assistant volte a estar disponível. No primeiro reinício, não há estimativa. Se o reinício demorar mais do que o habitual, um sinal de mais indica o tempo adicional.
+No Panel Assistant 1.1, um cartão no painel indica quando se prevê que o painel de controlo fique disponível. Se o reinício demorar mais do que o habitual, um sinal de mais indica o tempo adicional.
+
+Poderá conseguir usar o painel de controlo enquanto **A aguardar por** apresenta a lista de integrações.
 
 <a id="help-and-feedback"></a>
 

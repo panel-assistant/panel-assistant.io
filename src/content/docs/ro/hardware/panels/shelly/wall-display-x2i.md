@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Păstrează firmware-ul 2.8.5 sau o versiune anterioară]
@@ -31,7 +31,7 @@ Vezi [avertismentul privind firmware-ul](/ro/hardware/panels/shelly/#current-fir
 1. [Deblochează modul pentru dezvoltatori](#unlocking-developer-mode) și activează depanarea USB. Dacă așezi panoul pe birou, îl poți alimenta prin cablul USB de la pasul 2, deci nu ai nevoie de alimentare de la rețeaua electrică.
 2. Conectează panoul la computer cu un cablu **USB-A la USB-C** care permite transferul de date. Un cablu USB-C la USB-C nu funcționează.
 3. Rulează [programul de instalare prin USB](/ro/install/install-over-usb/) din Home Assistant. Dacă panoul îți cere să accepți o cheie de la computer, accept-o.
-4. Conectează-te la Wi-Fi din aplicația Setări a panoului sau din **Setări de rețea** pe ecranul panoului după instalare.
+4. Conectează-te la Wi-Fi când programul de instalare deschide setările Wi-Fi pe panou. Dacă nu le deschide sau dacă omiți acest pas, folosește mai târziu **Setări de rețea** pe panou.
 5. Dacă panoul îți cere să alegi o aplicație pentru ecranul de pornire, urmează instrucțiunea de pe ecran.
 6. Fă mișcările cu mâna cerute la configurare. Astfel, panoul învață să detecteze când se apropie cineva.
 
@@ -69,7 +69,7 @@ Dacă deblocarea nu funcționează, cere echipei Shelly instrucțiunile de activ
 - **Apropiere:** fă un gest cu mâna sau apropie-te de panou. Pentru aceasta, trebuie să fi făcut mișcările cu mâna de la configurare.
 - **Home Assistant:** aprinde ecranul manual sau printr-o automatizare.
 
-Protecția prin parolă Shelly poate împiedica aplicația panoului să stingă ecranul.
+Începând cu 1.1.0-rc2, dacă protecția prin parolă Shelly este activată, panoul folosește în schimb temporizarea stingerii ecranului sau blocarea ecranului din Android. Dacă niciuna nu funcționează, panoul poate doar să reducă luminozitatea ecranului.
 
 Cu o parolă Shelly setată, o atingere simulată nu a trezit panoul nostru. Nu am testat o atingere fizică. Home Assistant a reaprins ecranul după ce am eliminat parola.
 
@@ -81,6 +81,7 @@ Cu o parolă Shelly setată, o atingere simulată nu a trezit panoul nostru. Nu 
 
 - **Releele nu funcționează cât timp panoul este alimentat prin USB.** Au nevoie de alimentare de la rețeaua electrică prin baza de alimentare.
 - O actualizare a firmware-ului Shelly poate bloca accesul la comenzile releelor.
+- Începând cu 1.1.0-rc2, un întrerupător cu revenire conectat la borna SW pornește sau oprește Releul 1, chiar și fără Home Assistant. Cu firmware-ul Shelly 2.8.6 sau mai nou, funcționează doar cât timp ecranul este aprins. Nu poți dezactiva această funcție.
 
 <a id="what-this-panel-does-not-have"></a>
 

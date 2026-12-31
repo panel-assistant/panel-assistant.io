@@ -1,7 +1,7 @@
 ---
 title: Instalar por USB
 description: Instale a aplicação do painel a partir do navegador com um cabo USB, antes de montar o painel na parede.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Instale a aplicação do painel a partir do navegador com um cabo USB. Não precisa de ativar a depuração pela rede (ADB) no painel.
@@ -32,6 +32,7 @@ Num Sonoff NSPanel Pro 120P, a instalação por USB pode apagar as aplicações 
 6. Selecione **Encontrar o meu painel** e escolha o painel na lista.
 7. Se o painel pedir autorização para a depuração USB, assinale **Permitir sempre a partir deste computador** e autorize-a.
 8. Confirme a instalação quando lhe for pedido.
+9. Se o painel não estiver ligado ao Wi-Fi, escolha a sua rede no instalador. Se o instalador abrir as definições de Wi-Fi do painel, ligue-se aí à rede. Pode ignorar este passo e ligar-se mais tarde, mas a configuração requer essa ligação.
 
 Quando o computador e o painel estão na mesma rede, o instalador abre automaticamente o assistente de configuração do painel. Se o instalador parar ou indicar que o painel tem sessão iniciada noutra instância do Home Assistant, siga as instruções apresentadas. Se lhe for pedido, conclua a configuração no ecrã do painel.
 
@@ -48,7 +49,7 @@ Quando o computador e o painel estão na mesma rede, o instalador abre automatic
 
 ## Depois da instalação
 
-Se o painel não estiver ligado à sua rede, abra **Definições de rede** no ecrã do painel ou abra a aplicação Definições do próprio painel. Ligue-o aí à sua rede.
+Se ignorou o passo do Wi-Fi, abra **Definições de rede** no ecrã do painel ou a aplicação Definições do próprio painel. Ligue-o aí à sua rede.
 
 Se o painel não aparecer no Home Assistant depois de concluir a configuração, volte a escolher **Adicionar integração** e **Panel Assistant**. Depois, escolha **Adicionar um painel na sua rede** e introduza o [endereço do painel](/pt-pt/install/installing-ha-paneld/#over-the-network).
 

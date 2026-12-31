@@ -1,7 +1,7 @@
 ---
 title: Első lépések
 description: Néhány perc alatt beállíthatod a Home Assistant irányítópultját egy még beállítatlan androidos falipanelen. A Home Assistant minden lépésen végigvezet.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A Home Assistant 2026.8.3-as vagy újabb verziójára és egy Android 8.0-t vagy újabb verziót futtató ARM-alapú falipanelre van szükséged, amelyen elérhető a hibakeresés. Először nézd meg a modelledet a [panelútmutatóban](/hu/install/supported-panels/).
@@ -139,4 +139,4 @@ A panel azzal a Home Assistant-fiókkal csatlakozik, amellyel bejelentkezel. Ha 
 </figure>
 </div>
 
-Ha a varázsló figyelmeztetést jelenít meg a panel böngészőmotorjáról, kövesd a [WebView-útmutatót](/hu/hardware/guides/update-the-webview/). A beállítás akkor is befejeződhet, ha a böngészőmotor túl régi az irányítópultod megjelenítéséhez.
+Ha a varázsló figyelmeztetést jelenít meg a panel böngészőmotorjáról, kövesd a [WebView-útmutatót](/hu/hardware/guides/update-the-webview/). A varázslót végigviheted, de a Home Assistant megvárja, amíg a panel meg tudja jeleníteni az irányítópultodat.

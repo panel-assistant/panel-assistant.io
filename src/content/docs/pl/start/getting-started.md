@@ -1,7 +1,7 @@
 ---
 title: Pierwsze kroki
 description: W kilka minut skonfigurujesz panel ścienny z Androidem od podstaw, by wyświetlał twój pulpit nawigacyjny Home Assistant. Home Assistant poprowadzi cię krok po kroku.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Potrzebujesz Home Assistant w wersji 2026.8.3 lub nowszej oraz panelu ściennego z procesorem ARM, Androidem 8.0 lub nowszym i dostępem do debugowania. Najpierw sprawdź swój model w [poradniku wyboru panelu](/pl/install/supported-panels/).
@@ -139,4 +139,4 @@ Panel łączy się z Home Assistant przy użyciu konta, na które się zalogujes
 </figure>
 </div>
 
-Jeśli kreator wyświetli ostrzeżenie dotyczące silnika przeglądarki panelu, postępuj zgodnie z instrukcjami w [przewodniku WebView](/pl/hardware/guides/update-the-webview/). Konfiguracja może się zakończyć nawet wtedy, gdy silnik jest za stary, aby wyświetlić twój pulpit nawigacyjny.
+Jeśli kreator wyświetli ostrzeżenie dotyczące silnika przeglądarki panelu, postępuj zgodnie z instrukcjami w [przewodniku WebView](/pl/hardware/guides/update-the-webview/). Możesz ukończyć konfigurację w kreatorze, ale Home Assistant poczeka, aż panel będzie mógł wyświetlić twój pulpit.

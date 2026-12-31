@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Vue d’ensemble
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Sur un X2i, [activez le mode développeur](/fr/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), puis [installez l’application du panneau par USB](/fr/install/install-over-usb/). Le X2i est le seul modèle sur lequel cette procédure est confirmée. Un propriétaire signale que les étapes d’activation du mode développeur ne fonctionnent plus avec le micrologiciel 2.8.4.
@@ -74,7 +74,7 @@ Dans les autres cas, utilisez l’intégration Shelly de Home Assistant. Les rel
 
 Les X1i, XL, U1 et D1 utilisent le même micrologiciel Shelly que le X2i. Pour ces modèles, l’application du panneau s’appuie sur les résultats suivants, vérifiés uniquement sur le X2i :
 
-- **Extinction complète de l’écran sans root.** Un mot de passe Shelly peut empêcher l’application du panneau d’éteindre l’écran.
+- **Extinction complète de l’écran sans root.** À partir de la version 1.1.0-rc2, si vous définissez un mot de passe Shelly, l’application du panneau utilise à la place le délai de mise en veille de l’écran d’Android.
 - **Retour et Accueil uniquement.** Il n’y a pas de bouton Applications récentes.
 - **Panel Assistant comme écran d’accueil.** Cela fonctionne avec le micrologiciel 2.8.5 et les versions antérieures.
 - **Tableau de bord dégagé.** Panel Assistant désactive la surimpression que Shelly affiche dans un coin de l’écran.

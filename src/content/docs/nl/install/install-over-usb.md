@@ -1,7 +1,7 @@
 ---
 title: Installeren via USB
 description: Installeer de paneel-app vanuit je browser met een USB-kabel voordat je het paneel aan de muur hangt.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installeer de paneel-app vanuit je browser met een USB-kabel. Je hoeft foutopsporing via het netwerk (ADB) niet in te schakelen op het paneel.
@@ -32,6 +32,7 @@ Op een Sonoff NSPanel Pro 120P kan installatie via USB de apps en instellingen v
 6. Druk op **Mijn paneel zoeken** en kies het paneel uit de lijst.
 7. Als het paneel vraagt USB-foutopsporing toe te staan, vink dan **Altijd toestaan vanaf deze computer** aan en geef toestemming.
 8. Bevestig de installatie als daarom wordt gevraagd.
+9. Als het paneel geen wifi-verbinding heeft, kies je je netwerk in het installatieprogramma. Opent het installatieprogramma de wifi-instellingen van het paneel, maak dan daar verbinding. Je kunt dit overslaan en later verbinding maken, maar voor het instellen is wifi nodig.
 
 Als de computer en het paneel op hetzelfde netwerk zitten, opent het installatieprogramma automatisch de configuratiewizard van het paneel. Als het installatieprogramma stopt of meldt dat het paneel bij een andere Home Assistant is aangemeld, volg dan de aanwijzingen. Rond de configuratie op het scherm van het paneel af als daarom wordt gevraagd.
 
@@ -48,7 +49,7 @@ Als de computer en het paneel op hetzelfde netwerk zitten, opent het installatie
 
 ## Daarna
 
-Als het paneel niet op je netwerk zit, open dan **Netwerkinstellingen** op het scherm van het paneel of de eigen app Instellingen van het paneel. Maak daar verbinding met je netwerk.
+Als je wifi hebt overgeslagen, open dan **Netwerkinstellingen** op het scherm van het paneel of de eigen app Instellingen van het paneel. Maak daar verbinding met je netwerk.
 
 Als het paneel na de configuratie niet in Home Assistant verschijnt, kies dan opnieuw **Integratie toevoegen** en **Panel Assistant**. Kies vervolgens **Voeg een paneel op je netwerk toe** en voer het [adres van het paneel](/nl/install/installing-ha-paneld/#over-the-network) in.
 

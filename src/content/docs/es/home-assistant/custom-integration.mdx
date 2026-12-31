@@ -1,7 +1,7 @@
 ---
 title: Instalar la integración
 description: Instala Panel Assistant desde el Marketplace integrado en Home Assistant 2026.11 o posterior, o desde HACS en versiones anteriores compatibles.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Para guardar los registros de todos los paneles, incluidos los que añadas más 
 
 <a id="reload-the-dashboard"></a>
 
-## Recargar el panel de control
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Recargar el panel de control o reiniciar la aplicación
 
 En la página del dispositivo del panel en Home Assistant, elige **Recargar el panel de control** para actualizar el panel de control integrado.
+
+En Panel Assistant 1.1, si la página sigue bloqueada, prueba **Reiniciar la aplicación del panel**. Esta opción no está disponible durante las actualizaciones de la aplicación y requiere:
+
+- Android 10 a 14.
+- Un panel de control integrado configurado y establecido como aplicación de inicio predeterminada.
+- Permiso para mostrarse sobre otras aplicaciones.
+- Que no haya un bloqueo de pantalla seguro.
+
+El botón está desactivado de forma predeterminada:
+
+1. En la página del dispositivo, selecciona la línea que indica el número de entidades desactivadas y luego **Reiniciar la aplicación del panel**.
+2. Actívalo en sus ajustes.
+3. Púlsalo para volver a abrir la vista guardada del panel de control. Android sigue encendido y se conservan tus ajustes.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Cuando se reinicia Home Assistant
 
-Una tarjeta en el panel indica cuándo se espera que Home Assistant vuelva a estar disponible. En el primer reinicio no hay estimación. Si un reinicio tarda más de lo habitual, un signo más indica el tiempo adicional.
+En Panel Assistant 1.1, una tarjeta en el panel indica cuándo se espera que el panel de control esté disponible. Si un reinicio tarda más de lo habitual, un signo más indica el tiempo adicional.
+
+Es posible que ya puedas usar el panel de control mientras **Esperando a** muestra la lista de integraciones.
 
 <a id="help-and-feedback"></a>
 

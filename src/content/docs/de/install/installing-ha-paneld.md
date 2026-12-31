@@ -1,7 +1,7 @@
 ---
 title: Panel hinzufügen
 description: Ein Panel über Home Assistant hinzufügen – über das Netzwerk oder ein USB-Kabel.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Du möchtest ein defektes Panel ersetzen? Lies zuerst [Ein defektes Panel ersetzen](/de/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Bevor du die Einrichtung rückgängig machst, lies [Bevor du ha-paneld entfernst
 
 Öffne dann in Home Assistant das Menü **Konfigurieren** des Panels und wähle **Von diesem Panel entfernen**. Panel Assistant versucht, den zuvor verwendeten Startbildschirm, die frühere Anzeige- und Textgröße sowie die geänderten Herstellereinstellungen wiederherzustellen.
 
-Beim Entfernen wird das Netzwerk-Debugging nicht ausgeschaltet. Die aktualisierte Browser-Engine bleibt erhalten.
+Beim Entfernen wird das Netzwerk-Debugging nicht ausgeschaltet. Ab 1.1.0-rc2 wird dabei auch ein Update der Browser-Engine rückgängig gemacht, das mit der Panel-App 1.1.0-rc2 oder neuer installiert wurde. Alle anderen Updates bleiben erhalten.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Beim Entfernen wird das Netzwerk-Debugging nicht ausgeschaltet. Die aktualisiert
 
 - **Geräte, die sich im Netzwerk ankündigen.** Jedes Android-Gerät, das Netzwerk-Debugging ankündigt, wird als Panel angeboten. Das gilt auch für jedes Shelly Wall Display, das sich im Netzwerk ankündigt.
 - **Panels, die andere Apps kennen.** Wenn du „Panel hinzufügen“ öffnest, sucht Panel Assistant nach Panels, die Fully Kiosk, Shelly, ESPHome oder die Companion-App bereits kennen. Dabei prüft die Integration kurz die Ports für Netzwerk-Debugging und die App.
-- **Hintergrundprüfung.** Ab Version 1.1 kann diese Prüfung auch einmal nach dem Start von Home Assistant laufen. Sie ist ausgeschaltet, bis du sie einschaltest. Gefundene Panels erscheinen unter „Entdeckt“.
-  - Um die Prüfung einzuschalten, öffne in der Seitenleiste **Alle Panels** und dann **Einstellungen**. Schalte unter _Panels, die andere Apps kennen_ die Option _Nach dem Start von Home Assistant danach suchen_ ein.
+- **Hintergrundprüfung.** Ab Version 1.1 läuft diese Prüfung auch frühestens 15 Minuten nach dem Start von Home Assistant, sofern Home Assistant nicht durchgehend ausgelastet ist. Gefundene Panels erscheinen unter „Entdeckt“.
+  - Um die Prüfung auszuschalten, öffne in der Seitenleiste **Alle Panels** und dann **Einstellungen**. Schalte unter _Panels, die andere Apps kennen_ die Option _Nach dem Start von Home Assistant danach suchen_ aus.
 - **Online.**
   - Die Seite für die USB-Installation wird von install.panel-assistant.io geladen.
   - Alle sechs Stunden prüft Home Assistant auf panel-assistant.io, ob es neue Versionen der App gibt. Schlägt die Prüfung fehl, fragt Home Assistant bei GitHub nach.

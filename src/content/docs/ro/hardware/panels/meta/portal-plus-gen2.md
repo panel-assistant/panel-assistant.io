@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (a doua generație)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Netestat cu Panel Assistant.**
@@ -34,7 +34,7 @@ Urmează pașii pentru modelul testat [Portal 10" (a doua generație)](/ro/hardw
 
 Aplicația [își alege automat profilul](/ro/hardware/panels/meta/#how-to-tell-which-model-you-have). Dacă dispozitivul tău Portal+ raportează `cipher` sau `omni`, aplicația folosește profilul familiei Meta Portal. În celelalte cazuri folosește profilul Generic.
 
-Potrivit cercetărilor comunității, numele de cod al acestui model este `cipher`. Panel Assistant nu dezactivează încă verificarea aplicațiilor de către Meta pe `cipher`, așa că actualizările aplicațiilor pot fi refuzate.
+Potrivit cercetărilor comunității, numele de cod al acestui model este `cipher`. În versiunile anterioare versiunii 1.1.0-rc2, Panel Assistant nu dezactivează verificarea aplicațiilor de către Meta pe `cipher`, așa că actualizările aplicațiilor pot fi refuzate.
 
 Ca ultimă soluție, [resetarea la setările din fabrică](/ro/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) pentru modelul de 10" ar trebui să funcționeze și aici. Aceasta șterge totul, iar pentru a configura din nou dispozitivul trebuie să te autentifici în contul Meta.
 

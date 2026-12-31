@@ -1,7 +1,7 @@
 ---
 title: Installare tramite USB
 description: Installa l'app del pannello dal browser con un cavo USB, prima di montare il pannello a parete.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installa l'app del pannello dal browser con un cavo USB. Non serve attivare il debug di rete (ADB) sul pannello.
@@ -32,6 +32,7 @@ Su un Sonoff NSPanel Pro 120P, l’uso della porta USB può cancellare le app e 
 6. Premi **Trova il mio pannello** e scegli il pannello nell’elenco.
 7. Se il pannello chiede di consentire il debug USB, seleziona **Consenti sempre da questo computer** e approva la richiesta.
 8. Conferma l’installazione quando richiesto.
+9. Se il pannello non è connesso al Wi-Fi, scegli la tua rete nel programma di installazione. Se invece il programma di installazione apre le impostazioni Wi-Fi del pannello, connettiti da lì. Puoi saltare questo passaggio e connetterti più tardi, ma la connessione è necessaria per la configurazione.
 
 Quando il computer e il pannello sono sulla stessa rete, il programma di installazione apre automaticamente la procedura guidata di configurazione del pannello. Se il programma si interrompe o segnala che sul pannello è già attivo l’accesso a un’altra istanza di Home Assistant, segui le sue istruzioni. Se te lo chiede, completa la configurazione sullo schermo del pannello.
 
@@ -48,7 +49,7 @@ Quando il computer e il pannello sono sulla stessa rete, il programma di install
 
 ## Dopo l'installazione
 
-Se il pannello non è sulla tua rete, apri **Impostazioni di rete** sullo schermo del pannello oppure l’app Impostazioni del pannello. Da lì, collegati alla tua rete.
+Se hai saltato la connessione Wi-Fi, apri **Impostazioni di rete** sullo schermo del pannello oppure l’app Impostazioni del pannello. Da lì, collegati alla tua rete.
 
 Se il pannello non appare in Home Assistant dopo la configurazione, scegli di nuovo **Aggiungi integrazione** e **Panel Assistant**. Poi scegli **Aggiungi un pannello della tua rete** e inserisci l’[indirizzo del pannello](/it/install/installing-ha-paneld/#over-the-network).
 

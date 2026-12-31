@@ -1,7 +1,7 @@
 ---
 title: Dépannage
 description: Les problèmes courants d’un panneau mural et les premiers points à vérifier.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Si aucune section ci-dessous ne correspond à votre problème, ouvrez le rapport du panneau :
@@ -18,6 +18,7 @@ Si Home Assistant ne peut pas joindre le panneau, vérifiez son alimentation et 
 
 1. Vérifiez le WebView système, qui affiche le tableau de bord. Une version obsolète est la cause la plus fréquente de ces problèmes. Le guide [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/) indique la méthode de mise à jour adaptée à votre panneau.
 2. Appuyez sur **Recharger le tableau de bord** sur la page de l’appareil correspondant au panneau.
+3. Dans Panel Assistant 1.1, si le tableau de bord intégré reste bloqué, [activez le bouton **Redémarrer l’application du tableau de bord** et appuyez dessus](/fr/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Seuls les panneaux pris en charge disposent de ce bouton.
 
 Si le WebView est à jour, consultez la section [démarrage et récupération](/fr/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant peut indiquer qu’une autre version compilée de l’application
 
 ### L’installation a peut-être modifié le panneau
 
-Le message indique que l’installation a peut-être modifié le panneau, qu’elle ne s’est pas terminée ou qu’elle n’a pas pu être confirmée ou vérifiée. Il peut aussi indiquer que l’installateur « s’est arrêté avec un résultat non reconnu » ou que Home Assistant ne peut pas garantir qu’il est sûr de continuer.
+Le message indique que l’installation s’est interrompue en cours de route, qu’elle ne s’est peut-être pas terminée ou que sa fin n’a pas pu être confirmée. Dans les versions antérieures, l’installateur « s’est arrêté avec un résultat non reconnu » ou ne peut pas garantir qu’il est sûr de continuer.
 
 Ne relancez pas encore l’installation automatique. Dans une réparation, sélectionnez **Réessayer** uniquement après avoir vérifié le panneau et le [rapport d’assistance](/fr/home-assistant/support-report/). Regardez le panneau :
 

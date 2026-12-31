@@ -1,7 +1,7 @@
 ---
 title: 'Reparaturen'
 description: 'So behebst du die Probleme, die Panel Assistant in Home Assistant unter „Reparaturen“ meldet.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Öffne in Home Assistant **Einstellungen → System → Reparaturen** und wähle die Meldung von Panel Assistant aus. **Mehr erfahren** öffnet den passenden Abschnitt weiter unten. Gibt es keinen passenden Abschnitt, folge den Anweisungen in der Reparaturmeldung.
@@ -53,7 +53,7 @@ Ab Version 1.0 kann Panel Assistant die alte ha-paneld-App nicht automatisch mig
 
    Wenn du die Android-Einstellungen nicht öffnen kannst oder keine andere Startbildschirm-App zur Auswahl steht, deinstalliere die App nicht. Verwende die alte App weiter. Setze das Panel nicht zurück.
 
-4. Entferne alle noch vorhandenen Einträge für dieses Panel aus Panel Assistant. [Füge das Panel dann hinzu](/de/install/installing-ha-paneld/), um mit der aktuellen Version von Panel Assistant die aktuelle App zu installieren.
+4. Entferne alle noch vorhandenen Einträge für dieses Panel aus Panel Assistant. [Füge das Panel dann hinzu](/de/install/installing-ha-paneld/) und verwende dafür die aktuelle Version von Panel Assistant. Wenn du nach einer Version gefragt wirst, wähle die neueste 1.0-Version. Ab App-Version 1.1.0-rc2 lassen sich die Einstellungen der alten App nicht mehr importieren.
 
    Schließe die Einrichtung des Panels auf der verlinkten Seite ab. Kehre dann zu Home Assistant zurück und wähle **OK**.
 
@@ -147,7 +147,9 @@ Bei der Mikrofonprüfung sind keine Audiodaten eingegangen. Die Reparaturmeldung
 
 Dieses Panel hat ein eigenes Modell mit derselben Aktivierungswort-ID und verwendet daher nicht das gemeinsame Modell. Wenn das beabsichtigt ist, lass die Einstellung unverändert.
 
-Um das gemeinsame Modell zu verwenden, öffne das Panel in Panel Assistant und wähle dann **Konfigurieren**, **Aktivierungswörter**. Importiere dort das zugehörige .json-Manifest und die .tflite-Datei des gemeinsamen Modells. Dadurch wird die gemeinsame Kopie ersetzt und andere Panels werden möglicherweise aktualisiert.
+Um das gemeinsame Modell zu verwenden, öffne das Panel in Panel Assistant und wähle dann **Konfiguration**, **Aktivierungswörter**. Blende in 1.1 zuerst die erweiterten Einstellungen der Karte **Sprachassistent** ein.
+
+Importiere dort das zugehörige .json-Manifest und die .tflite-Datei des gemeinsamen Modells. Dadurch wird die gemeinsame Kopie ersetzt und andere Panels werden möglicherweise aktualisiert.
 
 Wenn das Panel stattdessen **In allen Panels ändern** anzeigt, folge der Anleitung zum [Ersetzen eines gemeinsamen Aktivierungsworts](/de/manage/custom-wake-words/#replacing-a-shared-wake-word). Du benötigst beide Dateien und einen neuen Namen dafür. Wenn du die Dateien nicht hast, lass alles unverändert.
 
@@ -159,7 +161,7 @@ Dieses Panel hat das gemeinsame Aktivierungswort abgelehnt. Die anderen Aktivier
 
 1. Gehe vom in der Reparatur genannten Grund aus und korrigiere das microWakeWord-Modell oder trainiere es neu.
 2. Öffne dieses Panel in Panel Assistant und wähle dann **Konfigurieren**, **Aktivierungswörter**.
-3. Importiere das zugehörige .json-Manifest und die .tflite-Datei. Dadurch wird die gemeinsame Kopie ersetzt und andere Panels werden möglicherweise aktualisiert.
+3. Blende in 1.1 zuerst die erweiterten Einstellungen der Karte **Sprachassistent** ein. Importiere das zugehörige .json-Manifest und die .tflite-Datei. Dadurch wird die gemeinsame Kopie ersetzt und andere Panels werden möglicherweise aktualisiert.
 4. Wähle das Aktivierungswort aus, wenn das Panel darauf hören soll.
 
 Wenn das Panel stattdessen **In allen Panels ändern** anzeigt, folge der Anleitung zum [Ersetzen eines gemeinsamen Aktivierungsworts](/de/manage/custom-wake-words/#replacing-a-shared-wake-word) und verwende dabei die korrigierten Dateien. Behalte das alte Aktivierungswort, bis das neue funktioniert, denn wenn du es entfernst, wird es von allen Panels entfernt.
@@ -212,7 +214,7 @@ Mehrere Panels melden dieselbe Identität, sodass Home Assistant sie nicht unter
 
 ## Fehler im Installationsprogramm
 
-Öffne den [Supportbericht](/de/home-assistant/support-report/) der Reparatur, behebe die darin genannte Ursache und wähle dann **Erneut versuchen**.
+Öffne den [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) der Reparatur, behebe die darin genannte Ursache und wähle dann **Erneut versuchen**.
 
 Solange du nicht weißt, was installiert ist, starte keine neue automatische Installation, deinstalliere nichts und setze das Panel nicht zurück. Siehe [Wiederherstellung der Installation](/de/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -228,13 +230,13 @@ Die Installation wurde gestoppt, bevor etwas am Panel geändert wurde. Füge das
 
 ## Fehler im Installationsprogramm: Vorabprüfung nicht bestanden
 
-Die App wurde nicht installiert, weil das Panel eine Prüfung nicht bestanden hat. Behebe das im Supportbericht genannte Problem. Prüfe, ob du weiterhin das ausgewählte Panel und die ausgewählte Version verwenden möchtest, und wähle dann **Erneut versuchen**.
+Die App wurde nicht installiert, weil das Panel eine Prüfung nicht bestanden hat. Behebe das im [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) genannte Problem. Prüfe, ob du weiterhin das ausgewählte Panel und die ausgewählte Version verwenden möchtest, und wähle dann **Erneut versuchen**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Fehler im Installationsprogramm: Installationspaket abgelehnt
 
-Die App wurde nicht installiert, weil die Version nicht überprüft oder vorbereitet werden konnte. Behebe das im Supportbericht genannte Problem und versuche es dann über die Reparatur erneut.
+Die App wurde nicht installiert, weil die Version nicht überprüft oder vorbereitet werden konnte. Behebe das im [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) genannte Problem und versuche es dann über die Reparatur erneut.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ Home Assistant konnte die Übertragung oder Installation der App nicht abschlie�
 
 ## Fehler im Installationsprogramm: Installation fehlgeschlagen
 
-Android hat die Installation abgelehnt. Behebe den im Supportbericht genannten Android-Fehler und wähle dann **Erneut versuchen**.
+Android hat die Installation abgelehnt. Behebe den im [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) genannten Android-Fehler und wähle dann **Erneut versuchen**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Fehler im Installationsprogramm: App-Start fehlgeschlagen
 
-Die App ist installiert, wurde aber nicht gestartet. Öffne Panel Assistant über die App-Liste des Panels und wähle dann **Erneut versuchen**. Wenn sich die App nicht öffnen lässt, lies den Supportbericht.
+Die App ist installiert, wurde aber nicht gestartet. Öffne Panel Assistant über die App-Liste des Panels und wähle dann **Erneut versuchen**. Wenn sich die App nicht öffnen lässt, lies den [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead).
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ Home Assistant hat von der App über TCP-Port 8888 keine Antwort erhalten.
 
 Panel Assistant kann nicht feststellen, ob der fehlgeschlagene Versuch das Panel verändert hat. Deinstalliere die App nicht, lösche keine App-Daten und setze das Panel nicht zurück, um die Meldung zu entfernen.
 
-Lies den Supportbericht der Reparatur.
+Lies den [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) der Reparatur.
 
 Wenn Panel Assistant auf dem Panel installiert ist und sich öffnen lässt, wähle **Erneut versuchen**. Andernfalls [bitte um Hilfe](/de/manage/troubleshooting/#the-install-may-have-changed-the-panel), bevor du es erneut versuchst.
 
@@ -282,7 +284,7 @@ Wenn Panel Assistant auf dem Panel installiert ist und sich öffnen lässt, wäh
 
 Panel Assistant muss das Panel überprüfen, bevor es etwas Weiteres installiert.
 
-Deinstalliere die App nicht, lösche keine App-Daten und setze das Panel nicht zurück, um die Meldung zu entfernen. Lies den Supportbericht.
+Deinstalliere die App nicht, lösche keine App-Daten und setze das Panel nicht zurück, um die Meldung zu entfernen. Lies den [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead).
 
 Wenn Panel Assistant auf dem Panel installiert ist und sich öffnen lässt, wähle **Erneut versuchen**. Andernfalls [bitte um Hilfe](/de/manage/troubleshooting/#the-install-may-have-changed-the-panel), bevor du es erneut versuchst.
 
@@ -293,7 +295,7 @@ Wenn Panel Assistant auf dem Panel installiert ist und sich öffnen lässt, wäh
 Home Assistant konnte nicht bestätigen, dass die Aktualisierung abgeschlossen wurde. Möglicherweise ist die App bereits aktualisiert, die Browser-Engine (WebView) aber noch nicht. Solange du dir unsicher bist, deinstalliere die App nicht und setze das Panel nicht zurück.
 
 1. Wenn die Reparatur **Aktualisierungen zulassen** anbietet, wähle diese Option, um Home Assistant auf dem Panel zu autorisieren.
-2. Lies den Supportbericht und behebe das darin genannte Verbindungs- oder Installationsproblem.
+2. Lies den [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) und behebe das darin genannte Verbindungs- oder Installationsproblem.
 3. Wähle **Erneut versuchen**. Wenn nur noch die Browser-Engine aktualisiert werden muss und die App-Version bestätigt ist, wird die App nicht erneut installiert.
 
 Wenn sich die Browser-Engine nicht aktualisieren lässt, lies die [WebView-Anleitung](/de/hardware/guides/update-the-webview/).
@@ -304,7 +306,7 @@ Wenn sich die Browser-Engine nicht aktualisieren lässt, lies die [WebView-Anlei
 
 Eine Sicherheitsprüfung oder ein unerwarteter Fehler hat den erneuten Versuch angehalten. Solange du dir unsicher bist, was installiert ist, installiere die App nicht neu, deinstalliere sie nicht und setze das Panel nicht zurück.
 
-Behebe die im Supportbericht genannte Ursache. Prüfe, ob du weiterhin das ausgewählte Panel und die ausgewählte Version verwenden möchtest, und wähle dann **Erneut versuchen**.
+Behebe die im [Supportbericht](/de/home-assistant/support-report/#copy-the-report-instead) genannte Ursache. Prüfe, ob du weiterhin das ausgewählte Panel und die ausgewählte Version verwenden möchtest, und wähle dann **Erneut versuchen**.
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ Einige Panels können nach fünf Minuten ohne Verbindung den verwalteten ADB-Zug
 
 ### Lokales HTTPS für neue Panels
 
-Wenn Home Assistant unverschlüsseltes HTTP verwendet, kannst du für Panels eine separate HTTPS-Adresse hinzufügen. Dafür brauchst du Panel Assistant 1.1 und eine Panel-App, die diese Funktion unterstützt. Füge Folgendes in `configuration.yaml` ein. Falls bereits ein `panel_assistant`-Block vorhanden ist, integriere die Angaben in diesen Block. Starte anschließend Home Assistant neu.
+Wenn Home Assistant unverschlüsseltes HTTP verwendet, kannst du für neue Panels eine separate HTTPS-Adresse hinzufügen. Dafür brauchst du Panel Assistant 1.1.0-rc2 oder neuer und eine Panel-App, die diese Funktion unterstützt.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. Öffne in Home Assistant **Einstellungen → Geräte & Dienste → Panel Assistant** und wähle bei einem beliebigen Panel **Konfiguration**.
+2. Wähle **Lokales HTTPS**, schalte **Lokales HTTPS für neue Panels aktivieren** ein und wähle **Absenden**.
 
 Die Adresse verwendet Port 8124 (TCP) der erkannten privaten IP-Adresse von Home Assistant. Dein aktueller HTTP-Port, vorhandene Clients und bereits konfigurierte Panels bleiben unverändert.
 
@@ -384,9 +384,12 @@ Schließe die Anmeldung auf einem neuen Panel ab, damit es die Adresse und das Z
 
 ## Wenig Speicherplatz auf dem Panel
 
-**Bedeutung:** Das Panel funktioniert weiterhin, aber der Platz für das nächste App-Update reicht möglicherweise nicht aus. Ab 1.1.0-rc2 sendet Panel Assistant ein Update nur, wenn genug Platz dafür vorhanden ist. Automatische Updates warten, bis wieder genügend Platz frei ist.
+Das Panel funktioniert weiterhin, aber der Platz für das nächste App-Update reicht möglicherweise nicht aus.
 
-**So behebst du es:** Starte das Panel neu und entsperre es, falls du dazu aufgefordert wirst. Ist die Reparatur nach zehn Minuten noch da, entferne ungenutzte Apps in den Android-Einstellungen des Panels. Behalte Panel Assistant und seine Daten auf dem Panel. Wenn du die App-Daten löschst, gehen die Einstellungen und die Kopplung verloren. Sobald genug Platz frei ist, verschwindet die Reparatur von selbst.
+1. Starte das Panel neu und entsperre es, falls du dazu aufgefordert wirst.
+2. Ist die Reparatur nach zehn Minuten noch da, entferne ungenutzte Apps in den Android-Einstellungen des Panels.
+
+Behalte Panel Assistant und seine Daten auf dem Panel. Wenn du die App-Daten löschst, gehen die Einstellungen und die Kopplung verloren.
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ Dieses Panel ist für eine andere Home Assistant-Instanz eingerichtet. Wenn du e
 
 Wenn das Panel zum anderen Server gehört, lass seine Einstellungen unverändert und ignoriere diese Reparatur. So verbindest du es stattdessen mit dieser Instanz:
 
-1. Folge dem Link in der Reparatur zu **Konfigurieren**. Falls die Seite über die Seitenleiste nicht erreichbar ist, öffne **Konfigurieren** direkt im Netzwerk des Panels.
+1. Öffne direkt auf dem Bildschirm des Panels **Konfiguration** und dann **Home Assistant-Verbindung**.
 2. Gib die Adresse dieser Home Assistant-Instanz ein und speichere sie.
 3. Stelle die Verbindung wieder her und melde dich mit dem Konto an, das das Panel verwenden soll.
 
@@ -406,7 +409,7 @@ Wenn das Panel zum anderen Server gehört, lass seine Einstellungen unverändert
 
 Seit mindestens 30 Minuten hat das Panel ein und dieselbe Aktualisierung des Entitätsfilters nicht übernommen. Das Dashboard des Panels verwendet weiterhin die bisherige Auswahl an Entitäten. Diese Reparatur ist ab Panel Assistant 1.1 verfügbar.
 
-Öffne in der Reparatur **Entitäten**. Suche nach einer Entität, die durch die Änderung hinzugefügt oder entfernt werden sollte. So siehst du, ob das Panel sie jetzt empfängt. Die Reparatur verschwindet, sobald das Panel die Aktualisierung übernimmt.
+Wenn auf dem Dashboard etwas fehlt oder veraltet ist, starte das Panel neu. Entsperre es, wenn du dazu aufgefordert wirst. Die Reparatur verschwindet, sobald das Panel die Aktualisierung übernimmt.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ Ein einzelner Tag mit einer hohen Schreibmenge, etwa durch ein App-Update, löst
 Um früher zu sehen, ob eine Änderung geholfen hat, prüfe auf der Geräteseite des Panels den Wert **Pro Tag auf den Speicher geschrieben**. Er bezieht sich auf die letzten 24 Stunden.
 
 Diese Reparatur ist ab Panel Assistant 1.1 verfügbar.
+
+<a id="home-screen-kept"></a>
+
+## Startbildschirm beibehalten
+
+Android behält auf diesem Panel seinen eigenen Launcher als Startbildschirm bei. Panel Assistant läuft weiterhin und die Einrichtung ist abgeschlossen. Wähle **Ignorieren**.
+
+<a id="root-access-lost"></a>
+
+## Root-Zugriff verloren
+
+Starte das Panel neu, um den Root-Zugriff wiederherzustellen. Wenn das Panel keine Bildschirmsperre hat, kann Home Assistant es über die Reparatur neu starten. Starte es andernfalls manuell neu und entsperre es.

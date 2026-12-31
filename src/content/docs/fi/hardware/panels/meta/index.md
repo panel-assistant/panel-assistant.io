@@ -1,7 +1,7 @@
 ---
 title: Meta Portal -mallisto
 description: Mitkä Meta Portal -mallit toimivat Panel Assistantin kanssa, miten erotat ne toisistaan ja mitä on hyvä tietää ennen käytetyn laitteen ostamista.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 panelIndex: true
 sidebar:
@@ -37,7 +37,7 @@ Portal-profiilit vaativat paneelisovelluksen version 1.0 tai uudemman. Version 1
 
 Nämä ohjeet toimivat 10 tuuman mallissa (2. sukupolvi). Niiden toimivuutta muissa malleissa ei ole varmennettu. [Metan ohjeissa kerrotaan ADB-kytkimestä](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) kaikkien mallien osalta.
 
-Vaiheessa 3 Panel Assistant yrittää poistaa Androidin pakettien varmennuksen käytöstä Portaleissa, jotka ilmoittavat koodinimekseen `omni` tai `aloha`. Tällöin Android ohittaa Metan allekirjoitustarkistuksen sovellusten ja päivitysten asennuksessa. Jos koodinimi on jokin muu, kuten `cipher` tai `terry`, Android saattaa estää sovelluspäivitykset.
+Vaiheessa 3 Panel Assistant yrittää poistaa Androidin pakettien varmennuksen käytöstä Portaleissa, jotka ilmoittavat koodinimekseen `omni` tai `aloha`. Versiosta 1.1.0-rc2 alkaen se tekee näin myös `cipher`- ja `terry`-malleissa. Aiemmissa versioissa nämä mallit saattavat hylätä sovelluspäivitykset. Kun varmennus on poistettu käytöstä, Android ohittaa Metan allekirjoitustarkistuksen sovellusten ja päivitysten asennuksessa.
 
 **Poista tästä paneelista** yrittää palauttaa asetuksen verkko-ADB:n kautta, mutta sovelluksen poistaminen voi jatkua, vaikka palautus epäonnistuisi.
 

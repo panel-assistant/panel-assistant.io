@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Ikke testet:** Ingen Portal Go har kjørt Panel Assistant ennå. Lenkene nedenfor fører til veiledningen for [Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/), modellen vi testet. Det meste bør gjelde her også, siden begge kjører samme Meta-programvare på Android 10.
 
 To ting kan være annerledes på Portal Go:
 
-- **Appoppdateringer kan bli avvist.** Panel Assistant slår ennå ikke av Metas appkontroll, skjermspareren eller linjen du sveiper opp fra på enheter med kodenavnet `terry`. Ifølge undersøkelser i brukermiljøet er dette kodenavnet for modellen.
+- **Før 1.1.0-rc2 kan appoppdateringer bli avvist.** Tidligere versjoner slår ikke av Metas appkontroll, skjermspareren eller linjen du sveiper opp fra på enheter med kodenavnet `terry`. Ifølge undersøkelser i brukermiljøet er dette kodenavnet for modellen.
 - **Tilbakestilling til fabrikkinnstillinger fungerer kanskje ikke.** Første trinn er å koble fra strømmen, og denne modellen har batteri. En tilbakestilling sletter alt, og du må logge på hos Meta for å sette opp enheten på nytt.
 
 <a id="setup"></a>

@@ -1,7 +1,7 @@
 ---
 title: Integration installieren
 description: Installiere Panel Assistant über den integrierten Marketplace ab Home Assistant 2026.11 oder über HACS auf unterstützten älteren Versionen.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -71,15 +71,32 @@ Um Protokolle aller Panels aufzuzeichnen, auch der später hinzugefügten, öffn
 
 <a id="reload-the-dashboard"></a>
 
-## Dashboard neu laden
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Dashboard neu laden oder App neu starten
 
 Wähle auf der Geräteseite des Panels in Home Assistant **Dashboard neu laden**, um das integrierte Dashboard zu aktualisieren.
+
+Wenn die Seite weiterhin hängt, versuche es in Panel Assistant 1.1 mit **Dashboard-App neu starten**. Während eines App-Updates ist diese Funktion nicht verfügbar. Sie setzt Folgendes voraus:
+
+- Android 10 bis 14.
+- Ein konfiguriertes integriertes Dashboard, das als Standard-Startbildschirm-App festgelegt ist.
+- Die Berechtigung, über anderen Apps eingeblendet zu werden.
+- Keine sichere Bildschirmsperre.
+
+Die Schaltfläche ist standardmäßig deaktiviert:
+
+1. Wähle auf der Geräteseite die Zeile mit der Anzahl deaktivierter Entitäten und dann **Dashboard-App neu starten**.
+2. Aktiviere die Schaltfläche in ihren Einstellungen.
+3. Drücke die Schaltfläche, um die gespeicherte Dashboard-Ansicht erneut zu öffnen. Android läuft weiter und deine Einstellungen bleiben erhalten.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Wenn Home Assistant neu startet
 
-Eine Karte auf dem Panel zeigt an, wann Home Assistant voraussichtlich wieder verfügbar ist. Beim ersten Neustart gibt es noch keine Schätzung. Dauert ein Neustart länger als üblich, zeigt ein Pluszeichen die zusätzliche Zeit an.
+In Panel Assistant 1.1 zeigt eine Karte auf dem Panel an, wann das Dashboard voraussichtlich wieder nutzbar ist. Dauert ein Neustart länger als üblich, zeigt ein Pluszeichen die zusätzliche Zeit an.
+
+Möglicherweise kannst du das Dashboard bereits nutzen, während unter **Warten auf** noch Integrationen aufgeführt sind.
 
 <a id="help-and-feedback"></a>
 

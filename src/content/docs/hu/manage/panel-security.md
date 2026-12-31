@@ -1,7 +1,7 @@
 ---
 title: A panel fiókjának és hálózatának biztonsága
 description: Válaszd ki, melyik Home Assistant-fiókot használja a panel, és tervezd meg a hálózati hozzáférését.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ha azt szeretnéd, hogy a panel hozzáférjen az irányítópultokhoz, de a Home Assistant beállításaihoz ne, jelentkezz be rajta rendszergazdai jogosultság nélküli felhasználóként. Ha szükséges, [előbb hozd létre ezt a felhasználót](https://www.home-assistant.io/docs/configuration/user-configuration/). Ha elrejtesz egy menüpontot az oldalsávon, azzal nem korlátozod a hozzáférést.
@@ -11,12 +11,12 @@ Ha azt szeretnéd, hogy a panel hozzáférjen az irányítópultokhoz, de a Home
 ## Válts fiókot a panelen
 
 1. A Home Assistantban nyisd meg a **Panel Assistant** oldalt, válaszd ki a panelt, majd nyisd meg a **Beállítás** lapot.
-2. A **Bejelentkezés böngészőben** szakaszban válaszd az **Újracsatlakozás**, majd a **Hivatkozás másolása** lehetőséget.
+2. A **Home Assistant-kapcsolat** szakaszban válaszd az **Újracsatlakozás**, majd a **Hivatkozás másolása** lehetőséget.
 3. Nyisd meg a hivatkozást egy privát böngészőablakban.
 4. Jelentkezz be azzal a meglévő Home Assistant-felhasználóval, amelyet a panelhez szeretnél használni. Hagyd, hogy a böngésző visszatérjen a panelhez.
 5. Ha a **Beállítások → Rendszer → Javítások** alatt megjelenik a **Home Assistant-felhasználó megerősítése ehhez a panelhez: &lt;panel&gt;** üzenet, válaszd az **Ellenőrzés és megerősítés** lehetőséget. Csak akkor küldd el az űrlapot, ha az általad kiválasztott felhasználó szerepel rajta.
 
-Ha a böngésző nem éri el a panelt, csatlakozz a panel hálózatához. Vagy nyisd meg a **Beállítás** lapot közvetlenül a panelen, és jelentkezz be ott.
+Ha a böngésző nem éri el a panelt, csatlakozz a panel hálózatához. Ha a panel nem csatlakozik a Home Assistanthoz, jelentkezz be a panel saját képernyőjén. Nyisd meg a **Beállítás** lapot, majd a **Home Assistant-kapcsolat** szakaszt.
 
 <a id="which-account-a-new-panel-uses"></a>
 
