@@ -24,7 +24,7 @@ Aim for a WebView above Home Assistant's [modern frontend floor](/hardware/guide
 
 From 1.1.0-rc2, Panel Assistant can install an app with its own browser engine, GeckoView, on some panels. It does this itself on a Fire HD 10, or when an NSPanel Pro or TPA10 refuses the WebView update. To choose it, set **Renderer for next update** to **GeckoView** on the panel's card in **All panels**, where offered.
 
-With GeckoView, panel notifications do not work and video calls send sound only.
+With GeckoView, panel notifications do not work, calls from the Broadcast card do not ring, and video calls send sound only.
 
 ## Stock versions and known-working replacements
 

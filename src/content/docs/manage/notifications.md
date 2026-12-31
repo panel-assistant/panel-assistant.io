@@ -93,6 +93,8 @@ actions:
 
 The camera plays without sound for up to two minutes, and the screen stays on while it does. After that, or if the panel cannot play it, the card shows a refreshing still marked **Not live**.
 
+If the camera can play sound and the panel has a microphone, the card also has a **Talk** button for a hands-free conversation of up to 10 minutes.
+
 ## Options
 
 Put these beside `tag` in the example.
