@@ -26,9 +26,11 @@ Usage:
                             [--wave-size N] [--drain-wait S] [--workers N]
                             [--urls-json JSON]  # bounded manual public Meta CDN URLs
                             [--shelly-notes-commit SHA]  # one pinned Shelly vendor README
+  python wayback_archive.py --prove-portal fw-meta-portal.json  # read-only, needs no secret
 """
 
 import argparse
+import base64
 import datetime
 import http.client
 import json
@@ -54,6 +56,9 @@ WAVE_SIZE = 8                # submissions per wave (SPN active-capture cap ~12)
 DRAIN_WAIT = 75              # seconds between waves, to let captures finish + free slots
 CONFIRM_WAIT = 120           # seconds before confirming this run's submissions
 CONFIRM_WORKERS = 16
+CDX = "https://web.archive.org/cdx/search/cdx"
+PROOF_PAUSE = 5              # seconds before each proof request
+PROOF_MAX_WAIT = 300         # longest Retry-After the proof waits out
 _lock = threading.Lock()
 
 
@@ -185,6 +190,75 @@ def confirm_batch(state, path, urls, sizes):
     return hits
 
 
+def patiently(read):
+    """Run one archive request, honouring Retry-After. Returns (answer, seconds it took)."""
+    for attempts_left in (2, 1, 0):
+        time.sleep(PROOF_PAUSE)
+        start = time.monotonic()
+        try:
+            return read(), round(time.monotonic() - start, 1)
+        except urllib.error.HTTPError as e:
+            wait = e.headers.get("Retry-After") or "60"
+            if e.code != 429 or not attempts_left or not wait.isdecimal() or int(wait) > PROOF_MAX_WAIT:
+                raise
+            time.sleep(int(wait))
+
+
+def capture_digest(url, timestamp):
+    """Return the base32 SHA-1 the archive's index holds for exactly this capture."""
+    query = urllib.parse.urlencode({
+        "url": url, "from": timestamp, "to": timestamp, "output": "json",
+        "fl": "timestamp,original,mimetype,statuscode,digest"})
+    req = urllib.request.Request(f"{CDX}?{query}", headers={"User-Agent": "ha-paneld-firmware-archiver"})
+    with urlopen(req, timeout=REPLAY_TIMEOUT) as r:
+        rows = [row for row in json.load(r)[1:] if row[:2] == [timestamp, url]]
+    if len(rows) != 1:
+        raise ValueError(f"{len(rows)} index rows for this capture")
+    _, _, mimetype, status, digest = rows[0]
+    if status != "200" or mimetype == "warc/revisit":
+        raise ValueError(f"index row is {mimetype} with status {status}")
+    return digest
+
+
+def prove_portal(path):
+    """Check every listed Portal capture against the archive, one JSON line each. True if all pass."""
+    with open(path) as fh:
+        families = json.load(fh)["families"]
+    results = []
+    blocked = False
+    for name, family in families.items():
+        for build in family.get("builds", [family]):
+            link = (build.get("archive") or {}).get("url") or build.get("archiveUrl")
+            if not link:
+                continue
+            row = {"family": name, "version": build["version"], "digest": None, "digest_matches": None,
+                   "first_byte_seconds": None, "range": None, "total": None, "ok": False}
+            results.append(row)
+            try:
+                if blocked:
+                    raise ValueError("not checked, the archive is refusing requests")
+                parts = re.fullmatch(r"https://web\.archive\.org/web/([0-9]{14})/(https?://.+)", link)
+                if not parts:
+                    raise ValueError("not an archive capture link")
+                timestamp, url = parts.groups()
+                row["digest"], _ = patiently(lambda: capture_digest(url, timestamp))
+                if build.get("sha1"):
+                    original = base64.b32encode(bytes.fromhex(build["sha1"])).decode()
+                    row["digest_matches"] = row["digest"] == original
+                (head, row["total"]), row["first_byte_seconds"] = patiently(
+                    lambda: capture_range(url, timestamp))
+                row["range"] = "zip" if head == b"PK\x03\x04" else "not a zip"
+                row["ok"] = (row["digest_matches"] is not False and row["range"] == "zip"
+                             and row["total"] == build["bytes"])
+            except (OSError, ValueError, http.client.HTTPException) as e:
+                row["error"] = str(e)
+                blocked = blocked or getattr(e, "code", None) == 429
+            print(json.dumps(row), flush=True)
+    if not results:
+        print("no archive links to prove", file=sys.stderr)
+    return bool(results) and all(row["ok"] for row in results)
+
+
 def priority_urls(devices):
     """Newest / highest-value first, so current builds are preserved before the long tail."""
     out = []
@@ -250,7 +324,10 @@ def notes_commit(value):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--state", required=True)
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--state")
+    mode.add_argument("--prove-portal", metavar="FILE",
+                      help="check the Portal captures listed in this file; submits nothing")
     ap.add_argument("--urls-json", type=manual_urls, help="manually capture only these public Meta CDN URLs (JSON array, maximum 10)")
     ap.add_argument("--shelly-notes-commit", type=notes_commit, help="capture only this immutable vendor README and raw file")
     ap.add_argument("--max", type=int, default=0, help="cap captures submitted per run (0 = all)")
@@ -259,6 +336,8 @@ def main():
     ap.add_argument("--drain-wait", type=int, default=DRAIN_WAIT)
     ap.add_argument("--confirm-wait", type=int, default=CONFIRM_WAIT)
     args = ap.parse_args()
+    if args.prove_portal:
+        return 0 if prove_portal(args.prove_portal) else 1
 
     _, authed = auth_header()
     if not authed:
