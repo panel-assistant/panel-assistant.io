@@ -1,8 +1,10 @@
+import datetime
 import io
 import json
 import pathlib
 import tempfile
 import unittest
+import urllib.error
 from types import SimpleNamespace
 from unittest import mock
 
@@ -25,12 +27,16 @@ class VendorNotesTest(unittest.TestCase):
         self.args = SimpleNamespace(notes=str(self.path))
 
     def run_notes(self, live=HTML, replay=HTML, stamp='20261024001234', authenticated=False):
+        stamps = (lambda url: stamp) if isinstance(stamp, str) or stamp is None else stamp
+
         def fetch(url):
+            if url.startswith('https://web.archive.org/'):
+                return replay
             if isinstance(live, Exception):
                 raise live
-            return replay if url.startswith('https://web.archive.org/') else live
+            return live
         with mock.patch.object(firmware, 'fetch_notes_html', side_effect=fetch), \
-                mock.patch.object(archive, 'available', return_value=stamp), \
+                mock.patch.object(archive, 'available', side_effect=stamps), \
                 mock.patch.object(archive, 'auth_header', return_value=({}, authenticated)), \
                 mock.patch.object(archive, 'submit', return_value=('accepted-job', {})) as submit, \
                 mock.patch.object(firmware.time, 'sleep'):
@@ -71,6 +77,37 @@ class VendorNotesTest(unittest.TestCase):
                      '<h3>V4.6.0</h3>', '<h3>V4.6.0</h3><p>one</p><h3>V4.6.0</h3><p>two</p>'):
             with self.subTest(live=str(live)), self.assertRaises((ValueError, OSError)):
                 self.run_notes(live=live)
+            self.assertEqual(original, self.path.read_bytes())
+
+    def refused(self, code=403):
+        return urllib.error.HTTPError(firmware.SONOFF_NOTES_URL, code, 'Forbidden', {}, None)
+
+    def stamp_days_ago(self, days):
+        moment = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
+        return moment.strftime('%Y%m%d%H%M%S')
+
+    def test_refused_page_is_read_from_a_recent_capture(self):
+        recent = self.stamp_days_ago(1)
+        data, submit = self.run_notes(live=self.refused(), stamp=recent, authenticated=True)
+        self.assertEqual({'4.6.0', '4.5.3'}, set(data['sonoff']['versions']))
+        self.assertEqual(recent, data['sonoff']['versions']['4.6.0']['wayback_ts'])
+        submit.assert_not_called()
+
+    def test_refused_page_requests_a_capture_and_waits_for_it(self):
+        old, new = self.stamp_days_ago(40), self.stamp_days_ago(0)
+        answers = iter([old, None, new])
+        data, submit = self.run_notes(live=self.refused(), stamp=lambda url: next(answers, new), authenticated=True)
+        self.assertEqual(new, data['sonoff']['versions']['4.6.0']['wayback_ts'])
+        submit.assert_called_once_with(firmware.SONOFF_NOTES_URL, freshness='1d')
+
+    def test_refusal_without_a_recent_capture_still_fails_and_keeps_the_file(self):
+        self.run_notes()
+        original = self.path.read_bytes()
+        recent = self.stamp_days_ago(1)
+        for code, stamp, authenticated in ((403, self.stamp_days_ago(4), True), (403, None, True),
+                                           (403, self.stamp_days_ago(4), False), (500, recent, True)):
+            with self.subTest(code=code, stamp=stamp), self.assertRaises(urllib.error.HTTPError):
+                self.run_notes(live=self.refused(code), stamp=stamp, authenticated=authenticated)
             self.assertEqual(original, self.path.read_bytes())
 
 
