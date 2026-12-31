@@ -1,7 +1,7 @@
 ---
 title: Tekst til tale
 description: Få læst meddelelser fra Home Assistant op via panelets højttaler.
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 

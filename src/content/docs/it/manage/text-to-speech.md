@@ -1,7 +1,7 @@
 ---
 title: Sintesi vocale
 description: Fai leggere ad alta voce i messaggi di Home Assistant tramite l'altoparlante di un pannello.
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 

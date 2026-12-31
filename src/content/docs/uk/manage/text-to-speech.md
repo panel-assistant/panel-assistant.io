@@ -1,7 +1,7 @@
 ---
 title: Перетворення тексту на мовлення
 description: Озвучуйте повідомлення Home Assistant через динамік панелі.
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 

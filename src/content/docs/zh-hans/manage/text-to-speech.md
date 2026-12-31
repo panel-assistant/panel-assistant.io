@@ -1,7 +1,7 @@
 ---
 title: 文本转语音
 description: 通过面板的扬声器朗读 Home Assistant 消息。
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 

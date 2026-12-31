@@ -2,7 +2,7 @@
 title: Talsyntes
 description: Läs upp meddelanden från Home Assistant i panelens högtalare.
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 ---
 
 <a id="use-a-text-to-speech-voice"></a>

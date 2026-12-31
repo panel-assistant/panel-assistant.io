@@ -1,7 +1,7 @@
 ---
 title: 文字轉語音
 description: 透過面板喇叭朗讀 Home Assistant 的訊息。
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 

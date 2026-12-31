@@ -1,7 +1,7 @@
 ---
 title: Text to speech
 description: Speak Home Assistant messages through a panel's speaker.
-verifiedAppVersion: 1.0.8
+verifiedAppVersion: 1.0.13
 ---
 
 ## Use a text-to-speech voice
