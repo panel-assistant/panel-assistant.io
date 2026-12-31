@@ -1,7 +1,7 @@
 ---
 title: Installér integrationen
 description: Installér Panel Assistant via den indbyggede Marketplace i Home Assistant 2026.11 eller nyere, eller brug HACS på ældre understøttede versioner.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Hvis du vil gemme logfiler fra alle paneler, også dem, du tilføjer senere, ska
 
 <a id="reload-the-dashboard"></a>
 
-## Genindlæs kontrolpanelet
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Genindlæs betjeningspanelet, eller genstart appen
 
 Vælg **Genindlæs kontrolpanel** på panelets enhedsside i Home Assistant for at opdatere det indbyggede kontrolpanel.
+
+Hvis siden stadig hænger i Panel Assistant 1.1, kan du prøve **Genstart betjeningspanelappen**. Knappen er ikke tilgængelig under appopdateringer og kræver følgende:
+
+- Android 10 til og med 14.
+- Et konfigureret, indbygget betjeningspanel, der er valgt som standardapp til startskærmen.
+- Tilladelse til at blive vist oven på andre apps.
+- Ingen sikker skærmlås.
+
+Knappen er som standard deaktiveret:
+
+1. Vælg linjen med antallet af deaktiverede entiteter på enhedssiden og derefter **Genstart betjeningspanelappen**.
+2. Aktivér knappen i dens indstillinger.
+3. Tryk på knappen for at åbne den gemte visning af betjeningspanelet igen. Android forbliver tændt, og dine indstillinger bevares.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Når Home Assistant genstarter
 
-Et kort på panelet viser, hvornår Home Assistant forventes at være tilgængelig igen. Ved første genstart vises der ikke noget tidsestimat. Hvis en genstart tager længere tid end normalt, vises den ekstra tid med et plustegn.
+I Panel Assistant 1.1 viser et kort på panelet, hvornår betjeningspanelet forventes at være klar til brug. Hvis en genstart tager længere tid end normalt, vises den ekstra tid med et plustegn.
+
+Du kan muligvis bruge betjeningspanelet, mens der stadig står integrationer under **Venter på**.
 
 <a id="help-and-feedback"></a>
 

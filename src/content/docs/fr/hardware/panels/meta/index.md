@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Vue d’ensemble
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Si vous envisagez un achat, recherchez le **Portal 10" (2e génération)**, référence **WD50JM**, le seul Portal que nous avons testé. Vous devez laisser un compte Meta connecté. Lisez d’abord [Avant l’achat](/fr/hardware/panels/meta/portal-10-gen2/#before-you-buy) car, par défaut, la connexion de débogage utilisée pour la configuration (ADB) est perdue au redémarrage.
@@ -37,7 +37,7 @@ Les profils Portal nécessitent la version 1.0 ou ultérieure de l’application
 
 Ces étapes ont fonctionné sur le 10" (2e génération). Elles restent à vérifier sur les autres modèles. [Meta documente le commutateur ADB](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) pour tous les modèles.
 
-À l’étape 3, Panel Assistant tente de désactiver le vérificateur de paquets d’Android sur les Portal qui indiquent `omni` ou `aloha`. Android ne vérifie alors plus la signature Meta des applications et des mises à jour. Sur les appareils portant d’autres noms de code, comme `cipher` et `terry`, les mises à jour des applications peuvent être refusées.
+À l’étape 3, Panel Assistant tente de désactiver le vérificateur de paquets d’Android sur les Portal qui indiquent `omni` ou `aloha`. À partir de la version 1.1.0-rc2, il le fait aussi sur `cipher` et `terry`. Avec les versions antérieures, ces modèles peuvent refuser les mises à jour des applications. Android ne vérifie alors plus la signature Meta des applications et des mises à jour.
 
 La commande **Retirer de ce panneau** tente de rétablir le réglage via ADB sur le réseau, mais la désinstallation peut se poursuivre en cas d’échec.
 

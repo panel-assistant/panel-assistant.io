@@ -4,7 +4,7 @@ description: 更新過舊的 Android System WebView，讓壁掛面板能顯示 H
 sidebar:
   label: 更新 WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 如果儀表板空白、顯示異常、缺少卡片，或顯示「不支援此瀏覽器」，請更新面板的 **Android System WebView**。它負責繪製儀表板。
@@ -22,6 +22,14 @@ sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
 若要查看版本，請在 Home Assistant 的面板裝置頁面上選取**造訪**。開啟**儀表板**，找到 _系統 WebView_。
 
 建議使用高於 Home Assistant [現代前端最低版本要求](/zh-hant/hardware/guides/home-assistant-frontend-floor/)的 WebView。若低於此門檻，儀表板會使用較舊、速度較慢的版本，或可能無法顯示。
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## 如果無法更新 WebView
+
+從 1.1.0-rc2 起，Panel Assistant 可在部分面板上安裝自帶 GeckoView 瀏覽器引擎的應用程式。在 Fire HD 10 上，或當 NSPanel Pro 或 TPA10 的 WebView 版本過舊而拒絕更新時，Panel Assistant 會自動安裝此版本。面板需要約 1.5 GB 的可用儲存空間。若要手動選用，請在**所有面板**中找到該面板的卡片，如果有提供**下次更新使用的轉譯引擎**選項，請將其設為 **GeckoView**。
+
+使用 GeckoView 時，面板通知無法運作，來自廣播卡片的來電不會響鈴，視訊通話也只會傳送聲音。
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

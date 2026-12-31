@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ha Portalt vennél, a **Portal 10" (2. generáció)** modellt keresd **WD50JM** modellszámmal. Csak ezt a Portalt teszteltük. Bejelentkezve kell maradnod a Meta-fiókodba. Először olvasd el a [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy) szakaszt, mert a beállításhoz használt hibakeresési kapcsolat (ADB) alapértelmezés szerint újraindítás után nem áll helyre.
@@ -37,7 +37,7 @@ A Portal-profilokhoz a panelalkalmazás 1.0-s vagy újabb verziója szükséges.
 
 Ezek a lépések a 10 hüvelykes, 2. generációs modellen működtek. Más modelleken még nem ellenőriztük őket. [A Meta minden modellnél ismerteti az ADB-kapcsolót](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/).
 
-A 3. lépésben a Panel Assistant megpróbálja kikapcsolni az Android csomagellenőrzőjét az `omni` vagy `aloha` kódnevet jelentő Portalokon. Az Android ezután kihagyja a Meta aláírás-ellenőrzését az alkalmazások és frissítéseik telepítésekor. Más kódnevek, például a `cipher` és a `terry` esetén előfordulhat, hogy az Android elutasítja az alkalmazásfrissítéseket.
+A 3. lépésben a Panel Assistant megpróbálja kikapcsolni az Android csomagellenőrzőjét az `omni` vagy `aloha` kódnevet jelentő Portalokon. Az 1.1.0-rc2 verziótól ezt a `cipher` és a `terry` esetén is megpróbálja. Korábbi verziók használatakor ezek a modellek elutasíthatják az alkalmazásfrissítéseket. Az Android ezután kihagyja a Meta aláírás-ellenőrzését az alkalmazások és frissítéseik telepítésekor.
 
 Az **Eltávolítás erről a panelről** művelet hálózati ADB-n keresztül megpróbálja visszaállítani a beállítást, de az eltávolítás akkor is folytatódhat, ha ez nem sikerül.
 

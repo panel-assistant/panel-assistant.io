@@ -1,7 +1,7 @@
 ---
 title: Înainte de a elimina ha-paneld
 description: Ce se întâmplă când elimini ha-paneld, pe ce panouri și versiuni de firmware poți pierde accesul la setările Android și ce să verifici înainte.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panoul nu mai funcționează? Această procedură de eliminare necesită un panou funcțional. Consultă [Înlocuiește un panou defect](/ro/manage/replace-a-panel/) înainte de a-i șterge intrarea.
@@ -38,7 +38,7 @@ Dacă ai șters deja intrarea, adaugă din nou panoul în Home Assistant, apoi f
 
 Pe pagina dispozitivului din Home Assistant, selectează **Vizitează**, apoi deschide **Tablou de bord** și caută _Firmware_. Pe un Sonoff, folosește numărul de acolo, de exemplu 4.0.12, nu valoarea de la _Versiunea produsului_.
 
-Pe un Shelly Wall Display, _Firmware_ nu indică numărul versiunii Shelly. Pe un X2i, deschide **Setări → General → Despre dispozitiv** în aplicația de setări Shelly și citește valoarea de la **Versiune FW**.
+Pe un Shelly Wall Display, _Firmware_ indică numărul versiunii Shelly începând cu versiunea 1.1.0-rc2 a aplicației panoului. În versiunile anterioare, nu îl indică. Pe un X2i, deschide **Setări → General → Despre dispozitiv** în aplicația de setări Shelly și citește valoarea de la **Versiune FW**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Dacă nu poți accesa astfel setările Android, nu dezinstala manual ha-paneld.
 3. Panel Assistant încearcă să readucă la valorile anterioare setările producătorului și setările de afișare pe care le-a modificat la instalare. Dacă nu le poate restabili, poate totuși dezinstala ha-paneld.
 4. Panel Assistant verifică din nou ecranul de pornire, apoi dezinstalează ha-paneld.
 
-Toate actualizările motorului browserului rămân pe panou. Firmware-ul panoului poate dezactiva ulterior depanarea prin rețea, inclusiv după o repornire.
+Începând cu versiunea 1.1.0-rc2, eliminarea anulează și actualizarea motorului browserului instalată cu versiunea 1.1.0-rc2 sau ulterioară a aplicației panoului. Orice altă actualizare rămâne pe panou. Firmware-ul panoului poate dezactiva ulterior depanarea prin rețea, inclusiv după o repornire.
 
 Dacă eliminarea se oprește pe parcurs, urmează indicațiile din mesajul de eroare înainte de a încerca din nou.
 

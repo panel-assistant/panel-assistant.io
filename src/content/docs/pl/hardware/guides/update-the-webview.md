@@ -4,7 +4,7 @@ description: Zaktualizuj przestarzały Android System WebView, aby panel ścienn
 sidebar:
   label: Zaktualizuj WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jeśli pulpit jest pusty, wyświetla się nieprawidłowo, brakuje na nim kart lub pojawia się komunikat „Przeglądarka nie jest obsługiwana”, zaktualizuj **Android System WebView** na panelu. To on odpowiada za wyświetlanie pulpitu.
@@ -22,6 +22,14 @@ Jeśli panel ma **Google Play**, zaktualizuj _Android System WebView_ ze Sklepu 
 Aby sprawdzić wersję, na stronie panelu w sekcji urządzeń Home Assistant wybierz **Odwiedź**. Otwórz **Pulpit** i znajdź pozycję _Systemowy WebView_.
 
 Staraj się używać wersji WebView nowszej niż [minimum wymagane przez nowoczesny interfejs Home Assistant](/pl/hardware/guides/home-assistant-frontend-floor/). W starszych wersjach WebView pulpit działa w starszej, wolniejszej wersji lub może się nie wyświetlać.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Jeśli nie można zaktualizować WebView
+
+Od wersji 1.1.0-rc2 Panel Assistant może na niektórych panelach zainstalować aplikację z własnym silnikiem przeglądarki GeckoView. Robi to automatycznie na Fire HD 10 lub gdy WebView na NSPanel Pro lub TPA10 jest zbyt stary i odrzuca aktualizację. Panel potrzebuje około 1.5 GB wolnego miejsca. Aby wybrać ten silnik, w sekcji **Wszystkie panele** na karcie panelu ustaw opcję **Silnik na następną aktualizację** na **GeckoView**, jeśli jest dostępna.
+
+W przypadku GeckoView powiadomienia na panelu nie działają, połączenia z karty Komunikat głosowy nie wywołują dzwonka, a podczas połączeń wideo panel wysyła tylko dźwięk.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

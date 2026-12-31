@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Bei Firmware 2.8.5 oder älter bleiben]
@@ -31,7 +31,7 @@ Siehe den [Firmwarehinweis](/de/hardware/panels/shelly/#current-firmware-and-com
 1. [Schalte den Entwicklermodus frei](#unlocking-developer-mode) und aktiviere USB-Debugging. Auf dem Schreibtisch kannst du das Panel über das USB-Kabel aus Schritt 2 mit Strom versorgen. Du brauchst dafür keinen Netzanschluss.
 2. Verbinde das Panel über ein **USB-A-auf-USB-C**-Kabel mit deinem Computer. Das Kabel muss Daten übertragen können. Ein USB-C-auf-USB-C-Kabel funktioniert nicht.
 3. Starte das [USB-Installationsprogramm](/de/install/install-over-usb/) in Home Assistant. Wenn das Panel dich auffordert, einen Schlüssel des Computers zu akzeptieren, bestätige die Anfrage.
-4. Verbinde das Panel in der App „Einstellungen“ mit deinem WLAN oder nutze nach der Installation die **Netzwerkeinstellungen** auf dem Bildschirm des Panels.
+4. Verbinde das Panel mit deinem WLAN, wenn das Installationsprogramm die WLAN-Einstellungen auf dem Panel öffnet. Falls es sie nicht öffnet oder du diesen Schritt überspringst, nutze später die **Netzwerkeinstellungen** auf dem Panel.
 5. Wenn das Panel dich auffordert, eine Start-App auszuwählen, folge der Anweisung auf dem Bildschirm.
 6. Führe die Handbewegungen aus, zu denen dich die Einrichtung auffordert. So lernt das Panel zu erkennen, wenn jemand in der Nähe ist.
 
@@ -69,7 +69,7 @@ Ab Panel Assistant 1.0 kann die Panel-App die Hintergrundbeleuchtung ohne Root v
 - **Annäherung:** Winke oder geh auf das Panel zu. Dafür musst du bei der Einrichtung die Handbewegungen ausgeführt haben.
 - **Home Assistant:** Schalte den Bildschirm manuell oder über eine Automation ein.
 
-Shellys Passwortschutz kann verhindern, dass die Panel-App den Bildschirm ausschaltet.
+Wenn Shellys Passwortschutz aktiviert ist, verwendet das Panel ab 1.1.0-rc2 stattdessen das Bildschirm-Timeout oder die Bildschirmsperre von Android. Falls beides nicht funktioniert, kann es den Bildschirm nur dimmen.
 
 Bei eingerichtetem Shelly-Passwort weckte ein simulierter Tipp unser Panel nicht auf. Eine echte Berührung haben wir nicht getestet. Nachdem wir das Passwort entfernt hatten, schaltete Home Assistant den Bildschirm wieder ein.
 
@@ -81,6 +81,7 @@ Ab Panel-App 1.0.1 kann Panel Assistant die Relais in der Basis ohne Root schalt
 
 - **Bei Stromversorgung über USB funktionieren die Relais nicht.** Sie brauchen Netzspannung über die Basis.
 - Ein Firmwareupdate von Shelly kann die Relaissteuerung blockieren.
+- Ab 1.1.0-rc2 schaltet ein Taster an der SW-Klemme Relais 1 ein oder aus, auch ohne Home Assistant. Ab Shelly-Firmware 2.8.6 funktioniert das nur bei eingeschaltetem Bildschirm. Diese Funktion lässt sich nicht deaktivieren.
 
 <a id="what-this-panel-does-not-have"></a>
 

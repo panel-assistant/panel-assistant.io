@@ -1,7 +1,7 @@
 ---
 title: Kom igång
 description: Från en tom Android-panel på väggen till din kontrollpanel i Home Assistant på några minuter. Home Assistant guidar dig genom varje steg.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Du behöver Home Assistant 2026.8.3 eller senare och en väggpanel med ARM-processor, Android 8.0 eller senare och åtkomst till felsökning. Kontrollera först din modell i [panelguiden](/sv/install/supported-panels/).
@@ -139,4 +139,4 @@ Panelen ansluter med det Home Assistant-konto du loggar in med. Om webbläsaren 
 </figure>
 </div>
 
-Om guiden varnar för panelens webbläsarmotor följer du [WebView-guiden](/sv/hardware/guides/update-the-webview/). Konfigureringen kan slutföras även om webbläsarmotorn är för gammal för att visa din kontrollpanel.
+Om guiden varnar för panelens webbläsarmotor följer du [WebView-guiden](/sv/hardware/guides/update-the-webview/). Du kan slutföra guiden, men Home Assistant väntar tills panelen kan visa din kontrollpanel.

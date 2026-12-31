@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+（第二代）
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **尚未在此机型上测试 Panel Assistant。**
@@ -34,7 +34,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 
 应用会自动[选择配置文件](/zh-hans/hardware/panels/meta/#how-to-tell-which-model-you-have)。如果你的 Portal+ 报告 `cipher` 或 `omni`，应用会使用 Meta Portal 系列配置文件。否则会使用通用配置文件。
 
-据社区研究，此机型的设备代号为 `cipher`。Panel Assistant 目前还不会在 `cipher` 上关闭 Meta 的应用检查，因此应用更新可能会被拒绝。
+据社区研究，此机型的设备代号为 `cipher`。在 1.1.0-rc2 之前的版本中，Panel Assistant 不会在 `cipher` 上关闭 Meta 的应用检查，因此应用更新可能会被拒绝。
 
 如果其他方法都无效，可以尝试 10 英寸机型的[恢复出厂设置](/zh-hans/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset)方法，预计也适用于此机型。此操作会清除所有数据，重新设置时需要登录 Meta 账号。
 

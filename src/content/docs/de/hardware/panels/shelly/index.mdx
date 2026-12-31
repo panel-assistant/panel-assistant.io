@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Welche Shelly Wall Display-Modelle mit Panel Assistant funktionieren, bei welcher Firmware du bleiben solltest und wie die einzelnen Modelle ausgestattet sind.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -74,7 +74,7 @@ Verwende andernfalls die Shelly-Integration von Home Assistant. Die Relais benö
 
 X1i, XL, U1 und D1 verwenden dieselbe Shelly-Firmware wie das X2i. Die Panel-App überträgt die folgenden Erkenntnisse auf diese Modelle. Geprüft wurden sie bisher nur am X2i:
 
-- **Bildschirm ohne Root vollständig ausschalten.** Ein Shelly-Passwort kann verhindern, dass die Panel-App den Bildschirm ausschaltet.
+- **Bildschirm ohne Root vollständig ausschalten.** Wenn du ein Shelly-Passwort festlegst, verwendet die Panel-App ab 1.1.0-rc2 stattdessen das Bildschirm-Timeout von Android.
 - **Nur Zurück und Startbildschirm.** Es gibt keine Taste für zuletzt verwendete Apps.
 - **Panel Assistant als Startbildschirm.** Das gilt für Firmware 2.8.5 und älter.
 - **Ein sauberes Dashboard.** Panel Assistant schaltet die Einblendung von Shelly in der Bildschirmecke aus.

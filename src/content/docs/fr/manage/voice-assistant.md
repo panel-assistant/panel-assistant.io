@@ -1,7 +1,7 @@
 ---
 title: Assistant vocal
 description: Activez l’assistant vocal d’un panneau pour Assist dans Home Assistant, choisissez les mots d’activation et les pipelines et résolvez les problèmes courants.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Un panneau doté d’un microphone peut recevoir des commandes vocales pour [Assist](https://www.home-assistant.io/voice_control/) dans Home Assistant et énoncer les réponses.
@@ -39,17 +39,21 @@ Le panneau détecte lui-même les mots d’activation. Tant que l’assistant vo
 
 Après l’activation, il envoie le son jusqu’à la fin de votre commande. Si l’option [**Conserver les extraits d’activation**](#wake-clips) est activée, il envoie aussi les 3 secondes de son qui précèdent l’activation.
 
+À partir de 1.1.0-rc2, l’option **Voix nouvelle génération** de Home Assistant Labs entraîne aussi l’envoi de ces 3 secondes par le panneau. Prononcez alors le mot d’activation et la commande d’une seule traite : le panneau n’émet aucun son d’activation.
+
 Les questions complémentaires, les conversations lancées par une automatisation et le bouton Assist du tableau de bord ne nécessitent pas de mot d’activation. L’enregistrement depuis le tableau de bord et le son ambiant capté par la caméra peuvent aussi utiliser le microphone.
 
 <a id="during-a-conversation"></a>
 
 ## Pendant une conversation
 
-Le panneau émet un bref carillon et affiche une ondulation lorsqu’il entend un mot d’activation. Les bords de l’écran pulsent dans une couleur qui identifie le pipeline. Si l’agent pose une question complémentaire, le panneau reprend l’écoute sans que vous ayez à répéter le mot d’activation.
+Le panneau émet un bref carillon et affiche une ondulation lorsqu’il entend un mot d’activation. Les bords de l’écran pulsent dans une couleur qui identifie le pipeline. Si l’agent pose une question complémentaire, le panneau reprend l’écoute sans que vous ayez à répéter le mot d’activation. Une lueur orange fixe autour de l’écran indique qu’une annonce est en cours de diffusion ou qu’un appel sonne.
 
 Dans Panel Assistant 1.1, le volume des lecteurs multimédias en cours de lecture dans la zone du panneau est baissé ou coupé, puis rétabli après l’échange. Pour empêcher ce réglage automatique, ouvrez l’étape **Voix** des options du panneau dans Home Assistant. Désactivez **Baisser le volume des autres lecteurs de cette zone pendant que le panneau écoute**.
 
-Si deux appareils signalent le même mot d’activation dans un intervalle de deux secondes, Assist ignore le second, même s’il se trouve dans une autre zone. Pour choisir lequel répond, attribuez-leur des mots d’activation différents. S’ils partagent la liste **Tous les panneaux**, désactivez **Assistant vocal** sur celui qui ne doit pas répondre.
+Si deux appareils signalent le même mot d’activation dans un intervalle de deux secondes, un seul répond, même s’ils se trouvent dans des zones différentes. Parmi les panneaux d’une même zone équipés de l’application du panneau 1.1.0-rc2, celui qui a le mieux entendu le mot répond.
+
+Pour choisir lequel répond, attribuez-leur des mots d’activation différents. S’ils partagent la liste **Tous les panneaux**, désactivez **Assistant vocal** sur celui qui ne doit pas répondre.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Pour utiliser ces actions, activez **Assistant vocal** :
 - **`assist_satellite.start_conversation`** énonce une invite, puis écoute la réponse. L’agent de conversation doit prendre en charge cette fonction, ce que l’agent intégré à Home Assistant ne fait pas.
 
 Sans microphone ou sans assistant vocal, utilisez la [synthèse vocale](/fr/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+À partir de 1.1.0-rc2, la carte **Panel Assistant Annonce** permet de diffuser des annonces sur vos panneaux ou de les appeler. Pour cela, sur un téléphone ou un ordinateur, vous devez ouvrir Home Assistant en HTTPS, même chez vous. Le tableau de bord du panneau lui-même ne nécessite pas HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Développez les réglages avancés de la carte **Voix** pour afficher les option
 
 - **Sensibilité au mot d’activation :** Faible, Normale ou Élevée. Avec le réglage Élevée, le panneau se réveille plus facilement, mais aussi plus souvent par erreur.
 - **Gain du microphone (dB) :** augmentez-le si le panneau se réveille mais comprend mal les commandes prononcées de l’autre côté de la pièce.
-- **Source audio :** laissez la valeur `voice_recognition` sauf indication contraire.
+- **Source audio :** laissez la valeur **Reconnaissance vocale** sauf indication contraire.
 
 Panel Assistant 1.1 et la version 1.1 de l’application du panneau ajoutent les réglages suivants à la carte Voix :
 
 - **Couper le micro :** désactive toute écoute sur le panneau, y compris la détection du mot d’activation, Assist, le son ambiant capté par la caméra et l’écoute par les pages du tableau de bord. Ce réglage est aussi disponible sous forme d’interrupteur sur l’appareil du panneau dans Home Assistant.
 - **Capteur de bruit ambiant** (désactivé par défaut) : fournit un capteur Niveau de bruit ambiant, en décibels au-dessus du niveau de référence du panneau dans le calme. Aucun son n’est enregistré ni envoyé. Le capteur utilise le microphone même lorsque l’assistant vocal est désactivé.
-- **Volume vocal adaptatif** (désactivé par défaut) : réduit le volume des réponses et des annonces dans une pièce calme. Le capteur de bruit ambiant doit être activé. **Volume adaptatif dans une pièce calme (%)** fixe le niveau dans le calme, à 40 % du volume du panneau par défaut.
+- **Volume vocal adaptatif** (désactivé par défaut) : réduit le volume des réponses et des annonces dans une pièce calme. Le capteur de bruit ambiant doit être activé. **Volume adaptatif en pièce calme (%)** fixe ce niveau à 70 % du volume du panneau par défaut.
 
 <a id="wake-clips"></a>
 

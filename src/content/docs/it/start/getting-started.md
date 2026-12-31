@@ -1,7 +1,7 @@
 ---
 title: Primi passi
 description: Da un pannello Android a parete non configurato alla tua plancia di Home Assistant in pochi minuti, con Home Assistant che ti guida a ogni passaggio.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ti servono Home Assistant 2026.8.3 o successivo e un pannello a parete ARM con Android 8.0 o successivo e accesso al debug. Controlla prima il tuo modello nella [guida ai pannelli](/it/install/supported-panels/).
@@ -139,4 +139,4 @@ Il pannello si connette con l’account Home Assistant con cui accedi. Se nel br
 </figure>
 </div>
 
-Se la procedura guidata mostra un avviso sul motore del browser del pannello, segui la [guida WebView](/it/hardware/guides/update-the-webview/). La configurazione può essere completata anche quando il motore è troppo vecchio per mostrare la tua plancia.
+Se la procedura guidata mostra un avviso sul motore del browser del pannello, segui la [guida WebView](/it/hardware/guides/update-the-webview/). Puoi completare la procedura guidata, ma Home Assistant attende che il pannello sia in grado di mostrare la tua plancia.

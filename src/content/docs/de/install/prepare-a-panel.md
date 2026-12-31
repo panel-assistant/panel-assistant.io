@@ -1,7 +1,7 @@
 ---
 title: Panel vorbereiten
 description: Schalte das Debugging ein, bevor du ein Panel hinzufügst, und prüfe, ob seine WebView dein Dashboard anzeigen kann.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Lies zuerst die [Hardwareseite](/de/hardware/) deines Panels. Die Schritte hängen vom Modell und der Firmware ab.
@@ -39,7 +39,7 @@ Das Panel speichert die Autorisierung, auch wenn du die App entfernst. Neuere An
 
 Die System-WebView stellt dein Dashboard dar. Eine alte WebView kann dazu führen, dass das Dashboard leer bleibt oder nur teilweise angezeigt wird. Der Einrichtungsassistent warnt dich, wenn die WebView zu alt ist.
 
-Sowohl der Netzwerk- als auch der USB-Installer können auf unterstützten Panels ein auf Kompatibilität geprüftes Update anfordern. Wenn das Update nicht abgeschlossen wird, kannst du die Einrichtung trotzdem abschließen. Das Dashboard wird dann aber möglicherweise nicht angezeigt. Um es erneut zu versuchen, öffne in Home Assistant unter **Einstellungen**, **System**, **Reparaturen** die Update-Reparatur des Panels und wähle **Erneut versuchen**.
+Sowohl der Netzwerk- als auch der USB-Installer können auf unterstützten Panels ein auf Kompatibilität geprüftes Update anfordern. Wenn das Update nicht abgeschlossen wird, kannst du den Einrichtungsassistenten des Panels trotzdem abschließen. Home Assistant wartet dann, bis das Panel dein Dashboard anzeigen kann. Um es erneut zu versuchen, öffne in Home Assistant unter **Einstellungen**, **System**, **Reparaturen** die Update-Reparatur des Panels und wähle **Erneut versuchen**.
 
 Wenn sich das Update nicht installieren lässt, folge der Anleitung [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/).
 

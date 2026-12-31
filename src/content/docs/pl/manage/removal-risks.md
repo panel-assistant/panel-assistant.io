@@ -1,7 +1,7 @@
 ---
 title: Zanim usuniesz ha-paneld
 description: Co się stanie po usunięciu ha-paneld z panelu, na których panelach i wersjach oprogramowania układowego możesz stracić dostęp do Ustawień Androida i co najpierw sprawdzić.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panel nie działa? Ta metoda usuwania wymaga działającego panelu. Zanim usuniesz jego wpis, zobacz [Wymiana uszkodzonego panelu](/pl/manage/replace-a-panel/).
@@ -38,7 +38,7 @@ Jeśli wpis został już usunięty, dodaj panel ponownie w Home Assistant, a nas
 
 Na stronie panelu w Home Assistant wybierz **Odwiedź**, a następnie otwórz **Pulpit** i znajdź pole _Oprogramowanie układowe_. Na panelu Sonoff użyj numeru z tego pola, na przykład 4.0.12, a nie z pola _Wersja produktu_.
 
-Na panelu Shelly Wall Display pole _Oprogramowanie układowe_ nie podaje numeru wersji Shelly. Na X2i w aplikacji Ustawienia firmy Shelly otwórz **Ustawienia → Ogólne → Informacje o urządzeniu** i odczytaj wartość pola **Wersja FW**.
+Na panelu Shelly Wall Display od wersji 1.1.0-rc2 aplikacji panelu pole _Oprogramowanie układowe_ podaje numer wersji Shelly. W starszych wersjach go nie podaje. Na X2i w aplikacji Ustawienia firmy Shelly otwórz **Ustawienia → Ogólne → Informacje o urządzeniu** i odczytaj wartość pola **Wersja FW**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Jeśli nie możesz w ten sposób otworzyć Ustawień Androida, nie odinstalowuj 
 3. Panel Assistant próbuje przywrócić ustawienia producenta i ekranu, które zmienił podczas instalacji. Jeśli to się nie uda, nadal może odinstalować ha-paneld.
 4. Ponownie sprawdza ekran główny, a następnie odinstalowuje ha-paneld.
 
-Wszystkie aktualizacje silnika przeglądarki pozostają na panelu. Oprogramowanie układowe panelu może później wyłączyć debugowanie sieciowe, także po ponownym uruchomieniu.
+Od wersji 1.1.0-rc2 usunięcie aplikacji cofa też aktualizację silnika przeglądarki zainstalowaną za pomocą aplikacji panelu w wersji 1.1.0-rc2 lub nowszej. Pozostałe aktualizacje pozostają na panelu. Oprogramowanie układowe panelu może później wyłączyć debugowanie sieciowe, także po ponownym uruchomieniu.
 
 Jeśli usuwanie zatrzyma się w trakcie, przed ponowną próbą postępuj zgodnie z instrukcjami w komunikacie o błędzie.
 

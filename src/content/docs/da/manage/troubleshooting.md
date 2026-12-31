@@ -1,7 +1,7 @@
 ---
 title: Fejlfinding
 description: Almindelige problemer med vægpaneler, og hvor du først skal lede efter årsagen.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Hvis ingen af afsnittene nedenfor passer til dit problem, skal du åbne panelets egen rapport:
@@ -18,6 +18,7 @@ Hvis Home Assistant ikke kan få forbindelse til panelet, skal du kontrollere pa
 
 1. Kontrollér systemets WebView, som viser betjeningspanelet. En forældet WebView er den hyppigste årsag. I [Opdatér systemets WebView](/da/hardware/guides/update-the-webview/) kan du se, hvordan du opdaterer WebView på dit panel.
 2. Tryk på **Genindlæs betjeningspanel** på panelets enhedsside.
+3. I Panel Assistant 1.1 skal du [aktivere og trykke på **Genstart betjeningspanelappen**](/da/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app), hvis det indbyggede betjeningspanel bliver ved med at hænge. Knappen findes kun på understøttede paneler.
 
 Hvis WebView er opdateret, kan du se afsnittet om [opstart og gendannelse](/da/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant kan oplyse, at panelet allerede har en anden build. Åbn i så fa
 
 ### Installationen kan have ændret panelet
 
-Meddelelsen siger, at installationen kan have ændret panelet, ikke blev fuldført eller ikke kunne bekræftes eller verificeres. Den kan også sige, at installationsprogrammet »stoppede med et ukendt resultat«, eller at Home Assistant ikke kan fastslå, at det er sikkert at fortsætte.
+Meddelelsen siger, at installationen stoppede undervejs, at den muligvis ikke blev fuldført, eller at det ikke kunne bekræftes, at den blev fuldført. I ældre versioner står der, at installationsprogrammet »stoppede med et ukendt resultat« eller ikke kan fastslå, at det er sikkert at fortsætte.
 
 Forsøg ikke at installere automatisk igen endnu. Vælg først **Prøv igen** i en reparation, når du har tjekket panelet og [supportrapporten](/da/home-assistant/support-report/). Se på panelet:
 

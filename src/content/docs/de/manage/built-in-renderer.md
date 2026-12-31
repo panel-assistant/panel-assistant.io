@@ -1,7 +1,7 @@
 ---
 title: Der integrierte Renderer
 description: Richte die Dashboard-Anzeige der Panel-App ein, filtere ihre Entitäten und behebe Fehler.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Die Panel-App zeichnet dein Home Assistant-Dashboard selbst. Du brauchst also keine separate Dashboard-App. Die geführte Einrichtung wählt den integrierten Renderer für dich aus.
@@ -20,11 +20,11 @@ Auf einem neuen oder zurückgesetzten Panel:
 Auf einem bereits eingerichteten Panel:
 
 1. Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen** und öffne dann **Konfiguration**.
-2. Gib unter **Home Assistant-Verbindung** die Home Assistant-URL ein und wähle **Browser-Anmeldung**. Das funktioniert ohne Root.
+2. Gib unter **Home Assistant-Verbindung** die Home Assistant-URL ein und melde dich dann an. Das funktioniert ohne Root.
 3. Blende auf der Karte **Dashboard** die erweiterten Einstellungen ein.
 4. Wähle unter **Dashboard-App** die Option **Integrierter Renderer (Panel Assistant)**.
 
-Hat das Dashboard die falsche Größe, ändere die erweiterte Einstellung **Zoomstufe (%)** mit dem Standardwert 100 % oder lies den Abschnitt [Anzeigegröße](/de/manage/display-sizing/).
+Hat das Dashboard die falsche Größe, ändere die **Zoomstufe (%)** mit dem Standardwert 100 % oder lies den Abschnitt [Anzeigegröße](/de/manage/display-sizing/).
 
 Damit das Panel zum **Start-Dashboard** zurückkehrt, wenn es niemand berührt, stelle auf der Karte **Integrierter Renderer** die **Rückkehr zum Start-Dashboard bei Inaktivität (Min.)** ein. `0` schaltet die Funktion aus. Unter **Start-Dashboard** auf der Karte **Dashboard** legst du fest, wohin das Panel zurückkehrt.
 
@@ -103,7 +103,7 @@ Ziehe vom obersten Bildschirmrand nach unten, um das Dashboard neu zu laden. Zie
 | Anmeldehinweise                                                                                                               | Home Assistant hat die Anmeldung abgelehnt. Folge den Hinweisen.                                                                                                                     |
 | **Home Assistant-Aktualisierung erforderlich**                                                                                | Aktualisiere Home Assistant auf Version 2026.4.2 oder neuer und wähle dann **Erneut versuchen**.                                                                                     |
 | **Die Webansicht dieses Panels ist zu alt**                                                                                   | [Aktualisiere die WebView](/de/hardware/guides/update-the-webview/). Bleibt die Meldung bestehen, starte das Panel neu. **Erneut versuchen** allein erkennt eine neue WebView nicht. |
-| Der Verwaltungs-Launcher statt des Dashboards                                                                                 | Die Dashboard-Seite ist wiederholt abgestürzt. Siehe [Fehlerbehebung](/de/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                       |
+| **Panel-Launcher** statt des Dashboards                                                                                       | Die Dashboard-Seite ist wiederholt abgestürzt. Siehe [Fehlerbehebung](/de/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                       |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Ziehe vom obersten Bildschirmrand nach unten, um das Dashboard neu zu laden. Zie
 
 Diese Optionen findest du in den erweiterten Einstellungen auf der Seite „Konfiguration“:
 
-| Option unter „Konfiguration“                                             | Funktion                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Navigation von Home Assistant ausblenden (nativ)** (standardmäßig aus) | Fordert Home Assistant auf, seine Navigation auszublenden. Nur beim integrierten Renderer verfügbar. Sperrt Android nicht.                                                                                                                                                                                                                                                                                           |
-| **Android-Systemleisten ausblenden** (standardmäßig an)                  | Blendet die Status- und Navigationsleisten von Android aus. Wische von einem Bildschirmrand nach innen, um sie anzuzeigen. Nur beim integrierten Renderer verfügbar. Hindert niemanden am Verlassen der App.                                                                                                                                                                                                         |
-| **Android auf Dashboard sperren** (standardmäßig aus)                    | Blendet die Android-Systemleisten aus und kehrt innerhalb von etwa drei Sekunden zum Dashboard zurück, wenn eine andere App oder „Zuletzt verwendet“ geöffnet wird. Erfordert [Root-Zugriff und Netzwerkdebugging](/de/hardware/guides/root-access/) und bleibt ohne Root wirkungslos. Erschwert die beiläufige Nutzung anderer Apps, bietet aber keinen Schutz vor Personen, die die Sperre gezielt umgehen wollen. |
+| Option unter „Konfiguration“                                             | Funktion                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navigation von Home Assistant ausblenden (nativ)** (standardmäßig aus) | Fordert Home Assistant auf, seine Navigation auszublenden. Nur beim integrierten Renderer verfügbar. Sperrt Android nicht.                                                                                                                                                                                                                                                                     |
+| **Android-Systemleisten ausblenden** (standardmäßig an)                  | Blendet die Status- und Navigationsleisten von Android aus. Wische von einem Bildschirmrand nach innen, um sie anzuzeigen. Nur beim integrierten Renderer verfügbar. Hindert niemanden am Verlassen der App.                                                                                                                                                                                   |
+| **Android auf Dashboard sperren** (standardmäßig aus)                    | Blendet die Android-Systemleisten aus und kehrt innerhalb von etwa drei Sekunden zum Dashboard zurück, wenn eine andere App oder „Zuletzt verwendet“ geöffnet wird. Erfordert [Root-Zugriff](/de/hardware/guides/root-access/) und bleibt ohne Root wirkungslos. Erschwert die beiläufige Nutzung anderer Apps, bietet aber keinen Schutz vor Personen, die die Sperre gezielt umgehen wollen. |
 
 Schalte **Navigation von Home Assistant ausblenden (nativ)** erst ein, wenn niemand mehr diese Navigation am Panel benötigt.
 
@@ -173,7 +173,7 @@ Home Assistant kann die Auswahl des Panels weiterhin überschreiben, etwa mit ei
 - Er zeigt einen Home Assistant-Server pro Dashboard an.
 - Er empfängt keine Android-Push-Benachrichtigungen der Companion-App. Mit Panel-App und Integration in Version 1.1 unterstützt er [Benachrichtigungskarten auf dem Panel](/de/manage/notifications/).
 - Er bietet keine Dateiauswahl und keine Wiedergabe per Casting. Dashboard-Videos funktionieren im Vollbild.
-- HTTPS mit einer privaten Zertifizierungsstelle funktioniert, sobald du die Zertifizierungsstelle auf dem Panel installiert hast.
+- HTTPS mit einer privaten Zertifizierungsstelle funktioniert. Mit Panel Assistant 1.1 und der Panel-App 1.1 vertraut das Panel dem Zertifikat deiner eigenen Home Assistant-Instanz. Andernfalls installiere die Zertifizierungsstelle auf dem Panel.
 
 Die [Assist-Sprachsteuerung](/de/manage/voice-assistant/) funktioniert auf einem Panel mit Mikrofon mit jeder Dashboard-App.
 

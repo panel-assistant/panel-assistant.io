@@ -1,7 +1,7 @@
 ---
 title: 快速入門
 description: 從一台尚未設定的 Android 壁掛面板開始，跟著 Home Assistant 的步驟，幾分鐘就能開啟你的 Home Assistant 儀表板。
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 你需要 Home Assistant 2026.8.3 以上版本，以及一台能開啟偵錯、執行 Android 8.0 以上版本的 ARM 壁掛面板。請先在[面板指南](/zh-hant/install/supported-panels/)中查看你的機型。
@@ -139,4 +139,4 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 </figure>
 </div>
 
-如果精靈顯示面板瀏覽器引擎的警告，請依照 [WebView 指南](/zh-hant/hardware/guides/update-the-webview/)操作。即使瀏覽器引擎太舊，無法顯示你的儀表板，仍然可以完成設定。
+如果精靈顯示面板瀏覽器引擎的警告，請依照 [WebView 指南](/zh-hant/hardware/guides/update-the-webview/)操作。你仍可完成設定精靈，但 Home Assistant 會等到面板能顯示你的儀表板。

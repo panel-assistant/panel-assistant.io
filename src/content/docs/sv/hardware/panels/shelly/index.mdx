@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Vilka Shelly Wall Display-modeller som fungerar med Panel Assistant, vilken firmware du bör behålla och vad varje modell har.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -74,7 +74,7 @@ Använd annars Home Assistants Shelly-integration. Reläerna behöver nätspänn
 
 X1i, XL, U1 och D1 kör samma Shelly-firmware som X2i. Panelappen tillämpar följande resultat även på de modellerna, men de har bara verifierats på X2i:
 
-- **Helt släckt skärm utan rootåtkomst.** Ett Shelly-lösenord kan hindra panelappen från att släcka skärmen.
+- **Helt släckt skärm utan rootåtkomst.** Från och med 1.1.0-rc2 använder panelappen i stället Androids tidsgräns för skärmsläckning om du anger ett Shelly-lösenord.
 - **Bara Tillbaka och Hem.** Det finns ingen knapp för Senaste appar.
 - **Panel Assistant som hemskärm.** Det gäller med firmware 2.8.5 och äldre.
 - **En instrumentpanel utan överlägg.** Panel Assistant stänger av överlägget som Shelly visar i hörnet.

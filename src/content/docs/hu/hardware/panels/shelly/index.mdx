@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Az X2i-n [kapcsold be a fejlesztői módot](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), majd [telepítsd a panelalkalmazást USB-n keresztül](/hu/install/install-over-usb/). Csak az X2i-n igazoltuk, hogy ezek a lépések működnek. Egy tulajdonos szerint a 2.8.4-es firmware-en ezekkel a lépésekkel már nem kapcsolható be a fejlesztői mód.
@@ -74,7 +74,7 @@ Egyébként használd a Home Assistant Shelly-integrációját. A reléknek hál
 
 Az X1i, az XL, az U1 és a D1 ugyanazt a Shelly-firmware-t futtatja, mint az X2i. A panelalkalmazás ezeken a modelleken is az alábbi megállapításokra épít, de csak az X2i-n ellenőriztük őket:
 
-- **A kijelző teljes kikapcsolása root nélkül.** A Shelly-jelszó megakadályozhatja, hogy a panelalkalmazás kikapcsolja a képernyőt.
+- **A kijelző teljes kikapcsolása root nélkül.** Az 1.1.0-rc2 verziótól, ha Shelly-jelszót állítasz be, a panelalkalmazás ehelyett az Android képernyő-kikapcsolási időkorlátját használja.
 - **Csak a Vissza és a Kezdőképernyő gomb.** Nincs Legutóbbi appok gomb.
 - **Panel Assistant kezdőképernyőként.** Ez a 2.8.5-ös és korábbi firmware-en működik.
 - **Tiszta irányítópult.** A Panel Assistant kikapcsolja a Shelly által a képernyő sarkába rajzolt fedvényt.

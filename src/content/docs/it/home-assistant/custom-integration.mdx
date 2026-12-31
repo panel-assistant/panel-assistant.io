@@ -1,7 +1,7 @@
 ---
 title: Installa l'integrazione
 description: Installa Panel Assistant tramite il Marketplace integrato in Home Assistant 2026.11 o successivo oppure tramite HACS sulle versioni precedenti supportate.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Per salvare i registri di tutti i pannelli, anche quelli aggiunti in seguito, ap
 
 <a id="reload-the-dashboard"></a>
 
-## Ricarica la plancia
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Ricarica la plancia o riavvia l’app
 
 Nella pagina del dispositivo del pannello in Home Assistant, scegli **Ricarica plancia** per aggiornare la plancia integrata.
+
+In Panel Assistant 1.1, se la pagina rimane bloccata, prova **Riavvia l’app della plancia**. Il pulsante non è disponibile durante gli aggiornamenti dell’app e richiede:
+
+- Android dalla versione 10 alla 14.
+- Una plancia integrata configurata e impostata come app Home predefinita.
+- L’autorizzazione a visualizzare contenuti sopra altre app.
+- Nessun blocco schermo sicuro.
+
+Il pulsante è disabilitato per impostazione predefinita:
+
+1. Nella pagina del dispositivo, seleziona la riga che indica il numero di entità disabilitate, poi **Riavvia l’app della plancia**.
+2. Abilita il pulsante nelle sue impostazioni.
+3. Premi il pulsante per riaprire la vista salvata della plancia. Android resta acceso e le impostazioni rimangono invariate.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Quando Home Assistant si riavvia
 
-Un riquadro sul pannello mostra una stima del tempo necessario perché Home Assistant torni disponibile. Al primo riavvio non c’è alcuna stima. Se un riavvio richiede più tempo del solito, un segno più indica il tempo aggiuntivo.
+In Panel Assistant 1.1, un riquadro sul pannello mostra una stima del tempo necessario perché la plancia sia utilizzabile. Se un riavvio richiede più tempo del solito, un segno più indica il tempo aggiuntivo.
+
+Potresti riuscire a usare la plancia mentre **In attesa di** elenca le integrazioni.
 
 <a id="help-and-feedback"></a>
 

@@ -1,16 +1,29 @@
 ---
 title: Udskift et defekt panel
 description: Erstat et defekt vægpanel med et nyt, og behold dine entitets-id'er, din historik og de fleste automatiseringer.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Et nyt panel kan bruge det gamle panels entitets-id'er. Så fungerer dine dashboards og de fleste automatiseringer fortsat, og du bevarer din historik.
 
 :::caution
-Gennemfør trin 1 og 2, før du sletter det gamle panel. I Panel Assistant 1.0 sletter du også panelets sikkerhedskopier, når du sletter det.
+Slet ikke det gamle panel endnu. I Panel Assistant 1.0 sletter du også panelets sikkerhedskopier, når du sletter det.
 :::
 
 Er du i tvivl om, hvorvidt panelet er defekt? Prøv først [Red et panel, der er gået i stå](/da/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Lad det nye panel tage over
+
+Fra Panel Assistant 1.1.0-rc2 kan et nyt panel overtage det gamle panels navn, område, entiteter, historik og automatiseringer.
+
+1. Sluk det gamle panel. Hvis det er fast tilsluttet elnettet, skal du slå gruppen fra på eltavlen, før du udskifter panelet.
+2. Vent, indtil det gamle panel vises som utilgængeligt i Home Assistant.
+3. [Tilføj det nye panel](/da/install/installing-ha-paneld/) via netværket. Ved **Erstatter dette panel et andet panel?** skal du vælge det gamle panel og bekræfte.
+4. Åbn **Alle paneler**, **Sikkerhedskopier** i sidebjælken i Panel Assistant. Gendan en sikkerhedskopi fra før udskiftningen på panelets kort. I [trin 6](#6-restore-the-settings) kan du se, hvornår du skal springe dette over.
+
+Hvis Home Assistant ikke stiller det spørgsmål, eller hvis du installerer via USB, skal du i stedet følge de nummererede afsnit nedenfor.
 
 <a id="1-write-down-its-details"></a>
 

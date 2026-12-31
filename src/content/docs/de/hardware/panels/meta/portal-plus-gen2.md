@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (2. Generation)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Nicht mit Panel Assistant getestet.**
@@ -34,7 +34,7 @@ Folge der Anleitung für das getestete [Portal 10" (2. Generation)](/de/hardware
 
 Die App [wählt ihr Profil](/de/hardware/panels/meta/#how-to-tell-which-model-you-have) automatisch aus. Wenn dein Portal+ `cipher` oder `omni` meldet, verwendet sie das Profil für die Meta-Portal-Gerätefamilie. Andernfalls verwendet sie das Generic-Profil.
 
-Die Community nennt `cipher` als Codenamen für dieses Modell. Panel Assistant deaktiviert Metas App-Prüfung auf `cipher` noch nicht. Daher können App-Updates abgelehnt werden.
+Die Community nennt `cipher` als Codenamen für dieses Modell. Vor 1.1.0-rc2 deaktiviert Panel Assistant Metas App-Prüfung auf `cipher` nicht. Daher können App-Updates abgelehnt werden.
 
 Als letzter Ausweg sollte auch hier das [Zurücksetzen auf die Werkseinstellungen](/de/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) wie beim 10-Zoll-Modell funktionieren. Dabei wird alles gelöscht, und für die erneute Einrichtung musst du dich bei Meta anmelden.
 

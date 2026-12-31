@@ -1,7 +1,7 @@
 ---
 title: Een paneel toevoegen
 description: Een paneel toevoegen vanuit Home Assistant, via het netwerk of via een USB-kabel.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Vervang je een defect paneel? Lees dan eerst [Een defect paneel vervangen](/nl/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Lees [Voordat je ha-paneld verwijdert](/nl/manage/removal-risks/) voordat je de 
 
 Open vervolgens in Home Assistant het menu **Configureren** van het paneel en kies **Van dit paneel verwijderen**. Panel Assistant probeert het startscherm, de weergave- en tekstgrootte en de gewijzigde instellingen van de fabrikant te herstellen.
 
-Bij het verwijderen wordt foutopsporing via het netwerk niet uitgeschakeld. De bijgewerkte browser-engine blijft behouden.
+Bij het verwijderen wordt foutopsporing via het netwerk niet uitgeschakeld. Vanaf 1.1.0-rc2 wordt ook een update van de browserengine ongedaan gemaakt als die met paneelapp 1.1.0-rc2 of later is geïnstalleerd. Andere updates blijven behouden.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Bij het verwijderen wordt foutopsporing via het netwerk niet uitgeschakeld. De b
 
 - **Apparaten die zichzelf aankondigen.** Elk Android-apparaat dat foutopsporing via het netwerk aankondigt, wordt als paneel aangeboden. Dat geldt ook voor elke Shelly Wall Display die zichzelf aankondigt.
 - **Panelen die andere apps kennen.** Als je Paneel toevoegen opent, zoekt Panel Assistant naar panelen die Fully Kiosk, Shelly, ESPHome of de Companion-app al kennen. Daarbij controleert Panel Assistant kort hun poorten voor foutopsporing via het netwerk en voor de app.
-- **Achtergrondcontrole.** Vanaf versie 1.1 kan deze controle ook eenmalig worden uitgevoerd nadat Home Assistant is gestart. De controle staat uit tenzij je die aanzet. Gevonden panelen verschijnen onder Ontdekt.
-  - Ga in de zijbalk naar **Alle panelen**, **Instellingen**. Zet onder _Panelen die andere apps kennen_ de optie _Zoek ze nadat Home Assistant is gestart_ aan.
+- **Achtergrondcontrole.** Vanaf versie 1.1 wordt deze controle ook uitgevoerd als Home Assistant minstens 15 minuten actief is, tenzij Home Assistant bezig blijft. Gevonden panelen verschijnen onder Ontdekt.
+  - Wil je de controle stoppen, ga dan in de zijbalk naar **Alle panelen**, **Instellingen**. Zet onder _Panelen die andere apps kennen_ de optie _Zoek ze nadat Home Assistant is gestart_ uit.
 - **Online.**
   - De pagina van het USB-installatieprogramma wordt geladen vanaf install.panel-assistant.io.
   - Home Assistant controleert elke zes uur op panel-assistant.io of er nieuwe releases van de app zijn. Als dat mislukt, zoekt Home Assistant op GitHub naar nieuwe releases.

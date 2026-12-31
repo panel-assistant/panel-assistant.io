@@ -1,7 +1,7 @@
 ---
 title: Installer integrasjonen
 description: Installer Panel Assistant fra den innebygde Marketplace i Home Assistant 2026.11 eller nyere, eller bruk HACS på støttede eldre versjoner.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ For å lagre logger fra alle paneler, også dem du legger til senere, åpner du 
 
 <a id="reload-the-dashboard"></a>
 
-## Last inn kontrollpanelet på nytt
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Last inn dashbordet på nytt eller start appen på nytt
 
 På panelets enhetsside i Home Assistant velger du **Last inn kontrollpanelet på nytt** for å oppdatere det innebygde kontrollpanelet.
+
+Hvis siden fortsatt står fast i Panel Assistant 1.1, kan du prøve **Start dashbordappen på nytt**. Funksjonen er utilgjengelig under appoppdateringer og krever følgende:
+
+- Android 10 til og med 14.
+- Et konfigurert innebygd dashbord som er angitt som standardapp for startskjermen.
+- Tillatelse til å vises over andre apper.
+- Ingen sikker skjermlås.
+
+Knappen er deaktivert som standard:
+
+1. Velg linjen som viser antall deaktiverte entiteter på enhetssiden, og velg deretter **Start dashbordappen på nytt**.
+2. Aktiver knappen i innstillingene for den.
+3. Trykk på knappen for å åpne den lagrede dashbordvisningen på nytt. Android forblir på, og innstillingene dine beholdes.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Når Home Assistant starter på nytt
 
-Et kort på panelet viser et anslag for når Home Assistant er tilgjengelig igjen. Ved første omstart vises det ikke noe anslag. Hvis en omstart tar lengre tid enn vanlig, viser et plusstegn hvor mye ekstra tid som har gått.
+I Panel Assistant 1.1 viser et kort på panelet et anslag for når dashbordet kan brukes. Hvis en omstart tar lengre tid enn vanlig, viser et plusstegn hvor mye ekstra tid som har gått.
+
+Du kan kanskje bruke dashbordet mens det fortsatt står integrasjoner under **Venter på**.
 
 <a id="help-and-feedback"></a>
 

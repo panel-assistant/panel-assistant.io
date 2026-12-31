@@ -1,7 +1,7 @@
 ---
 title: Erste Schritte
 description: In wenigen Minuten vom noch nicht eingerichteten Android-Wandpanel zu deinem Home Assistant-Dashboard. Home Assistant führt dich durch jeden Schritt.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Du brauchst Home Assistant 2026.8.3 oder neuer und ein ARM-Wandpanel mit Android 8.0 oder neuer und Debugging-Zugang. Prüfe zuerst dein Modell im [Panel-Leitfaden](/de/install/supported-panels/).
@@ -139,4 +139,4 @@ Das Panel verbindet sich mit dem Home Assistant-Konto, mit dem du dich anmeldest
 </figure>
 </div>
 
-Wenn der Assistent vor der Browser-Engine des Panels warnt, folge der [WebView-Anleitung](/de/hardware/guides/update-the-webview/). Die Einrichtung kann auch dann abgeschlossen werden, wenn die Browser-Engine zu alt ist, um dein Dashboard anzuzeigen.
+Wenn der Assistent vor der Browser-Engine des Panels warnt, folge der [WebView-Anleitung](/de/hardware/guides/update-the-webview/). Du kannst den Assistenten abschließen, aber Home Assistant wartet, bis das Panel dein Dashboard anzeigen kann.

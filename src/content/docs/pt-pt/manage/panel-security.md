@@ -1,7 +1,7 @@
 ---
 title: Segurança da conta do painel e da rede
 description: Escolha a conta do Home Assistant que o painel usa e planeie o acesso do painel à rede.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Para dar ao painel acesso aos painéis de controlo sem acesso às definições do Home Assistant, inicie sessão no painel com um utilizador sem privilégios de administrador. Se necessário, [crie primeiro esse utilizador](https://www.home-assistant.io/docs/configuration/user-configuration/). Ocultar um elemento da barra lateral não restringe o acesso a esse elemento.
@@ -11,12 +11,12 @@ Para dar ao painel acesso aos painéis de controlo sem acesso às definições d
 ## Alterar a conta usada pelo painel
 
 1. No Home Assistant, abra o **Panel Assistant**, selecione o painel e abra o separador **Configurar**.
-2. Em **Iniciar sessão no navegador**, escolha **Voltar a ligar** e **Copiar ligação**.
+2. Em **Ligação ao Home Assistant**, escolha **Voltar a ligar** e **Copiar ligação**.
 3. Abra a ligação numa janela privada do navegador.
 4. Inicie sessão com a conta de utilizador existente do Home Assistant que quer usar no painel. Deixe o navegador regressar ao painel.
 5. Se em **Definições → Sistema → Reparações** aparecer **Confirmar o utilizador do Home Assistant para &lt;painel&gt;**, escolha **Rever e confirmar**. Só envie a confirmação se o utilizador indicado for o que escolheu.
 
-Se o navegador não conseguir aceder ao painel, ligue-se à rede do painel. Também pode abrir **Configurar** no próprio painel e iniciar sessão aí.
+Se o navegador não conseguir aceder ao painel, ligue-se à rede do painel. Se o painel não estiver ligado ao Home Assistant, inicie sessão no próprio ecrã do painel. Abra **Configurar** e depois **Ligação ao Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

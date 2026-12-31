@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: 概览
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 在 X2i 上，先[开启开发者模式](/zh-hans/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)，再[通过 USB 安装面板应用](/zh-hans/install/install-over-usb/)。目前仅在 X2i 上确认过这些步骤有效。有机主报告，升级到固件 2.8.4 后，开启开发者模式的步骤不再有效。
@@ -74,7 +74,7 @@ X2i 需要 USB-A 转 USB-C 线，不能使用 USB-C 转 USB-C 线。其他型号
 
 X1i、XL、U1 和 D1 与 X2i 运行相同的 Shelly 固件。面板应用也根据以下结论适配了这些型号，但这些结论仅在 X2i 上验证过：
 
-- **无需 root 即可完全关闭屏幕。** 设置 Shelly 密码后，面板应用可能无法关闭屏幕。
+- **无需 root 即可完全关闭屏幕。** 从 1.1.0-rc2 起，如果设置了 Shelly 密码，面板应用会改用 Android 的屏幕超时功能。
 - **仅有返回和主屏幕按钮。** 没有最近任务按钮。
 - **将 Panel Assistant 作为主屏幕。** 此功能适用于固件 2.8.5 及更早版本。
 - **简洁的仪表盘。** Panel Assistant 会关闭 Shelly 在屏幕角落显示的覆盖层。

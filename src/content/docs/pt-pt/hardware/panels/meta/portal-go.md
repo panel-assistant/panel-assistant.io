@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Por testar:** o Panel Assistant ainda não foi executado num Portal Go. As ligações abaixo levam às instruções para o [Portal 10" (2.ª geração)](/pt-pt/hardware/panels/meta/portal-10-gen2/), o modelo que testámos. A maioria deverá aplicar-se também a este modelo, pois ambos usam o mesmo software da Meta no Android 10.
 
 Há dois aspetos que podem ser diferentes no Portal Go:
 
-- **As atualizações da aplicação podem ser recusadas.** O Panel Assistant ainda não desativa a verificação de aplicações da Meta, a proteção de ecrã nem a barra de deslizar para cima nos dispositivos com o nome de código `terry`. A investigação da comunidade atribui este nome de código ao modelo.
+- **Nas versões anteriores à 1.1.0-rc2, as atualizações da aplicação podem ser recusadas.** Essas versões não desativam a verificação de aplicações da Meta, a proteção de ecrã nem a barra de deslizar para cima nos dispositivos com o nome de código `terry`. A investigação da comunidade atribui este nome de código ao modelo.
 - **A reposição de fábrica pode não funcionar.** O primeiro passo é desligar o dispositivo da corrente e este modelo tem bateria. A reposição apaga tudo e, para voltar a configurar o dispositivo, é preciso iniciar sessão na Meta.
 
 <a id="setup"></a>

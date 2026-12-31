@@ -1,5 +1,5 @@
 ---
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 title: 更新系统 WebView
 description: 更新过旧的 Android System WebView，让墙面板能显示 Home Assistant 仪表盘。
 sidebar:
@@ -22,6 +22,14 @@ sidebar:
 要查看当前版本，请在 Home Assistant 的面板设备页面上选择**访问**。打开**仪表盘**，找到 _系统 WebView_。
 
 尽量使用高于 Home Assistant [现代前端最低版本要求](/zh-hans/hardware/guides/home-assistant-frontend-floor/)的 WebView。低于此要求时，仪表盘版本较旧、运行较慢，甚至可能无法显示。
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## 如果无法更新 WebView
+
+从 1.1.0-rc2 起，Panel Assistant 可以在部分面板上安装自带 GeckoView 浏览器引擎的应用。在 Fire HD 10 上，或当 NSPanel Pro 或 TPA10 的 WebView 版本过旧而拒绝更新时，Panel Assistant 会自动安装此应用。面板需要约 1.5 GB 的可用存储空间。如需手动选择，请在**所有面板**中找到该面板的卡片，如果有**下次更新使用的渲染引擎**选项，请将其设为 **GeckoView**。
+
+使用 GeckoView 时，面板通知不可用，来自广播卡片的呼叫不会响铃，视频通话也只能发送音频。
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

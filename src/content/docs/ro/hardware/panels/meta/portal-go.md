@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Netestat:** Panel Assistant nu a rulat încă pe niciun Portal Go. Linkurile de mai jos duc la instrucțiunile pentru [Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/), modelul pe care l-am testat. Majoritatea ar trebui să se aplice și aici, deoarece ambele modele rulează același software Meta pe Android 10.
 
 Două lucruri pot fi diferite pe Portal Go:
 
-- **Actualizările aplicației pot fi refuzate.** Panel Assistant nu dezactivează încă verificarea aplicațiilor de către Meta, economizorul de ecran sau bara pentru glisarea în sus pe dispozitivele cu numele de cod `terry`. Cercetările comunității indică acest nume de cod pentru modelul de față.
+- **În versiunile anterioare versiunii 1.1.0-rc2, actualizările aplicației pot fi refuzate.** Versiunile anterioare nu dezactivează verificarea aplicațiilor de către Meta, economizorul de ecran sau bara pentru glisarea în sus pe dispozitivele cu numele de cod `terry`. Cercetările comunității indică acest nume de cod pentru modelul de față.
 - **Resetarea la setările din fabrică s-ar putea să nu funcționeze.** Primul pas este deconectarea de la sursa de alimentare, iar acest model are baterie. Resetarea șterge totul, iar pentru a configura din nou dispozitivul trebuie să te autentifici în contul Meta.
 
 <a id="setup"></a>

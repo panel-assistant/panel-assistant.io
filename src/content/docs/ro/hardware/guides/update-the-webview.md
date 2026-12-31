@@ -4,7 +4,7 @@ description: Actualizează o versiune învechită de Android System WebView ca s
 sidebar:
   label: Actualizează WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dacă tabloul de bord rămâne gol, se afișează incorect, îi lipsesc carduri sau apare mesajul „browser neacceptat”, actualizează **Android System WebView** de pe panou. Această componentă afișează tabloul de bord.
@@ -22,6 +22,14 @@ Dacă panoul are **Google Play**, actualizează _Android System WebView_ din Pla
 Ca să vezi ce versiune ai, selectează **Vizitează** pe pagina panoului din Home Assistant. Deschide **Tablou de bord** și caută _WebView de sistem_.
 
 Alege o versiune WebView care depășește [pragul minim pentru interfața modernă](/ro/hardware/guides/home-assistant-frontend-floor/) din Home Assistant. Sub acest prag, tabloul de bord este mai vechi și mai lent sau poate să nu se afișeze.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Dacă WebView nu poate fi actualizat
+
+Începând cu 1.1.0-rc2, Panel Assistant poate instala pe unele panouri o aplicație cu propriul motor de navigare, GeckoView. Face acest lucru automat pe un Fire HD 10 sau când WebView de pe un NSPanel Pro sau TPA10 este prea vechi și refuză actualizarea. Panoul are nevoie de aproximativ 1.5 GB de spațiu de stocare liber. Pentru a alege acest motor, setează **Motor pentru următoarea actualizare** la **GeckoView** pe cardul panoului din **Toate panourile**, dacă opțiunea este disponibilă.
+
+Cu GeckoView, notificările panoului nu funcționează, apelurile de pe cardul Anunț nu sună, iar apelurile video transmit doar sunet.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

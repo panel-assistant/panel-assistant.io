@@ -1,7 +1,7 @@
 ---
 title: Den inbyggda renderaren
 description: Konfigurera hur panelappen visar kontrollpanelen, filtrera entiteter och åtgärda fel.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panelappen visar själv din Home Assistant-kontrollpanel, så du behöver ingen separat app för kontrollpanelen. Den guidade konfigurationen väljer den inbyggda renderaren åt dig.
@@ -20,11 +20,11 @@ På en ny eller återställd panel:
 På en panel som redan är konfigurerad:
 
 1. Välj **Besök** på panelens enhetssida i Home Assistant och öppna sedan **Konfigurera**.
-2. Under **Anslutning till Home Assistant** anger du Home Assistant-adressen och väljer **Logga in via webbläsaren**. Det fungerar utan rootåtkomst.
+2. Under **Anslutning till Home Assistant** anger du Home Assistant-adressen och loggar sedan in. Det fungerar utan rootåtkomst.
 3. Visa de avancerade inställningarna på kortet **Kontrollpanel**.
 4. Under **App för kontrollpanelen** väljer du **Inbyggd renderare (Panel Assistant)**.
 
-Om kontrollpanelen visas i fel storlek ändrar du **Zoom (%)**, en avancerad inställning med standardvärdet 100 %, eller läser om [visningsstorlek](/sv/manage/display-sizing/).
+Om kontrollpanelen visas i fel storlek ändrar du **Zoom (%)**, som har standardvärdet 100 %, eller läser om [visningsstorlek](/sv/manage/display-sizing/).
 
 Om du vill att panelen ska återgå till startinstrumentpanelen när ingen rör vid skärmen ställer du in **Återgå till start vid inaktivitet (min)** på kortet **Inbyggd renderare**. `0` stänger av funktionen. Med **Startinstrumentpanel** på kortet **Kontrollpanel** väljer du vilken instrumentpanel den ska återgå till.
 
@@ -103,7 +103,7 @@ Svep nedåt från skärmens översta kant för att läsa in kontrollpanelen på 
 | Inloggningsinstruktioner                                                                                                   | Home Assistant avvisade inloggningen. Följ instruktionerna.                                                                                                                                      |
 | **Home Assistant måste uppdateras**                                                                                        | Uppdatera Home Assistant till 2026.4.2 eller senare och välj sedan **Försök igen**.                                                                                                              |
 | **Panelens webbvisare är för gammal**                                                                                      | [Uppdatera WebView](/sv/hardware/guides/update-the-webview/). Starta om panelen om meddelandet finns kvar. Det räcker inte att välja **Försök igen** för att panelen ska upptäcka en ny WebView. |
-| Administratörens startskärm i stället för kontrollpanelen                                                                  | Kontrollpanelens sida kraschade upprepade gånger. Se [felsökning](/sv/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                       |
+| **Panelens startskärm** i stället för kontrollpanelen                                                                      | Kontrollpanelens sida kraschade upprepade gånger. Se [felsökning](/sv/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                       |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Svep nedåt från skärmens översta kant för att läsa in kontrollpanelen på 
 
 De här reglagen finns bland de avancerade inställningarna på sidan Konfigurera:
 
-| Alternativ på sidan Konfigurera                                    | Vad det gör                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dölj navigeringen i Home Assistant (inbyggt)** (av som standard) | Ber Home Assistant att dölja sin navigering. Gäller bara den inbyggda renderaren. Låser inte Android.                                                                                                                                                                                                                                                                                               |
-| **Dölj Androids systemfält** (på som standard)                     | Döljer Androids status- och navigeringsfält. Svep från en kant för att visa fälten. Gäller bara den inbyggda renderaren. Hindrar ingen från att lämna appen.                                                                                                                                                                                                                                        |
-| **Lås Android till kontrollpanelen** (av som standard)             | Döljer Androids systemfält och återgår till kontrollpanelen inom ungefär tre sekunder när någon öppnar en annan app eller vyn med senaste appar. Kräver [rootåtkomst och nätverksfelsökning](/sv/hardware/guides/root-access/) och saknar effekt utan rootåtkomst. Avskräcker från tillfällig användning av andra appar men är ingen säkerhetsspärr mot den som är fast besluten att kringgå låset. |
+| Alternativ på sidan Konfigurera                                    | Vad det gör                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dölj navigeringen i Home Assistant (inbyggt)** (av som standard) | Ber Home Assistant att dölja sin navigering. Gäller bara den inbyggda renderaren. Låser inte Android.                                                                                                                                                                                                                                                                |
+| **Dölj Androids systemfält** (på som standard)                     | Döljer Androids status- och navigeringsfält. Svep från en kant för att visa fälten. Gäller bara den inbyggda renderaren. Hindrar ingen från att lämna appen.                                                                                                                                                                                                         |
+| **Lås Android till instrumentpanelen** (av som standard)           | Döljer Androids systemfält och återgår till kontrollpanelen inom ungefär tre sekunder när någon öppnar en annan app eller vyn med senaste appar. Kräver [rootåtkomst](/sv/hardware/guides/root-access/) och saknar effekt utan den. Avskräcker från tillfällig användning av andra appar men är ingen säkerhetsspärr mot den som är fast besluten att kringgå låset. |
 
 Slå på **Dölj navigeringen i Home Assistant (inbyggt)** först när ingen längre behöver den navigeringen på panelen.
 
@@ -173,7 +173,7 @@ Home Assistant kan fortfarande åsidosätta panelens val, till exempel med ett t
 - Den visar en Home Assistant-server per kontrollpanel.
 - Den tar inte emot Companion-appens Android-pushnotiser. Med både panelappen och integrationen i version 1.1 stöder den [notiskort på panelen](/sv/manage/notifications/).
 - Den saknar filväljare och stöd för uppspelning via casting. Videor på kontrollpanelen kan visas i helskärm.
-- HTTPS med en privat certifikatutfärdare fungerar när du har installerat utfärdarens certifikat på panelen.
+- HTTPS med en privat certifikatutfärdare fungerar. Med Panel Assistant 1.1 och panelappen 1.1 litar panelen på certifikatet för din egen Home Assistant-instans. Annars installerar du utfärdarens certifikat på panelen.
 
 [Röststyrning med Assist](/sv/manage/voice-assistant/) fungerar med alla appar för kontrollpanelen på en panel med mikrofon.
 

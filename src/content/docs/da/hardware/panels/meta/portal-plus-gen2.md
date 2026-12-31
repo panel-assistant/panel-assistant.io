@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: 'Portal+ (2. generation)'
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Ikke testet med Panel Assistant.**
@@ -34,7 +34,7 @@ Følg vejledningen til den testede [Portal 10" (2. generation)](/da/hardware/pan
 
 Appen [vælger selv sin profil](/da/hardware/panels/meta/#how-to-tell-which-model-you-have). Hvis din Portal+ rapporterer `cipher` eller `omni`, bruger den profilen for Meta Portal-serien. Ellers bruger den den generiske profil.
 
-Brugernes undersøgelser angiver `cipher` for denne model. Panel Assistant slår endnu ikke Metas appkontrol fra på `cipher`, så appopdateringer kan blive afvist.
+Brugernes undersøgelser angiver `cipher` for denne model. Før 1.1.0-rc2 slår Panel Assistant ikke Metas appkontrol fra på `cipher`, så appopdateringer kan blive afvist.
 
 Som sidste udvej forventes 10"-modellens [nulstilling til fabriksindstillinger](/da/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) også at virke her. Den sletter alt, og du skal logge ind hos Meta for at sætte enheden op igen.
 

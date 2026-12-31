@@ -1,7 +1,7 @@
 ---
 title: Konto panelu i bezpieczeństwo sieci
 description: Wybierz konto Home Assistant używane przez panel i zaplanuj jego dostęp do sieci.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Aby panel miał dostęp do pulpitów bez dostępu do ustawień Home Assistant, zaloguj się na nim jako użytkownik bez uprawnień administratora. W razie potrzeby [najpierw utwórz tego użytkownika](https://www.home-assistant.io/docs/configuration/user-configuration/). Ukrycie elementu paska bocznego nie ogranicza dostępu do niego.
@@ -11,12 +11,12 @@ Aby panel miał dostęp do pulpitów bez dostępu do ustawień Home Assistant, z
 ## Zmiana logowania panelu
 
 1. W Home Assistant otwórz **Panel Assistant**, wybierz panel, a następnie otwórz jego kartę **Konfiguracja**.
-2. W sekcji **Logowanie przez przeglądarkę** wybierz **Połącz się ponownie** i **Skopiuj link**.
+2. W sekcji **Połączenie z Home Assistant** wybierz **Połącz się ponownie** i **Skopiuj link**.
 3. Otwórz link w prywatnym oknie przeglądarki.
 4. Zaloguj się na istniejące konto użytkownika Home Assistant, z którego ma korzystać panel. Pozwól przeglądarce wrócić do panelu.
 5. Jeśli w sekcji **Ustawienia → System → Naprawy** pojawi się komunikat **Potwierdź użytkownika Home Assistant dla panelu &lt;panel&gt;**, wybierz **Sprawdź i potwierdź**. Zatwierdź tylko wtedy, gdy widnieje tam wybrany przez Ciebie użytkownik.
 
-Jeśli przeglądarka nie może połączyć się z panelem, połącz się z siecią panelu. Możesz też otworzyć kartę **Konfiguracja** bezpośrednio na panelu i tam się zalogować.
+Jeśli przeglądarka nie może połączyć się z panelem, połącz się z siecią panelu. Jeśli panel nie jest połączony z Home Assistant, zaloguj się bezpośrednio na jego ekranie. Otwórz kartę **Konfiguracja**, a następnie sekcję **Połączenie z Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

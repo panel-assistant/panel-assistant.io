@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2e génération)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Le Portal 10" (2e génération), modèle **WD50JM**, fonctionne comme panneau Home Assistant sans root. Connectez-vous avec Facebook, puis [activez ADB](#enabling-adb) pour permettre à votre ordinateur d’installer l’application. Procédez ensuite à l’[installation par USB](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Nous avons testé un Portal du commerce sans root, sous le micrologiciel `QKQ1.2
 - **Laissez la veille automatique désactivée, comme elle l’est par défaut.** L’écran peut s’éteindre alors que vous êtes devant, puis se réveiller, et ainsi de suite.
 - **La première réponse vocale peut être silencieuse.** Le volume multimédia peut être à zéro au démarrage. Réglez-le avec l’entité **Lecteur multimédia** du panneau dans Home Assistant.
 - **L’application Paramètres de Meta masque celle d’Android.** Pour ouvrir celle d’Android, touchez **Lanceur** dans le menu de navigation de l’application du panneau, puis **Paramètres**.
-- **L’indicateur de caméra que l’application affiche à l’écran ne peut pas être désactivé.**
+- **Avant la version 1.1.0-rc2 de l’application du panneau, l’indicateur de caméra que l’application affiche à l’écran ne peut pas être désactivé.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Nous avons testé un Portal du commerce sans root, sous le micrologiciel `QKQ1.2
 
 Lancez la mise à jour depuis Home Assistant. Si la demande d’installation d’Android reste affichée sur le Portal, touchez **Installer**. À partir de la version 1.0, les mises à jour fonctionnent après un redémarrage, sans root ni débogage réseau.
 
-Si l’application du panneau n’est pas autorisée à installer les mises à jour, Home Assistant affiche une réparation après le redémarrage du Portal. Pour mettre l’application à jour :
+Si l’application du panneau n’est pas autorisée à installer les mises à jour, Home Assistant affiche une réparation après le redémarrage du Portal. À partir de la version 1.1.0-rc2, une réparation apparaît également si le vérificateur de paquets d’Android refuse une mise à jour. Dans les deux cas :
 
 1. Activez [ADB](#enabling-adb) et connectez le Portal à votre ordinateur par USB.
 2. Lancez l’installateur USB depuis Home Assistant, comme décrit dans [Un panneau qui ne peut pas être mis à jour](/fr/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Il réactive le débogage réseau pour permettre la mise à jour.

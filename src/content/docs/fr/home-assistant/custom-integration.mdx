@@ -1,7 +1,7 @@
 ---
 title: Installer l’intégration
 description: Installez Panel Assistant via le service Marketplace intégré à Home Assistant 2026.11 ou ultérieur, ou via HACS sur les versions antérieures compatibles.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Pour enregistrer les journaux de tous les panneaux, y compris ceux ajoutés par 
 
 <a id="reload-the-dashboard"></a>
 
-## Recharger le tableau de bord
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Recharger le tableau de bord ou redémarrer l’application
 
 Sur la page d’appareil du panneau dans Home Assistant, choisissez **Recharger le tableau de bord** pour actualiser le tableau de bord intégré.
+
+Dans Panel Assistant 1.1, si la page reste bloquée, essayez **Redémarrer l’application du tableau de bord**. Cette fonction est indisponible pendant les mises à jour de l’application et nécessite les conditions suivantes :
+
+- Android 10 à 14.
+- Un tableau de bord intégré configuré et défini comme application d’accueil par défaut.
+- L’autorisation de s’afficher par-dessus les autres applications.
+- Aucun verrouillage sécurisé de l’écran.
+
+Le bouton est désactivé par défaut :
+
+1. Sur la page de l’appareil, sélectionnez la ligne indiquant le nombre d’entités désactivées, puis **Redémarrer l’application du tableau de bord**.
+2. Activez le bouton dans ses paramètres.
+3. Appuyez dessus pour rouvrir la vue enregistrée du tableau de bord. Android reste en marche et vos paramètres sont conservés.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Lors du redémarrage de Home Assistant
 
-Une carte sur le panneau indique le délai estimé avant que Home Assistant soit de nouveau disponible. Aucune estimation n’est fournie au premier redémarrage. Si le redémarrage prend plus de temps que d’habitude, un signe plus indique le temps supplémentaire.
+Dans Panel Assistant 1.1, une carte sur le panneau indique le délai estimé avant que le tableau de bord soit utilisable. Si le redémarrage prend plus de temps que d’habitude, un signe plus indique le temps supplémentaire.
+
+Vous pourrez peut-être utiliser le tableau de bord pendant que des intégrations figurent encore sous **En attente de**.
 
 <a id="help-and-feedback"></a>
 

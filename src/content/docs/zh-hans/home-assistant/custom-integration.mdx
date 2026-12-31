@@ -1,5 +1,5 @@
 ---
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 title: 安装集成
 description: 在 Home Assistant 2026.11 或更新版本中通过内置 Marketplace 安装 Panel Assistant，或在受支持的较旧版本中通过 HACS 安装。
 ---
@@ -73,15 +73,32 @@ import { LinkButton } from '@astrojs/starlight/components';
 
 <a id="reload-the-dashboard"></a>
 
-## 重新加载仪表盘
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## 重新加载仪表盘或重启应用
 
 在 Home Assistant 中打开面板的设备页面，选择**重新加载仪表盘**即可刷新内置仪表盘。
+
+在 Panel Assistant 1.1 中，如果页面一直卡住，请尝试选择**重启仪表盘应用**。应用更新期间无法使用此功能，且使用此功能需满足以下条件：
+
+- Android 10 至 14。
+- 已配置内置仪表盘，并将其设为默认主屏幕应用。
+- 已授予在其他应用上层显示的权限。
+- 未设置安全锁屏方式。
+
+此按钮默认已禁用：
+
+1. 在设备页面上，选择显示已禁用实体数量的那一行，然后选择**重启仪表盘应用**。
+2. 在按钮的设置中启用它。
+3. 按下按钮，重新打开已保存的仪表盘视图。Android 会继续运行，你的设置也会保留。
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Home Assistant 重启时
 
-面板上的卡片会显示 Home Assistant 预计何时恢复运行。首次重启时没有时间预估。如果重启耗时比平时长，超出的时间会带有加号。
+在 Panel Assistant 1.1 中，面板上的卡片会显示仪表盘预计何时可用。如果重启耗时比平时长，超出的时间会带有加号。
+
+即使**正在等待**下方仍列有集成，你也可能已经可以使用仪表盘。
 
 <a id="help-and-feedback"></a>
 

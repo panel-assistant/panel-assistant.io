@@ -1,7 +1,7 @@
 ---
 title: Sprachassistent
 description: Schalte den Sprachassistenten eines Panels für Assist in Home Assistant ein, wähle Aktivierungswörter und Pipelines und behebe häufige Probleme.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ein Panel mit Mikrofon kann Sprachbefehle für [Assist](https://www.home-assistant.io/voice_control/) in Home Assistant entgegennehmen und die Antworten vorlesen.
@@ -39,17 +39,21 @@ Das Panel erkennt Aktivierungswörter selbst. Solange der Sprachassistent auf ei
 
 Nach der Aktivierung sendet es Audiodaten, bis dein Befehl zu Ende ist. Ist [**Aufnahmen vor der Aktivierung speichern**](#wake-clips) eingeschaltet, sendet es zusätzlich die 3 Sekunden vor der Aktivierung.
 
+Ab 1.1.0-rc2 sorgt auch **Sprachsteuerung der nächsten Generation** in Home Assistant Labs dafür, dass das Panel diese 3 Sekunden sendet. Sprich dann das Aktivierungswort und den Befehl in einem Atemzug aus. Das Panel gibt keinen Aktivierungston aus.
+
 Für Rückfragen, von einer Automatisierung gestartete Konversationen und die Assist-Schaltfläche im Dashboard brauchst du kein Aktivierungswort. Auch Aufnahmen im Dashboard und der Raumton der Kamera können das Mikrofon nutzen.
 
 <a id="during-a-conversation"></a>
 
 ## Während einer Konversation
 
-Wenn das Panel ein Aktivierungswort hört, gibt es einen kurzen Signalton aus und zeigt eine Welle an. Die Bildschirmränder pulsieren in einer Farbe, an der du die Pipeline erkennst. Stellt der Konversationsagent eine Rückfrage, hört das Panel wieder zu, ohne dass du das Aktivierungswort wiederholen musst.
+Wenn das Panel ein Aktivierungswort hört, gibt es einen kurzen Signalton aus und zeigt eine Welle an. Die Bildschirmränder pulsieren in einer Farbe, an der du die Pipeline erkennst. Stellt der Konversationsagent eine Rückfrage, hört das Panel wieder zu, ohne dass du das Aktivierungswort wiederholen musst. Leuchten die Bildschirmränder durchgehend orange, wird gerade eine Durchsage abgespielt oder ein Anruf klingelt.
 
 In Panel Assistant 1.1 werden Mediaplayer, die gerade etwas im Bereich des Panels abspielen, leiser gestellt oder stummgeschaltet. Danach wird der vorherige Zustand wiederhergestellt. Um das zu verhindern, öffne in Home Assistant in den Optionen des Panels den Schritt **Sprache**. Schalte **Andere Mediaplayer in diesem Bereich leiser stellen, während das Panel zuhört** aus.
 
-Wenn zwei Geräte innerhalb von zwei Sekunden dasselbe Aktivierungswort melden, ignoriert Assist die zweite Meldung. Das gilt auch für Geräte in verschiedenen Bereichen. Gib den Geräten unterschiedliche Aktivierungswörter, um auszuwählen, welches antwortet. Verwenden sie die gemeinsame Liste unter **Alle Panels**, schalte **Sprachassistent** auf dem Panel aus, das nicht antworten soll.
+Wenn zwei Geräte innerhalb von zwei Sekunden dasselbe Aktivierungswort melden, antwortet nur eines, auch wenn sie sich in verschiedenen Bereichen befinden. Bei Panels mit der Panel-App 1.1.0-rc2 im selben Bereich antwortet das Panel, das das Aktivierungswort am besten gehört hat.
+
+Gib den Geräten unterschiedliche Aktivierungswörter, um auszuwählen, welches antwortet. Verwenden sie die gemeinsame Liste unter **Alle Panels**, schalte **Sprachassistent** auf dem Panel aus, das nicht antworten soll.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Für diese Aktionen muss **Sprachassistent** eingeschaltet sein:
 - **`assist_satellite.start_conversation`** liest eine Aufforderung vor und wartet anschließend auf die gesprochene Antwort. Der Konversationsagent muss das unterstützen. Der in Home Assistant integrierte Agent unterstützt es nicht.
 
 Ohne Mikrofon oder Sprachassistenten kannst du die [Sprachausgabe](/de/manage/text-to-speech/#use-a-text-to-speech-voice) verwenden.
+
+Ab 1.1.0-rc2 kannst du mit der Karte **Panel Assistant Durchsage** Durchsagen an deine Panels senden oder sie anrufen. Auf einem Smartphone oder Computer musst du Home Assistant dafür über HTTPS öffnen, auch zu Hause. Das Dashboard auf dem Panel selbst benötigt kein HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Klappe die erweiterten Einstellungen der Karte **Sprache** auf, um diese Optione
 
 - **Aktivierungsempfindlichkeit:** Niedrig, Normal oder Hoch. Bei „Hoch“ reagiert das Panel leichter, aber auch häufiger versehentlich.
 - **Mikrofonverstärkung (dB):** Erhöhe sie, wenn das Panel auf das Aktivierungswort reagiert, aber Befehle von der anderen Seite des Raums falsch versteht.
-- **Audioquelle:** Belasse den Wert `voice_recognition`, sofern du keine andere Anweisung erhalten hast.
+- **Audioquelle:** Belasse die Einstellung auf **Spracherkennung**, sofern du keine andere Anweisung erhalten hast.
 
 Panel Assistant 1.1 und die Panel-App 1.1 ergänzen diese Einstellungen auf der Karte „Sprache“:
 
 - **Mikrofon stummschalten:** Unterbindet sämtliche Mikrofoneingaben auf dem Panel für die Erkennung des Aktivierungsworts, Assist, den Raumton der Kamera und Dashboardseiten. Auf der Geräteseite des Panels in Home Assistant gibt es dafür auch einen Schalter.
 - **Raumgeräuschsensor** (standardmäßig aus): Stellt den Sensor „Raumgeräuschpegel“ bereit. Er zeigt an, wie viele Dezibel der Geräuschpegel über dem Ruhepegel des Panels liegt. Es wird kein Ton aufgezeichnet oder gesendet. Der Sensor verwendet das Mikrofon auch bei ausgeschaltetem Sprachassistenten.
-- **Adaptive Sprachlautstärke** (standardmäßig aus): Gibt Antworten und Durchsagen in einem ruhigen Raum leiser wieder. Dazu muss der Raumgeräuschsensor eingeschaltet sein. Mit **Adaptive Lautstärke in einem ruhigen Raum (%)** stellst du ein, wie leise die Sprachausgabe wird. Der Standardwert beträgt 40 % der Panel-Lautstärke.
+- **Adaptive Sprachlautstärke** (standardmäßig aus): Gibt Antworten und Durchsagen in einem ruhigen Raum leiser wieder. Dazu muss der Raumgeräuschsensor eingeschaltet sein. Mit **Adaptive Lautstärke, ruhiger Raum (%)** stellst du ein, wie leise die Sprachausgabe wird. Der Standardwert beträgt 70 % der Panel-Lautstärke.
 
 <a id="wake-clips"></a>
 

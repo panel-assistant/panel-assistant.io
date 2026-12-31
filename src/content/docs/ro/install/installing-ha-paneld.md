@@ -1,7 +1,7 @@
 ---
 title: Adaugă un panou
 description: Adaugă un panou din Home Assistant, prin rețea sau cu un cablu USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Înlocuiești un panou defect? Citește mai întâi [Înlocuiește un panou defect](/ro/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Home Assistant efectuează și următoarele operațiuni automat:
 
 Apoi deschide meniul **Configurează** al panoului în Home Assistant și alege **Elimină de pe acest panou**. Panel Assistant încearcă să restabilească ecranul de pornire, dimensiunea afișajului și a textului și setările producătorului pe care le-a modificat.
 
-Eliminarea nu dezactivează depanarea prin rețea, iar motorul de browser rămâne actualizat.
+Eliminarea nu dezactivează depanarea prin rețea. Începând cu versiunea 1.1.0-rc2, eliminarea anulează și actualizarea motorului browserului instalată cu versiunea 1.1.0-rc2 sau ulterioară a aplicației panoului. Orice altă actualizare se păstrează.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ Eliminarea nu dezactivează depanarea prin rețea, iar motorul de browser rămâ
 
 - **Dispozitive care își anunță prezența.** Orice dispozitiv Android care anunță că are depanarea prin rețea disponibilă este propus ca panou. La fel și orice Shelly Wall Display care își anunță prezența.
 - **Panouri cunoscute de alte aplicații.** Când deschizi Adaugă panou, Panel Assistant caută panourile cunoscute de Fully Kiosk, Shelly, ESPHome sau aplicația Companion. Verifică rapid porturile de depanare prin rețea și de acces la aplicație ale acestora.
-- **Verificare în fundal.** Începând cu versiunea 1.1, această verificare poate rula și o singură dată după pornirea Home Assistant. Este dezactivată până când o activezi tu. Panourile găsite apar în secțiunea Descoperite.
-  - Pentru a o activa, deschide **Toate panourile**, **Setări** din bara laterală. În secțiunea _Panouri cunoscute de alte aplicații_, activează _Caută-le după pornirea Home Assistant_.
+- **Verificare în fundal.** Începând cu versiunea 1.1, această verificare rulează și la cel puțin 15 minute după pornirea Home Assistant, dacă acesta nu rămâne ocupat. Panourile găsite apar în secțiunea Descoperite.
+  - Pentru a o opri, deschide **Toate panourile**, **Setări** din bara laterală. În secțiunea _Panouri cunoscute de alte aplicații_, dezactivează _Caută-le după pornirea Home Assistant_.
 - **Pe internet.**
   - Pagina programului de instalare USB se încarcă de la install.panel-assistant.io.
   - La fiecare șase ore, Home Assistant verifică dacă există versiuni noi ale aplicației pe panel-assistant.io sau, dacă verificarea eșuează, pe GitHub.

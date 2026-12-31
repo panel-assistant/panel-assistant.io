@@ -1,7 +1,7 @@
 ---
 title: 'Instalează integrarea'
 description: 'Instalează Panel Assistant din Marketplace, inclus în Home Assistant 2026.11 sau mai nou, ori prin HACS pe versiunile anterioare compatibile.'
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Pentru a salva jurnalele tuturor panourilor, inclusiv ale celor adăugate ulteri
 
 <a id="reload-the-dashboard"></a>
 
-## Reîncarcă tabloul de bord
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Reîncarcă tabloul de bord sau repornește aplicația
 
 Pe pagina dispozitivului corespunzător panoului din Home Assistant, alege **Reîncarcă tabloul de bord** pentru a reîmprospăta tabloul de bord încorporat.
+
+În Panel Assistant 1.1, dacă pagina rămâne blocată, încearcă **Repornește aplicația tabloului de bord**. Opțiunea nu este disponibilă în timpul actualizărilor aplicației și necesită:
+
+- Android de la 10 la 14 inclusiv.
+- Un tablou de bord integrat, configurat și setat ca aplicație implicită pentru ecranul de pornire.
+- Permisiunea de a se afișa peste alte aplicații.
+- Fără blocare securizată a ecranului.
+
+Butonul este dezactivat în mod implicit:
+
+1. Pe pagina dispozitivului, selectează rândul care indică numărul de entități dezactivate, apoi **Repornește aplicația tabloului de bord**.
+2. Activează butonul din setările sale.
+3. Apasă butonul pentru a redeschide vizualizarea salvată a tabloului de bord. Android rămâne pornit, iar setările se păstrează.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Când repornește Home Assistant
 
-Un card de pe panou estimează când va fi din nou disponibil Home Assistant. La prima repornire nu există nicio estimare. Dacă repornirea durează mai mult decât de obicei, un semn plus indică timpul suplimentar.
+În Panel Assistant 1.1, un card de pe panou estimează când vei putea folosi tabloul de bord. Dacă repornirea durează mai mult decât de obicei, un semn plus indică timpul suplimentar.
+
+Este posibil să poți folosi tabloul de bord cât timp **Se așteaptă** afișează lista integrărilor.
 
 <a id="help-and-feedback"></a>
 

@@ -1,7 +1,7 @@
 ---
 title: Risoluzione dei problemi
 description: I problemi più comuni di un pannello a parete e dove cercare per prima cosa.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se nessuna delle sezioni seguenti descrive il tuo problema, apri il rapporto del pannello:
@@ -18,6 +18,7 @@ Se Home Assistant non riesce a raggiungere il pannello, controlla l'alimentazion
 
 1. Controlla la WebView di sistema, che visualizza la plancia. Una versione obsoleta è la causa più comune. [Aggiornamento della WebView di sistema](/it/hardware/guides/update-the-webview/) spiega come aggiornarla sul tuo pannello.
 2. Premi **Ricarica plancia** nella pagina del dispositivo del pannello.
+3. In Panel Assistant 1.1, [abilita e premi **Riavvia l’app della plancia**](/it/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) se la plancia integrata rimane bloccata. Il pulsante è disponibile solo sui pannelli supportati.
 
 Se la WebView è aggiornata, consulta [avvio e ripristino](/it/manage/built-in-renderer/#startup-and-recovery).
 
@@ -83,7 +84,7 @@ Home Assistant potrebbe segnalare che sul pannello è già installata una build 
 
 ### L’installazione potrebbe aver modificato il pannello
 
-Il messaggio dice che l’installazione potrebbe aver modificato il pannello, che non è stata completata o che non è stato possibile confermarla o verificarla. Oppure dice che il programma di installazione si è "interrotto con un risultato non riconosciuto" o che Home Assistant non può accertare che sia sicuro continuare.
+Il messaggio indica che l’installazione si è interrotta a metà, che potrebbe non essere stata completata o che non è stato possibile confermarne il completamento. Nelle versioni precedenti, il programma di installazione si è "interrotto con un risultato non riconosciuto" o non può accertare che sia sicuro continuare.
 
 Per ora non ritentare l'installazione automatica. Nella schermata della riparazione, scegli **Riprova** solo dopo aver controllato il pannello e il [rapporto di supporto](/it/home-assistant/support-report/). Osserva il pannello:
 

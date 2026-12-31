@@ -1,16 +1,29 @@
 ---
 title: Ein defektes Panel ersetzen
 description: Ersetze ein defektes Wandpanel durch ein neues und behalte deine Entitäts-IDs, deinen Verlauf und die meisten Automatisierungen.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ein neues Panel kann die Entitäts-IDs des alten übernehmen. So funktionieren deine Dashboards und die meisten Automatisierungen weiter und dein Verlauf bleibt erhalten.
 
 :::caution
-Führe die Schritte 1 und 2 aus, bevor du das alte Panel löschst. In Panel Assistant 1.0 werden dabei auch seine Backups gelöscht.
+Lösche das alte Panel noch nicht. In Panel Assistant 1.0 werden dabei auch seine Sicherungen gelöscht.
 :::
 
 Du bist dir nicht sicher, ob das Panel defekt ist? Probiere zuerst die Anleitung [Ein hängengebliebenes Panel retten](/de/hardware/guides/rescue-a-stuck-panel/) aus.
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Lass das neue Panel die Aufgaben des alten übernehmen
+
+Ab Panel Assistant 1.1.0-rc2 kann ein neues Panel den Namen, den Bereich, die Entitäten, den Verlauf und die Automationen des alten Panels übernehmen.
+
+1. Schalte das alte Panel aus. Ist es fest ans Stromnetz angeschlossen, schalte die Sicherung aus, bevor du die Panels austauschst.
+2. Warte, bis das alte Panel in Home Assistant als nicht verfügbar angezeigt wird.
+3. [Füge das neue Panel](/de/install/installing-ha-paneld/) über das Netzwerk hinzu. Wähle bei **Ersetzt dieses Panel ein anderes?** das alte Panel aus und bestätige die Auswahl.
+4. Öffne in der Seitenleiste von Panel Assistant **Alle Panels** und dann **Sicherungen**. Stelle auf der Karte des Panels eine Sicherung aus der Zeit vor dem Austausch wieder her. In [Schritt 6](#6-restore-the-settings) erfährst du, wann du das überspringen kannst.
+
+Wenn Home Assistant diese Frage nicht stellt oder du die Installation über USB durchführst, folge stattdessen den nummerierten Abschnitten unten.
 
 <a id="1-write-down-its-details"></a>
 

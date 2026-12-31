@@ -1,7 +1,7 @@
 ---
 title: 'Notifications'
 description: 'Affichez les notifications Home Assistant sur un panneau sous forme de cartes avec des images, des flux de caméras en direct, des boutons et un compte à rebours, en utilisant les mêmes options que dans l’application Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Cette fonctionnalité nécessite Panel Assistant 1.1, la version 1.1 de l’application du panneau et le [moteur de rendu intégré](/fr/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Le flux de la caméra est diffusé sans son pendant deux minutes maximum. L’écran reste allumé pendant la diffusion. Passé ce délai, ou si le panneau ne peut pas lire le flux, la carte affiche une image fixe régulièrement actualisée portant la mention **Hors direct**.
 
+Si la caméra peut diffuser du son et que le panneau dispose d’un microphone, la carte comporte aussi un bouton **Parler** pour une conversation mains libres de 10 minutes maximum.
+
 ## Options
 
 Ajoutez ces options à côté de `tag` dans l’exemple.
@@ -119,9 +121,10 @@ La carte affiche le texte tel quel, sans mise en forme Markdown. Les textes long
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Fermer ou ignorer un message
+<a id="dismiss-a-message"></a>
 
-- **Fermer** masque la carte et laisse le message dans la liste **Notifications** de Home Assistant. Une carte avec vos propres boutons ne comporte pas de bouton **Fermer**.
-- **Ignorer** supprime le message de tous les tableaux de bord. Si vous avez ajouté des boutons, cette action déclenche également l’événement `mobile_app_notification_cleared`.
+## Fermer un message
+
+**Fermer** supprime le message de tous les tableaux de bord. Si vous avez ajouté des boutons, cette action déclenche aussi l’événement `mobile_app_notification_cleared`.
 
 Pendant qu’il était hors ligne, le panneau peut avoir manqué un message figurant dans la liste.

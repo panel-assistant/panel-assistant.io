@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Niet getest:** Panel Assistant heeft nog op geen enkele Portal Go gedraaid. De links hieronder verwijzen naar instructies voor de [Portal 10" (2e generatie)](/nl/hardware/panels/meta/portal-10-gen2/), het model dat we hebben getest. De meeste instructies zijn waarschijnlijk ook hier van toepassing, omdat beide modellen dezelfde software van Meta op Android 10 draaien.
 
 Twee dingen kunnen op de Portal Go anders zijn:
 
-- **App-updates kunnen worden geweigerd.** Op toestellen met de codenaam `terry` schakelt Panel Assistant de appcontrole van Meta, de schermbeveiliging en de balk voor omhoog vegen nog niet uit. Volgens onderzoek uit de community hoort die codenaam bij dit model.
+- **In versies vóór 1.1.0-rc2 kunnen app-updates worden geweigerd.** Op toestellen met de codenaam `terry` schakelen eerdere versies de appcontrole van Meta, de schermbeveiliging en de balk voor omhoog vegen niet uit. Volgens onderzoek uit de community hoort die codenaam bij dit model.
 - **Terugzetten naar de fabrieksinstellingen werkt mogelijk niet.** De eerste stap is de stroom loskoppelen en dit model heeft een accu. Bij het terugzetten wordt alles gewist. Om het toestel opnieuw in te stellen, moet je je bij Meta aanmelden.
 
 <a id="setup"></a>

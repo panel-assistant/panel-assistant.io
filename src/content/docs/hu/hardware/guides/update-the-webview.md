@@ -4,7 +4,7 @@ description: Frissítsd az elavult Android System WebView összetevőt, hogy a f
 sidebar:
   label: A WebView frissítése
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ha az irányítópult üres vagy hibás, hiányoznak róla kártyák, vagy „a böngésző nem támogatott” üzenet jelenik meg, frissítsd a panelen az **Android System WebView** összetevőt. Ez jeleníti meg az irányítópultot.
@@ -22,6 +22,14 @@ Ha a panelen elérhető a **Google Play**, frissítsd az _Android System WebView
 A verzió megtekintéséhez válaszd a **Felkeresés** lehetőséget a panel eszközoldalán a Home Assistantban. Nyisd meg az **Irányítópultot**, és keresd meg a _Rendszer-WebView_ mezőt.
 
 Érdemes a Home Assistant [modern felületéhez szükséges legkisebb verziónál](/hu/hardware/guides/home-assistant-frontend-floor/) újabb WebView-t használni. Ennél régebbi verzióval az irányítópult régebbi, lassabb változata jelenik meg, vagy az irányítópult egyáltalán nem jelenik meg.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Ha a WebView nem frissíthető
+
+Az 1.1.0-rc2 verziótól a Panel Assistant egyes panelekre saját böngészőmotorral (GeckoView) rendelkező alkalmazást tud telepíteni. Ezt automatikusan megteszi a Fire HD 10 esetén, illetve ha az NSPanel Pro vagy a TPA10 WebView-verziója túl régi, és elutasítja a frissítést. A panelen körülbelül 1.5 GB szabad tárhelyre van szükség. Ha magad szeretnéd kiválasztani, az **Összes panel** nézetben a panel kártyáján állítsd **A következő frissítés böngészőmotorja** beállítást **GeckoView** értékre, ha elérhető.
+
+A GeckoView használatakor a panel értesítései nem működnek, a Bemondás kártyáról indított hívások nem csörögnek ki, a videohívások pedig csak hangot továbbítanak.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

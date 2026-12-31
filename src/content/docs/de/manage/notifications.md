@@ -1,7 +1,7 @@
 ---
 title: 'Benachrichtigungen'
 description: 'Zeige Benachrichtigungen von Home Assistant auf einem Panel als Karten mit Bildern, Live-Kamerabildern, Schaltflächen und einem Countdown an. Dafür stehen dir dieselben Optionen wie in der Companion-App zur Verfügung.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dafür benötigst du Panel Assistant 1.1, die Panel-App in Version 1.1 und den [integrierten Renderer](/de/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Das Livebild wird bis zu zwei Minuten lang ohne Ton wiedergegeben. Dabei bleibt der Bildschirm eingeschaltet. Danach oder wenn das Panel das Livebild nicht wiedergeben kann, zeigt die Karte ein regelmäßig aktualisiertes Standbild mit dem Hinweis **Nicht live**.
 
+Wenn die Kamera Ton wiedergeben kann und das Panel ein Mikrofon hat, enthält die Karte auch die Schaltfläche **Sprechen** für ein Freisprechgespräch von bis zu 10 Minuten.
+
 <a id="options"></a>
 
 ## Optionen
@@ -121,9 +123,10 @@ Die Karte zeigt den Text wie eingegeben an, ohne Markdown-Formatierung. Langer T
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Nachricht schließen oder verwerfen
+<a id="dismiss-a-message"></a>
 
-- **Schließen** blendet die Karte aus. Die Nachricht bleibt in der Liste **Benachrichtigungen** in Home Assistant. Karten mit eigenen Schaltflächen haben keine Schaltfläche **Schließen**.
-- **Verwerfen** entfernt die Nachricht von allen Dashboards. Wenn du Schaltflächen hinzugefügt hast, wird außerdem das Ereignis `mobile_app_notification_cleared` ausgelöst.
+## Nachricht entfernen
+
+**Entfernen** entfernt die Nachricht von allen Dashboards. Wenn du Schaltflächen hinzugefügt hast, wird außerdem das Ereignis `mobile_app_notification_cleared` ausgelöst.
 
 Möglicherweise hat das Panel eine Nachricht aus der Liste verpasst, während es offline war.

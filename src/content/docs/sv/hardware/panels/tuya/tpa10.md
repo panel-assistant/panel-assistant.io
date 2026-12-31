@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Kontrollera panelens firmwareversion innan du börjar. Stegen har testats på en [rootad](/sv/hardware/guides/root-access/) enhet med Android 11 och `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Kontrollera panelens firmwareversion innan du börjar. Stegen har testats på en
 2. [Byt ut WebView](#webview-update-this-first), webbläsarmotorn som visar din kontrollpanel. Den förinstallerade versionen är för gammal för en aktuell kontrollpanel i Home Assistant.
 3. [Installera panelappen](/sv/install/installing-ha-paneld/).
 
-På firmware `3.6.023` är WebView tillräckligt ny och du behöver inte root, men panelen tillåter inte installation av appar via ADB. [Installera i stället appen via panelens filapp](#install-on-firmware-36023).
+På firmware `3.6.023` är WebView tillräckligt ny och du behöver inte root, men panelen tillåter inte installation av appar via ADB. Från och med 1.1.0-rc2 [installerar Panel Assistant appen via panelens app Filer](#install-on-firmware-36023) och talar om vad du ska trycka på.
 
 För alla andra versioner bör du först läsa [Firmware och rootåtkomst](#firmware-and-root-access). Root kan saknas och krävs för WebView-stegen.
 
@@ -222,7 +222,9 @@ En leverantör anger att TPA10-M2E och TPA10-M2U är [kompatibla med porttelefon
 
 Den här firmwareversionen avvisar alla försök att installera appar via ADB med felet `SHELL Not Allowed`. Panelens egen filapp kan ändå installera appar utan root. spsneo hittade metoden och Jonnyboyraver använde den för att installera Panel Assistant 1.0.11, båda på varsin TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Vi har inte testat metoden själva.
 
-Du behöver en dator med [`adb`](/sv/hardware/tools/) och en USB-kabel. [Guiden från spsneo](https://diy.spsneo.com/tpa10-home-assistant/) visar hur du aktiverar ADB på den här firmwareversionen och anger lösenordet.
+[Guiden från spsneo](https://diy.spsneo.com/tpa10-home-assistant/) visar hur du aktiverar ADB på den här firmwareversionen och innehåller även lösenordet för ADB. Från och med 1.1.0-rc2 [installerar du som vanligt](/sv/install/installing-ha-paneld/) när ADB är aktiverat och följer anvisningarna i meddelandet om appen Filer.
+
+Om du har en tidigare version eller om Panel Assistant inte kan öppna appen Filer installerar du appen manuellt. Du behöver en dator med [`adb`](/sv/hardware/tools/) och en USB-kabel.
 
 1. Ladda ner panelappens `.apk` från den [senaste utgåvan](https://github.com/panel-assistant/android/releases/latest) och döp om filen till `panel-assistant.apk`.
 2. Väck panelen, kopiera filen till den, ge filappen behörighet att installera appar och öppna sedan filappen:

@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11-те пок.)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Виконайте ці дії перед монтажем планшета. **Не перевірено:** ми не запускали цей планшет. Дані взято зі стандартної прошивки Fire OS 7.3.3.1 та опублікованих технічних характеристик.
@@ -101,7 +101,9 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 
 Ніколи не встановлюйте вручну `com.android.webview` або `com.google.android.webview`. Android ігнорує їх, а Panel Assistant відхиляє. Оновлення надходять лише через Fire OS або Amazon Appstore.
 
-Fire OS 7.3.3.1 містить Chromium 120, який наразі відображає панелі керування Home Assistant. Для Home Assistant 2026.12 потрібна щонайменше [версія Chromium 132](/uk/hardware/guides/home-assistant-frontend-floor/). Доки Amazon не випустить новішу версію, Home Assistant надаватиме застарілу збірку, яка працює повільніше.
+Fire OS 7.3.3.1 містить Chromium 120, який наразі відображає інформаційні панелі Home Assistant. Ця версія нижча за [мінімальну версію Chromium 132](/uk/hardware/guides/home-assistant-frontend-floor/) у Home Assistant 2026.12, тому Home Assistant надає застарілу збірку, яка працює повільніше.
+
+Починаючи з 1.1.0-rc2, Panel Assistant натомість установлює [власний рушій браузера](/uk/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated), якщо вистачає місця. Якщо на планшеті досі встановлено версію 1.0 застосунку, планшет отримає рушій браузера на одне оновлення пізніше.
 
 Якщо ви використовуєте HTTPS із сертифікатом Let's Encrypt, ланцюжок сертифікатів має вести до **ISRG Root X1**. Fire OS 7.3.3.1 не містить **ISRG Root X2**.
 

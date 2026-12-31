@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (a doua generație)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Portal 10" (a doua generație), modelul **WD50JM**, funcționează ca panou Home Assistant fără root. Autentifică-te cu Facebook, apoi [activează ADB](#enabling-adb) pentru a permite computerului să instaleze aplicația. Apoi [instalează aplicația prin USB](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Am testat un singur exemplar Portal din comerț, fără root, cu firmware-ul `QK
 - **Lasă repausul automat dezactivat, așa cum este implicit.** Ecranul se poate stinge și reaprinde în mod repetat chiar dacă ești în fața lui.
 - **Este posibil să nu auzi primul răspuns vocal.** Volumul media poate fi inițial la zero. Reglează-l din entitatea **Player media** a panoului din Home Assistant.
 - **Aplicația Setări de la Meta o ascunde pe cea din Android.** Pentru a deschide setările Android, apasă **Lansator** în meniul de navigare al aplicației panoului, apoi **Setări**.
-- **Indicatorul camerei afișat pe ecran de aplicație nu poate fi dezactivat.**
+- **În versiunile aplicației panoului anterioare versiunii 1.1.0-rc2, indicatorul camerei afișat pe ecran de aplicație nu poate fi dezactivat.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Am testat un singur exemplar Portal din comerț, fără root, cu firmware-ul `QK
 
 Pornește actualizarea din Home Assistant. Dacă solicitarea de instalare Android rămâne pe ecranul Portalului, apasă **Instalează**. Începând cu versiunea 1.0, actualizările funcționează și după repornire, fără root sau depanare prin rețea.
 
-Dacă aplicația panoului nu are permisiunea de a instala actualizări, Home Assistant afișează o remediere după repornirea Portalului. Pentru a actualiza aplicația:
+Dacă aplicația panoului nu are permisiunea de a instala actualizări, Home Assistant afișează o remediere după repornirea Portalului. Începând cu 1.1.0-rc2, apare o remediere și dacă verificatorul de pachete Android refuză o actualizare. În ambele cazuri:
 
 1. Activează [ADB](#enabling-adb) și conectează Portal la computer prin USB.
 2. Pornește programul de instalare prin USB din Home Assistant, conform pașilor pentru [un panou care nu se poate actualiza](/ro/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Programul reactivează depanarea prin rețea pentru a permite actualizarea.

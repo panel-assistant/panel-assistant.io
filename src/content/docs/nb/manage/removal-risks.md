@@ -1,7 +1,7 @@
 ---
 title: Før du fjerner ha-paneld
 description: Hva som skjer når du fjerner ha-paneld fra et panel, hvilke paneler og fastvareversjoner som kan miste tilgangen til Android-innstillingene, og hva du bør sjekke først.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Har panelet sluttet å virke? Denne fremgangsmåten krever at panelet fungerer. Se [Bytt ut et ødelagt panel](/nb/manage/replace-a-panel/) før du sletter oppføringen for panelet.
@@ -38,7 +38,7 @@ Hvis du allerede har slettet oppføringen, legger du til panelet i Home Assistan
 
 Velg **Besøk** på panelets enhetsside i Home Assistant, åpne **Dashbord** og se etter _Fastvare_. På et Sonoff-panel bruker du dette nummeret, for eksempel 4.0.12, ikke _Produktversjon_.
 
-På en Shelly Wall Display er _Fastvare_ ikke Shellys versjonsnummer. På en X2i åpner du **Innstillinger → Generelt → Om enheten** i Shellys egen innstillingsapp og leser av **Fastvareversjon**.
+På en Shelly Wall Display viser _Fastvare_ Shellys versjonsnummer fra og med panelappen 1.1.0-rc2. I eldre versjoner viser feltet ikke Shellys versjonsnummer. På en X2i åpner du **Innstillinger → Generelt → Om enheten** i Shellys egen innstillingsapp og leser av **Fastvareversjon**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Hvis du ikke kommer inn i Android-innstillingene på denne måten, må du ikke a
 3. Panel Assistant prøver å gjenopprette produsent- og skjerminnstillingene den endret under installeringen. Hvis det mislykkes, kan Panel Assistant likevel avinstallere ha-paneld.
 4. Panel Assistant sjekker startskjermen på nytt og avinstallerer deretter ha-paneld.
 
-Eventuelle oppdateringer av nettlesermotoren blir værende på panelet. Panelets egen fastvare kan slå av nettverksfeilsøking senere, også etter en omstart.
+Fra og med 1.1.0-rc2 tilbakestilles også en eventuell oppdatering av nettlesermotoren som ble installert med panelappen 1.1.0-rc2 eller nyere, når du fjerner appen. Andre oppdateringer blir værende på panelet. Panelets egen fastvare kan slå av nettverksfeilsøking senere, også etter en omstart.
 
 Hvis fjerningen stopper underveis, følger du anvisningene i feilmeldingen før du prøver igjen.
 

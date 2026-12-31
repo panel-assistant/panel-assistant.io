@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Blijf op firmware 2.8.5 of eerder]
@@ -31,7 +31,7 @@ Zie de [firmwarewaarschuwing](/nl/hardware/panels/shelly/#current-firmware-and-c
 1. [Ontgrendel de ontwikkelaarsmodus](#unlocking-developer-mode) en schakel USB-foutopsporing in. Als je het paneel op een bureau instelt, kan de USB-kabel uit stap 2 het van stroom voorzien. Je hebt dan geen netspanning nodig.
 2. Sluit het paneel aan op je computer met een **USB-A-naar-USB-C-kabel** die gegevens kan overdragen. Een USB-C-naar-USB-C-kabel werkt niet.
 3. Start het [USB-installatieprogramma](/nl/install/install-over-usb/) vanuit Home Assistant. Als het paneel vraagt om een sleutel van de computer te accepteren, accepteer die dan.
-4. Maak verbinding met wifi via de app Instellingen op het paneel of na de installatie via **Netwerkinstellingen** op het scherm.
+4. Maak verbinding met wifi zodra het installatieprogramma de wifi-instellingen op het paneel opent. Gebeurt dat niet of sla je deze stap over, gebruik dan later **Netwerkinstellingen** op het paneel.
 5. Als het paneel je vraagt een startscherm-app te kiezen, volg dan de aanwijzing op het scherm.
 6. Maak de handbewegingen waar tijdens het instellen om wordt gevraagd. Zo leert het paneel herkennen wanneer iemand in de buurt is.
 
@@ -69,7 +69,7 @@ Vanaf Panel Assistant 1.0 kan de paneel-app de achtergrondverlichting volledig u
 - **Naderen:** zwaai of loop naar het paneel toe. Hiervoor moet je tijdens het instellen de handbewegingen hebben gemaakt.
 - **Home Assistant:** zet het scherm handmatig of vanuit een automatisering aan.
 
-Shelly's wachtwoordbeveiliging kan voorkomen dat de paneel-app het scherm uitschakelt.
+Vanaf 1.1.0-rc2 gebruikt het paneel in plaats daarvan de schermtime-out of schermvergrendeling van Android als de wachtwoordbeveiliging van Shelly aanstaat. Als geen van beide werkt, kan het paneel het scherm alleen dimmen.
 
 Met een Shelly-wachtwoord ingesteld werd ons paneel niet wakker van een gesimuleerde tik. Een echte aanraking hebben we niet getest. Nadat we het wachtwoord hadden verwijderd, kon Home Assistant het scherm weer inschakelen.
 
@@ -81,6 +81,7 @@ Vanaf versie 1.0.1 van de paneel-app kan Panel Assistant de relais in de voeding
 
 - **De relais werken niet als het paneel via USB wordt gevoed.** Ze hebben netspanning via de voedingsvoet nodig.
 - Een firmware-update van Shelly kan de relaisbediening blokkeren.
+- Vanaf 1.1.0-rc2 schakelt een drukknop op de SW-aansluiting Relais 1 in of uit, ook zonder Home Assistant. Met Shelly-firmware 2.8.6 of nieuwer werkt dit alleen als het scherm aanstaat. Je kunt dit niet uitschakelen.
 
 <a id="what-this-panel-does-not-have"></a>
 

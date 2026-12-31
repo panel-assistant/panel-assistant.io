@@ -1,7 +1,7 @@
 ---
 title: Preparar el panel
 description: Activa la depuración antes de añadir un panel y comprueba que su WebView puede mostrar tu panel de control.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Consulta primero la [página de hardware](/es/hardware/) de tu panel. Los pasos dependen del modelo y del firmware.
@@ -39,7 +39,7 @@ Para revocarla en la mayoría de los paneles, abre **Opciones para desarrollador
 
 El WebView del sistema dibuja tu panel de control. Un WebView antiguo puede dejarlo en blanco o dibujarlo solo parcialmente. El asistente de configuración te avisa si es demasiado antiguo.
 
-Tanto el instalador de red como el USB pueden solicitar una actualización verificada y compatible en los paneles que la admiten. Si la actualización no termina, puedes completar la configuración, pero es posible que el panel de control no se muestre. Para volver a intentarlo, ve a **Ajustes**, **Sistema**, **Reparaciones** en Home Assistant, abre la reparación correspondiente a la actualización del panel y elige **Reintentar**.
+Tanto el instalador de red como el USB pueden solicitar una actualización verificada y compatible en los paneles que la admiten. Si la actualización no termina, puedes completar el asistente del panel. Home Assistant esperará hasta que el panel pueda mostrar tu panel de control. Para volver a intentarlo, ve a **Ajustes**, **Sistema**, **Reparaciones** en Home Assistant, abre la reparación correspondiente a la actualización del panel y elige **Reintentar**.
 
 Si no se puede instalar la actualización, sigue las instrucciones de [Actualizar el WebView del sistema](/es/hardware/guides/update-the-webview/).
 

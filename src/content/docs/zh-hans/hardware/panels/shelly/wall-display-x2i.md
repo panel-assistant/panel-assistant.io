@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[请将固件保持在 2.8.5 或更早版本]
@@ -31,7 +31,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 1. [解锁开发者模式](#unlocking-developer-mode)并开启 USB 调试。在桌面上操作时，第 2 步中的 USB 数据线可为面板供电，无需接入市电。
 2. 使用支持数据传输的 **USB-A 转 USB-C** 数据线将面板连接到电脑。USB-C 转 USB-C 数据线无法使用。
 3. 在 Home Assistant 中运行 [USB 安装程序](/zh-hans/install/install-over-usb/)。如果面板提示您接受电脑的密钥，请接受。
-4. 在面板的“设置”应用中连接 Wi-Fi，或在安装后通过面板屏幕上的**网络设置**连接。
+4. 安装程序在面板上打开 Wi-Fi 设置时，请连接 Wi-Fi。如果安装程序未打开设置，或你跳过了这一步，可稍后通过面板上的**网络设置**连接。
 5. 如果面板提示您选择主屏幕应用，请按屏幕上的说明操作。
 6. 按设置提示做出手势，让面板学会识别何时有人靠近。
 
@@ -69,7 +69,7 @@ sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 - **靠近：** 挥手或走近面板。需要先按设置提示做出手势。
 - **Home Assistant：** 手动或通过自动化开启屏幕。
 
-Shelly 的密码保护可能会阻止面板应用关闭屏幕。
+从 1.1.0-rc2 起，如果启用了 Shelly 的密码保护，面板会改用 Android 的屏幕超时或锁屏功能。如果两者都不起作用，面板只能调暗屏幕。
 
 设置 Shelly 密码后，模拟点击未能唤醒我们的面板。我们尚未测试实际触摸。移除密码后，Home Assistant 成功重新开启了屏幕。
 
@@ -81,6 +81,7 @@ Shelly 的密码保护可能会阻止面板应用关闭屏幕。
 
 - **面板通过 USB 供电时，继电器不工作。** 继电器需要通过电源底座接入市电。
 - Shelly 固件更新可能会阻止继电器控制。
+- 从 1.1.0-rc2 起，即使没有 Home Assistant，连接到 SW 端子的按钮开关也能打开或关闭继电器 1。使用 Shelly 固件 2.8.6 或更高版本时，按钮开关仅在屏幕亮起时有效。此功能无法关闭。
 
 <a id="what-this-panel-does-not-have"></a>
 

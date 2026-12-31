@@ -1,16 +1,29 @@
 ---
 title: Bytt ut et ødelagt panel
 description: Bytt ut et veggpanel som ikke virker, og behold entitets-ID-ene, historikken og de fleste automatiseringene dine.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Et nytt panel kan bruke entitets-ID-ene til det gamle. Da fungerer dashbordene og de fleste automatiseringene dine som før, og historikken videreføres.
 
 :::caution
-Fullfør trinn 1 og 2 før du sletter det gamle panelet. I Panel Assistant 1.0 slettes også sikkerhetskopiene når du sletter panelet.
+Ikke slett det gamle panelet ennå. I Panel Assistant 1.0 slettes også sikkerhetskopiene når du sletter panelet.
 :::
 
 Usikker på om panelet er ødelagt? Prøv først [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## La det nye panelet ta over
+
+Fra og med Panel Assistant 1.1.0-rc2 kan et nytt panel overta det gamle panelets navn, område, entiteter, historikk og automatiseringer.
+
+1. Slå av det gamle panelet. Hvis det er fast tilkoblet strømnettet, slår du av sikringen før du bytter panel.
+2. Vent til det gamle panelet vises som utilgjengelig i Home Assistant.
+3. [Legg til det nye panelet](/nb/install/installing-ha-paneld/) over nettverket. Ved spørsmålet **Erstatter dette panelet et annet?** velger du det gamle panelet og bekrefter.
+4. Åpne **Alle paneler**, **Sikkerhetskopier** i sidepanelet i Panel Assistant. På panelets kort gjenoppretter du en sikkerhetskopi fra før byttet. Se [trinn 6](#6-restore-the-settings) for å finne ut når du kan hoppe over dette.
+
+Hvis Home Assistant ikke stiller dette spørsmålet, eller hvis du installerer via USB, følger du i stedet de nummererte avsnittene nedenfor.
 
 <a id="1-write-down-its-details"></a>
 

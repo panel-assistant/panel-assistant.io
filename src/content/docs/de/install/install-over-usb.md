@@ -1,7 +1,7 @@
 ---
 title: Über USB installieren
 description: Installiere die Panel-App mit einem USB-Kabel direkt aus deinem Browser, bevor das Panel an die Wand kommt.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installiere die Panel-App mit einem USB-Kabel direkt aus deinem Browser. Du musst das Netzwerk-Debugging (ADB) auf dem Panel nicht aktivieren.
@@ -32,6 +32,7 @@ Bei einem Sonoff NSPanel Pro 120P kann die Installation über USB die Apps und E
 6. Drücke **Mein Panel finden** und wähle das Panel aus der Liste.
 7. Wenn das Panel dich auffordert, USB-Debugging zuzulassen, aktiviere **Von diesem Computer immer zulassen** und bestätige die Anfrage.
 8. Bestätige die Installation, wenn du dazu aufgefordert wirst.
+9. Wenn das Panel noch nicht mit dem WLAN verbunden ist, wähle im Installer dein Netzwerk aus. Öffnet der Installer stattdessen die WLAN-Einstellungen des Panels, verbinde es dort mit deinem Netzwerk. Du kannst diesen Schritt überspringen und die Verbindung später herstellen, brauchst sie aber für die Einrichtung.
 
 Wenn der Computer und das Panel im selben Netzwerk sind, öffnet das Installationsprogramm automatisch den Einrichtungsassistenten des Panels. Wenn das Installationsprogramm anhält oder meldet, dass das Panel bei einem anderen Home Assistant angemeldet ist, folge den angezeigten Anweisungen. Wenn du dazu aufgefordert wirst, schließe die Einrichtung auf dem Bildschirm des Panels ab.
 
@@ -48,7 +49,7 @@ Wenn der Computer und das Panel im selben Netzwerk sind, öffnet das Installatio
 
 ## Danach
 
-Wenn das Panel noch nicht in deinem Netzwerk ist, öffne auf seinem Bildschirm die **Netzwerkeinstellungen** oder die eigene Einstellungen-App des Panels. Verbinde es dort mit deinem Netzwerk.
+Wenn du die WLAN-Einrichtung übersprungen hast, öffne auf dem Bildschirm des Panels die **Netzwerkeinstellungen** oder die eigene Einstellungen-App des Panels. Verbinde es dort mit deinem Netzwerk.
 
 Wenn das Panel nach der Einrichtung nicht in Home Assistant erscheint, wähle erneut **Integration hinzufügen** und **Panel Assistant**. Wähle dann **Panel in deinem Netzwerk hinzufügen** und gib die [Adresse des Panels](/de/install/installing-ha-paneld/#over-the-network) ein.
 

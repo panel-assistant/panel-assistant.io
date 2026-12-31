@@ -1,7 +1,7 @@
 ---
 title: 故障排查
 description: 壁挂面板常见的问题，以及应先检查什么。
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 如果下方各节都与你的问题不符，请打开面板自身的报告：
@@ -18,6 +18,7 @@ sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
 
 1. 检查负责显示仪表盘的系统 WebView。WebView 版本过旧是最常见的原因。[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)说明了你的面板可用的更新方式。
 2. 在面板的设备页面上，点击**重新加载仪表盘**。
+3. 在 Panel Assistant 1.1 中，如果内置仪表盘一直卡住，请[启用并按下 **重启仪表盘应用**](/zh-hans/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app)。仅受支持的面板有此按钮。
 
 如果 WebView 已是最新版本，请参阅[启动与恢复](/zh-hans/manage/built-in-renderer/#startup-and-recovery)。
 
@@ -81,7 +82,7 @@ Home Assistant 可能会提示面板上已有其他构建版本。如果出现�
 
 ### 安装可能已改动面板
 
-消息提示安装可能已改动面板、安装未完成，或无法确认或验证安装结果。也可能提示安装程序“因无法识别的结果而停止”，或 Home Assistant 无法确认继续操作是否安全。
+消息提示安装中途停止、可能未完成，或无法确认是否已完成。在旧版本中，消息提示安装程序“因无法识别的结果而停止”，或无法确认继续操作是否安全。
 
 请暂勿重试自动安装。只有在检查面板和[支持报告](/zh-hans/home-assistant/support-report/)后，才能在修复项中选择**重试**。请查看面板：
 

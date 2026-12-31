@@ -1,7 +1,7 @@
 ---
 title: Aggiungi un pannello
 description: Aggiungere un pannello da Home Assistant, tramite la rete o un cavo USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Devi sostituire un pannello guasto? Leggi prima [Sostituisci un pannello guasto](/it/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Prima di annullare la configurazione, leggi [Prima di rimuovere ha-paneld](/it/m
 
 Poi apri il menu **Configura** del pannello in Home Assistant e scegli **Rimuovi da questo pannello**. Panel Assistant prova a ripristinare la schermata Home, le dimensioni di visualizzazione e del testo e le impostazioni del produttore che ha modificato.
 
-La rimozione non disattiva il debug di rete e il motore del browser rimane aggiornato.
+La rimozione non disattiva il debug di rete. Dalla versione 1.1.0-rc2, annulla anche l’eventuale aggiornamento del motore del browser installato con la versione 1.1.0-rc2 o successiva dell’app del pannello. Gli altri aggiornamenti rimangono installati.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ La rimozione non disattiva il debug di rete e il motore del browser rimane aggio
 
 - **Dispositivi che annunciano la propria presenza.** Ogni dispositivo Android che annuncia il debug di rete viene proposto come pannello. Lo stesso vale per ogni Shelly Wall Display che annuncia la propria presenza.
 - **Pannelli noti ad altre app.** Quando apri Aggiungi un pannello, Panel Assistant cerca i pannelli già noti a Fully Kiosk, Shelly, ESPHome o all'app Companion. Controlla brevemente le porte di debug di rete e quelle dell'app.
-- **Controllo in background.** Dalla versione 1.1, questo controllo può essere eseguito anche una sola volta dopo l'avvio di Home Assistant. Rimane disattivato finché non lo attivi. I pannelli trovati appaiono in Rilevati.
-  - Per attivarlo, apri **Tutti i pannelli**, **Impostazioni** nella barra laterale. Sotto _Pannelli noti ad altre app_, attiva _Cercali dopo l'avvio di Home Assistant_.
+- **Controllo in background.** Dalla versione 1.1, questo controllo viene eseguito anche dopo che sono trascorsi almeno 15 minuti dall’avvio di Home Assistant, a meno che Home Assistant non rimanga occupato. I pannelli trovati appaiono in Rilevati.
+  - Per disattivarlo, apri **Tutti i pannelli**, **Impostazioni** nella barra laterale. Sotto _Pannelli noti ad altre app_, disattiva _Cercali dopo l’avvio di Home Assistant_.
 - **Online.**
   - La pagina di installazione tramite USB viene caricata da install.panel-assistant.io.
   - Ogni sei ore Home Assistant controlla su panel-assistant.io se ci sono nuove versioni dell'app. Se il controllo non riesce, consulta GitHub.

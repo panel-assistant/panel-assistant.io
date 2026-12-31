@@ -1,7 +1,7 @@
 ---
 title: Asenna integraatio
 description: Asenna Panel Assistant Home Assistantin versiossa 2026.11 tai uudemmassa sisäisen Markkinapaikan kautta. Vanhemmissa tuetuissa versioissa käytä HACSia.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
@@ -73,15 +73,32 @@ Jos haluat tallentaa lokit kaikista paneeleista, myös myöhemmin lisättävist�
 
 <a id="reload-the-dashboard"></a>
 
-## Lataa kojelauta uudelleen
+<a id="reload-the-dashboard-or-restart-the-app"></a>
+
+## Lataa kojelauta uudelleen tai käynnistä sovellus uudelleen
 
 Päivitä sisäinen kojelauta valitsemalla paneelin laitesivulla Home Assistantissa **Lataa kojelauta uudelleen**.
+
+Jos sivu jää jumiin Panel Assistant 1.1:ssä, kokeile toimintoa **Käynnistä hallintapaneelisovellus uudelleen**. Toiminto ei ole käytettävissä sovelluspäivitysten aikana, ja sillä on seuraavat vaatimukset:
+
+- Android 10–14.
+- Sisäänrakennettu kojelauta on määritetty ja asetettu oletusaloitussovellukseksi.
+- Sovelluksella on lupa näkyä muiden sovellusten päällä.
+- Suojattu näytön lukitus ei ole käytössä.
+
+Painike on oletusarvoisesti poissa käytöstä:
+
+1. Valitse laitteen sivulla rivi, joka näyttää käytöstä poistettujen entiteettien määrän, ja sitten **Käynnistä hallintapaneelisovellus uudelleen**.
+2. Ota painike käyttöön sen asetuksissa.
+3. Avaa tallennettu kojelautanäkymä uudelleen painamalla painiketta. Android pysyy käynnissä ja asetuksesi säilyvät.
 
 <a id="when-home-assistant-restarts"></a>
 
 ## Kun Home Assistant käynnistyy uudelleen
 
-Paneelin kortti näyttää arvion siitä, milloin Home Assistant on taas käytettävissä. Ensimmäisellä uudelleenkäynnistyskerralla arviota ei näytetä. Jos uudelleenkäynnistys kestää tavallista kauemmin, plusmerkki osoittaa ylimääräisen ajan.
+Panel Assistant 1.1:ssä paneelin kortti näyttää arvion siitä, milloin kojelauta on taas käytettävissä. Jos uudelleenkäynnistys kestää tavallista kauemmin, plusmerkki osoittaa ylimääräisen ajan.
+
+Voit ehkä käyttää kojelautaa jo silloin, kun **Odotetaan**-kohdassa näkyy luettelo integraatioista.
 
 <a id="help-and-feedback"></a>
 

@@ -4,7 +4,7 @@ description: Aggiorna una versione obsoleta di Android System WebView per visual
 sidebar:
   label: Aggiorna la WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Se la plancia è vuota, non funziona, non mostra alcune schede o indica «browser non supportato», aggiorna **Android System WebView** sul pannello. È il componente che visualizza la plancia.
@@ -22,6 +22,14 @@ Se il pannello ha **Google Play**, aggiorna _Android System WebView_ dal Play St
 Per vedere la versione installata, seleziona **Visita** nella pagina del dispositivo del pannello in Home Assistant. Apri **Plancia** e cerca _WebView di sistema_.
 
 Cerca di usare una WebView che superi la [soglia dell’interfaccia moderna](/it/hardware/guides/home-assistant-frontend-floor/) di Home Assistant. Sotto questa soglia, la plancia è più vecchia e più lenta o potrebbe non essere visualizzata.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Se non è possibile aggiornare la WebView
+
+Dalla versione 1.1.0-rc2, Panel Assistant può installare su alcuni pannelli un’app con un proprio motore di navigazione, GeckoView. Lo fa automaticamente su Fire HD 10 o quando la WebView di un NSPanel Pro o TPA10 è troppo vecchia e rifiuta l’aggiornamento. Il pannello deve avere circa 1.5 GB di spazio libero. Per scegliere questo motore, nella scheda del pannello in **Tutti i pannelli** imposta **Motore per il prossimo aggiornamento** su **GeckoView**, se disponibile.
+
+Con GeckoView, le notifiche del pannello non funzionano, le chiamate dalla scheda Annuncio non squillano e le videochiamate trasmettono solo l’audio.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

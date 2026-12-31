@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: 概覽
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 如果你使用 X2i，請先[啟用開發人員模式](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)，再[透過 USB 安裝面板應用程式](/zh-hant/install/install-over-usb/)。目前只有 X2i 確認可使用這些步驟。有使用者回報，韌體 2.8.4 已無法用上述步驟啟用開發人員模式。
@@ -74,7 +74,7 @@ X2i 需要 USB-A 對 USB-C 的線材，不能用 USB-C 對 USB-C。其他型號�
 
 X1i、XL、U1 和 D1 與 X2i 執行相同的 Shelly 韌體。面板應用程式也將下列結果套用到這些型號，但目前只在 X2i 上驗證過：
 
-- **完全關閉螢幕，無需 root。** 設定 Shelly 密碼後，面板應用程式可能無法關閉螢幕。
+- **完全關閉螢幕，無需 root。** 從 1.1.0-rc2 起，如果設定了 Shelly 密碼，面板應用程式會改用 Android 的螢幕逾時功能。
 - **只有返回和主畫面。** 沒有「最近使用的應用程式」按鈕。
 - **以 Panel Assistant 作為主畫面。** 適用於韌體 2.8.5 或更早版本。
 - **儀表板不顯示角落的浮層。** Panel Assistant 會關閉 Shelly 在螢幕角落繪製的浮層。

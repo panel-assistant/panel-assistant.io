@@ -1,16 +1,29 @@
 ---
 title: 更换损坏的面板
 description: 用新墙面板替换损坏的面板，保留实体 ID、历史记录和大多数自动化。
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 新面板可以沿用旧面板的实体 ID。这样，仪表盘和大多数自动化都能继续使用，历史记录也会保留。
 
 :::caution
-删除旧面板前，请先完成第 1 步和第 2 步。在 Panel Assistant 1.0 中，删除面板也会删除它的备份。
+请暂时不要删除旧面板。在 Panel Assistant 1.0 中，删除面板也会删除它的备份。
 :::
 
 不确定面板是否真的坏了？请先尝试[恢复卡死的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)。
+
+<a id="let-the-new-panel-take-over"></a>
+
+## 让新面板接替旧面板
+
+从 Panel Assistant 1.1.0-rc2 起，新面板可以沿用旧面板的名称、区域、实体、历史记录和自动化。
+
+1. 关闭旧面板。如果面板直接接入市电，请先断开断路器，再更换面板。
+2. 等待旧面板在 Home Assistant 中显示为不可用。
+3. 通过网络[添加新面板](/zh-hans/install/installing-ha-paneld/)。看到 **此面板是否用于替换另一块面板？** 时，选择旧面板并确认。
+4. 在 Panel Assistant 侧边栏中依次打开 **所有面板**、**备份**。在面板卡片上，恢复更换面板前的备份。何时可跳过此步，请参阅[第 6 步](#6-restore-the-settings)。
+
+如果 Home Assistant 没有询问此问题，或者你通过 USB 安装，请改按下方各节的编号顺序操作。
 
 <a id="1-write-down-its-details"></a>
 

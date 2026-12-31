@@ -1,7 +1,7 @@
 ---
 title: Panelets konto og netværkssikkerhed
 description: Vælg den Home Assistant-konto, panelet bruger, og planlæg dets netværksadgang.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Hvis panelet skal have adgang til kontrolpaneler uden adgang til Home Assistants indstillinger, skal du logge ind på panelet som en bruger uden administratorrettigheder. [Opret først brugeren](https://www.home-assistant.io/docs/configuration/user-configuration/), hvis det er nødvendigt. Hvis du skjuler et punkt i sidebjælken, begrænser det ikke adgangen til punktet.
@@ -11,12 +11,12 @@ Hvis panelet skal have adgang til kontrolpaneler uden adgang til Home Assistants
 ## Skift den konto, panelet logger ind med
 
 1. Åbn **Panel Assistant** i Home Assistant, vælg panelet, og åbn fanen **Konfigurér**.
-2. Under **Login i browser** vælger du **Tilslut igen** og derefter **Kopiér link**.
+2. Under **Forbindelse til Home Assistant** vælger du **Tilslut igen** og derefter **Kopiér link**.
 3. Åbn linket i et privat browservindue.
 4. Log ind som den eksisterende Home Assistant-bruger, panelet skal bruge. Lad browseren vende tilbage til panelet.
 5. Hvis **Indstillinger → System → Reparationer** viser **Bekræft Home Assistant-brugeren for &lt;panel&gt;**, skal du vælge **Gennemgå og bekræft**. Indsend kun, hvis den viste bruger er den, du valgte.
 
-Hvis din browser ikke kan nå panelet, skal du oprette forbindelse til panelets netværk. Du kan også åbne **Konfigurér** direkte på panelet og logge ind der.
+Hvis din browser ikke kan nå panelet, skal du oprette forbindelse til panelets netværk. Hvis panelet ikke er forbundet til Home Assistant, skal du logge ind på panelets egen skærm. Åbn **Konfigurér** og derefter **Forbindelse til Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

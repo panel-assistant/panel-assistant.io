@@ -1,7 +1,7 @@
 ---
 title: Adicionar um painel
 description: Adicione um painel a partir do Home Assistant, pela rede ou com um cabo USB.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Vai substituir um painel avariado? Leia primeiro [Substituir um painel avariado](/pt-pt/manage/replace-a-panel/).
@@ -74,7 +74,7 @@ Antes de reverter a configuração, leia [Antes de remover o ha-paneld](/pt-pt/m
 
 Em seguida, abra o menu **Configurar** do painel no Home Assistant e escolha **Remover deste painel**. O processo tenta repor o ecrã inicial, o tamanho da apresentação e do texto e as definições do fabricante que alterou.
 
-A remoção não desativa a depuração pela rede e a versão atualizada do motor do navegador permanece instalada.
+A remoção não desativa a depuração pela rede. A partir da versão 1.1.0-rc2, também reverte qualquer atualização do motor do navegador instalada com a versão 1.1.0-rc2 ou posterior da aplicação do painel. As restantes permanecem instaladas.
 
 <a id="on-your-network-and-online"></a>
 
@@ -82,8 +82,8 @@ A remoção não desativa a depuração pela rede e a versão atualizada do moto
 
 - **Dispositivos que anunciam a sua presença.** Qualquer dispositivo Android que anuncie a depuração pela rede é apresentado como painel. O mesmo acontece com qualquer Shelly Wall Display que anuncie a sua presença.
 - **Painéis conhecidos por outras aplicações.** Ao abrir Adicionar painel, o Panel Assistant procura painéis conhecidos pelo Fully Kiosk, pela Shelly, pelo ESPHome ou pela aplicação Companion. Verifica brevemente as portas de depuração pela rede e da aplicação desses painéis.
-- **Verificação em segundo plano.** A partir da versão 1.1, esta verificação também pode ser executada uma vez após o arranque do Home Assistant. Fica desativada até a ativar. Os painéis encontrados aparecem em Descobertos.
-  - Para a ativar, abra **Todos os painéis**, **Definições** na barra lateral. Em _Painéis conhecidos por outras aplicações_, ative _Procurá-los após o arranque do Home Assistant_.
+- **Verificação em segundo plano.** A partir da versão 1.1, esta verificação também é executada pelo menos 15 minutos após o arranque do Home Assistant, salvo se este continuar ocupado. Os painéis encontrados aparecem em Descobertos.
+  - Para a desativar, abra **Todos os painéis**, **Definições** na barra lateral. Em _Painéis conhecidos por outras aplicações_, desative _Procurá-los após o arranque do Home Assistant_.
 - **Na Internet.**
   - A página do instalador USB é carregada a partir de install.panel-assistant.io.
   - De seis em seis horas, o Home Assistant procura novas versões da aplicação em panel-assistant.io ou, se a consulta falhar, no GitHub.

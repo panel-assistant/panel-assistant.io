@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Pozostań przy firmware 2.8.5 lub starszym]
@@ -31,7 +31,7 @@ Zobacz [ostrzeżenie dotyczące firmware](/pl/hardware/panels/shelly/#current-fi
 1. [Odblokuj tryb programisty](#unlocking-developer-mode) i włącz debugowanie USB. Jeśli konfigurujesz panel na biurku, możesz go zasilać kablem USB z kroku 2, więc nie potrzebujesz zasilania sieciowego.
 2. Podłącz panel do komputera kablem **USB-A–USB-C** obsługującym przesyłanie danych. Kabel USB-C–USB-C nie działa.
 3. Uruchom [instalator USB](/pl/install/install-over-usb/) z poziomu Home Assistant. Jeśli panel poprosi o zaakceptowanie klucza komputera, zaakceptuj go.
-4. Połącz się z Wi-Fi w aplikacji Ustawienia na panelu lub po instalacji w **Ustawieniach sieci** na ekranie panelu.
+4. Połącz się z Wi-Fi, gdy instalator otworzy ustawienia Wi-Fi na panelu. Jeśli ich nie otworzy lub pominiesz ten krok, później wybierz na panelu **Ustawienia sieci**.
 5. Jeśli panel poprosi o wybór aplikacji ekranu głównego, postępuj zgodnie z instrukcją na ekranie.
 6. Wykonaj ruchy dłoni wskazane podczas konfiguracji. Dzięki nim panel uczy się rozpoznawać, kiedy ktoś jest w pobliżu.
 
@@ -69,7 +69,7 @@ Od wersji 1.0 aplikacja Panel Assistant na panelu może całkowicie wyłączyć 
 - **Zbliżenie:** machnij ręką lub podejdź do panelu. Wymaga to wykonania ruchów dłoni podczas konfiguracji.
 - **Home Assistant:** włącz ekran ręcznie lub za pomocą automatyzacji.
 
-Ochrona hasłem Shelly może uniemożliwić aplikacji panelu wyłączenie ekranu.
+Od wersji 1.1.0-rc2, jeśli ochrona hasłem Shelly jest włączona, panel korzysta z systemowego limitu czasu wygaszania ekranu lub blokady ekranu w Androidzie. Jeśli żaden z tych sposobów nie działa, panel może jedynie przyciemnić ekran.
 
 Gdy było ustawione hasło Shelly, symulowane dotknięcie nie wybudziło naszego panelu. Nie testowaliśmy wybudzania dotknięciem palca. Po usunięciu hasła Home Assistant ponownie włączył ekran.
 
@@ -81,6 +81,7 @@ Od wersji 1.0.1 aplikacji panelu Panel Assistant może przełączać przekaźnik
 
 - **Przekaźniki nie działają, gdy panel jest zasilany przez USB.** Potrzebują zasilania sieciowego przez podstawę zasilającą.
 - Aktualizacja firmware Shelly może zablokować sterowanie przekaźnikami.
+- Od wersji 1.1.0-rc2 przycisk chwilowy podłączony do zacisku SW włącza lub wyłącza przekaźnik 1, nawet bez Home Assistant. W wersji oprogramowania Shelly 2.8.6 lub nowszej działa tylko przy włączonym ekranie. Nie można wyłączyć tej funkcji.
 
 <a id="what-this-panel-does-not-have"></a>
 

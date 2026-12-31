@@ -1,5 +1,5 @@
 ---
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 title: Meta Portal 10 英寸（第二代）
 description: Meta Portal 10 英寸（第二代）WD50JM 的硬件资料与购买建议。这款智能显示器搭载高通 QCS605，运行 Android 10，数据来自在未获取 root 权限的实机上运行 Panel Assistant 的测试。
 vendor: Meta
@@ -88,7 +88,7 @@ Portal 需要 1.0 或更高版本的面板应用。
 - **自动休眠默认关闭，请保持关闭。** 即使您就在面板前，屏幕也可能反复熄灭、唤醒。
 - **首次语音回复可能没有声音。** 媒体音量初始值可能为零。请在 Home Assistant 中通过面板的**媒体播放器**实体调整音量。
 - **Meta 的设置应用隐藏了 Android 的设置应用。** 要打开 Android 设置，请在面板应用导航栏中点击**启动器**，再点击**设置**。
-- **无法关闭应用在屏幕上显示的摄像头指示器。**
+- **在面板应用 1.1.0-rc2 之前的版本中，无法关闭应用在屏幕上显示的摄像头指示器。**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Portal 需要 1.0 或更高版本的面板应用。
 
 从 Home Assistant 启动更新。如果 Android 安装提示一直停留在 Portal 屏幕上，请点击**安装**。从 1.0 版起，重启后也能正常更新，无需 root 或网络调试。
 
-如果面板应用没有安装更新的权限，Portal 重启后，Home Assistant 会显示修复提示。请按以下步骤更新：
+如果面板应用没有安装更新的权限，Portal 重启后，Home Assistant 会显示修复提示。从 1.1.0-rc2 起，如果 Android 的软件包验证程序拒绝更新，也会显示修复提示。两种情况下，请按以下步骤操作：
 
 1. 启用 [ADB](#enabling-adb)，通过 USB 将 Portal 连接到电脑。
 2. 按照[无法更新的面板](/zh-hans/manage/updates-and-recovery/#a-panel-that-cannot-be-updated)中的说明，从 Home Assistant 启动 USB 安装程序。安装程序会重新开启网络调试，以便执行更新。

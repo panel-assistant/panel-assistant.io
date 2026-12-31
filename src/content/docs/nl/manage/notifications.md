@@ -1,7 +1,7 @@
 ---
 title: 'Meldingen'
 description: 'Toon meldingen van Home Assistant op een paneel als kaarten met afbeeldingen, live camerabeelden, knoppen en een afteltimer, met dezelfde opties als in de Companion-app.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Hiervoor heb je Panel Assistant 1.1, versie 1.1 van de paneelapp en de [ingebouwde renderer](/nl/manage/built-in-renderer/) nodig.
@@ -100,6 +100,8 @@ actions:
 
 De camerabeelden worden maximaal twee minuten zonder geluid afgespeeld. Zolang de beelden worden afgespeeld, blijft het scherm aan. Daarna, of als het paneel de beelden niet kan afspelen, toont de kaart een stilstaand beeld dat regelmatig wordt vernieuwd, met het label **Niet live**.
 
+Als de camera geluid kan afspelen en het paneel een microfoon heeft, heeft de kaart ook een knop **Praten** voor een handsfree gesprek van maximaal 10 minuten.
+
 <a id="options"></a>
 
 ## Opties
@@ -121,9 +123,10 @@ De kaart toont de tekst zoals je die hebt geschreven, zonder Markdown-opmaak. La
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Een bericht sluiten of wissen
+<a id="dismiss-a-message"></a>
 
-- Met **Sluiten** verberg je de kaart en blijft het bericht in de lijst **Meldingen** van Home Assistant staan. Een kaart met eigen knoppen heeft geen knop **Sluiten**.
-- Met **Wissen** verwijder je het bericht van alle dashboards. Als je knoppen hebt toegevoegd, wordt ook de gebeurtenis `mobile_app_notification_cleared` geactiveerd.
+## Een bericht sluiten
+
+Met **Sluiten** verwijder je het bericht van alle dashboards. Als je knoppen hebt toegevoegd, wordt ook de gebeurtenis `mobile_app_notification_cleared` geactiveerd.
 
 Het paneel heeft mogelijk een bericht uit de lijst gemist toen het offline was.

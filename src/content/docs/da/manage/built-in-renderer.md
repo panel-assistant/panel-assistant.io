@@ -1,7 +1,7 @@
 ---
 title: Den indbyggede visningsmotor
 description: Sæt panelappens egen visning af betjeningspanelet op, filtrer entiteterne, og gendan visningen efter fejl.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Panelappen viser selv dit Home Assistant-betjeningspanel, så du behøver ingen separat app til det. Den guidede opsætning vælger den indbyggede visningsmotor for dig.
@@ -20,11 +20,11 @@ På et nyt eller nulstillet panel:
 På et panel, der allerede er sat op:
 
 1. Vælg **Besøg** på panelets enhedsside i Home Assistant, og åbn derefter **Konfigurér**.
-2. Indtast Home Assistant-adressen under **Forbindelse til Home Assistant**, og vælg **Login i browser**. Det fungerer uden root.
+2. Indtast URL'en til Home Assistant under **Forbindelse til Home Assistant**, og log derefter ind. Det fungerer uden root.
 3. Vis de avancerede indstillinger på kortet **Betjeningspanel**.
 4. Vælg **Indbygget visningsmotor (Panel Assistant)** under **Betjeningspanelapp**.
 
-Hvis betjeningspanelet har den forkerte størrelse, kan du ændre **Zoom (%)**, en avanceret indstilling med standardværdien 100 %, eller se [Skalering og tekststørrelse](/da/manage/display-sizing/).
+Hvis betjeningspanelet har den forkerte størrelse, kan du ændre **Zoom (%)**, som har standardværdien 100 %, eller se [Skalering og tekststørrelse](/da/manage/display-sizing/).
 
 Hvis panelet skal vende tilbage til hovedbetjeningspanelet, når ingen rører skærmen, skal du indstille **Tilbage til startpanelet ved inaktivitet (min)** på kortet **Indbygget visningsmotor**. `0` slår funktionen fra. **Startkontrolpanel** på kortet **Betjeningspanel** bestemmer, hvor panelet vender tilbage til.
 
@@ -103,7 +103,7 @@ Træk ned helt fra skærmens øverste kant for at genindlæse betjeningspanelet.
 | Loginvejledning                                                                                                         | Home Assistant afviste dit login. Følg vejledningen.                                                                                                                                                       |
 | **Home Assistant skal opgraderes**                                                                                      | Opgrader Home Assistant til 2026.4.2 eller nyere, og vælg derefter **Prøv igen**.                                                                                                                          |
 | **Panelets webviser er for gammel**                                                                                     | [Opdatér WebView](/da/hardware/guides/update-the-webview/). Hvis meddelelsen stadig vises, skal du genstarte panelet. Det er ikke nok at vælge **Prøv igen**, for at panelet kan registrere en ny WebView. |
-| Administratorens startskærm i stedet for betjeningspanelet                                                              | Betjeningspanelets side blev ved med at gå ned. Se [fejlfinding](/da/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                                  |
+| **Panelets startskærm** i stedet for betjeningspanelet                                                                  | Betjeningspanelets side blev ved med at gå ned. Se [fejlfinding](/da/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                                  |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Træk ned helt fra skærmens øverste kant for at genindlæse betjeningspanelet.
 
 Disse funktioner findes i de avancerede indstillinger på siden Konfigurér:
 
-| Indstilling                                                                  | Hvad den gør                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Skjul navigationen i Home Assistant (indbygget)** (slået fra som standard) | Beder Home Assistant om at skjule sin egen navigation. Kun i den indbyggede visningsmotor. Låser ikke Android.                                                                                                                                                                                                                                                                                         |
-| **Skjul Android-systemlinjer** (slået til som standard)                      | Skjuler Androids status- og navigationslinjer. Stryg ind fra en kant for at vise dem igen. Kun i den indbyggede visningsmotor. Forhindrer ikke, at nogen forlader appen.                                                                                                                                                                                                                               |
-| **Lås Android til betjeningspanelet** (slået fra som standard)               | Skjuler Androids systemlinjer og vender tilbage til betjeningspanelet inden for ca. tre sekunder, hvis en anden app eller oversigten over seneste apps åbnes. Kræver [root og netværksfejlfinding](/da/hardware/guides/root-access/) og har ingen virkning uden root. Det gør det sværere at bruge panelet til andre formål, men beskytter ikke mod en person, der er fast besluttet på at omgå låsen. |
+| Indstilling                                                                  | Hvad den gør                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Skjul navigationen i Home Assistant (indbygget)** (slået fra som standard) | Beder Home Assistant om at skjule sin egen navigation. Kun i den indbyggede visningsmotor. Låser ikke Android.                                                                                                                                                                                                                                                                  |
+| **Skjul Android-systemlinjer** (slået til som standard)                      | Skjuler Androids status- og navigationslinjer. Stryg ind fra en kant for at vise dem igen. Kun i den indbyggede visningsmotor. Forhindrer ikke, at nogen forlader appen.                                                                                                                                                                                                        |
+| **Lås Android til kontrolpanelet** (slået fra som standard)                  | Skjuler Androids systemlinjer og vender tilbage til betjeningspanelet inden for ca. tre sekunder, hvis en anden app eller oversigten over seneste apps åbnes. Kræver [root](/da/hardware/guides/root-access/) og har ingen virkning uden root. Det gør det sværere at bruge panelet til andre formål, men beskytter ikke mod en person, der er fast besluttet på at omgå låsen. |
 
 Slå først **Skjul navigationen i Home Assistant (indbygget)** til, når ingen længere har brug for navigationen på panelet.
 
@@ -173,7 +173,7 @@ Home Assistant kan stadig tilsidesætte panelets valg, f.eks. med et tema, der k
 - Den viser én Home Assistant-server pr. betjeningspanel.
 - Den modtager ikke Companion-appens Android-pushmeddelelser. Med panelappen og integrationen i version 1.1 understøtter den [meddelelseskort på panelet](/da/manage/notifications/).
 - Den har ingen filvælger eller afspilning via casting. Video i fuld skærm på betjeningspanelet fungerer.
-- HTTPS med en privat certifikatudsteder fungerer, når du har installeret udstederens certifikat på panelet.
+- HTTPS med en privat certifikatudsteder fungerer. Med Panel Assistant 1.1 og panelappen 1.1 har panelet tillid til certifikatet fra din egen Home Assistant. Ellers skal du installere udstederens certifikat på panelet.
 
 [Stemmestyring med Assist](/da/manage/voice-assistant/) fungerer med alle apps til betjeningspanelet på et panel med mikrofon.
 

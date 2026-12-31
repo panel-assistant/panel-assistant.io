@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2.ª geração)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 O Portal 10" (2.ª geração), modelo **WD50JM**, funciona como painel do Home Assistant sem acesso root. Inicie sessão com o Facebook e [ative o ADB](#enabling-adb) para que o computador possa instalar a aplicação. Depois, [instale-a por USB](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Testámos uma unidade comercial do Portal sem acesso root, com o firmware `QKQ1.
 - **Mantenha a suspensão automática desativada, tal como está por predefinição.** O ecrã pode desligar-se e voltar a ligar-se repetidamente enquanto está à frente dele.
 - **A primeira resposta falada pode ser inaudível.** O volume multimédia pode começar no zero. Ajuste-o na entidade **Leitor multimédia** do painel no Home Assistant.
 - **A aplicação Definições da Meta oculta a do Android.** Para abrir a do Android, toque em **Iniciador** na navegação da aplicação do painel e depois em **Definições**.
-- **Não é possível desativar o indicador da câmara que a aplicação apresenta no ecrã.**
+- **Nas versões da aplicação do painel anteriores à 1.1.0-rc2, não é possível desativar o indicador da câmara que a aplicação apresenta no ecrã.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Testámos uma unidade comercial do Portal sem acesso root, com o firmware `QKQ1.
 
 Inicie a atualização a partir do Home Assistant. Se o pedido de instalação do Android permanecer no ecrã do Portal, toque em **Instalar**. A partir da versão 1.0, as atualizações funcionam após um reinício, sem acesso root nem depuração pela rede.
 
-Se a aplicação do painel não tiver permissão para instalar atualizações, o Home Assistant apresenta uma Reparação após o reinício do Portal. Para atualizar a aplicação, siga estes passos.
+Se a aplicação do painel não tiver permissão para instalar atualizações, o Home Assistant apresenta uma Reparação após o reinício do Portal. A partir da versão 1.1.0-rc2, também aparece uma Reparação se o verificador de pacotes do Android recusar uma atualização. Em ambos os casos:
 
 1. Ative o [ADB](#enabling-adb) e ligue o Portal ao computador por USB.
 2. Inicie o instalador por USB a partir do Home Assistant, como descrito em [Um painel que não pode ser atualizado](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). O instalador volta a ativar a depuração pela rede para permitir a atualização.

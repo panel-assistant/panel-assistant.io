@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2. generasjon)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Portal 10" (2. generasjon), modell **WD50JM**, fungerer som et Home Assistant-panel uten root. Logg på med Facebook, og [slå på ADB](#enabling-adb) slik at datamaskinen kan installere appen. Deretter [installerer du via USB](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Vi testet én butikkjøpt Portal uten root med fastvare `QKQ1.210213.001.3051355
 - **La automatisk skjermhvile være av, slik den er som standard.** Skjermen kan slå seg av mens du står foran den, og så våkne igjen, om og om igjen.
 - **Det første oppleste svaret kan være lydløst.** Medievolumet kan være null til å begynne med. Still det inn med panelets **Mediespiller**-entitet i Home Assistant.
 - **Metas Innstillinger-app skjuler Androids egen.** For å åpne Androids innstillinger trykker du på **Appstarter** i panelappens navigasjon og deretter på **Innstillinger**.
-- **Appens kameraindikator på skjermen kan ikke slås av.**
+- **I versjoner av panelappen før 1.1.0-rc2 kan ikke appens kameraindikator på skjermen slås av.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Vi testet én butikkjøpt Portal uten root med fastvare `QKQ1.210213.001.3051355
 
 Start oppdateringen fra Home Assistant. Hvis Androids spørsmål om installasjon blir stående på Portal-skjermen, trykker du på **Installer**. Fra versjon 1.0 fungerer oppdateringer etter en omstart uten root eller nettverksfeilsøking.
 
-Hvis panelappen ikke har tillatelse til å installere oppdateringer, viser Home Assistant en reparasjon etter at Portal har startet på nytt. Slik oppdaterer du appen:
+Hvis panelappen ikke har tillatelse til å installere oppdateringer, viser Home Assistant en reparasjon etter at Portal har startet på nytt. Fra 1.1.0-rc2 vises det også en reparasjon hvis Androids pakkekontroll avviser en oppdatering. I begge tilfeller:
 
 1. Slå på [ADB](#enabling-adb) og koble Portal til datamaskinen via USB.
 2. Start USB-installasjonsprogrammet fra Home Assistant som beskrevet i [Et panel som ikke kan oppdateres](/nb/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Det slår på nettverksfeilsøking igjen slik at oppdateringen kan kjøres.

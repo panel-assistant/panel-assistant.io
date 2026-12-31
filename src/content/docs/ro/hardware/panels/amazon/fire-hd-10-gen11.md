@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (gen. a 11-a)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Urmați acești pași înainte de a monta tableta. **Netestat:** nu am testat această tabletă. Informațiile provin din firmware-ul original Fire OS 7.3.3.1 și din specificațiile publicate.
@@ -101,7 +101,9 @@ Funcția **Blocați Android pe tabloul de bord** necesită acces root, pe care F
 
 Nu instalați niciodată manual `com.android.webview` sau `com.google.android.webview`. Android le ignoră, iar Panel Assistant le refuză. Actualizările vin doar prin Fire OS sau Amazon Appstore.
 
-Fire OS 7.3.3.1 include Chromium 120, care afișează în prezent tablourile de bord Home Assistant. Această versiune este sub [versiunea minimă Chromium 132](/ro/hardware/guides/home-assistant-frontend-floor/) din Home Assistant 2026.12. Dacă Amazon nu distribuie o versiune mai nouă, Home Assistant furnizează versiunea pentru browsere mai vechi, care este mai lentă.
+Fire OS 7.3.3.1 include Chromium 120, care afișează în prezent tablourile de bord Home Assistant. Această versiune este sub [versiunea minimă Chromium 132](/ro/hardware/guides/home-assistant-frontend-floor/) din Home Assistant 2026.12, așa că Home Assistant furnizează versiunea pentru browsere mai vechi, care este mai lentă.
+
+Începând cu 1.1.0-rc2, Panel Assistant instalează în schimb [propriul motor de navigare](/ro/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated), dacă există suficient spațiu. Dacă pe tabletă rulează încă versiunea 1.0 a aplicației, tableta va primi motorul de navigare cu o actualizare mai târziu.
 
 Dacă folosiți HTTPS cu un certificat Let's Encrypt, lanțul de certificare trebuie să ducă la **ISRG Root X1**. Fire OS 7.3.3.1 nu include **ISRG Root X2**.
 

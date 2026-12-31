@@ -1,7 +1,7 @@
 ---
 title: Installer via USB
 description: Installer panelappen fra nettleseren med en USB-kabel før du henger panelet på veggen.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installer panelappen fra nettleseren med en USB-kabel. Du trenger ikke å slå på feilsøking over nettverket (ADB) på panelet.
@@ -32,6 +32,7 @@ På en Sonoff NSPanel Pro 120P kan installasjon via USB slette appene og innstil
 6. Trykk på **Finn panelet mitt** og velg panelet fra listen.
 7. Hvis panelet spør om du vil tillate USB-feilsøking, merker du av for **Tillat alltid fra denne datamaskinen** og godkjenner.
 8. Bekreft installasjonen når du blir bedt om det.
+9. Hvis panelet ikke er koblet til Wi-Fi, velger du nettverket ditt i installasjonsprogrammet. Hvis installasjonsprogrammet i stedet åpner panelets Wi-Fi-innstillinger, kobler du til der. Du kan hoppe over dette og koble til senere, men du trenger Wi-Fi for å fullføre oppsettet.
 
 Når datamaskinen og panelet er på samme nettverk, åpner installasjonsprogrammet automatisk panelets oppsettsveiviser. Hvis installasjonsprogrammet stopper eller melder at panelet er logget på en annen Home Assistant-instans, følger du instruksjonene som vises. Fullfør oppsettet på skjermen til panelet hvis du blir bedt om det.
 
@@ -48,7 +49,7 @@ Når datamaskinen og panelet er på samme nettverk, åpner installasjonsprogramm
 
 ## Etter installasjonen
 
-Hvis panelet ikke er på nettverket ditt, åpner du **Nettverksinnstillinger** på skjermen til panelet eller panelets egen Innstillinger-app. Koble til nettverket ditt der.
+Hvis du hoppet over Wi-Fi, åpner du **Nettverksinnstillinger** på skjermen til panelet eller panelets egen Innstillinger-app. Koble til nettverket ditt der.
 
 Hvis panelet ikke vises i Home Assistant etter oppsettet, velger du **Legg til integrasjon** og **Panel Assistant** på nytt. Velg deretter **Legg til et panel på nettverket ditt** og oppgi [adressen til panelet](/nb/install/installing-ha-paneld/#over-the-network).
 

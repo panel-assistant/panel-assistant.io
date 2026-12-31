@@ -1,16 +1,29 @@
 ---
 title: Remplacer un panneau en panne
 description: Remplacez un panneau mural hors service en conservant vos identifiants d’entité, votre historique et la plupart de vos automatisations.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Un nouveau panneau peut reprendre les identifiants d’entité de l’ancien. Vos tableaux de bord et la plupart de vos automatisations continuent alors de fonctionner, et vous conservez votre historique.
 
 :::caution
-Suivez les étapes 1 et 2 avant de supprimer l’ancien panneau. Dans Panel Assistant 1.0, la suppression du panneau entraîne aussi celle de ses sauvegardes.
+Ne supprimez pas encore l’ancien panneau. Dans Panel Assistant 1.0, la suppression du panneau entraîne aussi celle de ses sauvegardes.
 :::
 
 Vous ne savez pas si le panneau est hors service ? Essayez d’abord de [débloquer le panneau](/fr/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Laisser le nouveau panneau prendre le relais
+
+À partir de Panel Assistant 1.1.0-rc2, un nouveau panneau peut reprendre le nom, la zone, les entités, l’historique et les automatisations de l’ancien.
+
+1. Éteignez l’ancien panneau. S’il est raccordé au secteur, coupez le disjoncteur avant de remplacer le panneau.
+2. Attendez que l’ancien panneau apparaisse comme indisponible dans Home Assistant.
+3. [Ajoutez le nouveau panneau](/fr/install/installing-ha-paneld/) via le réseau. À la question **Ce panneau en remplace-t-il un autre ?**, choisissez l’ancien panneau et confirmez.
+4. Dans la barre latérale de Panel Assistant, ouvrez **Tous les panneaux**, **Sauvegardes**. Sur la carte du panneau, restaurez une sauvegarde antérieure au remplacement. L’[étape 6](#6-restore-the-settings) indique quand ignorer cette opération.
+
+Si Home Assistant ne pose pas cette question ou si vous effectuez l’installation par USB, suivez plutôt les sections numérotées ci-dessous.
 
 <a id="1-write-down-its-details"></a>
 

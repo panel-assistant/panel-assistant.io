@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Behold fastvare 2.8.5 eller eldre]
@@ -31,7 +31,7 @@ Se [fastvareadvarselen](/nb/hardware/panels/shelly/#current-firmware-and-compati
 1. [Lås opp utviklermodus](#unlocking-developer-mode) og slå på USB-feilsøking. Når du setter opp panelet på et bord, kan USB-kabelen i trinn 2 gi det strøm, så du trenger ikke nettspenning.
 2. Koble panelet til datamaskinen med en **USB-A-til-USB-C**-kabel som overfører data. En USB-C-til-USB-C-kabel fungerer ikke.
 3. Kjør [USB-installasjonsprogrammet](/nb/install/install-over-usb/) fra Home Assistant. Hvis panelet ber deg godta en nøkkel fra datamaskinen, godtar du den.
-4. Koble til Wi-Fi i Innstillinger på panelet eller via **Nettverksinnstillinger** på skjermen etter installasjonen.
+4. Koble til Wi-Fi når installasjonsprogrammet åpner Wi-Fi-innstillingene på panelet. Hvis det ikke gjør det, eller du hopper over dette, bruker du **Nettverksinnstillinger** på panelet senere.
 5. Hvis panelet ber deg velge en startapp, følger du instruksjonen på skjermen.
 6. Gjør håndbevegelsene du blir bedt om under oppsettet. De lærer panelet å registrere når noen er i nærheten.
 
@@ -69,7 +69,7 @@ Fra Panel Assistant 1.0 kan panelappen slå baklyset helt av uten root. Slik vek
 - **Nærhet:** Vink eller gå bort til panelet. Dette krever at du har gjort håndbevegelsene under oppsettet.
 - **Home Assistant:** Slå på skjermen manuelt eller via en automatisering.
 
-Shellys passordbeskyttelse kan hindre panelappen i å slå av skjermen.
+Fra 1.1.0-rc2 bruker panelet Androids tidsavbrudd for skjermen eller skjermlås i stedet hvis Shellys passordbeskyttelse er på. Hvis ingen av delene fungerer, kan panelet bare dempe lysstyrken på skjermen.
 
 Da vi hadde angitt et Shelly-passord, vekket ikke et simulert trykk panelet vårt. Vi har ikke testet fysisk berøring. Home Assistant slo på skjermen igjen etter at vi fjernet passordet.
 
@@ -81,6 +81,7 @@ Fra versjon 1.0.1 av panelappen kan Panel Assistant slå releene i strømsokkele
 
 - **Releene fungerer ikke når panelet får strøm via USB.** De trenger nettspenning gjennom strømsokkelen.
 - En fastvareoppdatering fra Shelly kan blokkere reléstyringen.
+- Fra 1.1.0-rc2 slår en trykknappbryter på SW-klemmen Relé 1 av eller på, selv uten Home Assistant. Med Shelly-fastvare 2.8.6 eller nyere fungerer dette bare mens skjermen er på. Du kan ikke deaktivere denne funksjonen.
 
 <a id="what-this-panel-does-not-have"></a>
 

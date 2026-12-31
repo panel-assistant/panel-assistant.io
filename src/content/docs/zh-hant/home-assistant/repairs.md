@@ -1,7 +1,7 @@
 ---
 title: '修復'
 description: '如何處理 Home Assistant 中的各項 Panel Assistant 修復通知。'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 在 Home Assistant 中開啟**設定 → 系統 → 修復**，然後選擇 Panel Assistant 的訊息。選擇**瞭解更多**會開啟下方對應的章節。若沒有對應章節，請按照修復通知中的指示操作。
@@ -53,7 +53,7 @@ Panel Assistant 1.0 以上版本無法自動遷移舊版 ha-paneld 應用程式�
 
    若無法開啟 Android 設定，或沒有其他主畫面應用程式可選，請勿解除安裝。請繼續使用舊版應用程式。請勿重設面板。
 
-4. 若 Panel Assistant 中仍有此面板的項目，請全部移除。然後使用目前版本的 Panel Assistant [新增面板](/zh-hant/install/installing-ha-paneld/)，以安裝目前版本的應用程式。
+4. 若 Panel Assistant 中仍有此面板的項目，請全部移除。然後使用目前版本的 Panel Assistant [新增面板](/zh-hant/install/installing-ha-paneld/)。系統提示你選擇版本時，請選擇最新的 1.0 版本。應用程式 1.1.0-rc2 及更新版本無法匯入舊版應用程式的設定。
 
    在連結指向的面板設定頁面完成設定，然後返回 Home Assistant，選擇**傳送**。
 
@@ -147,7 +147,9 @@ Panel Assistant 1.0 以上版本無法自動遷移舊版 ha-paneld 應用程式�
 
 此面板在相同的喚醒詞 ID 下有自己的模型，因此未使用共用模型。若這是您刻意設定的，請維持現狀。
 
-若要使用共用模型，請在 Panel Assistant 中開啟面板，依序選擇**設定**、**喚醒詞**。在此匯入共用模型對應的 .json 資訊清單和 .tflite 檔案。這會取代共用副本，也可能更新其他面板。
+若要使用共用模型，請在 Panel Assistant 中開啟面板，依序選擇**設定**、**喚醒詞**。在 1.1 中，請先顯示**語音**卡片的進階設定。
+
+在此匯入共用模型對應的 .json 資訊清單和 .tflite 檔案。這會取代共用副本，也可能更新其他面板。
 
 如果面板顯示的是**在所有面板上變更**，請依照[取代共用喚醒詞](/zh-hant/manage/custom-wake-words/#replacing-a-shared-wake-word)的步驟操作。你需要備妥這兩個檔案，並為它們取一個新名稱。若沒有這些檔案，請維持現狀。
 
@@ -159,7 +161,7 @@ Panel Assistant 1.0 以上版本無法自動遷移舊版 ha-paneld 應用程式�
 
 1. 請根據修復項目中列出的原因，修正或重新訓練 microWakeWord 模型。
 2. 在 Panel Assistant 中開啟此面板，依序選擇**設定**、**喚醒詞**。
-3. 匯入相互對應的 .json 資訊清單和 .tflite 檔案。這會取代共用副本，也可能更新其他面板。
+3. 在 1.1 中，請先顯示**語音**卡片的進階設定。匯入相互對應的 .json 資訊清單和 .tflite 檔案。這會取代共用副本，也可能更新其他面板。
 4. 若要讓面板偵聽此喚醒詞，請選取該喚醒詞。
 
 如果面板顯示的是**在所有面板上變更**，請使用修正後的檔案，依照[取代共用喚醒詞](/zh-hant/manage/custom-wake-words/#replacing-a-shared-wake-word)的步驟操作。請保留舊喚醒詞，直到新喚醒詞能正常運作，因為一旦移除舊喚醒詞，所有面板都會失去這個喚醒詞。
@@ -212,7 +214,7 @@ Home Assistant 仍在執行舊版 Panel Assistant。準備好重新啟動 Home A
 
 ## 安裝程式發生錯誤
 
-開啟修復項目中的[支援報告](/zh-hant/home-assistant/support-report/)，排除報告指出的問題，然後選擇**再試一次**。
+開啟修復項目中的[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)，排除報告指出的問題，然後選擇**再試一次**。
 
 在確認已安裝哪些項目之前，請勿啟動新的自動安裝、解除安裝或重設。請參閱[安裝復原](/zh-hant/manage/troubleshooting/#a-network-install-stopped-partway)。
 
@@ -228,13 +230,13 @@ Home Assistant 仍在執行舊版 Panel Assistant。準備好重新啟動 Home A
 
 ## 安裝程式發生錯誤：未通過安裝前檢查
 
-面板未通過檢查，因此未安裝應用程式。請排除支援報告指出的問題。確認所選的面板和發行版本仍符合你的需求，然後選擇**再試一次**。
+面板未通過檢查，因此未安裝應用程式。請排除[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)指出的問題。確認所選的面板和發行版本仍符合你的需求，然後選擇**再試一次**。
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## 安裝程式發生錯誤：發行檔案遭拒
 
-無法驗證發行版本或完成安裝準備，因此未安裝應用程式。請排除支援報告指出的問題，然後從修復項目重試。
+無法驗證發行版本或完成安裝準備，因此未安裝應用程式。請排除[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)指出的問題，然後從修復項目重試。
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ Home Assistant 無法完成應用程式的傳輸或安裝。請恢復面板連�
 
 ## 安裝程式發生錯誤：安裝失敗
 
-Android 拒絕了這次安裝。請排除支援報告中的 Android 錯誤，然後選擇**再試一次**。
+Android 拒絕了這次安裝。請排除[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)中的 Android 錯誤，然後選擇**再試一次**。
 
 <a id="installer-failure-launch-failed"></a>
 
 ## 安裝程式發生錯誤：啟動失敗
 
-應用程式已安裝，但未啟動。請從面板的應用程式清單開啟 Panel Assistant，然後選擇**再試一次**。如果無法開啟，請閱讀支援報告。
+應用程式已安裝，但未啟動。請從面板的應用程式清單開啟 Panel Assistant，然後選擇**再試一次**。如果無法開啟，請閱讀[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)。
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ Home Assistant 未透過 TCP 連接埠 8888 收到應用程式的回應。
 
 Panel Assistant 無法判斷這次安裝失敗前是否已對面板做出變更。請勿為了清除此訊息而解除安裝、清除應用程式資料或重設面板。
 
-閱讀修復項目中的支援報告。
+閱讀修復項目中的[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)。
 
 如果面板上已安裝 Panel Assistant 且能正常開啟，請選擇**再試一次**。否則，請先[尋求協助](/zh-hant/manage/troubleshooting/#the-install-may-have-changed-the-panel)再重試。
 
@@ -282,7 +284,7 @@ Panel Assistant 無法判斷這次安裝失敗前是否已對面板做出變更�
 
 Panel Assistant 必須先檢查面板，才能安裝其他項目。
 
-請勿為了清除此訊息而解除安裝、清除應用程式資料或重設面板。請閱讀支援報告。
+請勿為了清除此訊息而解除安裝、清除應用程式資料或重設面板。請閱讀[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)。
 
 如果面板上已安裝 Panel Assistant 且能正常開啟，請選擇**再試一次**。否則，請先[尋求協助](/zh-hant/manage/troubleshooting/#the-install-may-have-changed-the-panel)再重試。
 
@@ -293,7 +295,7 @@ Panel Assistant 必須先檢查面板，才能安裝其他項目。
 Home Assistant 無法確認更新是否完成。應用程式可能已更新，但瀏覽器引擎（WebView）可能尚未更新。在確認狀況之前，請勿解除安裝或重設面板。
 
 1. 如果修復項目提供**允許更新**選項，請使用該選項在面板上授權 Home Assistant。
-2. 閱讀支援報告，排除報告指出的連線或安裝問題。
+2. 閱讀[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)，排除報告指出的連線或安裝問題。
 3. 選擇**再試一次**。如果只剩瀏覽器引擎需要更新，且已確認應用程式版本，就不會重新安裝應用程式。
 
 如果無法更新瀏覽器引擎，請參閱 [WebView 指南](/zh-hant/hardware/guides/update-the-webview/)。
@@ -304,7 +306,7 @@ Home Assistant 無法確認更新是否完成。應用程式可能已更新，�
 
 由於安全檢查或未預期的錯誤，重試已暫停。在確認已安裝哪些項目之前，請勿重新安裝、解除安裝或重設。
 
-排除支援報告指出的問題。確認所選的面板和發行版本仍符合你的需求，然後選擇**再試一次**。
+排除[支援報告](/zh-hant/home-assistant/support-report/#copy-the-report-instead)指出的問題。確認所選的面板和發行版本仍符合你的需求，然後選擇**再試一次**。
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ Panel Assistant 無法將身分已變更的面板與其現有設定配對。請�
 
 ### 新面板的本機 HTTPS
 
-如果 Home Assistant 使用未加密的 HTTP，你可以為面板另外新增 HTTPS 位址。這需要 Panel Assistant 1.1 和支援此功能的面板應用程式。請將以下內容加入 `configuration.yaml`，如已有 `panel_assistant` 區塊，請合併至該區塊，然後重新啟動 Home Assistant。
+如果 Home Assistant 使用未加密的 HTTP，你可以為新面板另外新增 HTTPS 位址。這需要 Panel Assistant 1.1.0-rc2 或更新版本，以及支援此功能的面板應用程式。
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. 在 Home Assistant 中開啟**設定 → 裝置與服務 → Panel Assistant**，然後在任一面板上選擇**設定**。
+2. 選擇**本機 HTTPS**，開啟**為新面板啟用本機 HTTPS**，然後選擇**提交**。
 
 此位址使用偵測到的 Home Assistant 私有位址和 TCP 連接埠 8124。目前的 HTTP 連接埠、現有用戶端和已設定的面板均維持不變。
 
@@ -384,9 +384,12 @@ panel_assistant:
 
 ## 面板儲存空間不足
 
-**含義：** 面板仍可正常運作，但剩餘空間可能不足以安裝下一次應用程式更新。從 1.1.0-rc2 開始，Panel Assistant 只會在面板有足夠空間時傳送更新。自動更新會等到空間足夠後才進行。
+面板仍可正常運作，但剩餘空間可能不足以安裝下一次應用程式更新。
 
-**處理方式：** 重新啟動面板，如有提示請解鎖。十分鐘後若修復提示仍在，請在面板的 Android 設定中移除不使用的應用程式。請保留面板上的 Panel Assistant 及其資料。清除應用程式資料會刪除設定和配對資訊。空間足夠時，修復提示會自動消失。
+1. 重新啟動面板，如有提示請解鎖。
+2. 十分鐘後若修復提示仍在，請在面板的 Android 設定中移除不使用的應用程式。
+
+請保留面板上的 Panel Assistant 及其資料。清除應用程式資料會刪除設定和配對資訊。
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ panel_assistant:
 
 如果面板應連線至另一台伺服器，請保留原有設定並忽略此修復項目。若要改為連線至這裡，請依照下列步驟操作：
 
-1. 透過修復項目中的連結開啟**設定**。如果無法從側邊欄開啟，請在面板所在的網路中直接開啟**設定**。
+1. 在面板本身的螢幕上開啟**設定**，然後選擇 **Home Assistant 連線**。
 2. 輸入此 Home Assistant 的位址並儲存。
 3. 重新連線，並以你希望面板使用的帳號登入。
 
@@ -406,7 +409,7 @@ panel_assistant:
 
 面板遲遲未接受同一項實體篩選條件更新，至今已至少 30 分鐘。面板的儀表板仍使用先前的那組實體。Panel Assistant 1.1 起提供此修復項目。
 
-從修復項目開啟**實體**。搜尋你預期這次變更會新增或移除的實體，查看面板目前是否收到該實體。面板接受更新後，此修復項目就會清除。
+如果儀表板上有內容遺漏或未更新，請重新啟動面板。如果系統提示解鎖，請將面板解鎖。面板接受更新後，此修復項目就會清除。
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ Panel Assistant 1.1 起提供此狀態。
 若想早點知道變更是否有效，請查看面板裝置頁面上的**每日儲存空間寫入量**。此數值涵蓋過去一天。
 
 Panel Assistant 1.1 起提供此修復項目。
+
+<a id="home-screen-kept"></a>
+
+## 已保留原有主畫面
+
+此面板上的 Android 保留了自己的啟動器作為主畫面。Panel Assistant 仍在執行，設定也已完成。請選擇**忽略**。
+
+<a id="root-access-lost"></a>
+
+## 已失去 root 權限
+
+重新啟動面板即可恢復 root 權限。如果面板未設定螢幕鎖定，Home Assistant 可透過修復項目重新啟動面板。否則，請手動重新啟動面板並解鎖。

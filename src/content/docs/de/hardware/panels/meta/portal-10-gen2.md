@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2. Generation)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Das Portal 10" (2. Generation), Modell **WD50JM**, funktioniert ohne Root als Home Assistant-Panel. Melde dich mit Facebook an und [aktiviere ADB](#enabling-adb), damit dein Computer die App installieren kann. [Installiere die App dann über USB](#installing-panel-assistant).
@@ -88,13 +88,13 @@ Wir haben ein im Handel gekauftes Portal ohne Root mit der Firmware `QKQ1.210213
 - **Lass den automatischen Ruhezustand wie voreingestellt ausgeschaltet.** Der Bildschirm kann sich immer wieder aus- und einschalten, während du dich davor befindest.
 - **Die erste gesprochene Antwort kann stumm bleiben.** Die Medienlautstärke kann anfangs null sein. Stelle sie in Home Assistant über die Entität **Mediaplayer** des Panels ein.
 - **Metas Einstellungs-App blendet die Android-Einstellungen aus.** Um die Android-Einstellungen zu öffnen, tippe in der Navigation der Panel-App auf **Launcher** und dann auf **Einstellungen**.
-- **Die Kameraanzeige der App auf dem Bildschirm lässt sich nicht ausschalten.**
+- **In Versionen der Panel-App vor 1.1.0-rc2 lässt sich die Kameraanzeige der App auf dem Bildschirm nicht ausschalten.**
 
 ## Updates
 
 Starte das Update aus Home Assistant. Falls die Installationsaufforderung von Android auf dem Portal stehen bleibt, tippe auf **Installieren**. Ab Version 1.0 funktionieren Updates nach einem Neustart ohne Root oder Netzwerk-Debugging.
 
-Wenn die Panel-App keine Updates installieren darf, zeigt Home Assistant nach dem Neustart des Portals eine Reparatur an. So aktualisierst du die App:
+Wenn die Panel-App keine Updates installieren darf, zeigt Home Assistant nach dem Neustart des Portals eine Reparatur an. Ab 1.1.0-rc2 erscheint auch dann eine Reparatur, wenn die Android-Paketprüfung ein Update ablehnt. In beiden Fällen:
 
 1. Aktiviere [ADB](#enabling-adb) und verbinde das Portal per USB mit deinem Computer.
 2. Starte das USB-Installationsprogramm aus Home Assistant, wie unter [Ein Panel, das sich nicht aktualisieren lässt](/de/manage/updates-and-recovery/#a-panel-that-cannot-be-updated) beschrieben. Es schaltet das Netzwerk-Debugging wieder ein, damit das Update ausgeführt werden kann.

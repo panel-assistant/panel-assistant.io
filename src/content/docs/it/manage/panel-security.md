@@ -1,7 +1,7 @@
 ---
 title: Account del pannello e sicurezza della rete
 description: Scegli l'account Home Assistant usato dal pannello e pianifica il suo accesso alla rete.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Per dare al pannello accesso alle plance ma non alle impostazioni di Home Assistant, accedi sul pannello come utente non amministratore. Se necessario, [crea prima questo utente](https://www.home-assistant.io/docs/configuration/user-configuration/). Nascondere una voce della barra laterale non ne limita l'accesso.
@@ -11,12 +11,12 @@ Per dare al pannello accesso alle plance ma non alle impostazioni di Home Assist
 ## Cambiare l'accesso del pannello
 
 1. In Home Assistant, apri **Panel Assistant**, seleziona il pannello, poi apri la sua scheda **Configura**.
-2. In **Accesso dal browser**, scegli **Riconnetti** e **Copia link**.
+2. In **Connessione a Home Assistant**, scegli **Riconnetti** e **Copia link**.
 3. Apri il link in una finestra privata del browser.
 4. Accedi con l'account Home Assistant esistente che vuoi far usare al pannello. Lascia che il browser torni al pannello.
 5. Se in **Impostazioni → Sistema → Riparazioni** compare **Conferma l'utente Home Assistant per &lt;pannello&gt;**, scegli **Controlla e conferma**. Invia la conferma solo se l'utente indicato è quello che hai scelto.
 
-Se il browser non riesce a raggiungere il pannello, connettiti alla rete del pannello. Oppure apri **Configura** direttamente sul pannello e accedi da lì.
+Se il browser non riesce a raggiungere il pannello, connettiti alla rete del pannello. Se il pannello non è connesso a Home Assistant, accedi direttamente dal suo schermo. Apri **Configura**, quindi **Connessione a Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

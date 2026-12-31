@@ -1,7 +1,7 @@
 ---
 title: A beépített megjelenítő
 description: A panelalkalmazás saját irányítópult-megjelenítőjének beállítása, az entitások szűrése és helyreállítás hiba esetén.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A panelalkalmazás maga jeleníti meg a Home Assistant-irányítópultot, így nincs szükség külön irányítópult-alkalmazásra. Az irányított beállítás automatikusan ezt a beépített megjelenítőt választja.
@@ -20,11 +20,11 @@ A panelalkalmazás maga jeleníti meg a Home Assistant-irányítópultot, így n
 Már beállított panelen:
 
 1. A Home Assistantban a panel eszközoldalán válassza az **Eszköz kezelőfelülete** lehetőséget, majd nyissa meg a **Beállítás** oldalt.
-2. A **Home Assistant-kapcsolat** résznél adja meg a Home Assistant URL-jét, és válassza a **Bejelentkezés böngészőben** lehetőséget. Ez rootjog nélkül is működik.
+2. A **Home Assistant-kapcsolat** résznél adja meg a Home Assistant URL-jét, majd jelentkezzen be. Ez rootjog nélkül is működik.
 3. Az **Irányítópult** kártyán jelenítse meg a speciális beállításokat.
 4. Az **Irányítópult-alkalmazás** alatt válassza a **Beépített megjelenítő (Panel Assistant)** lehetőséget.
 
-Ha az irányítópult mérete nem megfelelő, módosítsa a **Nagyítás (%)** speciális beállítást, amelynek alapértéke 100%, vagy tekintse meg a [kijelző méretezéséről szóló útmutatót](/hu/manage/display-sizing/).
+Ha az irányítópult mérete nem megfelelő, módosítsa a **Nagyítás (%)** beállítást, amelynek alapértéke 100%, vagy tekintse meg a [kijelző méretezéséről szóló útmutatót](/hu/manage/display-sizing/).
 
 Ha szeretné, hogy a panel visszatérjen a kezdő irányítópultra, amikor senki sem ér hozzá, a **Beépített megjelenítő** kártyán állítsa be a **Visszatérés a kezdőlapra tétlenség után (perc)** értékét. A `0` kikapcsolja ezt a funkciót. Az **Irányítópult** kártyán a **Kezdő irányítópult** beállítás adja meg, hová térjen vissza a panel.
 
@@ -103,7 +103,7 @@ Az irányítópult újratöltéséhez húzza le az ujját a képernyő legfelső
 | Bejelentkezési utasítások                                                                                      | A Home Assistant elutasította a bejelentkezést. Kövesse az utasításokat.                                                                                                                             |
 | **Frissíteni kell a Home Assistantot**                                                                         | Frissítse a Home Assistantot a 2026.4.2-es vagy újabb verzióra, majd válassza a **Próbálja újra** gombot.                                                                                            |
 | **A panel webes megjelenítője túl régi**                                                                       | [Frissítse a WebView-t](/hu/hardware/guides/update-the-webview/). Ha az üzenet továbbra is látható, indítsa újra a panelt. A **Próbálja újra** gomb önmagában nem elég az új WebView felismeréséhez. |
-| Az irányítópult helyett az adminisztrációs indítófelület                                                       | Az irányítópult oldala ismételten összeomlott. Lásd a [hibaelhárítást](/hu/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                      |
+| Az irányítópult helyett a **Panel indítófelülete**                                                             | Az irányítópult oldala ismételten összeomlott. Lásd a [hibaelhárítást](/hu/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                                      |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Az irányítópult újratöltéséhez húzza le az ujját a képernyő legfelső
 
 Ezeket a vezérlőket a Beállítás oldal speciális beállításai között találja:
 
-| Beállítás                                                            | Mit tesz?                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home Assistant-navigáció elrejtése (natív)** (alapból kikapcsolva) | Megkéri a Home Assistantot a saját navigációjának elrejtésére. Csak a beépített megjelenítőben érhető el. Nem zárolja az Androidot.                                                                                                                                                                                                                                                                        |
-| **Android-rendszersávok elrejtése** (alapból bekapcsolva)            | Elrejti az Android állapot- és navigációs sávját. A sávokat a képernyő széléről indított húzással jelenítheti meg. Csak a beépített megjelenítőben érhető el. Nem akadályozza meg az alkalmazásból való kilépést.                                                                                                                                                                                          |
-| **Android rögzítése az irányítópulthoz** (alapból kikapcsolva)       | Elrejti az Android rendszersávjait. Másik alkalmazás vagy a legutóbbi alkalmazások nézetének megnyitása után nagyjából három másodpercen belül visszatér az irányítópultra. [Rootjog és hálózati hibakeresés](/hu/hardware/guides/root-access/) szükséges hozzá. Rootjog nélkül nincs hatása. Elriaszthatja az alkalmi próbálkozókat, de egy elszánt felhasználóval szemben nem nyújt biztonsági védelmet. |
+| Beállítás                                                                     | Mit tesz?                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home Assistant-navigáció elrejtése (natív)** (alapból kikapcsolva)          | Megkéri a Home Assistantot a saját navigációjának elrejtésére. Csak a beépített megjelenítőben érhető el. Nem zárolja az Androidot.                                                                                                                                                                                                                                         |
+| **Android-rendszersávok elrejtése** (alapból bekapcsolva)                     | Elrejti az Android állapot- és navigációs sávját. A sávokat a képernyő széléről indított húzással jelenítheti meg. Csak a beépített megjelenítőben érhető el. Nem akadályozza meg az alkalmazásból való kilépést.                                                                                                                                                           |
+| **Android rögzítése az irányítópulthoz** (alapértelmezés szerint kikapcsolva) | Elrejti az Android rendszersávjait. Másik alkalmazás vagy a legutóbbi alkalmazások nézetének megnyitása után nagyjából három másodpercen belül visszatér az irányítópultra. [Rootjog](/hu/hardware/guides/root-access/) szükséges hozzá, nélküle nincs hatása. Elriaszthatja az alkalmi próbálkozókat, de egy elszánt felhasználóval szemben nem nyújt biztonsági védelmet. |
 
 Csak akkor kapcsolja be a **Home Assistant-navigáció elrejtése (natív)** beállítást, ha a panelen már senkinek nincs szüksége erre a navigációra.
 
@@ -173,7 +173,7 @@ A Home Assistant továbbra is felülbírálhatja a panel választását, példá
 - Irányítópultonként egy Home Assistant-kiszolgálót jelenít meg.
 - Nem fogadja a Companion alkalmazás androidos push-értesítéseit. Az 1.1-es panelalkalmazással és integrációval támogatja a [panelen megjelenő értesítési kártyákat](/hu/manage/notifications/).
 - Nincs fájlválasztó, és az átküldéses lejátszás sem támogatott. Az irányítópulton lévő videók teljes képernyőn is lejátszhatók.
-- A privát hitelesítésszolgáltatóval használt HTTPS akkor működik, ha telepíti a panelre a hitelesítésszolgáltató tanúsítványát.
+- A HTTPS privát hitelesítésszolgáltatóval is működik. A Panel Assistant 1.1 és az 1.1-es panelalkalmazás együttes használatakor a panel megbízik a saját Home Assistant-példányának tanúsítványában. Egyébként telepítse a panelre a hitelesítésszolgáltató tanúsítványát.
 
 Az [Assist hangvezérlés](/hu/manage/voice-assistant/) mikrofonos panelen bármelyik irányítópult-alkalmazással működik.
 

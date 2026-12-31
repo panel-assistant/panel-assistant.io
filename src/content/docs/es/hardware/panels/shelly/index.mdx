@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Qué modelos Shelly Wall Display funcionan con Panel Assistant, qué versión de firmware conviene mantener y qué incluye cada modelo.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -74,7 +74,7 @@ En los demás casos, usa la integración Shelly de Home Assistant. Los relés ne
 
 El X1i, el XL, el U1 y el D1 usan el mismo firmware de Shelly que el X2i. La app del panel aplica a estos modelos lo que se ha comprobado únicamente en el X2i:
 
-- **Apagado completo de la pantalla sin root.** Una contraseña de Shelly puede impedir que la app del panel apague la pantalla.
+- **Apagado completo de la pantalla sin root.** A partir de 1.1.0-rc2, si estableces una contraseña de Shelly, la app del panel usa en su lugar el tiempo de espera de la pantalla de Android.
 - **Solo Atrás e Inicio.** No hay botón de Recientes.
 - **Panel Assistant como pantalla de inicio.** Esto se mantiene con el firmware 2.8.5 y anteriores.
 - **Un panel de control limpio.** Panel Assistant desactiva la superposición que Shelly muestra en la esquina.

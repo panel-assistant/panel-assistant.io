@@ -1,7 +1,7 @@
 ---
 title: Paneelaccount en netwerkbeveiliging
 description: Kies het Home Assistant-account van je paneel en plan de netwerktoegang.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Wil je een paneel toegang geven tot dashboards zonder toegang tot de instellingen van Home Assistant, meld het dan aan als gebruiker zonder beheerdersrechten. [Maak die gebruiker eerst aan](https://www.home-assistant.io/docs/configuration/user-configuration/) als dat nodig is. Een zijbalkitem verbergen beperkt de toegang ertoe niet.
@@ -11,12 +11,12 @@ Wil je een paneel toegang geven tot dashboards zonder toegang tot de instellinge
 ## De aanmelding van het paneel wijzigen
 
 1. Open **Panel Assistant** in Home Assistant, selecteer het paneel en open het tabblad **Configureren**.
-2. Kies onder **Inloggen via de browser** voor **Opnieuw verbinden** en **Link kopiëren**.
+2. Kies onder **Home Assistant-verbinding** voor **Opnieuw verbinden** en **Link kopiëren**.
 3. Open de link in een privévenster van je browser.
 4. Meld je aan als de bestaande Home Assistant-gebruiker die het paneel moet gebruiken. Laat de browser terugkeren naar het paneel.
 5. Zie je onder **Instellingen → Systeem → Reparaties** de melding **Bevestig de Home Assistant-gebruiker voor &lt;panel&gt;**, kies dan **Controleren en bevestigen**. Verstuur het formulier alleen als de genoemde gebruiker degene is die je hebt gekozen.
 
-Kan je browser het paneel niet bereiken, maak dan verbinding met het netwerk van het paneel. Of open **Configureren** op het paneel zelf en meld je daar aan.
+Kan je browser het paneel niet bereiken, maak dan verbinding met het netwerk van het paneel. Als het paneel niet met Home Assistant is verbonden, meld je dan aan op het scherm van het paneel zelf. Open **Configureren** en daarna **Home Assistant-verbinding**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

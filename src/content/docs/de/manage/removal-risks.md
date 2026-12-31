@@ -1,7 +1,7 @@
 ---
 title: Bevor du ha-paneld entfernst
 description: Was das Entfernen von ha-paneld bewirkt, bei welchen Panels und Firmwareversionen danach der Zugang zu den Android-Einstellungen verloren gehen kann und was du vorher prüfen solltest.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Funktioniert das Panel nicht mehr? Zum Entfernen muss das Panel funktionieren. Lies [Ein defektes Panel ersetzen](/de/manage/replace-a-panel/), bevor du seinen Eintrag löschst.
@@ -38,7 +38,7 @@ Wenn du den Eintrag bereits gelöscht hast, füge das Panel in Home Assistant er
 
 Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**, öffne dann **Dashboard** und suche nach _Firmware_. Verwende bei einem Sonoff die dort angegebene Nummer, etwa 4.0.12, nicht die _Produktversion_.
 
-Bei einem Shelly Wall Display entspricht _Firmware_ nicht der Versionsnummer von Shelly. Öffne auf einem X2i in der eigenen Einstellungen-App von Shelly **Einstellungen → Allgemein → Geräteinformationen** und lies die **FW-Version** ab.
+Bei einem Shelly Wall Display entspricht _Firmware_ ab der Panel-App 1.1.0-rc2 der Versionsnummer von Shelly. Bei älteren Versionen ist das nicht der Fall. Öffne auf einem X2i in der eigenen Einstellungen-App von Shelly **Einstellungen → Allgemein → Geräteinformationen** und lies die **FW-Version** ab.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Wenn du die Android-Einstellungen auf diesem Weg nicht erreichst, deinstalliere 
 3. Panel Assistant versucht, die Hersteller- und Anzeigeeinstellungen wiederherzustellen, die es bei der Installation geändert hat. Gelingt das nicht, kann es ha-paneld trotzdem deinstallieren.
 4. Panel Assistant prüft den Startbildschirm erneut und deinstalliert dann ha-paneld.
 
-Etwaige Updates der Browser-Engine bleiben auf dem Panel. Die Firmware des Panels kann das Netzwerk-Debugging später ausschalten, auch nach einem Neustart.
+Ab 1.1.0-rc2 wird beim Entfernen auch ein Update der Browser-Engine rückgängig gemacht, das mit der Panel-App 1.1.0-rc2 oder neuer installiert wurde. Alle anderen Updates bleiben auf dem Panel. Die Firmware des Panels kann das Netzwerk-Debugging später ausschalten, auch nach einem Neustart.
 
 Wenn die Entfernung vorzeitig abbricht, folge vor dem nächsten Versuch den Hinweisen in der Fehlermeldung.
 

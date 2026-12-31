@@ -1,7 +1,7 @@
 ---
 title: Famiglia Meta Portal
 description: Quali modelli Meta Portal funzionano con Panel Assistant, come distinguerli e cosa sapere prima di acquistarne uno usato.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Meta
 panelIndex: true
 sidebar:
@@ -37,7 +37,7 @@ I profili Portal richiedono la versione 1.0 o successiva dell'app del pannello. 
 
 Questi passaggi hanno funzionato sul modello da 10 pollici (2ª gen.) e restano da verificare sugli altri modelli. [Meta documenta l'interruttore ADB](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) per ogni modello.
 
-Al passaggio 3, Panel Assistant tenta di disattivare il verificatore dei pacchetti di Android sui Portal che riportano `omni` o `aloha`. Android salta quindi il controllo della firma di Meta sulle app e sugli aggiornamenti. Sui dispositivi con altri nomi in codice, come `cipher` e `terry`, Android potrebbe rifiutare gli aggiornamenti delle app.
+Al passaggio 3, Panel Assistant tenta di disattivare il verificatore dei pacchetti di Android sui Portal che riportano `omni` o `aloha`. Dalla versione 1.1.0-rc2 lo fa anche su `cipher` e `terry`. Con le versioni precedenti, questi modelli potrebbero rifiutare gli aggiornamenti delle app. Android salta quindi il controllo della firma di Meta sulle app e sugli aggiornamenti.
 
 **Rimuovi da questo pannello** tenta di ripristinare l'impostazione tramite ADB di rete, ma la rimozione può proseguire se il ripristino fallisce.
 

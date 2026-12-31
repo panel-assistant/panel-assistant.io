@@ -1,7 +1,7 @@
 ---
 title: Asistent vocal
 description: Activează asistentul vocal al panoului pentru Assist din Home Assistant, alege cuvintele de activare și fluxurile și rezolvă problemele frecvente.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Un panou cu microfon poate primi comenzi vocale pentru [Assist](https://www.home-assistant.io/voice_control/) din Home Assistant și poate reda vocal răspunsurile.
@@ -39,17 +39,21 @@ Panoul detectează singur cuvintele de activare. Cât timp asistentul vocal așt
 
 După activare, panoul trimite sunet până când termini de rostit comanda. Dacă este activată opțiunea [**Păstrează înregistrările dinaintea activării**](#wake-clips), panoul trimite și cele 3 secunde de sunet dinaintea activării.
 
+Începând cu versiunea 1.1.0-rc2, și opțiunea **Voce de nouă generație** din Home Assistant Labs determină panoul să trimită acele 3 secunde. În acest caz, rostește cuvântul de activare și comanda fără pauză, deoarece panoul nu redă niciun sunet de activare.
+
 Întrebările suplimentare, conversațiile inițiate de o automatizare și butonul Assist din tabloul de bord nu necesită un cuvânt de activare. Înregistrarea din tabloul de bord și captarea sunetului ambiental de către camera video pot folosi și ele microfonul.
 
 <a id="during-a-conversation"></a>
 
 ## În timpul unei conversații
 
-Când aude un cuvânt de activare, panoul emite un semnal sonor și afișează o undă pe ecran. Marginile ecranului pulsează într-o culoare care identifică fluxul. Dacă agentul pune o întrebare suplimentară, panoul reia ascultarea fără să fie nevoie să repeți cuvântul de activare.
+Când aude un cuvânt de activare, panoul emite un semnal sonor și afișează o undă pe ecran. Marginile ecranului pulsează într-o culoare care identifică fluxul. Dacă agentul pune o întrebare suplimentară, panoul reia ascultarea fără să fie nevoie să repeți cuvântul de activare. O lumină portocalie constantă pe marginile ecranului înseamnă că se redă un anunț sau că panoul sună pentru un apel de intrare.
 
 În Panel Assistant 1.1, volumul playerelor media care redau conținut în zona panoului este redus sau oprit, apoi restabilit. Pentru a opri acest comportament, deschide pasul **Voce** din opțiunile panoului în Home Assistant. Dezactivează **Redu volumul celorlalte playere din această zonă cât timp panoul ascultă**.
 
-Dacă două dispozitive raportează același cuvânt de activare la cel mult două secunde distanță, Assist ignoră a doua raportare, chiar dacă dispozitivele se află în zone diferite. Pentru a alege care răspunde, atribuie-le cuvinte de activare diferite. Dacă folosesc lista comună **Toate panourile**, dezactivează **Asistent vocal** pe cel care nu trebuie să răspundă.
+Dacă două dispozitive raportează același cuvânt de activare la cel mult două secunde distanță, doar unul răspunde, chiar dacă dispozitivele se află în zone diferite. Dintre panourile din aceeași zonă cu versiunea 1.1.0-rc2 a aplicației panoului, răspunde cel care a auzit cel mai bine cuvântul.
+
+Pentru a alege care răspunde, atribuie-le cuvinte de activare diferite. Dacă folosesc lista comună **Toate panourile**, dezactivează **Asistent vocal** pe cel care nu trebuie să răspundă.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Aceste acțiuni necesită ca **Asistent vocal** să fie activat:
 - **`assist_satellite.start_conversation`** redă vocal o solicitare, apoi ascultă răspunsul. Agentul conversațional trebuie să accepte această funcție, iar cel integrat în Home Assistant nu o acceptă.
 
 Dacă panoul nu are microfon sau asistentul vocal este oprit, folosește [sinteza vocală](/ro/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Începând cu versiunea 1.1.0-rc2, cardul **Panel Assistant Anunț** poate transmite anunțuri către panourile tale sau le poate apela. Pentru aceasta, pe telefon sau computer trebuie să deschizi Home Assistant prin HTTPS, chiar și acasă. Tabloul de bord al panoului nu necesită HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Extinde setările avansate ale cardului **Voce** pentru a vedea aceste opțiuni:
 
 - **Sensibilitate la activare:** Scăzută, Normală sau Ridicată. Cu sensibilitatea ridicată, panoul se activează mai ușor, dar și mai des din greșeală.
 - **Câștig microfon (dB):** mărește-l dacă panoul se activează, dar înțelege greșit comenzile rostite de la celălalt capăt al camerei.
-- **Sursă audio:** păstrează valoarea `voice_recognition` dacă nu ai primit alte instrucțiuni.
+- **Sursă audio:** păstrează valoarea **Recunoaștere vocală** dacă nu ai primit alte instrucțiuni.
 
 Panel Assistant 1.1 și aplicația de panou 1.1 adaugă următoarele setări pe cardul Voce:
 
 - **Dezactivarea microfonului:** oprește orice ascultare pe panou, inclusiv detectarea cuvântului de activare, Assist, captarea sunetului ambiental de către camera video și înregistrarea din paginile tabloului de bord. Comutatorul apare și pe dispozitivul panoului în Home Assistant.
 - **Senzor de zgomot din cameră** (oprit implicit): pune la dispoziție senzorul „Nivelul de zgomot din cameră”, care indică în decibeli cu cât depășește zgomotul nivelul de referință măsurat de panou în liniște. Nu se înregistrează și nu se trimite sunet. Senzorul folosește microfonul chiar și când asistentul vocal este oprit.
-- **Volum adaptiv pentru voce** (oprit implicit): redă răspunsurile și anunțurile mai încet într-o cameră liniștită. Senzorul de zgomot din cameră trebuie să fie pornit. **Volum adaptiv într-o cameră liniștită (%)** stabilește nivelul de redare, implicit 40% din volumul panoului.
+- **Volum adaptiv pentru voce** (oprit implicit): redă răspunsurile și anunțurile mai încet într-o cameră liniștită. Senzorul de zgomot din cameră trebuie să fie pornit. **Volum adaptiv în liniște (%)** stabilește nivelul de redare, implicit 70% din volumul panoului.
 
 <a id="wake-clips"></a>
 

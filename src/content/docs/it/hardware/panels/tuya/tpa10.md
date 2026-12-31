@@ -27,7 +27,7 @@ sold_as:
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Controlla la versione del firmware del pannello prima di iniziare. Questa procedura è stata testata su un dispositivo Android 11 [con accesso root](/it/hardware/guides/root-access/) e firmware `2.6.8-beta.33`.
@@ -36,7 +36,7 @@ Controlla la versione del firmware del pannello prima di iniziare. Questa proced
 2. [Sostituisci WebView](#webview-update-this-first), il motore del browser che visualizza la plancia. Quello di serie è troppo vecchio per una plancia attuale di Home Assistant.
 3. [Installa l'app del pannello](/it/install/installing-ha-paneld/).
 
-Sul firmware `3.6.023`, la WebView è abbastanza recente e non serve l'accesso root, ma il pannello rifiuta l'installazione di app tramite ADB. [Installa l'app dall'app File del pannello](#install-on-firmware-36023).
+Sul firmware `3.6.023`, la WebView è abbastanza recente e non serve l’accesso root, ma il pannello rifiuta l’installazione di app tramite ADB. Dalla versione 1.1.0-rc2, Panel Assistant [installa l’app tramite l’app File del pannello](#install-on-firmware-36023) e ti indica cosa toccare.
 
 Per qualsiasi altra build, leggi prima [Firmware e accesso root](#firmware-and-root-access). L'accesso root potrebbe mancare ed è necessario per la procedura relativa alla WebView.
 
@@ -222,7 +222,9 @@ Un fornitore indica che il TPA10-M2E e il TPA10-M2U sono [compatibili con gli im
 
 Questo firmware rifiuta l'installazione di qualsiasi app tramite ADB con l'errore `SHELL Not Allowed`. L'app File del pannello può comunque installare le app senza root. spsneo ha scoperto questo metodo e Jonnyboyraver lo ha usato per installare Panel Assistant 1.0.11, ciascuno sul proprio TPA10-M2E ([android #249](https://github.com/panel-assistant/android/issues/249)). Non lo abbiamo testato direttamente.
 
-Ti servono un computer con [`adb`](/it/hardware/tools/) e un cavo USB. La [guida di spsneo](https://diy.spsneo.com/tpa10-home-assistant/) spiega come attivare ADB su questo firmware e indica anche la password.
+La [guida di spsneo](https://diy.spsneo.com/tpa10-home-assistant/) spiega come attivare ADB su questo firmware e indica anche la password. Dalla versione 1.1.0-rc2, una volta attivato ADB, [procedi con l’installazione come di consueto](/it/install/installing-ha-paneld/) e segui le indicazioni del messaggio sull’app File.
+
+Se usi una versione precedente o se Panel Assistant non riesce ad aprire l’app File, esegui l’installazione manualmente. Ti servono un computer con [`adb`](/it/hardware/tools/) e un cavo USB.
 
 1. Scarica il file `.apk` dell'app per il pannello dall'[ultima versione](https://github.com/panel-assistant/android/releases/latest) e rinominalo `panel-assistant.apk`.
 2. Riattiva il pannello, copia il file sul pannello, autorizza l'app File a installare app e aprila:

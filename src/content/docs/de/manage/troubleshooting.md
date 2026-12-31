@@ -1,7 +1,7 @@
 ---
 title: Fehlerbehebung
 description: Was bei einem Wandpanel häufig schiefgeht und wo du zuerst nachsehen solltest.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Wenn keiner der folgenden Abschnitte zu deinem Problem passt, öffne den Bericht des Panels:
@@ -18,6 +18,7 @@ Wenn Home Assistant das Panel nicht erreichen kann, prüfe die Stromversorgung u
 
 1. Prüfe die System-WebView, die das Dashboard darstellt. Eine veraltete WebView ist die häufigste Ursache. [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/) zeigt dir, wie du sie auf deinem Panel aktualisierst.
 2. Drücke auf der Geräteseite des Panels auf **Dashboard neu laden**.
+3. Wenn das integrierte Dashboard nicht mehr reagiert, [aktiviere in Panel Assistant 1.1 die Schaltfläche **Dashboard-App neu starten** und drücke sie](/de/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Sie ist nur auf unterstützten Panels verfügbar.
 
 Wenn die WebView aktuell ist, lies den Abschnitt [Start und Wiederherstellung](/de/manage/built-in-renderer/#startup-and-recovery).
 
@@ -81,7 +82,7 @@ Home Assistant meldet möglicherweise, dass auf dem Panel bereits ein anderer Bu
 
 ### Die Installation hat das Panel möglicherweise verändert
 
-Die Meldung besagt, dass die Installation das Panel möglicherweise verändert hat, nicht abgeschlossen wurde oder nicht bestätigt oder überprüft werden konnte. Oder sie besagt, dass das Installationsprogramm „mit einem unbekannten Ergebnis angehalten“ hat oder Home Assistant nicht nachweisen kann, dass ein Fortfahren sicher ist.
+Die Meldung besagt, dass die Installation vorzeitig abgebrochen wurde, möglicherweise nicht abgeschlossen wurde oder ihr Abschluss nicht bestätigt werden konnte. In älteren Versionen hat das Installationsprogramm „mit einem unbekannten Ergebnis angehalten“ oder kann nicht nachweisen, dass ein Fortfahren sicher ist.
 
 Versuche die automatische Installation noch nicht erneut. Wähle bei einer Reparatur erst dann **Erneut versuchen**, wenn du das Panel und den [Supportbericht](/de/home-assistant/support-report/) überprüft hast. Sieh dir das Panel an:
 

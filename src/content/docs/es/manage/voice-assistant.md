@@ -1,7 +1,7 @@
 ---
 title: Asistente de voz
 description: Activa el asistente de voz del panel para Assist de Home Assistant, elige palabras de activación y flujos, y resuelve problemas habituales.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Un panel con micrófono puede recibir órdenes de voz para [Assist](https://www.home-assistant.io/voice_control/) de Home Assistant y responder en voz alta.
@@ -39,17 +39,21 @@ El propio panel detecta las palabras de activación. Mientras el asistente de vo
 
 Tras la activación, envía audio hasta que terminas de dar la orden. Si está activada la opción [**Guardar clips de activación**](#wake-clips), también envía los 3 segundos previos a la activación.
 
+A partir de 1.1.0-rc2, **Voz de nueva generación** en Home Assistant Labs también hace que el panel envíe esos 3 segundos. En ese caso, di la palabra de activación y el comando sin hacer una pausa entre ambos. El panel no reproduce ningún sonido de activación.
+
 Las preguntas de seguimiento, las conversaciones iniciadas por una automatización y el botón Assist del panel de control no necesitan palabra de activación. La grabación desde el panel de control y el audio ambiental de la cámara también pueden utilizar el micrófono.
 
 <a id="during-a-conversation"></a>
 
 ## Durante una conversación
 
-El panel emite un breve tono y muestra una onda cuando oye una palabra de activación. Los bordes de la pantalla emiten pulsos de luz de un color que identifica el flujo. Si el agente hace una pregunta de seguimiento, el panel vuelve a escuchar sin necesidad de repetir la palabra de activación.
+El panel emite un breve tono y muestra una onda cuando oye una palabra de activación. Los bordes de la pantalla emiten pulsos de luz de un color que identifica el flujo. Si el agente hace una pregunta de seguimiento, el panel vuelve a escuchar sin necesidad de repetir la palabra de activación. Una luz naranja fija en los bordes de la pantalla indica que se está reproduciendo un anuncio o que está sonando una llamada.
 
 En Panel Assistant 1.1, los reproductores multimedia que estén reproduciendo contenido en el área del panel bajan de volumen o se silencian y después recuperan su estado anterior. Para evitarlo, abre el paso **Voz** de las opciones del panel en Home Assistant. Desactiva **Bajar el volumen de otros reproductores de esta área mientras el panel escucha**.
 
-Si dos dispositivos notifican la misma palabra de activación en un intervalo de dos segundos, Assist ignora la segunda notificación, aunque estén en áreas distintas. Para elegir cuál responde, asigna a cada uno una palabra de activación diferente. Si comparten la lista de **Todos los paneles**, desactiva **Asistente de voz** en el que no deba responder.
+Si dos dispositivos notifican la misma palabra de activación en un intervalo de dos segundos, solo uno responde, aunque estén en áreas distintas. Entre los paneles de una misma área con la versión 1.1.0-rc2 de la aplicación del panel, responde el que mejor la haya oído.
+
+Para elegir cuál responde, asigna a cada uno una palabra de activación diferente. Si comparten la lista de **Todos los paneles**, desactiva **Asistente de voz** en el que no deba responder.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Estas acciones requieren que **Asistente de voz** esté activado:
 - **`assist_satellite.start_conversation`** pronuncia un mensaje inicial y después escucha la respuesta. El agente de conversación debe admitir esta función y el agente integrado de Home Assistant no la admite.
 
 Si el panel no tiene micrófono o el asistente de voz está desactivado, utiliza la [conversión de texto a voz](/es/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+A partir de 1.1.0-rc2, la tarjeta **Panel Assistant Anuncio** permite enviar anuncios a tus paneles o llamarlos. Para hacerlo desde un teléfono u ordenador, debes abrir Home Assistant mediante HTTPS, incluso en casa. El panel de control del propio panel no necesita HTTPS.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Despliega los ajustes avanzados de la tarjeta **Voz** para ver estas opciones:
 
 - **Sensibilidad de activación:** Baja, Normal o Alta. Con Alta, el panel se activa con más facilidad, pero también se activa por error con más frecuencia.
 - **Ganancia del micrófono (dB):** auméntala si el panel se activa pero entiende mal las órdenes desde el otro lado de la habitación.
-- **Fuente de audio:** déjala en `voice_recognition` salvo que te indiquen lo contrario.
+- **Fuente de audio:** déjala en **Reconocimiento de voz** salvo que te indiquen lo contrario.
 
 Panel Assistant 1.1 y la app del panel 1.1 añaden estos ajustes a la tarjeta Voz:
 
 - **Silenciar micrófono:** impide que el panel use el micrófono para detectar la palabra de activación, para Assist, para el audio ambiental de la cámara o para las páginas del panel de control. También aparece como interruptor en el dispositivo del panel en Home Assistant.
 - **Sensor de ruido ambiental** (desactivado por defecto): muestra el sensor Nivel de ruido de la sala, que indica cuántos decibelios supera el ruido ambiental el nivel de referencia del propio panel en silencio. No se graba ni se envía audio. El sensor utiliza el micrófono incluso con el asistente de voz desactivado.
-- **Volumen de voz adaptativo** (desactivado por defecto): reproduce las respuestas y los anuncios a menor volumen cuando la habitación está en silencio. Requiere que el sensor de ruido ambiental esté activado. **Volumen adaptativo en una habitación silenciosa (%)** fija ese volumen, que por defecto es el 40 % del volumen del panel.
+- **Volumen de voz adaptativo** (desactivado por defecto): reproduce las respuestas y los anuncios a menor volumen cuando hay poco ruido en la habitación. Requiere que el sensor de ruido ambiental esté activado. **Volumen adaptativo con poco ruido (%)** fija ese volumen, que por defecto es el 70 % del volumen del panel.
 
 <a id="wake-clips"></a>
 

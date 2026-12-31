@@ -1,7 +1,7 @@
 ---
 title: Spraakassistent
 description: Schakel de spraakassistent van je paneel in voor Home Assistant Assist, kies activeringswoorden en pipelines en los veelvoorkomende problemen op.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Een paneel met microfoon kan gesproken opdrachten voor Home Assistant [Assist](https://www.home-assistant.io/voice_control/) ontvangen en de antwoorden uitspreken.
@@ -39,17 +39,21 @@ Het paneel detecteert activeringswoorden zelf. Zolang de spraakassistent op een 
 
 Na activering stuurt het paneel audio totdat je opdracht is afgelopen. Als [**Opnamen vóór activering bewaren**](#wake-clips) aanstaat, stuurt het ook de 3 seconden geluid vóór de activering.
 
+Vanaf 1.1.0-rc2 zorgt ook **Spraak van de volgende generatie** in Home Assistant Labs ervoor dat het paneel die 3 seconden meestuurt. Zeg dan het activeringswoord en de opdracht in één adem. Het paneel speelt geen activeringsgeluid af.
+
 Voor vervolgvragen, gesprekken die een automatisering start en de Assist-knop van het dashboard is geen activeringswoord nodig. Ook dashboardopnamen en kamergeluid van de camera kunnen de microfoon gebruiken.
 
 <a id="during-a-conversation"></a>
 
 ## Tijdens een gesprek
 
-Het paneel laat een kort geluid horen en toont een rimpeling als het een activeringswoord hoort. De schermranden pulseren in een kleur die aangeeft welke pipeline actief is. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zonder dat je het activeringswoord hoeft te herhalen.
+Het paneel laat een kort geluid horen en toont een rimpeling als het een activeringswoord hoort. De schermranden pulseren in een kleur die aangeeft welke pipeline actief is. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zonder dat je het activeringswoord hoeft te herhalen. Een constante oranje gloed langs de schermranden betekent dat er een omroepbericht wordt afgespeeld of dat het paneel overgaat.
 
 In Panel Assistant 1.1 worden mediaspelers die iets afspelen in de ruimte van het paneel zachter gezet of gedempt. Daarna wordt het oorspronkelijke volume hersteld. Wil je dit uitschakelen, open dan de stap **Spraak** in de paneelopties in Home Assistant. Zet **Andere mediaspelers in deze ruimte zachter zetten terwijl het paneel luistert** uit.
 
-Als twee apparaten binnen twee seconden hetzelfde activeringswoord melden, negeert Assist de tweede melding, ook als de apparaten in verschillende ruimtes staan. Geef de apparaten verschillende activeringswoorden om te kiezen welk apparaat antwoordt. Delen ze de lijst van **Alle panelen**, zet dan **Spraakassistent** uit op het paneel dat niet moet antwoorden.
+Als twee apparaten binnen twee seconden hetzelfde activeringswoord melden, antwoordt er maar één, ook als de apparaten in verschillende ruimtes staan. Bij panelen in dezelfde ruimte met paneelapp 1.1.0-rc2 antwoordt het paneel dat het activeringswoord het best heeft gehoord.
+
+Geef de apparaten verschillende activeringswoorden om te kiezen welk apparaat antwoordt. Delen ze de lijst van **Alle panelen**, zet dan **Spraakassistent** uit op het paneel dat niet moet antwoorden.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Voor deze acties moet **Spraakassistent** aanstaan:
 - **`assist_satellite.start_conversation`** spreekt een openingsbericht uit en luistert vervolgens naar het antwoord. De gespreksagent moet dit ondersteunen. De ingebouwde gespreksagent van Home Assistant ondersteunt dit niet.
 
 Gebruik zonder microfoon of spraakassistent [tekst-naar-spraak](/nl/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Vanaf 1.1.0-rc2 kun je met de kaart **Panel Assistant Omroepbericht** een bericht op je panelen omroepen of ze bellen. Op een telefoon of computer moet je Home Assistant hiervoor via HTTPS openen, ook thuis. Het eigen dashboard van het paneel heeft geen HTTPS nodig.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Klap de geavanceerde instellingen van de kaart **Spraak** uit om deze opties te 
 
 - **Activeringsgevoeligheid:** Laag, Normaal of Hoog. Bij Hoog reageert het paneel gemakkelijker op een activeringswoord, maar ook vaker ten onrechte.
 - **Microfoonversterking (dB):** verhoog deze als het paneel wel reageert op het activeringswoord maar opdrachten van de andere kant van de kamer verkeerd verstaat.
-- **Audiobron:** laat deze op `voice_recognition` staan, tenzij je ander advies hebt gekregen.
+- **Audiobron:** laat deze op **Spraakherkenning** staan, tenzij je ander advies hebt gekregen.
 
 Panel Assistant 1.1 en versie 1.1 van de paneel-app voegen deze instellingen toe aan de kaart Spraak:
 
 - **Microfoon dempen:** stopt al het luisteren op het paneel, zowel voor het activeringswoord en Assist als voor kamergeluid van de camera en dashboardpagina’s. Deze optie is ook beschikbaar als schakelaar op de apparaatpagina van het paneel in Home Assistant.
 - **Sensor voor omgevingsgeluid** (standaard uit): geeft via de sensor Omgevingsgeluidsniveau het aantal decibels boven het eigen rustniveau van het paneel door. Er wordt geen geluid opgenomen of verstuurd. De sensor gebruikt de microfoon ook als de spraakassistent uitstaat.
-- **Adaptief spraakvolume** (standaard uit): spreekt antwoorden en aankondigingen in een stille ruimte zachter uit. Hiervoor moet de sensor voor omgevingsgeluid aanstaan. Met **Adaptief volume in een stille ruimte (%)** bepaal je hoe zacht de spraak klinkt. De standaard is 40% van het paneelvolume.
+- **Adaptief spraakvolume** (standaard uit): spreekt antwoorden en aankondigingen in een stille ruimte zachter uit. Hiervoor moet de sensor voor omgevingsgeluid aanstaan. Met **Adaptief volume als het stil is (%)** bepaal je hoe zacht de spraak klinkt. De standaard is 70% van het paneelvolume.
 
 <a id="wake-clips"></a>
 

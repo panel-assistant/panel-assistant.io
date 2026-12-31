@@ -1,7 +1,7 @@
 ---
 title: 'Reparaties'
 description: 'Zo los je elke reparatiemelding van Panel Assistant in Home Assistant op.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Open **Instellingen → Systeem → Reparaties** in Home Assistant en kies de melding van Panel Assistant. Met **Meer informatie** open je de bijbehorende sectie hieronder. Is die er niet, volg dan de instructies in de reparatiemelding.
@@ -55,7 +55,7 @@ Vanaf versie 1.0 kan Panel Assistant de oude ha-paneld-app niet automatisch migr
 
    Als je de Android-instellingen niet kunt openen of geen andere startscherm-app kunt kiezen, verwijder de app dan niet. Blijf de oude app gebruiken. Reset het paneel niet.
 
-4. Verwijder het paneel uit Panel Assistant als het daar nog staat. [Voeg het paneel vervolgens toe](/nl/install/installing-ha-paneld/) met de huidige versie van Panel Assistant om de huidige app te installeren.
+4. Verwijder het paneel uit Panel Assistant als het daar nog staat. [Voeg het paneel vervolgens toe](/nl/install/installing-ha-paneld/) met de huidige versie van Panel Assistant. Kies de nieuwste 1.0-versie als je om een versie wordt gevraagd. Appversie 1.1.0-rc2 en nieuwere versies kunnen de instellingen van de oude app niet importeren.
 
    Rond de configuratie van het paneel af op de pagina waar de link naartoe leidt. Ga vervolgens terug naar Home Assistant en selecteer **Verzend**.
 
@@ -149,7 +149,9 @@ Bij de microfooncontrole is geen audio ontvangen. In de reparatiemelding zie je 
 
 Dit paneel heeft een eigen model met dezelfde activeringswoord-ID en gebruikt daarom het gedeelde model niet. Als dat de bedoeling was, hoef je niets te doen.
 
-Open het paneel in Panel Assistant en ga naar **Configureren**, **Activeringswoorden** om het gedeelde model te gebruiken. Importeer daar het bijbehorende .json-manifest en het bijbehorende .tflite-bestand van het gedeelde model. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
+Open het paneel in Panel Assistant en ga naar **Configureren**, **Activeringswoorden** om het gedeelde model te gebruiken. Geef in 1.1 eerst de geavanceerde instellingen van de kaart **Spraak** weer.
+
+Importeer daar het bijbehorende .json-manifest en het bijbehorende .tflite-bestand van het gedeelde model. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
 
 Toont het paneel in plaats daarvan **Wijzigen in Alle panelen**? Volg dan de instructies voor [het vervangen van een gedeeld activeringswoord](/nl/manage/custom-wake-words/#replacing-a-shared-wake-word). Je hebt beide bestanden en een nieuwe naam voor het activeringswoord nodig. Laat alles zoals het is als je de bestanden niet hebt.
 
@@ -161,7 +163,7 @@ Dit paneel heeft het gedeelde activeringswoord geweigerd. De andere activeringsw
 
 1. Gebruik de reden die in de reparatiemelding staat om het microWakeWord-model te corrigeren of opnieuw te trainen.
 2. Open dit paneel in Panel Assistant en ga naar **Configureren**, **Activeringswoorden**.
-3. Importeer het bijbehorende .json-manifest en het bijbehorende .tflite-bestand. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
+3. Geef in 1.1 eerst de geavanceerde instellingen van de kaart **Spraak** weer. Importeer het bijbehorende .json-manifest en het bijbehorende .tflite-bestand. Hiermee vervang je de gedeelde kopie en worden mogelijk ook andere panelen bijgewerkt.
 4. Selecteer het activeringswoord als je wilt dat het paneel ernaar luistert.
 
 Toont het paneel in plaats daarvan **Wijzigen in Alle panelen**? Volg dan met de gecorrigeerde bestanden de instructies voor [het vervangen van een gedeeld activeringswoord](/nl/manage/custom-wake-words/#replacing-a-shared-wake-word). Behoud het oude activeringswoord totdat het nieuwe werkt, want als je het verwijdert, verdwijnt het van alle panelen.
@@ -214,7 +216,7 @@ Meerdere panelen melden dezelfde identiteit, waardoor Home Assistant ze niet van
 
 ## Fout in installatieprogramma
 
-Open het [ondersteuningsrapport](/nl/home-assistant/support-report/) in de reparatiemelding, neem de vermelde oorzaak weg en kies **Opnieuw proberen**.
+Open het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) in de reparatiemelding, neem de vermelde oorzaak weg en kies **Opnieuw proberen**.
 
 Start geen nieuwe automatische installatie, verwijder de app niet en reset het paneel niet zolang je niet weet wat er is geïnstalleerd. Zie [de installatie herstellen](/nl/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -230,13 +232,13 @@ De installatie is gestopt voordat er iets op het paneel is gewijzigd. Voeg het p
 
 ## Fout in installatieprogramma: paneel afgekeurd bij voorafgaande controle
 
-De app is niet geïnstalleerd omdat het paneel niet door een controle kwam. Verhelp het probleem dat in het ondersteuningsrapport staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
+De app is niet geïnstalleerd omdat het paneel niet door een controle kwam. Verhelp het probleem dat in het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Fout in installatieprogramma: installatiebestand geweigerd
 
-De app is niet geïnstalleerd omdat de versie niet kon worden geverifieerd of voorbereid. Verhelp het probleem dat in het ondersteuningsrapport staat en probeer het opnieuw via de reparatiemelding.
+De app is niet geïnstalleerd omdat de versie niet kon worden geverifieerd of voorbereid. Verhelp het probleem dat in het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) staat en probeer het opnieuw via de reparatiemelding.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -248,13 +250,13 @@ Home Assistant kon de overdracht of installatie van de app niet voltooien. Herst
 
 ## Fout in installatieprogramma: installatie mislukt
 
-Android heeft de installatie geweigerd. Verhelp de Android-fout die in het ondersteuningsrapport staat en kies **Opnieuw proberen**.
+Android heeft de installatie geweigerd. Verhelp de Android-fout die in het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) staat en kies **Opnieuw proberen**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Fout in installatieprogramma: opstarten mislukt
 
-De app is geïnstalleerd, maar is niet gestart. Open Panel Assistant vanuit de applijst van het paneel en kies **Opnieuw proberen**. Lees het ondersteuningsrapport als de app niet opent.
+De app is geïnstalleerd, maar is niet gestart. Open Panel Assistant vanuit de applijst van het paneel en kies **Opnieuw proberen**. Lees het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) als de app niet opent.
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -274,7 +276,7 @@ Home Assistant kreeg geen antwoord van de app op TCP-poort 8888.
 
 Panel Assistant kan niet vaststellen of de mislukte poging iets op het paneel heeft gewijzigd. Verwijder de app niet, wis de appgegevens niet en reset het paneel niet om de melding te laten verdwijnen.
 
-Lees het ondersteuningsrapport in de reparatiemelding.
+Lees het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) in de reparatiemelding.
 
 Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opnieuw proberen**. [Vraag anders om hulp](/nl/manage/troubleshooting/#the-install-may-have-changed-the-panel) voordat je het opnieuw probeert.
 
@@ -284,7 +286,7 @@ Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opni
 
 Panel Assistant moet het paneel controleren voordat het iets anders installeert.
 
-Verwijder de app niet, wis de appgegevens niet en reset het paneel niet om de melding te laten verdwijnen. Lees het ondersteuningsrapport.
+Verwijder de app niet, wis de appgegevens niet en reset het paneel niet om de melding te laten verdwijnen. Lees het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead).
 
 Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opnieuw proberen**. [Vraag anders om hulp](/nl/manage/troubleshooting/#the-install-may-have-changed-the-panel) voordat je het opnieuw probeert.
 
@@ -295,7 +297,7 @@ Als Panel Assistant op het paneel staat en je de app kunt openen, kies je **Opni
 Home Assistant kon niet bevestigen dat de update is voltooid. Mogelijk is de app al bijgewerkt, maar de browserengine (WebView) nog niet. Verwijder de app niet en reset het paneel niet zolang je hierover twijfelt.
 
 1. Als de reparatiemelding de optie **Updates toestaan** biedt, gebruik die dan om Home Assistant toestemming te geven op het paneel.
-2. Lees het ondersteuningsrapport en verhelp het verbindings- of installatieprobleem dat erin staat.
+2. Lees het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) en verhelp het verbindings- of installatieprobleem dat erin staat.
 3. Kies **Opnieuw proberen**. Als alleen de browserengine nog moet worden bijgewerkt en de appversie is bevestigd, wordt de app niet opnieuw geïnstalleerd.
 
 Als de browserengine niet kan worden bijgewerkt, raadpleeg dan de [WebView-handleiding](/nl/hardware/guides/update-the-webview/).
@@ -306,7 +308,7 @@ Als de browserengine niet kan worden bijgewerkt, raadpleeg dan de [WebView-handl
 
 Een veiligheidscontrole of onverwachte fout heeft de nieuwe poging onderbroken. Installeer de app niet opnieuw, verwijder de app niet en reset het paneel niet zolang je niet zeker weet wat er is geïnstalleerd.
 
-Neem de oorzaak weg die in het ondersteuningsrapport staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
+Neem de oorzaak weg die in het [ondersteuningsrapport](/nl/home-assistant/support-report/#copy-the-report-instead) staat. Controleer of je nog steeds het juiste paneel en de gewenste versie hebt geselecteerd en kies **Opnieuw proberen**.
 
 <a id="panel-address-unreachable"></a>
 
@@ -371,12 +373,10 @@ Sommige panelen kunnen na vijf minuten zonder verbinding de beheerde ADB-toegang
 
 ### Lokaal HTTPS voor nieuwe panelen
 
-Als Home Assistant via onbeveiligd HTTP werkt, kun je een apart HTTPS-adres voor panelen toevoegen. Hiervoor heb je Panel Assistant 1.1 nodig en een paneel-app die dit ondersteunt. Voeg het volgende toe aan `configuration.yaml`. Als er al een `panel_assistant`-blok is, voeg de instellingen dan aan dat blok toe. Start Home Assistant vervolgens opnieuw op.
+Als Home Assistant via onbeveiligd HTTP werkt, kun je een apart HTTPS-adres voor nieuwe panelen toevoegen. Hiervoor heb je Panel Assistant 1.1.0-rc2 of nieuwer nodig en een paneel-app die dit ondersteunt.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. Open in Home Assistant **Instellingen → Apparaten & diensten → Panel Assistant** en kies bij een willekeurig paneel **Configureren**.
+2. Kies **Lokale HTTPS**, schakel **Lokaal HTTPS inschakelen voor nieuwe panelen** in en selecteer **Verzenden**.
 
 Het adres gebruikt TCP-poort 8124 op het gedetecteerde privé-adres van Home Assistant. Je huidige HTTP-poort, bestaande clients en geconfigureerde panelen blijven ongewijzigd.
 
@@ -386,9 +386,12 @@ Rond de aanmelding op een nieuw paneel af zodat het paneel het adres en het cert
 
 ## Weinig opslagruimte op het paneel
 
-**Wat het betekent:** Het paneel werkt nog, maar mogelijk is er te weinig ruimte voor de volgende app-update. Vanaf 1.1.0-rc2 verstuurt Panel Assistant alleen updates waarvoor het paneel genoeg ruimte heeft. Automatische updates wachten tot er voldoende ruimte is.
+Het paneel werkt nog, maar mogelijk is er te weinig ruimte voor de volgende app-update.
 
-**Hoe je dit oplost:** Start het paneel opnieuw op en ontgrendel het als daarom wordt gevraagd. Als de reparatie na tien minuten nog zichtbaar is, verwijder dan ongebruikte apps via de Android-instellingen van het paneel. Behoud Panel Assistant en de appgegevens. Als je de appgegevens wist, verdwijnen de instellingen en de koppeling. De reparatie verdwijnt vanzelf zodra er voldoende ruimte is.
+1. Start het paneel opnieuw op en ontgrendel het als daarom wordt gevraagd.
+2. Als de reparatie na tien minuten nog zichtbaar is, verwijder dan ongebruikte apps via de Android-instellingen van het paneel.
+
+Behoud Panel Assistant en de appgegevens op het paneel. Als je de appgegevens wist, verdwijnen de instellingen en de koppeling.
 
 <a id="another-home-assistant"></a>
 
@@ -398,7 +401,7 @@ Dit paneel is geconfigureerd voor een andere Home Assistant. Als je het hier toe
 
 Als het paneel bij de andere server hoort, laat de instellingen dan ongewijzigd en negeer deze reparatie. Wil je het paneel hier verbinden, volg dan deze stappen:
 
-1. Volg de link in de reparatie naar **Configureren**. Als die pagina via de zijbalk niet bereikbaar is, open je **Configureren** rechtstreeks via het netwerk van het paneel.
+1. Open op het scherm van het paneel zelf **Configureren** en vervolgens **Home Assistant-verbinding**.
 2. Voer het adres van deze Home Assistant in en sla het op.
 3. Maak opnieuw verbinding en meld je aan met het account dat het paneel moet gebruiken.
 
@@ -408,7 +411,7 @@ Als het paneel bij de andere server hoort, laat de instellingen dan ongewijzigd 
 
 Het paneel heeft dezelfde update van het entiteitsfilter al minstens 30 minuten niet geaccepteerd. Het dashboard blijft de vorige verzameling entiteiten gebruiken. Deze reparatie is beschikbaar vanaf Panel Assistant 1.1.
 
-Open **Entiteiten** vanuit de reparatie. Zoek naar een entiteit waarvan je verwachtte dat de wijziging die zou toevoegen of verwijderen. Zo zie je of het paneel die entiteit nu ontvangt. De reparatie verdwijnt zodra het paneel de update accepteert.
+Als er iets op het dashboard ontbreekt of verouderd is, start je het paneel opnieuw op. Ontgrendel het paneel als daarom wordt gevraagd. De reparatie verdwijnt zodra het paneel de update accepteert.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -433,3 +436,15 @@ Eén dag met veel schrijfacties, bijvoorbeeld door een app-update, veroorzaakt d
 Wil je eerder zien of een wijziging heeft geholpen, kijk dan bij **Per dag naar opslag geschreven** op de apparaatpagina van het paneel. Deze waarde heeft betrekking op de afgelopen dag.
 
 Deze reparatie is beschikbaar vanaf Panel Assistant 1.1.
+
+<a id="home-screen-kept"></a>
+
+## Startscherm behouden
+
+Android behoudt op dit paneel zijn eigen launcher als startscherm. Panel Assistant blijft actief en de configuratie is voltooid. Selecteer **Negeer**.
+
+<a id="root-access-lost"></a>
+
+## Roottoegang verloren
+
+Start het paneel opnieuw op om weer roottoegang te krijgen. Als het paneel geen schermvergrendeling heeft, kan Home Assistant het vanuit de reparatiemelding opnieuw opstarten. Start het anders handmatig opnieuw op en ontgrendel het.

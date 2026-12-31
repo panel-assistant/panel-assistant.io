@@ -1,7 +1,7 @@
 ---
 title: Puheavustaja
 description: Ota paneelin puheavustaja käyttöön Home Assistantin Assistia varten, valitse herätesanat ja puheputket sekä ratkaise yleisiä ongelmia.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Mikrofonilla varustettu paneeli voi vastaanottaa Home Assistantin [Assistille](https://www.home-assistant.io/voice_control/) annettuja puhekomentoja ja lukea vastaukset ääneen.
@@ -39,17 +39,21 @@ Paneeli tunnistaa herätesanat itse. Kun puheavustaja odottaa herätesanaa, pane
 
 Herättyään paneeli lähettää ääntä, kunnes komento päättyy. Jos [**Säilytä herätysäänitteet**](#wake-clips) on käytössä, paneeli lähettää myös herätystä edeltävät 3 sekuntia ääntä.
 
+Versiosta 1.1.0-rc2 lähtien myös Home Assistant Labsin **Seuraavan sukupolven puhe** saa paneelin lähettämään nuo 3 sekuntia ääntä. Sano tällöin herätesana ja komento yhtäjaksoisesti, sillä paneeli ei toista heräteääntä.
+
 Jatkokysymykset, automaation aloittamat keskustelut ja kojelaudan Assist-painike eivät vaadi herätesanaa. Myös kojelaudan äänentallennus ja kameran huoneääni voivat käyttää mikrofonia.
 
 <a id="during-a-conversation"></a>
 
 ## Keskustelun aikana
 
-Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunat sykkivät värillä, joka kertoo käytössä olevan putken. Jos keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella ilman herätesanaa.
+Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunat sykkivät värillä, joka kertoo käytössä olevan putken. Jos keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella ilman herätesanaa. Tasainen oranssi valo näytön reunoilla tarkoittaa, että kuulutusta toistetaan tai puhelu hälyttää.
 
 Panel Assistant 1.1:ssä paneelin alueella parhaillaan mediaa toistavien soittimien äänenvoimakkuutta lasketaan tai ne mykistetään keskustelun ajaksi. Sen jälkeen niiden aiempi tila palautetaan. Jos haluat estää tämän, avaa paneelin asetusten **Puhe**-vaihe Home Assistantissa. Poista käytöstä **Hiljennä tämän alueen muut soittimet paneelin kuunnellessa**.
 
-Jos kaksi laitetta ilmoittaa saman herätesanan kahden sekunnin sisällä, Assist jättää toisen ilmoituksen huomiotta, vaikka laitteet olisivat eri alueilla. Määritä laitteille eri herätesanat, jotta voit valita, kumpi vastaa. Jos ne käyttävät yhteistä **Kaikki paneelit** -luetteloa, poista **Puheavustaja** käytöstä siinä paneelissa, jonka ei pidä vastata.
+Jos kaksi laitetta ilmoittaa saman herätesanan kahden sekunnin sisällä, vain toinen vastaa, vaikka laitteet olisivat eri alueilla. Saman alueen paneeleista, joissa on paneelisovelluksen versio 1.1.0-rc2, vastaa se, joka kuuli herätesanan parhaiten.
+
+Määritä laitteille eri herätesanat, jotta voit valita, kumpi vastaa. Jos ne käyttävät yhteistä **Kaikki paneelit** -luetteloa, poista **Puheavustaja** käytöstä siinä paneelissa, jonka ei pidä vastata.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ Seuraavat toiminnot edellyttävät, että **Puheavustaja** on käytössä:
 - **`assist_satellite.start_conversation`** lukee kehotteen ja jää kuuntelemaan vastausta. Keskusteluagentin on tuettava tätä toimintoa. Home Assistantin sisäinen agentti ei tue sitä.
 
 Jos paneelissa ei ole mikrofonia tai puheavustaja ei ole käytössä, käytä [puhesynteesiä](/fi/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Versiosta 1.1.0-rc2 lähtien voit lähettää paneeleillesi kuulutuksia tai soittaa niille **Panel Assistant Kuulutus** -kortilla. Tätä varten Home Assistant on avattava puhelimella tai tietokoneella HTTPS-yhteyden kautta myös kotona. Paneelin oma kojelauta ei tarvitse HTTPS-yhteyttä.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ Avaa **Puhe**-kortin lisäasetukset, niin näet seuraavat asetukset:
 
 - **Herätesanan herkkyys:** Matala, Normaali tai Korkea. Korkea-asetuksella paneeli herää helpommin, mutta myös useammin aiheettomasti.
 - **Mikrofonin vahvistus (dB):** Suurenna arvoa, jos paneeli herää, mutta kuulee huoneen toiselta puolelta annetut komennot väärin.
-- **Äänilähde:** Säilytä arvo `voice_recognition`, ellet ole saanut muuta ohjetta.
+- **Äänilähde:** Säilytä valinta **Puheentunnistus**, ellet ole saanut muuta ohjetta.
 
 Panel Assistant 1.1 ja paneelisovellus 1.1 lisäävät Puhe-korttiin seuraavat asetukset:
 
 - **Mikrofonin mykistys:** Lopettaa kaiken kuuntelun paneelissa. Herätesanan tunnistus, Assist, kameran huoneääni ja kojelaudan sivut eivät enää käytä mikrofonia. Asetus näkyy myös kytkimenä paneelin laitesivulla Home Assistantissa.
 - **Huoneen melutason anturi** (oletuksena pois käytöstä): Ilmoittaa Huoneen melutaso -anturin lukeman desibeleinä paneelin oman hiljaisen vertailutason yläpuolella. Ääntä ei tallenneta eikä lähetetä. Anturi käyttää mikrofonia myös silloin, kun puheavustaja on pois käytöstä.
-- **Mukautuva puheen äänenvoimakkuus** (oletuksena pois käytöstä): Vastaukset ja kuulutukset kuuluvat hiljaisessa huoneessa vaimeammin. Toiminto edellyttää, että huoneen melutason anturi on käytössä. **Mukautuva äänenvoimakkuus hiljaisessa huoneessa (%)** määrittää hiljaisen huoneen äänenvoimakkuuden, joka on oletuksena 40 % paneelin äänenvoimakkuudesta.
+- **Mukautuva puheen äänenvoimakkuus** (oletuksena pois käytöstä): Vastaukset ja kuulutukset kuuluvat hiljaisessa huoneessa vaimeammin. Toiminto edellyttää, että huoneen melutason anturi on käytössä. **Mukautuva äänitaso hiljaisessa (%)** määrittää hiljaisen huoneen äänenvoimakkuuden, joka on oletuksena 70 % paneelin äänenvoimakkuudesta.
 
 <a id="wake-clips"></a>
 

@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Przegląd
   order: 0
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jeśli planujesz zakup, szukaj modelu **Portal 10" (2. generacja)** o oznaczeniu **WD50JM**. To jedyny Portal, który przetestowaliśmy. Musisz pozostać zalogowany na koncie Meta. Najpierw przeczytaj sekcję [Przed zakupem](/pl/hardware/panels/meta/portal-10-gen2/#before-you-buy), bo domyślnie po ponownym uruchomieniu urządzenia znika połączenie do debugowania (ADB) używane podczas konfiguracji.
@@ -37,7 +37,7 @@ Profile urządzeń Portal wymagają aplikacji panelu w wersji 1.0 lub nowszej. D
 
 Te kroki zadziałały na modelu 10" (2. generacja). Na pozostałych modelach ich nie sprawdziliśmy. [Meta opisuje przełącznik ADB](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) dla każdego modelu.
 
-W kroku 3 Panel Assistant próbuje wyłączyć weryfikator pakietów Androida na urządzeniach Portal zgłaszających `omni` lub `aloha`. Android pomija wtedy sprawdzanie, czy aplikacje i aktualizacje są podpisane przez Meta. Na urządzeniach o innych nazwach kodowych, takich jak `cipher` i `terry`, Android może odrzucać aktualizacje aplikacji.
+W kroku 3 Panel Assistant próbuje wyłączyć weryfikator pakietów Androida na urządzeniach Portal zgłaszających `omni` lub `aloha`. Od wersji 1.1.0-rc2 robi to również na urządzeniach `cipher` i `terry`. We wcześniejszych wersjach te modele mogą odrzucać aktualizacje aplikacji. Po wyłączeniu weryfikatora Android pomija sprawdzanie, czy aplikacje i aktualizacje są podpisane przez Meta.
 
 Opcja **Usuń z tego panelu** próbuje przywrócić to ustawienie przez ADB w sieci. Jeśli się to nie uda, usuwanie może być kontynuowane.
 

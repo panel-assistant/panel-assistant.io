@@ -1,7 +1,7 @@
 ---
 title: Aloitusopas
 description: Saat Home Assistant -kojelaudan tyhjälle Android-seinäpaneelille muutamassa minuutissa. Home Assistant opastaa jokaisessa vaiheessa.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Tarvitset Home Assistantin version 2026.8.3 tai uudemman sekä ARM-seinäpaneelin, jossa on Android 8.0 tai uudempi ja mahdollisuus virheenkorjaukseen. Tarkista ensin mallisi tiedot [paneelioppaasta](/fi/install/supported-panels/).
@@ -139,4 +139,4 @@ Paneeli käyttää sitä Home Assistant -tiliä, jolla kirjaudut. Jos olet kirja
 </figure>
 </div>
 
-Jos ohjattu käyttöönotto varoittaa paneelin selainmoottorista, noudata [WebView-oppaan](/fi/hardware/guides/update-the-webview/) ohjeita. Käyttöönotto voi valmistua, vaikka selainmoottori olisi liian vanha näyttämään kojelautaasi.
+Jos ohjattu käyttöönotto varoittaa paneelin selainmoottorista, noudata [WebView-oppaan](/fi/hardware/guides/update-the-webview/) ohjeita. Voit viimeistellä ohjatun käyttöönoton, mutta Home Assistant odottaa, kunnes paneeli pystyy näyttämään kojelautasi.

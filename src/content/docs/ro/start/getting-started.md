@@ -1,7 +1,7 @@
 ---
 title: 'Primii pași'
 description: 'În câteva minute, configurezi un panou de perete cu Android de la zero pentru a afișa tabloul tău de bord Home Assistant. Home Assistant te îndrumă la fiecare pas.'
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ai nevoie de Home Assistant 2026.8.3 sau mai nou și de un panou de perete cu procesor ARM, Android 8.0 sau mai nou și acces la depanare. Verifică mai întâi modelul tău în [ghidul panourilor](/ro/install/supported-panels/).
@@ -139,4 +139,4 @@ Panoul folosește contul Home Assistant cu care te autentifici. Dacă te-ai aute
 </figure>
 </div>
 
-Dacă asistentul te avertizează în privința motorului browserului de pe panou, urmează [ghidul WebView](/ro/hardware/guides/update-the-webview/). Configurarea se poate termina chiar dacă motorul este prea vechi pentru a afișa tabloul tău de bord.
+Dacă asistentul te avertizează în privința motorului browserului de pe panou, urmează [ghidul WebView](/ro/hardware/guides/update-the-webview/). Poți termina configurarea în asistent, dar Home Assistant așteaptă până când panoul poate afișa tabloul tău de bord.

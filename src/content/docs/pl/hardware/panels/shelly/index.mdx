@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Które modele Shelly Wall Display działają z Panel Assistant, przy jakiej wersji firmware pozostać i jakie wyposażenie ma każdy model.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -74,7 +74,7 @@ W pozostałych przypadkach użyj integracji Shelly w Home Assistant. Przekaźnik
 
 X1i, XL, U1 i D1 korzystają z tego samego firmware Shelly co X2i. Aplikacja panelu uwzględnia w tych modelach poniższe ustalenia, ale sprawdzono je tylko na X2i:
 
-- **Pełne wyłączenie ekranu bez roota.** Hasło Shelly może uniemożliwić aplikacji panelu wyłączenie ekranu.
+- **Pełne wyłączenie ekranu bez roota.** Od wersji 1.1.0-rc2, jeśli ustawisz hasło Shelly, aplikacja panelu korzysta z systemowego limitu czasu wygaszania ekranu w Androidzie.
 - **Tylko Wstecz i Ekran główny.** Brak przycisku Ostatnie aplikacje.
 - **Panel Assistant jako ekran główny.** Działa to w firmware 2.8.5 i starszym.
 - **Czysty pulpit.** Panel Assistant wyłącza nakładkę wyświetlaną przez Shelly w rogu ekranu.

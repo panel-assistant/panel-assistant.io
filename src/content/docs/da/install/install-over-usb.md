@@ -1,7 +1,7 @@
 ---
 title: Installér via USB
 description: Installér panelappen fra din browser med et USB-kabel, før panelet kommer op på væggen.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Installér panelappen fra din browser med et USB-kabel. Du behøver ikke at slå fejlretning via netværk (ADB) til på panelet.
@@ -32,6 +32,7 @@ På en Sonoff NSPanel Pro 120P kan brug af USB slette panelets apps og indstilli
 6. Tryk på **Find mit panel**, og vælg panelet på listen.
 7. Hvis panelet beder om tilladelse til USB-fejlretning, skal du markere **Tillad altid fra denne computer** og godkende anmodningen.
 8. Bekræft installationen, når du bliver bedt om det.
+9. Hvis panelet ikke er tilsluttet Wi-Fi, skal du vælge dit netværk i installationsprogrammet. Hvis installationsprogrammet i stedet åbner panelets Wi-Fi-indstillinger, skal du oprette forbindelse der. Du kan springe dette over og oprette forbindelse senere, men opsætningen kræver en forbindelse.
 
 Når computeren og panelet er på samme netværk, åbner installationsprogrammet automatisk panelets opsætningsguide. Hvis installationsprogrammet stopper eller melder, at panelet er logget ind på en anden Home Assistant, skal du følge de viste anvisninger. Afslut opsætningen på panelets skærm, hvis du bliver bedt om det.
 
@@ -48,7 +49,7 @@ Når computeren og panelet er på samme netværk, åbner installationsprogrammet
 
 ## Bagefter
 
-Hvis panelet ikke er på dit netværk, skal du åbne **Netværksindstillinger** på panelets skærm eller panelets egen app Indstillinger. Opret forbindelse til dit netværk der.
+Hvis du sprang Wi-Fi over, skal du åbne **Netværksindstillinger** på panelets skærm eller panelets egen app Indstillinger. Opret forbindelse til dit netværk der.
 
 Hvis panelet ikke vises i Home Assistant efter opsætningen, skal du vælge **Tilføj integration** og **Panel Assistant** igen. Vælg derefter **Tilføj et panel på dit netværk**, og indtast [panelets adresse](/da/install/installing-ha-paneld/#over-the-network).
 

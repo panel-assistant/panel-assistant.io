@@ -2,7 +2,7 @@
 title: Meta Portal-serien
 description: Hvilke Meta Portal-modeller der kan køre Panel Assistant, hvordan du ser forskel på dem, og hvad du bør vide, før du køber en brugt Portal.
 vendor: Meta
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 panelIndex: true
 sidebar:
   label: Oversigt
@@ -37,7 +37,7 @@ Portal-profilerne kræver version 1.0 eller nyere af panelappen. Profilerne fra 
 
 Disse trin virkede på 10" (2. generation) og er ikke efterprøvet på andre modeller. [Meta beskriver ADB-kontakten](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) for alle modeller.
 
-I trin 3 forsøger Panel Assistant at slå Androids pakkekontrol fra på Portal-enheder, der rapporterer `omni` eller `aloha`. Android springer derefter Metas signaturkontrol over for apps og opdateringer. På enheder med andre kodenavne, f.eks. `cipher` og `terry`, kan appopdateringer blive afvist.
+I trin 3 forsøger Panel Assistant at slå Androids pakkekontrol fra på Portal-enheder, der rapporterer `omni` eller `aloha`. Fra 1.1.0-rc2 gælder det også `cipher` og `terry`. I tidligere versioner kan disse modeller afvise appopdateringer. Android springer derefter Metas signaturkontrol over for apps og opdateringer.
 
 **Fjern fra dette panel** forsøger at gendanne indstillingen via netværks-ADB, men fjernelsen kan fortsætte, hvis det mislykkes.
 

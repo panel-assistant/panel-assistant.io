@@ -1,7 +1,7 @@
 ---
 title: Hangasszisztens
 description: A panel hangasszisztensének bekapcsolása a Home Assistant Assist használatához, ébresztőszavak és folyamatok kiválasztása, gyakori hibák elhárítása.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A mikrofonnal felszerelt panel hangparancsokat fogadhat a Home Assistant [Assist](https://www.home-assistant.io/voice_control/) számára, és felolvashatja a válaszokat.
@@ -39,17 +39,21 @@ Az ébresztőszavakat maga a panel ismeri fel. Amíg a hangasszisztens az ébres
 
 Ébresztés után a panel a parancsod végéig továbbítja a hangot. Ha az [**Ébresztési hangrészletek mentése**](#wake-clips) be van kapcsolva, az ébresztés előtti 3 másodperc hangját is elküldi.
 
+Az 1.1.0-rc2 verziótól a Home Assistant Labs **Új generációs hangvezérlés** beállításának hatására is elküldi a panel azt a 3 másodpercnyi hangot. Ilyenkor egy szuszra mondd ki az ébresztőszót és a parancsot, mert a panel nem ad ébresztőhangot.
+
 Nincs szükség ébresztőszóra, ha az asszisztens visszakérdez, ha automatizálás indít beszélgetést, vagy ha az irányítópult Assist gombját használod. Az irányítópult hangrögzítése és a kamera szobahangja is használhatja a mikrofont.
 
 <a id="during-a-conversation"></a>
 
 ## Beszélgetés közben
 
-Rövid jelzőhang és egy hullám jelzi, hogy a panel meghallotta az ébresztőszót. A képernyő széle a folyamatot azonosító színben lüktet. Ha a beszélgetési ügynök visszakérdez, a panel az ébresztőszó nélkül is újra figyelni kezd.
+Rövid jelzőhang és egy hullám jelzi, hogy a panel meghallotta az ébresztőszót. A képernyő széle a folyamatot azonosító színben lüktet. Ha a beszélgetési ügynök visszakérdez, a panel az ébresztőszó nélkül is újra figyelni kezd. Ha a képernyő széle folyamatosan narancssárgán világít, éppen egy közlemény hallható, vagy bejövő hívás miatt csörög a panel.
 
 A Panel Assistant 1.1 a beszélgetés idejére lehalkítja vagy elnémítja a panel területén éppen működő médialejátszókat, majd visszaállítja a korábbi állapotukat. Ha ezt nem szeretnéd, nyisd meg a Home Assistantban a panel beállításainak **Hangvezérlés** lépését. Kapcsold ki **A területen lévő többi lejátszó halkítása, amíg a panel figyel** beállítást.
 
-Ha két eszköz két másodpercen belül ugyanazt az ébresztőszót jelenti, az Assist figyelmen kívül hagyja a második jelzést, akkor is, ha az eszközök különböző területekhez tartoznak. Adj nekik különböző ébresztőszavakat, hogy kiválaszthasd, melyik válaszoljon. Ha az **Összes panel** közös listáját használják, kapcsold ki a **Hangasszisztens** beállítást azon a panelen, amelyiknek nem kell válaszolnia.
+Ha két eszköz két másodpercen belül ugyanazt az ébresztőszót jelenti, csak az egyik válaszol, akkor is, ha az eszközök különböző területekhez tartoznak. Az azonos területen lévő, 1.1.0-rc2 verziójú panelalkalmazást futtató panelek közül az válaszol, amelyik a legjobban hallotta az ébresztőszót.
+
+Adj nekik különböző ébresztőszavakat, hogy kiválaszthasd, melyik válaszoljon. Ha az **Összes panel** közös listáját használják, kapcsold ki a **Hangasszisztens** beállítást azon a panelen, amelyiknek nem kell válaszolnia.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
@@ -61,6 +65,8 @@ A következő műveletekhez be kell kapcsolni a **Hangasszisztens** beállítás
 - **`assist_satellite.start_conversation`** felolvas egy felszólítást, majd figyeli a választ. A beszélgetési ügynöknek támogatnia kell ezt a műveletet. A Home Assistant beépített ügynöke erre nem képes.
 
 Mikrofon vagy hangasszisztens nélkül használd a [szövegfelolvasást](/hu/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+Az 1.1.0-rc2 verziótól a **Panel Assistant Bemondás** kártyával közleményt küldhetsz a paneljeidre, vagy felhívhatod őket. Ehhez telefonon vagy számítógépen még otthon is HTTPS-en keresztül kell megnyitnod a Home Assistantot. A panel saját irányítópultjához nincs szükség HTTPS-re.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -78,13 +84,13 @@ A következő lehetőségekhez nyisd le a **Hangvezérlés** kártya speciális 
 
 - **Ébresztési érzékenység:** Alacsony, Normál vagy Magas. Magas érzékenységnél a panel könnyebben ébred, de gyakoribb a téves ébresztés is.
 - **Mikrofonerősítés (dB):** növeld az erősítést, ha a panel felébred, de félreérti a szoba távolabbi részéből kimondott parancsokat.
-- **Hangforrás:** hagyd a `voice_recognition` értéken, hacsak nem kaptál más utasítást.
+- **Hangforrás:** hagyd a **Hangfelismerés** beállításon, hacsak nem kaptál más utasítást.
 
 A Panel Assistant 1.1 és az 1.1-es panelalkalmazás a következő beállításokkal bővíti a Hangvezérlés kártyát:
 
 - **Mikrofon némítása:** a panelen minden hangfigyelést leállít. Ez az ébresztőszó figyelésére, az Assistra, a kamera szobahangjára és az irányítópult oldalaira is vonatkozik. Kapcsolóként is megjelenik a panel Home Assistant-eszközoldalán.
 - **Helyiség zajérzékelője** (alapértelmezés szerint kikapcsolva): a Helyiség zajszintje érzékelőn jelzi, hogy a szoba zaja hány decibellel haladja meg a panel saját csendes referenciaszintjét. Hangot nem rögzít és nem továbbít. Az érzékelő kikapcsolt hangasszisztens mellett is használja a mikrofont.
-- **Adaptív beszédhangerő** (alapértelmezés szerint kikapcsolva): csendes szobában halkabban olvassa fel a válaszokat és a közleményeket. Ehhez be kell kapcsolni a helyiség zajérzékelőjét. Az **Adaptív hangerő csendes szobában (%)** beállítással adhatod meg a hangerőt, amely alapértelmezés szerint a panel hangerejének 40%-a.
+- **Adaptív beszédhangerő** (alapértelmezés szerint kikapcsolva): csendes szobában halkabban olvassa fel a válaszokat és a közleményeket. Ehhez be kell kapcsolni a helyiség zajérzékelőjét. Az **Adaptív hangerő csendben (%)** beállítással adhatod meg a hangerőt, amely alapértelmezés szerint a panel hangerejének 70%-a.
 
 <a id="wake-clips"></a>
 

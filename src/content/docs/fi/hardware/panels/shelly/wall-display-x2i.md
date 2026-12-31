@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Pysy laiteohjelmistoversiossa 2.8.5 tai sitä vanhemmassa]
@@ -31,7 +31,7 @@ Katso [laiteohjelmistovaroitus](/fi/hardware/panels/shelly/#current-firmware-and
 1. [Avaa kehittäjätila](#unlocking-developer-mode) ja ota USB-virheenkorjaus käyttöön. Kun paneeli on pöydällä, se voi saada virran vaiheen 2 USB-kaapelista, joten verkkovirtaa ei tarvita.
 2. Liitä paneeli tietokoneeseen tiedonsiirtoa tukevalla **USB-A–USB-C**-kaapelilla. USB-C–USB-C-kaapeli ei toimi.
 3. Käynnistä [USB-asennusohjelma](/fi/install/install-over-usb/) Home Assistantista. Jos paneeli pyytää hyväksymään tietokoneen avaimen, hyväksy se.
-4. Liitä paneeli Wi-Fi-verkkoon paneelin Asetukset-sovelluksessa tai asennuksen jälkeen näytön kohdasta **Verkkoasetukset**.
+4. Liitä paneeli Wi-Fi-verkkoon, kun asennusohjelma avaa paneelin Wi-Fi-asetukset. Jos asetukset eivät avaudu tai ohitat tämän vaiheen, valitse myöhemmin paneelissa **Verkkoasetukset**.
 5. Jos paneeli pyytää valitsemaan aloitussovelluksen, noudata näytön ohjetta.
 6. Tee käyttöönoton aikana pyydetyt kädenliikkeet. Niiden avulla paneeli oppii tunnistamaan, kun joku on lähellä.
 
@@ -69,7 +69,7 @@ Panel Assistantin versiosta 1.0 alkaen paneelisovellus voi sammuttaa taustavalon
 - **Lähestyminen:** heilauta kättä tai kävele paneelin luo. Tämä edellyttää, että olet tehnyt käyttöönoton aikana pyydetyt kädenliikkeet.
 - **Home Assistant:** kytke näyttö päälle itse tai automaatiolla.
 
-Shellyn salasanasuojaus voi estää paneelisovellusta sammuttamasta näyttöä.
+Versiosta 1.1.0-rc2 alkaen paneeli käyttää sen sijaan Androidin näytön aikakatkaisua tai näytön lukitusta, jos Shellyn salasanasuojaus on käytössä. Jos kumpikaan ei toimi, paneeli voi vain himmentää näyttöä.
 
 Kun Shellyn salasana oli asetettu, simuloitu napautus ei herättänyt paneeliamme. Emme ole testanneet oikeaa kosketusta. Home Assistant kytki näytön takaisin päälle, kun olimme poistaneet salasanan.
 
@@ -81,6 +81,7 @@ Paneelisovelluksen versiosta 1.0.1 alkaen Panel Assistant voi ohjata virransyöt
 
 - **Releet eivät toimi paneelin käyttäessä USB-virtaa.** Ne tarvitsevat verkkovirtaa virransyöttöalustan kautta.
 - Shellyn laiteohjelmistopäivitys voi estää releiden ohjauksen.
+- Versiosta 1.1.0-rc2 alkaen SW-liittimeen kytketty painokytkin kytkee releen 1 päälle tai pois myös ilman Home Assistantia. Jos Shellyn laiteohjelmiston versio on 2.8.6 tai uudempi, painokytkin toimii vain näytön ollessa päällä. Tätä toimintoa ei voi poistaa käytöstä.
 
 <a id="what-this-panel-does-not-have"></a>
 

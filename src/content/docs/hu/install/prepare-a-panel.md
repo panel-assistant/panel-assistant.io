@@ -1,7 +1,7 @@
 ---
 title: A panel előkészítése
 description: A panel hozzáadása előtt kapcsolja be a hibakeresést, és ellenőrizze, hogy a WebView meg tudja-e jeleníteni az irányítópultot.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Először nézze meg a panel [hardveroldalát](/hu/hardware/). A lépések a modelltől és a firmware-től függenek.
@@ -39,7 +39,7 @@ A legtöbb panelen a visszavonáshoz nyissa meg a **Fejlesztői beállítások**
 
 Az irányítópultot a rendszer-WebView rajzolja ki. Elavult WebView esetén az irányítópult üres maradhat, vagy csak részben jelenik meg. A beállítási varázsló figyelmezteti, ha a WebView túl régi.
 
-A hálózati és az USB-s telepítő egyaránt kérhet ellenőrzött, kompatibilis frissítést a támogatott paneleken. Ha a frissítés nem fejeződik be, a beállítást akkor is befejezheti, de előfordulhat, hogy az irányítópult nem jelenik meg. Az újrapróbálkozáshoz a Home Assistantban a **Beállítások**, **Rendszer**, **Javítások** menüpont alatt nyissa meg a panel frissítéséhez tartozó javítást, majd válassza a **Próbálja újra** lehetőséget.
+A hálózati és az USB-s telepítő egyaránt kérhet ellenőrzött, kompatibilis frissítést a támogatott paneleken. Ha a frissítés nem fejeződik be, a panel varázslóját akkor is végigviheti. A Home Assistant ezután megvárja, amíg a panel meg tudja jeleníteni az irányítópultot. Az újrapróbálkozáshoz a Home Assistantban a **Beállítások**, **Rendszer**, **Javítások** menüpont alatt nyissa meg a panel frissítéséhez tartozó javítást, majd válassza a **Próbálja újra** lehetőséget.
 
 Ha a frissítés nem telepíthető, kövesse [a rendszer-WebView frissítésének útmutatóját](/hu/hardware/guides/update-the-webview/).
 

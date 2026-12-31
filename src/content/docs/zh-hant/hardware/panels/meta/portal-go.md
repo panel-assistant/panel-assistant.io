@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **未測試：** 目前尚未有任何 Portal Go 執行過 Panel Assistant。以下連結指向我們測試過的 [Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/) 操作說明。兩款裝置都在 Android 10 上執行相同的 Meta 軟體，因此大部分說明應該也適用於此型號。
 
 Portal Go 可能有兩點不同：
 
-- **應用程式更新可能會遭拒。** Panel Assistant 目前還不會在代號為 `terry` 的裝置上關閉 Meta 的應用程式檢查、螢幕保護程式或上滑操作列。根據社群研究，這是此型號的裝置代號。
+- **在 1.1.0-rc2 之前，應用程式更新可能會遭拒。** 舊版 Panel Assistant 不會在代號為 `terry` 的裝置上關閉 Meta 的應用程式檢查、螢幕保護程式或上滑操作列。根據社群研究，這是此型號的裝置代號。
 - **可能無法恢復原廠設定。** 恢復原廠設定的第一步是拔掉電源，但此型號配有電池。恢復原廠設定會清除所有資料，重新設定時必須登入 Meta 帳號。
 
 <a id="setup"></a>

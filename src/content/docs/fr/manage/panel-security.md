@@ -1,7 +1,7 @@
 ---
 title: Compte du panneau et sécurité réseau
 description: Choisissez le compte Home Assistant utilisé par votre panneau et prévoyez son accès réseau.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Pour permettre au panneau d’accéder aux tableaux de bord sans accéder aux paramètres de Home Assistant, connectez-le avec un compte non administrateur. [Créez d’abord cet utilisateur](https://www.home-assistant.io/docs/configuration/user-configuration/) si nécessaire. Masquer un élément de la barre latérale ne limite pas l’accès à cet élément.
@@ -11,12 +11,12 @@ Pour permettre au panneau d’accéder aux tableaux de bord sans accéder aux pa
 ## Changer le compte de connexion du panneau
 
 1. Dans Home Assistant, ouvrez **Panel Assistant**, sélectionnez le panneau, puis ouvrez son onglet **Configurer**.
-2. Sous **Connexion par navigateur**, choisissez **Reconnecter** et **Copier le lien**.
+2. Sous **Connexion à Home Assistant**, choisissez **Reconnecter** et **Copier le lien**.
 3. Ouvrez le lien dans une fenêtre de navigation privée.
 4. Connectez-vous avec le compte Home Assistant existant que le panneau doit utiliser. Laissez le navigateur revenir au panneau.
 5. Si **Paramètres → Système → Réparations** affiche **Confirmer l’utilisateur Home Assistant de &lt;panneau&gt;**, choisissez **Vérifier et confirmer**. Ne validez que si l’utilisateur indiqué est celui que vous avez choisi.
 
-Si votre navigateur ne peut pas joindre le panneau, connectez-vous au réseau du panneau. Vous pouvez aussi ouvrir **Configurer** directement sur le panneau et vous y connecter.
+Si votre navigateur ne peut pas joindre le panneau, connectez-vous au réseau du panneau. Si le panneau n’est pas connecté à Home Assistant, connectez-vous directement sur son écran. Ouvrez **Configurer**, puis **Connexion à Home Assistant**.
 
 <a id="which-account-a-new-panel-uses"></a>
 

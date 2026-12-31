@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11e gén.)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Suivez ces étapes avant de fixer la tablette au mur. **Non testé :** nous n'avons pas essayé cette tablette. Ces informations proviennent du firmware Fire OS 7.3.3.1 d'origine et des spécifications publiées.
@@ -101,7 +101,9 @@ L'option **Verrouiller Android sur le tableau de bord** nécessite un accès roo
 
 N'installez jamais manuellement `com.android.webview` ou `com.google.android.webview`. Android les ignore et Panel Assistant les refuse. Les mises à jour passent uniquement par Fire OS ou l'Amazon Appstore.
 
-Fire OS 7.3.3.1 intègre Chromium 120, qui affiche actuellement les tableaux de bord Home Assistant. Cette version est inférieure au [minimum requis de Chromium 132](/fr/hardware/guides/home-assistant-frontend-floor/) dans Home Assistant 2026.12. À moins qu'Amazon ne publie une version plus récente, Home Assistant fournit l'ancienne version de l'interface, plus lente.
+Fire OS 7.3.3.1 intègre Chromium 120, qui affiche actuellement les tableaux de bord Home Assistant. Cette version est inférieure au [minimum requis de Chromium 132](/fr/hardware/guides/home-assistant-frontend-floor/) dans Home Assistant 2026.12. Home Assistant fournit donc l’ancienne version de l’interface, plus lente.
+
+À partir de la version 1.1.0-rc2, Panel Assistant installe à la place [son propre moteur de navigation](/fr/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) si l’espace disponible est suffisant. Si la tablette utilise encore la version 1.0 de l’application, elle recevra le moteur de navigation une mise à jour plus tard.
 
 Si vous utilisez HTTPS avec un certificat Let's Encrypt, sa chaîne de certification doit remonter à **ISRG Root X1**. Fire OS 7.3.3.1 n'inclut pas **ISRG Root X2**.
 

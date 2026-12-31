@@ -1,16 +1,29 @@
 ---
 title: Meghibásodott panel cseréje
 description: Cseréld le a meghibásodott fali panelt úgy, hogy megmaradjanak az entitásazonosítók, az előzmények és a legtöbb automatizálás.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Az új panel használhatja a régi entitásazonosítóit. Így az irányítópultok és a legtöbb automatizálás tovább működnek, az előzmények pedig megmaradnak.
 
 :::caution
-A régi panel törlése előtt végezd el az 1. és a 2. lépést. A Panel Assistant 1.0-s verziójában a panel törlésével a biztonsági mentései is törlődnek.
+Még ne töröld a régi panelt. A Panel Assistant 1.0-s verziójában a panel törlésével a biztonsági mentései is törlődnek.
 :::
 
 Nem vagy biztos benne, hogy elromlott? Először próbáld meg [helyreállítani a lefagyott panelt](/hu/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="let-the-new-panel-take-over"></a>
+
+## Hagyd, hogy az új panel átvegye a régi helyét
+
+A Panel Assistant 1.1.0-rc2 verziójától az új panel átveheti a régi panel nevét, területét, entitásait, előzményeit és automatizálásait.
+
+1. Kapcsold ki a régi panelt. Ha közvetlenül az elektromos hálózatra van kötve, a panelek cseréje előtt kapcsold le a kismegszakítót.
+2. Várd meg, amíg a régi panel elérhetetlenként jelenik meg a Home Assistantban.
+3. [Add hozzá az új panelt](/hu/install/installing-ha-paneld/) a hálózaton keresztül. Az **Ez a panel egy másik panelt vált fel?** kérdésnél válaszd ki a régi panelt, majd erősítsd meg a választást.
+4. A Panel Assistant oldalsávján nyisd meg az **Összes panel**, majd a **Biztonsági mentések** menüpontot. A panel kártyáján állíts vissza egy csere előtt készült biztonsági mentést. A [6. lépés](#6-restore-the-settings) ismerteti, mikor hagyd ki ezt a lépést.
+
+Ha a Home Assistant nem teszi fel ezt a kérdést, vagy USB-n keresztül telepítesz, kövesd inkább az alábbi számozott szakaszok útmutatását.
 
 <a id="1-write-down-its-details"></a>
 

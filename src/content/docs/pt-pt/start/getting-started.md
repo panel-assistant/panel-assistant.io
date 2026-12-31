@@ -1,7 +1,7 @@
 ---
 title: Primeiros passos
 description: Passe de um painel de parede Android sem configuração ao seu painel de controlo do Home Assistant em poucos minutos, com a ajuda do Home Assistant em cada passo.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Precisa do Home Assistant 2026.8.3 ou posterior e de um painel de parede ARM com Android 8.0 ou posterior e acesso à depuração. Consulte primeiro o [guia de painéis](/pt-pt/install/supported-panels/) para verificar o seu modelo.
@@ -139,4 +139,4 @@ O painel liga-se com a conta do Home Assistant usada no início de sessão. Se j
 </figure>
 </div>
 
-Se o assistente apresentar um aviso sobre o motor do navegador do painel, siga o [guia do WebView](/pt-pt/hardware/guides/update-the-webview/). É possível concluir a configuração mesmo quando o motor é demasiado antigo para apresentar o seu painel de controlo.
+Se o assistente apresentar um aviso sobre o motor do navegador do painel, siga o [guia do WebView](/pt-pt/hardware/guides/update-the-webview/). Pode concluir o assistente, mas o Home Assistant aguarda até que o painel consiga apresentar o seu painel de controlo.

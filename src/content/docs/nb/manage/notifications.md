@@ -1,7 +1,7 @@
 ---
 title: 'Varsler'
 description: 'Vis varsler fra Home Assistant som kort på et panel med bilder, direktesendte kamerabilder, knapper og nedtelling. Du kan bruke de samme innstillingene som i Companion-appen.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dette krever Panel Assistant 1.1, panelappen i versjon 1.1 og [den innebygde visningsmotoren](/nb/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Videoen fra kameraet spilles av uten lyd i opptil to minutter, og skjermen forblir på under avspillingen. Etter det, eller hvis panelet ikke kan spille av videoen, viser kortet et stillbilde som oppdateres og er merket **Ikke direkte**.
 
+Hvis kameraet kan spille av lyd og panelet har mikrofon, har kortet også en **Snakk**-knapp for håndfrie samtaler på opptil 10 minutter.
+
 <a id="options"></a>
 
 ## Alternativer
@@ -121,9 +123,10 @@ Kortet viser teksten slik den er skrevet, uten Markdown. Lang tekst kan bli fork
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Lukk eller avvis en melding
+<a id="dismiss-a-message"></a>
 
-- **Lukk** skjuler kortet og lar meldingen bli værende i listen **Varsler** i Home Assistant. Kort med egne knapper har ingen **Lukk**-knapp.
-- **Avvis** fjerner meldingen fra alle dashbord. Hvis du har lagt til knapper, utløses også hendelsen `mobile_app_notification_cleared`.
+## Avvis en melding
+
+**Avvis** fjerner meldingen fra alle dashbord. Hvis du har lagt til knapper, utløses også hendelsen `mobile_app_notification_cleared`.
 
 Panelet kan ha gått glipp av en melding i listen mens det var frakoblet.

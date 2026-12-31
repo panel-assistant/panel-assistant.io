@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11.ª gen.)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Sigue estos pasos antes de montar la tableta. **Sin probar:** no hemos probado esta tableta. Estos datos proceden del firmware de fábrica de Fire OS 7.3.3.1 y de las especificaciones publicadas.
@@ -101,7 +101,9 @@ En la página **Configurar**, activa **Supervisor de la app** en los ajustes ava
 
 Nunca instales manualmente `com.android.webview` ni `com.google.android.webview`. Android los ignora y Panel Assistant los rechaza. Las actualizaciones solo llegan a través de Fire OS o Amazon Appstore.
 
-Fire OS 7.3.3.1 incluye Chromium 120, que actualmente permite ver los paneles de Home Assistant. Está por debajo del [mínimo de Chromium 132](/es/hardware/guides/home-assistant-frontend-floor/) de Home Assistant 2026.12. A menos que Amazon distribuya una versión más reciente, Home Assistant sirve la versión heredada, que es más lenta.
+Fire OS 7.3.3.1 incluye Chromium 120, que actualmente permite ver los paneles de Home Assistant. Está por debajo del [mínimo de Chromium 132](/es/hardware/guides/home-assistant-frontend-floor/) de Home Assistant 2026.12, por lo que Home Assistant sirve la versión heredada, que es más lenta.
+
+A partir de 1.1.0-rc2, Panel Assistant instala en su lugar [su propio motor de navegador](/es/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) si hay espacio suficiente. Si la tableta aún tiene la versión 1.0 de la aplicación, recibirá el motor de navegador una actualización más tarde.
 
 Si usas HTTPS con un certificado de Let's Encrypt, la cadena de certificación debe terminar en **ISRG Root X1**. Fire OS 7.3.3.1 no incluye **ISRG Root X2**.
 

@@ -1,7 +1,7 @@
 ---
 title: Avant de retirer ha-paneld
 description: Les conséquences du retrait de ha-paneld, les panneaux et versions du micrologiciel concernés par le risque de perdre tout accès aux paramètres Android et les vérifications à effectuer au préalable.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Le panneau est en panne ? Cette procédure de retrait nécessite un panneau en état de marche. Consultez [Remplacer un panneau en panne](/fr/manage/replace-a-panel/) avant de supprimer son entrée.
@@ -38,7 +38,7 @@ Si vous avez déjà supprimé l’entrée, ajoutez à nouveau le panneau dans Ho
 
 Sélectionnez **Visiter** sur la page de l’appareil correspondant au panneau dans Home Assistant, puis ouvrez **Tableau de bord** et cherchez _Micrologiciel_. Sur un Sonoff, utilisez ce numéro, par exemple 4.0.12, et non celui de la _Version du produit_.
 
-Sur un Shelly Wall Display, _Micrologiciel_ n’indique pas le numéro de version de Shelly. Sur un X2i, ouvrez **Paramètres → Général → À propos de l’appareil** dans l’application Paramètres de Shelly et relevez la **Version du micrologiciel**.
+Sur un Shelly Wall Display, _Micrologiciel_ indique le numéro de version de Shelly à partir de la version 1.1.0-rc2 de l’application du panneau. Ce n’est pas le cas dans les versions antérieures. Sur un X2i, ouvrez **Paramètres → Général → À propos de l’appareil** dans l’application Paramètres de Shelly et relevez la **Version du micrologiciel**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Si vous ne parvenez pas à ouvrir les paramètres Android de cette façon, ne d�
 3. Panel Assistant tente de rétablir les réglages du fabricant et les paramètres d’affichage qu’il a modifiés lors de l’installation. En cas d’échec, il peut tout de même désinstaller ha-paneld.
 4. Panel Assistant vérifie à nouveau l’écran d’accueil, puis désinstalle ha-paneld.
 
-Les éventuelles mises à jour du moteur du navigateur restent sur le panneau. Le micrologiciel du panneau peut désactiver le débogage réseau par la suite, notamment après un redémarrage.
+À partir de 1.1.0-rc2, la suppression annule aussi toute mise à jour du moteur du navigateur installée avec l’application du panneau 1.1.0-rc2 ou ultérieure. Les autres mises à jour restent sur le panneau. Le micrologiciel du panneau peut désactiver le débogage réseau par la suite, notamment après un redémarrage.
 
 Si le retrait s’interrompt en cours de route, suivez les indications du message d’erreur avant de réessayer.
 

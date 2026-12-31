@@ -1,7 +1,7 @@
 ---
 title: 'Korjaukset'
 description: 'Näin ratkaiset Panel Assistantin ilmoittamat ongelmat Home Assistantin Korjaukset-osiossa.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Avaa Home Assistantissa **Asetukset → Järjestelmä → Korjaukset** ja valitse Panel Assistantin ilmoitus. **Lue lisää** avaa vastaavan osion alla. Jos vastaavaa osiota ei ole, noudata korjausilmoituksen ohjeita.
@@ -53,7 +53,7 @@ Panel Assistant 1.0 ja uudemmat versiot eivät voi siirtää vanhaa ha-paneld-so
 
    Jos et voi avata Androidin asetuksia tai valittavana ei ole muuta aloitusnäyttösovellusta, älä poista sovellusta. Jatka vanhan sovelluksen käyttöä. Älä nollaa paneelia.
 
-4. Poista paneeli Panel Assistantista, jos se on vielä siellä. [Lisää paneeli](/fi/install/installing-ha-paneld/) sitten Panel Assistantin nykyisellä versiolla, jotta sovelluksen nykyinen versio asentuu.
+4. Poista paneeli Panel Assistantista, jos se on vielä siellä. [Lisää paneeli](/fi/install/installing-ha-paneld/) sitten Panel Assistantin nykyisellä versiolla. Kun sinua pyydetään valitsemaan versio, valitse uusin 1.0-versio. Sovelluksen versio 1.1.0-rc2 ja sitä uudemmat versiot eivät voi tuoda vanhan sovelluksen asetuksia.
 
    Viimeistele paneelin käyttöönotto linkin kautta avautuvalla sivulla, palaa sitten Home Assistantiin ja valitse **Lähetä**.
 
@@ -147,7 +147,9 @@ Mikrofonin tarkistuksessa ei saatu lainkaan ääntä, ja korjausilmoituksessa n�
 
 Tässä paneelissa on oma malli samalla herätesanan tunnisteella, joten paneeli ei käytä jaettua mallia. Jos tämä oli tarkoituksesi, älä muuta mitään.
 
-Jos haluat käyttää jaettua mallia, avaa paneeli Panel Assistantissa ja valitse ensin **Määritä** ja sitten **Herätesanat**. Tuo sinne jaetun mallin .json-kuvaustiedosto ja sitä vastaava .tflite-tiedosto. Tämä korvaa jaetun kopion ja voi päivittää myös muita paneeleja.
+Jos haluat käyttää jaettua mallia, avaa paneeli Panel Assistantissa ja valitse ensin **Määritä** ja sitten **Herätesanat**. Tuo versiossa 1.1 ensin näkyviin **Puhe**-kortin lisäasetukset.
+
+Tuo sinne jaetun mallin .json-kuvaustiedosto ja sitä vastaava .tflite-tiedosto. Tämä korvaa jaetun kopion ja voi päivittää myös muita paneeleja.
 
 Jos paneelissa näkyy sen sijaan **Muuta kaikissa paneeleissa**, noudata ohjetta [Jaetun herätesanan korvaaminen](/fi/manage/custom-wake-words/#replacing-a-shared-wake-word). Tarvitset molemmat tiedostot ja niille uuden nimen. Jos sinulla ei ole tiedostoja, jätä asetus ennalleen.
 
@@ -159,7 +161,7 @@ Tämä paneeli hylkäsi jaetun herätesanan. Sen muut herätesanat toimivat edel
 
 1. Korjaa microWakeWord-malli tai kouluta se uudelleen korjausilmoituksessa mainitun syyn perusteella.
 2. Avaa tämä paneeli Panel Assistantissa ja valitse ensin **Määritä** ja sitten **Herätesanat**.
-3. Tuo .json-kuvaustiedosto ja sitä vastaava .tflite-tiedosto. Tämä korvaa jaetun kopion ja voi päivittää myös muita paneeleja.
+3. Tuo versiossa 1.1 ensin näkyviin **Puhe**-kortin lisäasetukset. Tuo .json-kuvaustiedosto ja sitä vastaava .tflite-tiedosto. Tämä korvaa jaetun kopion ja voi päivittää myös muita paneeleja.
 4. Valitse herätesana, jos haluat paneelin kuuntelevan sitä.
 
 Jos paneelissa näkyy sen sijaan **Muuta kaikissa paneeleissa**, noudata ohjetta [Jaetun herätesanan korvaaminen](/fi/manage/custom-wake-words/#replacing-a-shared-wake-word) ja käytä korjattuja tiedostoja. Säilytä vanha herätesana, kunnes uusi toimii, sillä jos poistat vanhan herätesanan, se poistuu kaikista paneeleista.
@@ -212,7 +214,7 @@ Useat paneelit ilmoittavat samat tunnistetiedot, joten Home Assistant ei pysty e
 
 ## Asennusohjelman virhe
 
-Avaa korjausilmoituksen [tukiraportti](/fi/home-assistant/support-report/), korjaa siinä mainittu ongelma ja valitse sitten **Yritä uudelleen**.
+Avaa korjausilmoituksen [tukiraportti](/fi/home-assistant/support-report/#copy-the-report-instead), korjaa siinä mainittu ongelma ja valitse sitten **Yritä uudelleen**.
 
 Älä käynnistä uutta automaattista asennusta, poista sovellusta tai nollaa paneelia, ennen kuin tiedät, mitä on asennettu. Katso [Asennuksen palauttaminen](/fi/manage/troubleshooting/#a-network-install-stopped-partway).
 
@@ -228,13 +230,13 @@ Asennus keskeytyi ennen kuin paneeliin tehtiin muutoksia. Lisää paneeli uudell
 
 ## Asennusohjelman virhe: paneeli ei läpäissyt ennakkotarkistusta
 
-Sovellusta ei asennettu, koska paneeli ei läpäissyt tarkistusta. Korjaa tukiraportissa mainittu ongelma. Varmista, että haluat edelleen käyttää valittua paneelia ja julkaisua, ja valitse sitten **Yritä uudelleen**.
+Sovellusta ei asennettu, koska paneeli ei läpäissyt tarkistusta. Korjaa [tukiraportissa](/fi/home-assistant/support-report/#copy-the-report-instead) mainittu ongelma. Varmista, että haluat edelleen käyttää valittua paneelia ja julkaisua, ja valitse sitten **Yritä uudelleen**.
 
 <a id="installer-failure-artifact-rejected"></a>
 
 ## Asennusohjelman virhe: asennuspaketti hylätty
 
-Sovellusta ei asennettu, koska julkaisua ei voitu varmentaa tai valmistella. Korjaa tukiraportissa mainittu ongelma ja yritä sitten uudelleen korjausilmoituksen kautta.
+Sovellusta ei asennettu, koska julkaisua ei voitu varmentaa tai valmistella. Korjaa [tukiraportissa](/fi/home-assistant/support-report/#copy-the-report-instead) mainittu ongelma ja yritä sitten uudelleen korjausilmoituksen kautta.
 
 <a id="installer-failure-transport-failed"></a>
 
@@ -246,13 +248,13 @@ Home Assistant ei saanut sovelluksen siirtoa tai asennusta valmiiksi. Palauta pa
 
 ## Asennusohjelman virhe: asennus epäonnistui
 
-Android hylkäsi asennuksen. Korjaa tukiraportissa mainittu Android-virhe ja valitse sitten **Yritä uudelleen**.
+Android hylkäsi asennuksen. Korjaa [tukiraportissa](/fi/home-assistant/support-report/#copy-the-report-instead) mainittu Android-virhe ja valitse sitten **Yritä uudelleen**.
 
 <a id="installer-failure-launch-failed"></a>
 
 ## Asennusohjelman virhe: käynnistys epäonnistui
 
-Sovellus on asennettu, mutta se ei käynnistynyt. Avaa Panel Assistant paneelin sovellusluettelosta ja valitse sitten **Yritä uudelleen**. Jos sovellus ei avaudu, lue tukiraportti.
+Sovellus on asennettu, mutta se ei käynnistynyt. Avaa Panel Assistant paneelin sovellusluettelosta ja valitse sitten **Yritä uudelleen**. Jos sovellus ei avaudu, lue [tukiraportti](/fi/home-assistant/support-report/#copy-the-report-instead).
 
 <a id="installer-failure-health-check-failed"></a>
 
@@ -272,7 +274,7 @@ Home Assistant ei saanut sovellukselta vastausta TCP-portissa 8888.
 
 Panel Assistant ei pysty selvittämään, tekikö epäonnistunut yritys muutoksia paneeliin. Älä poista sovellusta, tyhjennä sovelluksen tietoja tai nollaa paneelia ilmoituksen poistamiseksi.
 
-Lue korjausilmoituksen tukiraportti.
+Lue korjausilmoituksen [tukiraportti](/fi/home-assistant/support-report/#copy-the-report-instead).
 
 Jos Panel Assistant on asennettu paneeliin ja avautuu, valitse **Yritä uudelleen**. Muussa tapauksessa [pyydä apua](/fi/manage/troubleshooting/#the-install-may-have-changed-the-panel) ennen kuin yrität uudelleen.
 
@@ -282,7 +284,7 @@ Jos Panel Assistant on asennettu paneeliin ja avautuu, valitse **Yritä uudellee
 
 Panel Assistantin on tarkistettava paneeli, ennen kuin se asentaa mitään muuta.
 
-Älä poista sovellusta, tyhjennä sovelluksen tietoja tai nollaa paneelia ilmoituksen poistamiseksi. Lue tukiraportti.
+Älä poista sovellusta, tyhjennä sovelluksen tietoja tai nollaa paneelia ilmoituksen poistamiseksi. Lue [tukiraportti](/fi/home-assistant/support-report/#copy-the-report-instead).
 
 Jos Panel Assistant on asennettu paneeliin ja avautuu, valitse **Yritä uudelleen**. Muussa tapauksessa [pyydä apua](/fi/manage/troubleshooting/#the-install-may-have-changed-the-panel) ennen kuin yrität uudelleen.
 
@@ -293,7 +295,7 @@ Jos Panel Assistant on asennettu paneeliin ja avautuu, valitse **Yritä uudellee
 Home Assistant ei pystynyt vahvistamaan, että päivitys valmistui. On mahdollista, että sovellus on jo päivitetty mutta sen selainmoottori (WebView) on vielä päivittämättä. Älä poista sovellusta tai nollaa paneelia, kun tilanne on epäselvä.
 
 1. Jos korjausilmoituksessa on vaihtoehto **Salli päivitykset**, hyväksy Home Assistant paneelissa sen avulla.
-2. Lue tukiraportti ja korjaa siinä mainittu yhteys- tai asennusongelma.
+2. Lue [tukiraportti](/fi/home-assistant/support-report/#copy-the-report-instead) ja korjaa siinä mainittu yhteys- tai asennusongelma.
 3. Valitse **Yritä uudelleen**. Jos vain selainmoottori on vielä päivittämättä ja sovelluksen versio on vahvistettu, sovellusta ei asenneta uudelleen.
 
 Jos selainmoottoria ei voi päivittää, katso [WebView-opas](/fi/hardware/guides/update-the-webview/).
@@ -304,7 +306,7 @@ Jos selainmoottoria ei voi päivittää, katso [WebView-opas](/fi/hardware/guide
 
 Turvatarkistus tai odottamaton virhe keskeytti uuden yrityksen. Älä asenna sovellusta uudelleen, poista sitä tai nollaa paneelia, jos et ole varma, mitä on asennettu.
 
-Korjaa tukiraportissa mainittu ongelma. Varmista, että haluat edelleen käyttää valittua paneelia ja julkaisua, ja valitse sitten **Yritä uudelleen**.
+Korjaa [tukiraportissa](/fi/home-assistant/support-report/#copy-the-report-instead) mainittu ongelma. Varmista, että haluat edelleen käyttää valittua paneelia ja julkaisua, ja valitse sitten **Yritä uudelleen**.
 
 <a id="panel-address-unreachable"></a>
 
@@ -369,12 +371,10 @@ Jotkin paneelit voivat ottaa hallitun ADB-verkkokäytön uudelleen käyttöön v
 
 ### Paikallinen HTTPS uusille paneeleille
 
-Jos Home Assistant käyttää salaamatonta HTTP-yhteyttä, voit lisätä paneeleille erillisen HTTPS-osoitteen. Tämä edellyttää Panel Assistantin versiota 1.1 ja toimintoa tukevaa paneelisovellusta. Lisää seuraava määritys tiedostoon `configuration.yaml` ja yhdistä se mahdolliseen olemassa olevaan `panel_assistant`-lohkoon. Käynnistä sitten Home Assistant uudelleen.
+Jos Home Assistant käyttää salaamatonta HTTP-yhteyttä, voit lisätä uusille paneeleille erillisen HTTPS-osoitteen. Tämä edellyttää Panel Assistantin versiota 1.1.0-rc2 tai uudempaa ja toimintoa tukevaa paneelisovellusta.
 
-```yaml
-panel_assistant:
-  local_https: true
-```
+1. Avaa Home Assistantissa **Asetukset → Laitteet ja palvelut → Panel Assistant** ja valitse minkä tahansa paneelin kohdalla **Määritä**.
+2. Valitse **Paikallinen HTTPS**, ota käyttöön **Ota paikallinen HTTPS käyttöön uusille paneeleille** ja valitse **Lähetä**.
 
 Osoitteena käytetään Home Assistantin havaittua yksityistä IP-osoitetta ja TCP-porttia 8124. Nykyinen HTTP-portti, käytössä olevat asiakasohjelmat ja jo määritetyt paneelit säilyvät ennallaan.
 
@@ -384,9 +384,12 @@ Viimeistele sisäänkirjautuminen uudella paneelilla, jotta se voi käyttää os
 
 ## Paneelissa on vähän tallennustilaa
 
-**Mitä tämä tarkoittaa?** Paneeli toimii edelleen, mutta seuraavalle sovelluspäivitykselle ei ehkä ole riittävästi tilaa. Versiosta 1.1.0-rc2 alkaen Panel Assistant lähettää päivityksen vain, jos se mahtuu paneeliin. Automaattiset päivitykset odottavat, kunnes tilaa on tarpeeksi.
+Paneeli toimii edelleen, mutta seuraavalle sovelluspäivitykselle ei ehkä ole riittävästi tilaa.
 
-**Miten korjaan ongelman?** Käynnistä paneeli uudelleen ja avaa lukitus pyydettäessä. Jos korjausilmoitus näkyy vielä kymmenen minuutin kuluttua, poista käyttämättömät sovellukset paneelin Android-asetuksista. Säilytä Panel Assistant ja sen tiedot. Sovellustietojen tyhjentäminen poistaa asetukset ja pariliitoksen. Korjausilmoitus poistuu itsestään, kun tilaa on tarpeeksi.
+1. Käynnistä paneeli uudelleen ja avaa lukitus pyydettäessä.
+2. Jos korjausilmoitus näkyy vielä kymmenen minuutin kuluttua, poista käyttämättömät sovellukset paneelin Android-asetuksista.
+
+Säilytä Panel Assistant ja sen tiedot paneelissa. Sovellustietojen tyhjentäminen poistaa sovelluksen asetukset ja pariliitoksen.
 
 <a id="another-home-assistant"></a>
 
@@ -396,7 +399,7 @@ Tämä paneeli on määritetty käyttämään toista Home Assistantia. Paneelin 
 
 Jos paneelin kuuluu käyttää toista palvelinta, jätä sen asetukset ennalleen ja ohita tämä korjaus. Jos haluat yhdistää paneelin tänne, toimi seuraavasti:
 
-1. Avaa **Määritä** korjauksessa olevasta linkistä. Jos sivua ei saa auki sivupalkista, avaa **Määritä** suoraan paneelin verkossa.
+1. Valitse paneelin omalla näytöllä ensin **Määritä** ja sitten **Home Assistant -yhteys**.
 2. Anna tämän Home Assistantin osoite ja tallenna.
 3. Muodosta yhteys uudelleen ja kirjaudu sisään tilillä, jota haluat paneelin käyttävän.
 
@@ -406,7 +409,7 @@ Jos paneelin kuuluu käyttää toista palvelinta, jätä sen asetukset ennalleen
 
 Sama entiteettisuodattimen päivitys on odottanut paneelin hyväksyntää vähintään 30 minuuttia. Paneelin kojelauta käyttää edelleen aiempaa entiteettijoukkoa. Tämä korjaus on käytettävissä Panel Assistantin versiosta 1.1 alkaen.
 
-Avaa korjauksesta **Entiteetit**. Hae entiteettiä, jonka odotit tulevan lisätyksi tai poistetuksi muutoksen myötä. Näin näet, saako paneeli nyt kyseisen entiteetin tiedot. Korjaus poistuu, kun paneeli hyväksyy päivityksen.
+Jos kojelaudasta puuttuu jotain tai tiedot ovat vanhentuneet, käynnistä paneeli uudelleen. Avaa lukitus pyydettäessä. Korjausilmoitus poistuu, kun paneeli hyväksyy päivityksen.
 
 <a id="entity-filter-analysis-unavailable"></a>
 
@@ -431,3 +434,15 @@ Yksittäinen päivä, jolloin tietoa kirjoitetaan paljon esimerkiksi sovelluspä
 Jos haluat nähdä nopeammin, auttoiko muutos, tarkista paneelin laitesivulta **Tallennustilaan kirjoitettu päivässä**. Arvo kattaa viime vuorokauden.
 
 Tämä korjaus on käytettävissä Panel Assistantin versiosta 1.1 alkaen.
+
+<a id="home-screen-kept"></a>
+
+## Aloitusnäyttö säilyi ennallaan
+
+Tämän paneelin Android säilyttää oman käynnistyssovelluksensa aloitusnäyttönä. Panel Assistant on edelleen käynnissä ja käyttöönotto on valmis. Valitse **Ohita**.
+
+<a id="root-access-lost"></a>
+
+## Root-oikeudet menetetty
+
+Käynnistä paneeli uudelleen, jotta saat root-oikeudet takaisin. Jos paneelissa ei ole näytön lukitusta, Home Assistant voi käynnistää sen uudelleen korjausilmoituksen kautta. Muussa tapauksessa käynnistä paneeli uudelleen käsin ja avaa lukitus.

@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (2. sukupolvi)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Ei testattu Panel Assistantin kanssa.**
@@ -34,7 +34,7 @@ Noudata testatun [10 tuuman Portalin (2. sukupolvi)](/fi/hardware/panels/meta/po
 
 Sovellus [valitsee profiilinsa](/fi/hardware/panels/meta/#how-to-tell-which-model-you-have) automaattisesti. Jos Portal+ ilmoittaa koodinimen `cipher` tai `omni`, sovellus käyttää Meta Portal -malliston yhteistä profiilia. Muuten se käyttää yleisprofiilia.
 
-Yhteisön selvitysten mukaan tämän mallin koodinimi on `cipher`. Panel Assistant ei vielä poista Metan sovellustarkistusta käytöstä `cipher`-laitteilla, joten sovelluspäivitykset saatetaan hylätä.
+Yhteisön selvitysten mukaan tämän mallin koodinimi on `cipher`. Versiota 1.1.0-rc2 aiemmissa versioissa Panel Assistant ei poista Metan sovellustarkistusta käytöstä `cipher`-laitteilla, joten sovelluspäivitykset saatetaan hylätä.
 
 Viimeisenä keinona voi kokeilla 10 tuuman mallin [tehdasasetusten palautusta](/fi/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset), jonka odotetaan toimivan myös tässä mallissa. Se poistaa kaiken, ja laitteen ottaminen uudelleen käyttöön vaatii kirjautumisen Meta-tilille.
 

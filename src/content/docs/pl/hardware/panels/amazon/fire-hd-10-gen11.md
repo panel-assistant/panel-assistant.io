@@ -15,7 +15,7 @@ evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11. gen.)'
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Wykonaj poniższe czynności przed zamontowaniem tabletu. **Nieprzetestowany:** nie uruchamialiśmy tego tabletu. Informacje pochodzą z fabrycznego oprogramowania Fire OS 7.3.3.1 i opublikowanych specyfikacji.
@@ -101,7 +101,9 @@ Opcja **Zablokuj system Android na pulpicie** wymaga dostępu root, którego fab
 
 Nigdy nie instaluj ręcznie pakietów `com.android.webview` ani `com.google.android.webview`. Android ignoruje te pakiety, a Panel Assistant je odrzuca. Aktualizacje są dostępne wyłącznie przez Fire OS lub Amazon Appstore.
 
-Fire OS 7.3.3.1 zawiera Chromium 120, które obecnie wyświetla pulpity Home Assistant. Home Assistant 2026.12 wymaga [co najmniej Chromium 132](/pl/hardware/guides/home-assistant-frontend-floor/) do obsługi nowoczesnego interfejsu. Dopóki Amazon nie udostępni nowszej wersji, Home Assistant będzie dostarczać starszą, wolniejszą wersję interfejsu.
+Fire OS 7.3.3.1 zawiera Chromium 120, które obecnie wyświetla pulpity Home Assistant. To wersja poniżej [wymaganego minimum Chromium 132](/pl/hardware/guides/home-assistant-frontend-floor/) w Home Assistant 2026.12, więc Home Assistant dostarcza starszą, wolniejszą wersję interfejsu.
+
+Od wersji 1.1.0-rc2 Panel Assistant instaluje zamiast tego [własny silnik przeglądarki](/pl/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated), jeśli jest wystarczająco dużo miejsca. Jeśli na tablecie nadal działa aplikacja w wersji 1.0, tablet otrzyma silnik przeglądarki o jedną aktualizację później.
 
 Jeśli korzystasz z HTTPS z certyfikatem Let's Encrypt, jego łańcuch certyfikatów musi prowadzić do **ISRG Root X1**. Fire OS 7.3.3.1 nie zawiera **ISRG Root X2**.
 

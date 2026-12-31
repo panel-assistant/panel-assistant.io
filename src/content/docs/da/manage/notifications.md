@@ -1,7 +1,7 @@
 ---
 title: 'Notifikationer'
 description: 'Vis notifikationer fra Home Assistant på et panel som kort med billeder, livevideo fra kameraer, knapper og en nedtælling. Brug de samme indstillinger som i Companion-appen.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Dette kræver Panel Assistant 1.1, panelappen i version 1.1 og den [indbyggede gengivelsesmotor](/da/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Videoen fra kameraet afspilles uden lyd i op til to minutter, og skærmen forbliver tændt imens. Derefter, eller hvis panelet ikke kan afspille videoen, viser kortet et stillbillede, der opdateres løbende og er mærket **Ikke live**.
 
+Hvis kameraet kan afspille lyd, og panelet har en mikrofon, har kortet også en **Tal**-knap til en håndfri samtale på op til 10 minutter.
+
 <a id="options"></a>
 
 ## Indstillinger
@@ -121,9 +123,10 @@ Kortet viser teksten, som den er skrevet, uden Markdown-formatering. Lang tekst 
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Luk eller afvis en besked
+<a id="dismiss-a-message"></a>
 
-- **Luk** skjuler kortet og lader beskeden stå på listen **Notifikationer** i Home Assistant. Et kort med dine egne knapper har ingen **Luk**-knap.
-- **Afvis** fjerner beskeden fra alle dashboards. Hvis du har tilføjet knapper, udløser det også hændelsen `mobile_app_notification_cleared`.
+## Afvis en besked
+
+**Afvis** fjerner beskeden fra alle betjeningspaneler. Hvis du har tilføjet knapper, udløses hændelsen `mobile_app_notification_cleared` også.
 
 Panelet er muligvis gået glip af en besked på listen, mens det var offline.

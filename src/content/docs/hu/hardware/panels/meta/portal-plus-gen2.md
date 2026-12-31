@@ -15,7 +15,7 @@ evidence: [documented, platform]
 sidebar:
   label: Portal+ (2. generáció)
   order: 3
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **A Panel Assistanttal még nem teszteltük.**
@@ -34,7 +34,7 @@ Kövesd a tesztelt [Portal 10" (2. generáció)](/hu/hardware/panels/meta/portal
 
 Az alkalmazás automatikusan [választ profilt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have). Ha a Portal+ a `cipher` vagy az `omni` kódnevet jelenti, az alkalmazás a Meta Portal készülékcsalád profilját használja. Egyébként az Általános profilt használja.
 
-A közösségi kutatás szerint ennek a modellnek a kódneve `cipher`. A Panel Assistant a `cipher` kódnevű készülékeken még nem kapcsolja ki a Meta alkalmazás-ellenőrzését, így a rendszer elutasíthatja az alkalmazásfrissítéseket.
+A közösségi kutatás szerint ennek a modellnek a kódneve `cipher`. A Panel Assistant 1.1.0-rc2 előtti verziói a `cipher` kódnevű készülékeken nem kapcsolják ki a Meta alkalmazásellenőrzését, így a rendszer elutasíthatja az alkalmazásfrissítéseket.
 
 Végső megoldásként várhatóan itt is működik a 10 hüvelykes modellnél leírt [gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). Ez mindent töröl, és az újbóli beállításhoz be kell jelentkezned a Meta-fiókodba.
 

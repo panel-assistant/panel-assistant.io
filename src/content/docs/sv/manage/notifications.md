@@ -1,7 +1,7 @@
 ---
 title: 'Aviseringar'
 description: 'Visa aviseringar från Home Assistant som kort på en panel med bilder, direktsänd video från kameror, knappar och en nedräkning. Du kan använda samma alternativ som i Companion-appen.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Detta kräver Panel Assistant 1.1, version 1.1 av panelappen och den [inbyggda renderaren](/sv/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Videon från kameran spelas upp utan ljud i upp till två minuter och skärmen förblir på under tiden. Därefter, eller om panelen inte kan spela upp videon, visar kortet en stillbild som uppdateras och är märkt **Inte live**.
 
+Om kameran kan spela upp ljud och panelen har en mikrofon har kortet även en **Prata**-knapp för handsfreesamtal på upp till 10 minuter.
+
 <a id="options"></a>
 
 ## Alternativ
@@ -121,9 +123,10 @@ Kortet visar texten som den är skriven, utan Markdown. Lång text kan kortas ne
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Stäng eller avvisa ett meddelande
+<a id="dismiss-a-message"></a>
 
-- **Stäng** döljer kortet och lämnar kvar meddelandet i listan **Aviseringar** i Home Assistant. Kort med egna knappar saknar knappen **Stäng**.
-- **Avvisa** tar bort meddelandet från alla kontrollpaneler. Om du har lagt till knappar utlöses även händelsen `mobile_app_notification_cleared`.
+## Avfärda ett meddelande
+
+**Avfärda** tar bort meddelandet från alla kontrollpaneler. Om du har lagt till knappar utlöses även händelsen `mobile_app_notification_cleared`.
 
 Panelen kan ha missat ett meddelande i listan när den var offline.

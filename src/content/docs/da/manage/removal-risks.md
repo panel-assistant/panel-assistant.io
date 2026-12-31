@@ -1,7 +1,7 @@
 ---
 title: Før du fjerner ha-paneld
 description: Hvad der sker, når du fjerner ha-paneld fra et panel, hvilke paneler og firmwareversioner der kan miste adgangen til Android-indstillingerne, og hvad du skal kontrollere først.
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Er panelet gået i stykker? Denne fremgangsmåde kræver et fungerende panel. Se [Udskift et defekt panel](/da/manage/replace-a-panel/), før du sletter panelets post.
@@ -38,7 +38,7 @@ Har du allerede slettet posten, skal du tilføje panelet igen i Home Assistant o
 
 Vælg **Besøg** på panelets enhedsside i Home Assistant, åbn derefter **Betjeningspanel**, og se efter _Firmware_. På et Sonoff-panel skal du bruge dette nummer, f.eks. 4.0.12, og ikke _Produktversion_.
 
-På en Shelly Wall Display er _Firmware_ ikke Shellys versionsnummer. På en X2i skal du åbne **Indstillinger → Generelt → Om enheden** i Shellys egen indstillingsapp og aflæse **FW-version**.
+På en Shelly Wall Display viser _Firmware_ Shellys versionsnummer fra og med panelappen 1.1.0-rc2. I ældre versioner er det ikke Shellys versionsnummer. På en X2i skal du åbne **Indstillinger → Generelt → Om enheden** i Shellys egen indstillingsapp og aflæse **FW-version**.
 
 ## Sonoff NSPanel Pro
 
@@ -119,7 +119,7 @@ Hvis du ikke kan åbne Android-indstillingerne på denne måde, må du ikke afin
 3. Panel Assistant forsøger at gendanne de producent- og skærmindstillinger, som den ændrede under installationen. Hvis det mislykkes, kan den stadig afinstallere ha-paneld.
 4. Panel Assistant kontrollerer startskærmen igen og afinstallerer derefter ha-paneld.
 
-Eventuelle opdateringer af browsermotoren bliver på panelet. Panelets egen firmware kan slå netværksfejlfinding fra senere, også efter en genstart.
+Fra 1.1.0-rc2 rulles en opdatering af browsermotoren også tilbage, når du fjerner appen, hvis opdateringen blev installeret med panelappen 1.1.0-rc2 eller nyere. Andre opdateringer bliver på panelet. Panelets egen firmware kan slå netværksfejlfinding fra senere, også efter en genstart.
 
 Hvis fjernelsen stopper undervejs, skal du følge vejledningen i fejlmeddelelsen, før du prøver igen.
 

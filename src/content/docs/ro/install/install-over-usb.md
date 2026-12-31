@@ -1,7 +1,7 @@
 ---
 title: Instalează prin USB
 description: Instalează aplicația panoului din browser, cu un cablu USB, înainte de a monta panoul pe perete.
-sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Instalează aplicația panoului din browser, cu un cablu USB. Nu trebuie să activezi depanarea prin rețea (ADB) pe panou.
@@ -32,6 +32,7 @@ Pe un Sonoff NSPanel Pro 120P, instalarea prin USB poate șterge aplicațiile ș
 6. Apasă pe **Găsește panoul** și alege panoul din listă.
 7. Dacă panoul îți cere să permiți depanarea USB, bifează **Permite întotdeauna de pe acest computer** și aprobă cererea.
 8. Confirmă instalarea când ți se cere.
+9. Dacă panoul nu este conectat la Wi-Fi, alege rețeaua ta în programul de instalare. Dacă programul de instalare deschide în schimb setările Wi-Fi ale panoului, conectează-te de acolo. Poți sări peste acest pas și să te conectezi mai târziu, dar configurarea necesită o conexiune Wi-Fi.
 
 Când computerul și panoul sunt în aceeași rețea, programul de instalare deschide automat ghidul de configurare al panoului. Dacă programul de instalare se oprește sau îți spune că panoul este autentificat într-o altă instanță Home Assistant, urmează indicațiile afișate. Dacă ți se cere, termină configurarea pe ecranul panoului.
 
@@ -48,7 +49,7 @@ Când computerul și panoul sunt în aceeași rețea, programul de instalare des
 
 ## După instalare
 
-Dacă panoul nu este conectat la rețeaua ta, deschide **Setări de rețea** pe ecranul panoului sau aplicația Setări a panoului. Conectează-te de acolo la rețeaua ta.
+Dacă ai sărit peste conectarea la Wi-Fi, deschide **Setări de rețea** pe ecranul panoului sau aplicația Setări a panoului. Conectează-te de acolo la rețeaua ta.
 
 Dacă panoul nu apare în Home Assistant după configurare, alege din nou **Adaugă integrare** și **Panel Assistant**. Apoi alege **Adaugă un panou din rețeaua ta** și introdu [adresa panoului](/ro/install/installing-ha-paneld/#over-the-network).
 

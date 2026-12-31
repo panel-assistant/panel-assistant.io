@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 :::danger[Conservez la version 2.8.5 ou une version antérieure du micrologiciel]
@@ -31,7 +31,7 @@ Consultez l’[avertissement sur le micrologiciel](/fr/hardware/panels/shelly/#c
 1. [Déverrouillez le mode développeur](#unlocking-developer-mode) et activez le débogage USB. Si vous configurez le panneau sur un bureau, le câble USB de l’étape 2 suffit à l’alimenter. Vous n’avez donc pas besoin de le brancher sur secteur.
 2. Reliez le panneau à votre ordinateur avec un câble **USB-A vers USB-C** qui transmet les données. Un câble USB-C vers USB-C ne fonctionne pas.
 3. Lancez l’[installateur USB](/fr/install/install-over-usb/) depuis Home Assistant. Si le panneau vous demande d’accepter une clé de l’ordinateur, acceptez-la.
-4. Connectez le panneau au Wi-Fi dans l’application Paramètres du panneau ou, après l’installation, depuis **Paramètres réseau** sur son écran.
+4. Connectez le panneau au Wi-Fi lorsque le programme d’installation ouvre les paramètres Wi-Fi du panneau. S’il ne les ouvre pas ou si vous passez cette étape, utilisez plus tard **Paramètres réseau** sur le panneau.
 5. Si le panneau vous demande de choisir une application d’accueil, suivez l’instruction à l’écran.
 6. Faites les mouvements de main demandés pendant la configuration. Ils apprennent au panneau à détecter la présence d’une personne à proximité.
 
@@ -69,7 +69,7 @@ Depuis Panel Assistant 1.0, l’application du panneau peut éteindre complètem
 - **Approche :** faites un geste de la main ou approchez-vous du panneau. Cette fonction nécessite d’avoir effectué les mouvements de main pendant la configuration.
 - **Home Assistant :** allumez l’écran manuellement ou depuis une automatisation.
 
-La protection par mot de passe de Shelly peut empêcher l’application du panneau d’éteindre l’écran.
+À partir de la version 1.1.0-rc2, si la protection par mot de passe de Shelly est activée, le panneau utilise à la place le délai de mise en veille ou le verrouillage de l’écran d’Android. Si aucune de ces méthodes ne fonctionne, il peut seulement réduire la luminosité de l’écran.
 
 Lorsqu’un mot de passe Shelly était défini, un appui simulé n’a pas réveillé notre panneau. Nous n’avons pas testé un appui réel. Home Assistant a rallumé l’écran après la suppression du mot de passe.
 
@@ -81,6 +81,7 @@ Depuis la version 1.0.1 de l’application du panneau, Panel Assistant peut comm
 
 - **Les relais ne fonctionnent pas lorsque le panneau est alimenté par USB.** Ils nécessitent une alimentation secteur via le socle.
 - Une mise à jour du micrologiciel Shelly peut bloquer la commande des relais.
+- À partir de la version 1.1.0-rc2, un bouton-poussoir raccordé à la borne SW active ou désactive le relais 1, même sans Home Assistant. Avec le firmware Shelly 2.8.6 ou ultérieur, le bouton ne fonctionne que lorsque l’écran est allumé. Vous ne pouvez pas désactiver cette fonction.
 
 <a id="what-this-panel-does-not-have"></a>
 

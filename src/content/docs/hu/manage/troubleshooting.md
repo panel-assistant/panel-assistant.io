@@ -1,7 +1,7 @@
 ---
 title: Hibaelhárítás
 description: A fali panelek leggyakoribb hibái és az első ellenőrzési lépések.
-sourceCommit: 936ea5dd73bafb6f8a623b48137a73478c1e73a4
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ha az alábbi szakaszok egyike sem illik a problémádra, nyisd meg a panel saját jelentését:
@@ -18,6 +18,7 @@ Ha a Home Assistant nem éri el a panelt, ellenőrizd a panel tápellátását �
 
 1. Ellenőrizd az irányítópultot megjelenítő rendszer-WebView-t. A hibát leggyakrabban az elavult WebView okozza. [A rendszer-WebView frissítése](/hu/hardware/guides/update-the-webview/) című útmutató megmutatja, hogyan frissítheted a panelen.
 2. A panel eszközoldalán nyomd meg az **Irányítópult újratöltése** gombot.
+3. Ha a beépített irányítópult továbbra sem reagál, a Panel Assistant 1.1-ben [engedélyezd, majd nyomd meg **Az irányítópult alkalmazás újraindítása** gombot](/hu/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app). Ez csak a támogatott paneleken érhető el.
 
 Ha a WebView naprakész, lásd az [indítás és helyreállítás](/hu/manage/built-in-renderer/#startup-and-recovery) szakaszt.
 
@@ -81,7 +82,7 @@ A Home Assistant jelezheti, hogy a panelen már egy másik build van. Ilyenkor n
 
 ### Lehet, hogy a telepítés módosította a panelt
 
-Az üzenet szerint a telepítés módosíthatta a panelt, nem fejeződött be, vagy az eredményét nem sikerült megerősíteni vagy ellenőrizni. Az is lehet, hogy az üzenet szerint a telepítő „ismeretlen eredménnyel állt le”, vagy a Home Assistant nem tudja igazolni, hogy biztonságos a folytatás.
+Az üzenet szerint a telepítés menet közben leállt, esetleg nem fejeződött be, vagy nem sikerült megerősíteni a befejezését. A korábbi verziókban az üzenet szerint a telepítő „ismeretlen eredménnyel állt le”, vagy nem tudja igazolni, hogy biztonságos a folytatás.
 
 Egyelőre ne próbálkozz újra az automatikus telepítéssel. A javításnál csak akkor válaszd az **Újrapróbálkozás** lehetőséget, ha már ellenőrizted a panelt és a [támogatási jelentést](/hu/home-assistant/support-report/). Nézd meg a panelt:
 

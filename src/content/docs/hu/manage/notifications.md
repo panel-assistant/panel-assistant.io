@@ -1,7 +1,7 @@
 ---
 title: 'Értesítések'
 description: 'Jelenítsd meg a Home Assistant értesítéseit a panelen kártyákon, képekkel, élő kameraképekkel, gombokkal és visszaszámlálással. Ugyanazokat a beállításokat használhatod, mint a Companion alkalmazásban.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Ehhez a Panel Assistant 1.1-es verziója, a panelalkalmazás 1.1-es verziója és a [beépített megjelenítő](/hu/manage/built-in-renderer/) szükséges.
@@ -100,6 +100,8 @@ actions:
 
 A kamera élőképe legfeljebb két percig látható hang nélkül, és közben a képernyő bekapcsolva marad. Ezután, vagy ha a panel nem tudja lejátszani az élőképet, a kártyán egy rendszeresen frissülő állókép jelenik meg **Nem élő** felirattal.
 
+Ha a kamera képes hangot lejátszani, és a panelen van mikrofon, a kártyán egy **Beszélgetés** gomb is megjelenik, amellyel legfeljebb 10 percig beszélgethetsz kihangosítva.
+
 <a id="options"></a>
 
 ## Beállítások
@@ -121,9 +123,10 @@ A kártya a szöveget úgy jeleníti meg, ahogy megírtad, Markdown-formázás n
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Üzenet bezárása vagy elvetése
+<a id="dismiss-a-message"></a>
 
-- A **Bezárás** elrejti a kártyát, az üzenetet pedig meghagyja a Home Assistant **Értesítések** listájában. A saját gombokkal ellátott kártyán nincs **Bezárás** gomb.
-- Az **Elvetés** minden irányítópultról eltávolítja az üzenetet. Ha gombokat is hozzáadtál, a `mobile_app_notification_cleared` eseményt is kiváltja.
+## Üzenet elvetése
+
+Az **Elvetés** minden irányítópultról eltávolítja az üzenetet. Ha gombokat is adtál hozzá, a `mobile_app_notification_cleared` eseményt is kiváltja.
 
 Előfordulhat, hogy a panel nem kapta meg a listán szereplő valamelyik üzenetet, amíg nem volt hálózati kapcsolata.

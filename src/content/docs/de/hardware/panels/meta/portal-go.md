@@ -15,14 +15,14 @@ evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 **Nicht getestet:** Panel Assistant ist bisher auf keinem Portal Go gelaufen. Die folgenden Links führen zu Anleitungen für das [Portal 10" (2. Generation)](/de/hardware/panels/meta/portal-10-gen2/), das wir getestet haben. Die meisten Anleitungen sollten auch hier gelten, da auf beiden Geräten dieselbe Meta-Software unter Android 10 läuft.
 
 Zwei Dinge können beim Portal Go anders sein:
 
-- **App-Updates werden möglicherweise abgelehnt.** Auf Geräten mit dem Codenamen `terry` deaktiviert Panel Assistant Metas App-Prüfung, den Bildschirmschoner und die Leiste zum Hochwischen noch nicht. Untersuchungen aus der Community nennen diesen Codenamen für das Modell.
+- **Vor 1.1.0-rc2 werden App-Updates möglicherweise abgelehnt.** Auf Geräten mit dem Codenamen `terry` deaktivieren frühere Versionen weder Metas App-Prüfung noch den Bildschirmschoner oder die Leiste zum Hochwischen. Untersuchungen aus der Community nennen diesen Codenamen für das Modell.
 - **Das Zurücksetzen auf die Werkseinstellungen funktioniert möglicherweise nicht.** Der erste Schritt besteht darin, die Stromversorgung zu trennen. Dieses Modell hat jedoch einen Akku. Beim Zurücksetzen wird alles gelöscht. Für die erneute Einrichtung musst du dich bei Meta anmelden.
 
 <a id="setup"></a>

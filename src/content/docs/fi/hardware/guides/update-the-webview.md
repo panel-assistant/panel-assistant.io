@@ -4,7 +4,7 @@ description: Päivitä vanhentunut Android System WebView, jotta Home Assistant 
 sidebar:
   label: Päivitä WebView
   order: 2
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Jos kojelauta jää tyhjäksi tai näkyy virheellisesti, kortteja puuttuu tai näytössä lukee ”selainta ei tueta”, päivitä paneelin **Android System WebView**. Se piirtää kojelaudan.
@@ -22,6 +22,14 @@ Jos paneelissasi on **Google Play**, päivitä _Android System WebView_ Play Kau
 Voit tarkistaa version valitsemalla paneelin laitesivulla Home Assistantissa **Vieraile**. Avaa **Kojelauta** ja etsi kohta _Järjestelmän WebView_.
 
 Pyri käyttämään Home Assistantin [nykyaikaisen käyttöliittymän vähimmäisversiota](/fi/hardware/guides/home-assistant-frontend-floor/) uudempaa WebView’ta. Jos versio alittaa vähimmäisvaatimuksen, kojelauta on vanhempi ja hitaampi tai se ei välttämättä näy lainkaan.
+
+<a id="if-the-webview-cannot-be-updated"></a>
+
+## Jos WebView'ta ei voi päivittää
+
+Versiosta 1.1.0-rc2 alkaen Panel Assistant voi asentaa joihinkin paneeleihin sovelluksen, jossa on oma selainmoottori GeckoView. Se tekee tämän automaattisesti Fire HD 10:ssä tai jos NSPanel Pron tai TPA10:n WebView on liian vanha ja hylkää päivityksen. Paneelissa on oltava noin 1.5 GB vapaata tallennustilaa. Jos haluat valita GeckoView’n itse, avaa **Kaikki paneelit** ja valitse paneelin kortissa asetuksen **Seuraavan päivityksen selainmoottori** arvoksi **GeckoView**, jos valinta on käytettävissä.
+
+GeckoView’ta käytettäessä paneelin ilmoitukset eivät toimi, Kuulutus-kortista soitetut puhelut eivät hälytä ja videopuheluissa lähetetään vain ääntä.
 
 <a id="stock-versions-and-known-working-replacements"></a>
 

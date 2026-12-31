@@ -1,7 +1,7 @@
 ---
 title: Il renderer integrato
 description: Configura la visualizzazione della plancia nell'app del pannello, filtra le entità e risolvi i problemi di visualizzazione.
-sourceCommit: 66b4ebf9ce957be3eed6b683657d90175f0bbaff
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 L'app del pannello disegna direttamente la plancia di Home Assistant, quindi non serve un'app separata per la plancia. La configurazione guidata sceglie per te il renderer integrato.
@@ -20,11 +20,11 @@ Su un pannello nuovo o ripristinato:
 Su un pannello già configurato:
 
 1. Seleziona **Visita** nella pagina del dispositivo del pannello in Home Assistant, poi apri **Configura**.
-2. In **Connessione a Home Assistant**, inserisci l'URL di Home Assistant e scegli **Accesso dal browser**. Funziona senza root.
+2. In **Connessione a Home Assistant**, inserisci l’URL di Home Assistant, quindi accedi. Funziona senza root.
 3. Mostra le impostazioni avanzate nella scheda **Plancia**.
 4. In **App della plancia**, seleziona **Renderer integrato (Panel Assistant)**.
 
-Se la plancia ha le dimensioni sbagliate, modifica **Zoom (%)**, un'impostazione avanzata con valore iniziale del 100%, oppure consulta [dimensioni dello schermo](/it/manage/display-sizing/).
+Se la plancia ha le dimensioni sbagliate, modifica **Zoom (%)**, il cui valore iniziale è 100%, oppure consulta [dimensioni dello schermo](/it/manage/display-sizing/).
 
 Per tornare alla plancia principale quando nessuno tocca il pannello, imposta **Ritorno alla plancia principale dopo inattività (min)** nella scheda **Renderer integrato**. Il valore `0` disattiva la funzione. **Plancia principale**, nella scheda **Plancia**, determina a quale plancia tornare.
 
@@ -103,7 +103,7 @@ Trascina verso il basso partendo dal bordo superiore dello schermo per ricaricar
 | Istruzioni per l'accesso                                                                         | Home Assistant ha rifiutato l'accesso. Segui le istruzioni.                                                                                                                        |
 | **È necessario aggiornare Home Assistant**                                                       | Aggiorna Home Assistant alla versione 2026.4.2 o successiva, poi seleziona **Riprova**.                                                                                            |
 | **Il visualizzatore web del pannello è troppo vecchio**                                          | [Aggiorna la WebView](/it/hardware/guides/update-the-webview/). Se il messaggio rimane, riavvia il pannello. Selezionare solo **Riprova** non basta per rilevare la nuova WebView. |
-| Il launcher amministrativo al posto della plancia                                                | La pagina della plancia continuava ad arrestarsi. Consulta la [risoluzione dei problemi](/it/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).  |
+| **Launcher del pannello** al posto della plancia                                                 | La pagina della plancia continuava ad arrestarsi. Consulta la [risoluzione dei problemi](/it/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).  |
 
 <a id="dashboard-appearance-and-the-android-lock"></a>
 
@@ -111,11 +111,11 @@ Trascina verso il basso partendo dal bordo superiore dello schermo per ricaricar
 
 Questi controlli si trovano nelle impostazioni avanzate della pagina Configura:
 
-| Opzione di Configura                                                                        | Cosa fa                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Nascondi navigazione Home Assistant (nativa)** (disattivata per impostazione predefinita) | Chiede a Home Assistant di nascondere la navigazione. Solo renderer integrato. Non blocca Android.                                                                                                                                                                                                                                                                  |
-| **Nascondi barre di sistema Android** (attivata per impostazione predefinita)               | Nasconde le barre di stato e di navigazione di Android. Scorri da un bordo per mostrarle. Solo renderer integrato. Non impedisce di uscire dall'app.                                                                                                                                                                                                                |
-| **Blocca Android sulla plancia** (disattivata per impostazione predefinita)                 | Nasconde le barre di sistema Android e torna alla plancia entro circa tre secondi quando si apre un'altra app o la schermata delle app recenti. Richiede [accesso root e debug di rete](/it/hardware/guides/root-access/) e non ha effetto senza root. Scoraggia l'uso occasionale di altre app, ma non è una barriera di sicurezza contro una persona determinata. |
+| Opzione di Configura                                                                        | Cosa fa                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nascondi navigazione Home Assistant (nativa)** (disattivata per impostazione predefinita) | Chiede a Home Assistant di nascondere la navigazione. Solo renderer integrato. Non blocca Android.                                                                                                                                                                                                                                                  |
+| **Nascondi barre di sistema Android** (attivata per impostazione predefinita)               | Nasconde le barre di stato e di navigazione di Android. Scorri da un bordo per mostrarle. Solo renderer integrato. Non impedisce di uscire dall'app.                                                                                                                                                                                                |
+| **Blocca Android sulla plancia** (disattivata per impostazione predefinita)                 | Nasconde le barre di sistema Android e torna alla plancia entro circa tre secondi quando si apre un’altra app o la schermata delle app recenti. Richiede [accesso root](/it/hardware/guides/root-access/) e non ha effetto senza root. Scoraggia l’uso occasionale di altre app, ma non è una barriera di sicurezza contro una persona determinata. |
 
 Attiva **Nascondi navigazione Home Assistant (nativa)** solo quando nessuno ha più bisogno di quella navigazione sul pannello.
 
@@ -173,7 +173,7 @@ Home Assistant può comunque prevalere sulla scelta del pannello, per esempio co
 - Mostra un solo server Home Assistant per plancia.
 - Non riceve le notifiche push Android dell'app Companion. Con l'app del pannello e l'integrazione alla versione 1.1, supporta le [schede di notifica sul pannello](/it/manage/notifications/).
 - Non offre un selettore di file né la riproduzione in stile casting. I video della plancia funzionano a schermo intero.
-- HTTPS con un'autorità di certificazione privata funziona una volta installata l'autorità sul pannello.
+- HTTPS funziona con un’autorità di certificazione privata. Con Panel Assistant 1.1 e la versione 1.1 dell’app del pannello, il pannello considera attendibile il certificato della tua istanza di Home Assistant. Altrimenti, installa l’autorità sul pannello.
 
 Il [controllo vocale Assist](/it/manage/voice-assistant/) funziona con qualsiasi app per la plancia su un pannello dotato di microfono.
 

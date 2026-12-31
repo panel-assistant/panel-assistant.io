@@ -1,7 +1,7 @@
 ---
 title: 'Powiadomienia'
 description: 'Wyświetlaj powiadomienia z Home Assistant na panelu w formie kart ze zdjęciami, obrazem na żywo z kamer, przyciskami i odliczaniem, korzystając z tych samych opcji co w aplikacji Companion.'
-sourceCommit: f6eac7abef67274b01beb3915459053418c53e8a
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 Wymaga to Panel Assistant 1.1, aplikacji panelu w wersji 1.1 oraz [wbudowanego mechanizmu renderowania](/pl/manage/built-in-renderer/).
@@ -100,6 +100,8 @@ actions:
 
 Obraz z kamery jest odtwarzany bez dźwięku przez maksymalnie dwie minuty. W tym czasie ekran pozostaje włączony. Po upływie dwóch minut lub gdy panel nie może odtworzyć obrazu, na karcie pojawia się odświeżane zdjęcie z oznaczeniem **Nie na żywo**.
 
+Jeśli kamera może odtwarzać dźwięk, a panel ma mikrofon, na karcie jest też przycisk **Rozmawiaj**, który umożliwia rozmowę w trybie głośnomówiącym przez maksymalnie 10 minut.
+
 <a id="options"></a>
 
 ## Opcje
@@ -121,9 +123,10 @@ Karta wyświetla tekst w oryginalnej postaci, bez formatowania Markdown. Długi 
 
 <a id="close-or-dismiss-a-message"></a>
 
-## Zamykanie i odrzucanie wiadomości
+<a id="dismiss-a-message"></a>
 
-- **Zamknij** ukrywa kartę i pozostawia wiadomość na liście **Powiadomienia** w Home Assistant. Karta z własnymi przyciskami nie ma przycisku **Zamknij**.
-- **Odrzuć** usuwa wiadomość ze wszystkich pulpitów. Jeśli dodano przyciski, wywołuje też zdarzenie `mobile_app_notification_cleared`.
+## Zamykanie wiadomości
+
+Przycisk **Zamknij** usuwa wiadomość ze wszystkich pulpitów. Jeśli do wiadomości dodano przyciski, wywołuje też zdarzenie `mobile_app_notification_cleared`.
 
 Gdy panel był offline, mógł nie odebrać wiadomości widocznej na liście.

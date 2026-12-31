@@ -15,7 +15,7 @@ evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2. generáció)
   order: 1
-sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+sourceCommit: dddada3cc5046f7051e063e78a37b73c1268d993
 ---
 
 A 10 hüvelykes, második generációs Portal (**WD50JM**) rootjog nélkül is használható Home Assistant-panelként. Jelentkezz be a Facebookkal, majd [kapcsold be az ADB-t](#enabling-adb), hogy a számítógépedről telepíthesd az alkalmazást. Ezután [telepítsd USB-n keresztül](#installing-panel-assistant).
@@ -88,7 +88,7 @@ Egy kereskedelmi forgalomban kapható Portalt teszteltünk rootjog nélkül, a `
 - **Az automatikus alvás alapértelmezés szerint ki van kapcsolva. Hagyd így.** A képernyő akkor is újra meg újra kikapcsolhat, majd felébredhet, ha előtte vagy.
 - **Előfordulhat, hogy az első hangos választ nem hallod.** A média hangereje kezdetben nulla is lehet. A Home Assistantban a panel **Médialejátszó** entitásával állíthatod be.
 - **A Meta Beállítások alkalmazása elrejti az Androidét.** Az Android beállításainak megnyitásához koppints a panelalkalmazás navigációs menüjében az **Alkalmazásindító**, majd a **Beállítások** elemre.
-- **Az alkalmazás képernyőn megjelenő kamerajelzője nem kapcsolható ki.**
+- **A panelalkalmazás 1.1.0-rc2 előtti verzióiban az alkalmazás képernyőn megjelenő kamerajelzője nem kapcsolható ki.**
 
 <a id="updates"></a>
 
@@ -96,7 +96,7 @@ Egy kereskedelmi forgalomban kapható Portalt teszteltünk rootjog nélkül, a `
 
 Indítsd el a frissítést a Home Assistantból. Ha az Android telepítési felszólítása a Portal képernyőjén marad, koppints a **Telepítés** gombra. Az 1.0-s verziótól a frissítések újraindítás után is működnek, rootjog és hálózati hibakeresés nélkül.
 
-Ha a panelalkalmazásnak nincs engedélye frissítések telepítésére, a Portal újraindítása után a Home Assistant javítási értesítést jelenít meg. A frissítéshez kövesd az alábbi lépéseket.
+Ha a panelalkalmazásnak nincs engedélye frissítések telepítésére, a Portal újraindítása után a Home Assistant javítási értesítést jelenít meg. Az 1.1.0-rc2 verziótól akkor is megjelenik javítási értesítés, ha az Android csomagellenőrzője elutasít egy frissítést. Mindkét esetben:
 
 1. Kapcsold be az [ADB-t](#enabling-adb), és csatlakoztasd a Portalt USB-n a számítógépedhez.
 2. Indítsd el az USB-s telepítőt a Home Assistantból a [nem frissíthető panelhez](/hu/manage/updates-and-recovery/#a-panel-that-cannot-be-updated) leírt módon. A telepítő visszakapcsolja a hálózati hibakeresést, hogy a frissítés lefuthasson.
