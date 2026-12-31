@@ -82,7 +82,7 @@ Never sideload `com.android.webview` or `com.google.android.webview`. Android ig
 
 Fire OS 7.3.3.1 has Chromium 120, which shows Home Assistant dashboards today. It is below the [Chromium 132 floor](/hardware/guides/home-assistant-frontend-floor/) in Home Assistant 2026.12, so Home Assistant serves the slower legacy build.
 
-From 1.1.0-rc2, Panel Assistant installs [its own browser engine](/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) instead, if there is room.
+From 1.1.0-rc2, Panel Assistant installs [its own browser engine](/hardware/guides/update-the-webview/#if-the-webview-cannot-be-updated) instead, if there is room. A tablet that still runs a 1.0 app gets it one update later.
 
 If you use HTTPS with a Let's Encrypt certificate, it must chain to **ISRG Root X1**. Fire OS 7.3.3.1 does not include **ISRG Root X2**.
 
