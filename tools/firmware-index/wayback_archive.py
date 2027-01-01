@@ -56,6 +56,8 @@ WAVE_SIZE = 8                # submissions per wave (SPN active-capture cap ~12)
 DRAIN_WAIT = 75              # seconds between waves, to let captures finish + free slots
 CONFIRM_WAIT = 120           # seconds before confirming this run's submissions
 CONFIRM_WORKERS = 16
+JOB_POLL = 10                # seconds between status requests for one capture
+JOB_WAIT = 600               # longest wait for one capture (the service documents 2 minutes)
 CDX = "https://web.archive.org/cdx/search/cdx"
 PROOF_PAUSE = 5              # seconds before each proof request
 PROOF_MAX_WAIT = 300         # longest Retry-After the proof waits out
@@ -93,6 +95,40 @@ def submit(url, *, freshness=FILE_FRESHNESS):
     body = urllib.parse.urlencode(fields).encode()
     resp = _read(urllib.request.Request(SAVE, data=body, headers=hdr, method="POST"))
     return resp.get("job_id"), resp
+
+
+def outcome(job_id):
+    """Wait for one capture to end. Returns "success", its error code, or "no result"."""
+    hdr, _ = auth_header()
+    hdr.update({"Accept": "application/json", "User-Agent": "ha-paneld-firmware-archiver"})
+    end = time.monotonic() + JOB_WAIT
+    while time.monotonic() < end:
+        time.sleep(JOB_POLL)
+        reply = _read(urllib.request.Request(f"{SAVE}/status/{job_id}", headers=hdr))
+        if reply.get("status") == "success":
+            return "success"
+        # A failed status request has no status_ext; it says nothing about the capture.
+        if reply.get("status") == "error" and reply.get("status_ext"):
+            return reply["status_ext"]
+    return "no result"
+
+
+def capture_in_turn(urls):
+    """Capture large files one at a time, so they do not share the service's time limit.
+
+    Stops at the daily allowance. Returns the URLs the service says it saved.
+    """
+    saved = []
+    for n, url in enumerate(urls, 1):
+        job_id, info = submit(url)
+        result = outcome(job_id) if job_id else info.get("status_ext") or info.get("status")
+        print(f"  {n}/{len(urls)}: {result}: {urllib.parse.urlsplit(url).path}", flush=True)
+        if result == "success":
+            saved.append(url)
+        elif str(result).startswith("error:max-daily"):
+            print("  daily allowance reached; the rest waits for a later run")
+            break
+    return saved
 
 
 def available(url):
@@ -376,8 +412,8 @@ def main():
             print(f"  defer (retry next run): {u} ({info.get('status_ext') or info.get('status')})", file=sys.stderr)
         return u, bool(jid)
 
-    submitted = []
-    waves = [todo[i:i + args.wave_size] for i in range(0, len(todo), args.wave_size)]
+    submitted = capture_in_turn(todo) if args.urls_json is not None else []
+    waves = [] if args.urls_json is not None else [todo[i:i + args.wave_size] for i in range(0, len(todo), args.wave_size)]
     for wi, wave in enumerate(waves, 1):
         accepted = 0
         with ThreadPoolExecutor(max_workers=args.workers) as ex:

@@ -45,6 +45,7 @@ class ManualCaptureTest(unittest.TestCase):
                   patch("sys.argv", ["wayback_archive.py", "--state", str(state), "--confirm-wait", "0", *extra]),
                   patch.object(wayback_archive, "available", side_effect=available or (lambda url: None)),
                   patch.object(wayback_archive, "submit", side_effect=lambda url: (submitted.append(url) or "job", {})),
+                  patch.object(wayback_archive, "outcome", return_value="success"),
                   patch.object(wayback_archive, "load_devices", return_value=[]),
                   patch.object(wayback_archive, "priority_urls", return_value=["https://example.test/sonoff.zip"]),
                   contextlib.redirect_stdout(io.StringIO())):
@@ -62,6 +63,41 @@ class ManualCaptureTest(unittest.TestCase):
         submitted, state = self.run_archive(["--urls-json", json.dumps([url])], available=lambda _: "20261014000000")
         self.assertEqual(submitted, [])
         self.assertEqual(state["files"][url]["wb"], "20261014000000")
+
+    def capture(self, answers):
+        """Run a manual capture of three files against a scripted service. Returns (requests, output)."""
+        urls = [f"https://cdn.fbcdn.net/{name}.zip" for name in "abc"]
+        requests, out = [], io.StringIO()
+
+        def reply(request, timeout):
+            requests.append("save" if request.data else request.full_url.rsplit("/", 1)[1])
+            return io.BytesIO(json.dumps(answers.pop(0)).encode())
+        with (tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}),
+              patch("sys.argv", ["wayback_archive.py", "--state", f"{tmp}/state.json", "--confirm-wait", "0",
+                                 "--urls-json", json.dumps(urls)]),
+              patch.object(wayback_archive, "available", return_value=None),
+              patch.object(wayback_archive, "urlopen", side_effect=reply),
+              patch.object(wayback_archive, "JOB_POLL", 0), contextlib.redirect_stdout(out)):
+            self.assertEqual(wayback_archive.main(), 0)
+        self.assertNotIn("fixture", out.getvalue())
+        return requests, out.getvalue()
+
+    def test_manual_captures_run_one_at_a_time_and_report_each_result(self):
+        requests, out = self.capture([
+            {"job_id": "j1"}, {"status": "pending"}, {"status": "error"}, {"status": "success"},
+            {"job_id": "j2"}, {"status": "error", "status_ext": "error:soft-time-limit-exceeded"},
+            {"job_id": "j3"}, {"status": "success"}])
+        self.assertEqual(requests, ["save", "j1", "j1", "j1", "save", "j2", "save", "j3"])
+        self.assertIn("1/3: success: /a.zip", out)
+        self.assertIn("2/3: error:soft-time-limit-exceeded: /b.zip", out)
+        self.assertIn("3/3: success: /c.zip", out)
+
+    def test_manual_captures_stop_at_the_daily_allowance(self):
+        for limit in ([{"status": "error", "status_ext": "error:max-daily-bandwidth"}],
+                      [{"job_id": "j1"}, {"status": "error", "status_ext": "error:max-daily-bandwidth"}]):
+            requests, out = self.capture(list(limit))
+            self.assertEqual(requests.count("save"), 1)
+            self.assertIn("error:max-daily-bandwidth", out)
 
     def test_default_keeps_indexed_sonoff_capture(self):
         submitted, _ = self.run_archive([])
