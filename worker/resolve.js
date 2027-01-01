@@ -22,6 +22,7 @@ const SETTINGS_TOPIC = 'settings';
 const discussions = new Map([
   ['1.1.0-rc2', 68],
   ['1.1.0-rc1', 58],
+  ['1.0.13', 69],
   ['1.0.11', 59],
   ['1.0.3', 35],
   ['1.0.1', 34],
