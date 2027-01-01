@@ -71,7 +71,10 @@ class ManualCaptureTest(unittest.TestCase):
 
         def reply(request, timeout):
             requests.append("save" if request.data else request.full_url.rsplit("/", 1)[1])
-            return io.BytesIO(json.dumps(answers.pop(0)).encode())
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return io.BytesIO(json.dumps(answer).encode())
         with (tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"WAYBACK_S3": "fixture:fixture"}),
               patch("sys.argv", ["wayback_archive.py", "--state", f"{tmp}/state.json", "--confirm-wait", "0",
                                  "--urls-json", json.dumps(urls)]),
@@ -91,6 +94,12 @@ class ManualCaptureTest(unittest.TestCase):
         self.assertIn("1/3: success: /a.zip", out)
         self.assertIn("2/3: error:soft-time-limit-exceeded: /b.zip", out)
         self.assertIn("3/3: success: /c.zip", out)
+
+    def test_an_unanswered_submission_says_why(self):
+        _, out = self.capture([TimeoutError("timed out"), {"message": "busy"}, {}])
+        self.assertIn("1/3: timed out: /a.zip", out)
+        self.assertIn("2/3: busy: /b.zip", out)
+        self.assertIn("3/3: no answer: /c.zip", out)
 
     def test_manual_captures_stop_at_the_daily_allowance(self):
         for limit in ([{"status": "error", "status_ext": "error:max-daily-bandwidth"}],

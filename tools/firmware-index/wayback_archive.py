@@ -56,6 +56,7 @@ WAVE_SIZE = 8                # submissions per wave (SPN active-capture cap ~12)
 DRAIN_WAIT = 75              # seconds between waves, to let captures finish + free slots
 CONFIRM_WAIT = 120           # seconds before confirming this run's submissions
 CONFIRM_WORKERS = 16
+SAVE_TIMEOUT = 240           # a busy service can take minutes to answer a submission
 JOB_POLL = 10                # seconds between status requests for one capture
 JOB_WAIT = 600               # longest wait for one capture (the service documents 2 minutes)
 CDX = "https://web.archive.org/cdx/search/cdx"
@@ -71,7 +72,7 @@ def auth_header():
 
 def _read(req):
     try:
-        with urlopen(req, timeout=60) as r:
+        with urlopen(req, timeout=SAVE_TIMEOUT) as r:
             raw = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace") if e.fp else ""
@@ -121,7 +122,8 @@ def capture_in_turn(urls):
     saved = []
     for n, url in enumerate(urls, 1):
         job_id, info = submit(url)
-        result = outcome(job_id) if job_id else info.get("status_ext") or info.get("status")
+        result = outcome(job_id) if job_id else (
+            info.get("status_ext") or info.get("exc") or info.get("message") or info.get("raw") or "no answer")
         print(f"  {n}/{len(urls)}: {result}: {urllib.parse.urlsplit(url).path}", flush=True)
         if result == "success":
             saved.append(url)
