@@ -20,6 +20,7 @@ const FIRMWARE_TOPIC = 'firmware';
 const SETTINGS_TOPIC = 'settings';
 // Add the Announcements discussion number when a release thread opens.
 const discussions = new Map([
+  ['1.1.0-rc2', 68],
   ['1.1.0-rc1', 58],
   ['1.0.11', 59],
   ['1.0.3', 35],
