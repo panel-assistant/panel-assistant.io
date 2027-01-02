@@ -89,11 +89,13 @@ class ManualCaptureTest(unittest.TestCase):
         requests, out = self.capture([
             {"job_id": "j1"}, {"status": "pending"}, {"status": "error"}, {"status": "success"},
             {"job_id": "j2"}, {"status": "error", "status_ext": "error:soft-time-limit-exceeded"},
-            {"job_id": "j3"}, {"status": "success"}])
+            {"job_id": "j3"},
+            {"status": "success", "timestamp": "20270102025000", "original_url": "https://cdn.fbcdn.net/c.zip"}])
         self.assertEqual(requests, ["save", "j1", "j1", "j1", "save", "j2", "save", "j3"])
         self.assertIn("1/3: success: /a.zip", out)
         self.assertIn("2/3: error:soft-time-limit-exceeded: /b.zip", out)
         self.assertIn("3/3: success: /c.zip", out)
+        self.assertIn("captured 20270102025000: https://cdn.fbcdn.net/c.zip", out)
 
     def test_an_unanswered_submission_says_why(self):
         _, out = self.capture([TimeoutError("timed out"), {"message": "busy"}, {}])

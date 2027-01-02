@@ -107,6 +107,8 @@ def outcome(job_id):
         time.sleep(JOB_POLL)
         reply = _read(urllib.request.Request(f"{SAVE}/status/{job_id}", headers=hdr))
         if reply.get("status") == "success":
+            # The public index can lag behind, so this is the only record of where the copy is.
+            print(f"  captured {reply.get('timestamp')}: {reply.get('original_url')}", flush=True)
             return "success"
         # A failed status request has no status_ext; it says nothing about the capture.
         if reply.get("status") == "error" and reply.get("status_ext"):
