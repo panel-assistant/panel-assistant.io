@@ -50,7 +50,12 @@
           "sdk": 28,
           "securityPatch": "2019-08-01",
           "buildDateUtc": "2026-10-29T22:18:34Z",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "archive": {
+            "url": "https://web.archive.org/web/20270102113234/https://scontent.xx.fbcdn.net/m1/v/t6/AQPda-QdoJZJL1eC6vvdsRnUYJdvTM8dYgiCVmYaZDfz-TVrtmrW0JYb3aP_pyOSM2SZmVb7Xgluzz1osl-yQFocGbs_Fors4VNpvOevyYv1Qqi8aVMCgzp7OHCSj82AhSZ9v1Wk5W3u1T2o800H.zip?strext=1&_nc_ht=scontent-lhr11-1.xx.fbcdn.net&_nc_gid=5Cm8thw5svYngu4qEq0uHg&_nc_zt=14&_nc_enc=VMRUdm6Fpo8JHGCISr4P1cEfHEcTcIzfaUfxnWWbGgqJcIS5wxdtOixfal7f-PFofQmg54QepThiFoQKpC0EkoNLPQ&oh=00_AQZ7nkCGaFbHsxPlbWd4Fxran2ATnz6rg2ZXeEgG_cv6iQ&oe=6B5E1666",
+            "sha1": "YYAWIMVXH7EUGOVCSK3CW6GT7ENG2EWX",
+            "checked": "2027-01-02"
+          }
         },
         {
           "version": "1041515800015050",
