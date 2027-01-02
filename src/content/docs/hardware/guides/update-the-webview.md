@@ -24,6 +24,8 @@ Aim for a WebView above Home Assistant's [modern frontend floor](/hardware/guide
 
 From 1.1.0-rc2, Panel Assistant can install an app with its own browser engine, GeckoView, on some panels. It does this itself on a Fire HD 10, or when the WebView of an NSPanel Pro or TPA10 is too old and refuses the update. The panel needs about 1.5 GB of free storage. To choose it, set **Renderer for next update** to **GeckoView** on the panel's card in **All panels**, where offered.
 
+From 1.1.0-rc3, a Meta Portal or Portal+ (1st gen), Portal+ (2nd gen), Portal Go, Smatek T6E or S6E, or Sznaner 86M, FX or F7 can use GeckoView in the same way as an NSPanel Pro. We expect it to work on these panels, but we have not tested it on them yet.
+
 With GeckoView, panel notifications do not work, calls from the Broadcast card do not ring, and video calls send sound only.
 
 ## Stock versions and known-working replacements
